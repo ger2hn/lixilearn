@@ -7,9 +7,7 @@ import {
   TouchableOpacity,
   View,
   Text,
-  Dimensions,
 } from "react-native";
-const { width } = Dimensions.get("window");
 
 const getPosColor = (pos: string) => {
   switch (pos) {

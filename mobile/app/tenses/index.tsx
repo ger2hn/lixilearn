@@ -7,8 +7,8 @@ import {
   ScrollView,
   Image,
   StatusBar,
-  Dimensions,
-  Animated
+  Animated,
+  DimensionValue,
 } from "react-native";
 import {useState, useEffect} from "react";
 import { Ionicons, MaterialIcons, Feather } from "@expo/vector-icons";
@@ -35,7 +35,6 @@ export default function Tenses() {
         title="English Tenses"
         showBackButton={true}
         rightIcon={<Feather name="more-vertical" size={22} color="#333" />}
-        onRightPress={() => console.log("Right button pressed")}
       />
 
       {/* Search Bar */}
@@ -72,7 +71,7 @@ export default function Tenses() {
             style={styles.boxItem}
           >
              <View style={[styles.iconContainer, { backgroundColor: tense.bgColor }]}>
-             <Feather name={String(tense.icon)} size={22} color={tense.iconColor} />
+             <Feather name={tense.icon as React.ComponentProps<typeof Feather>["name"]} size={22} color={tense.iconColor} />
 
              </View>
 
@@ -186,27 +185,13 @@ export default function Tenses() {
   );
 }
 
-// Helper functions for dynamic values
-function getGradientColors(index: any) {
-  const colorSets = [
-    ["#4B79E4", "#3D6AD6"], // Blue
-    ["#FF9500", "#FF7A00"], // Orange
-    ["#33C759", "#28A745"], // Green
-    ["#AF52DE", "#9741C9"], // Purple
-    ["#FF3B30", "#E02D22"], // Red
-    ["#34C759", "#2BB14C"], // Green
-    ["#FF9500", "#FF7A00"], // Orange
-  ];
-  return colorSets[index % colorSets.length];
-}
-
 function getProgress(index: number): string {
   const progress = ["75%", "60%", "90%", "40%", "25%", "85%", "10%"];
   return progress[index % progress.length];
 }
 
-function getProgressWidth(index: number): string {
-  const progress = ["75%", "60%", "90%", "40%", "25%", "85%", "10%"];
+function getProgressWidth(index: number): DimensionValue {
+  const progress: DimensionValue[] = ["75%", "60%", "90%", "40%", "25%", "85%", "10%"];
   return progress[index % progress.length];
 }
 

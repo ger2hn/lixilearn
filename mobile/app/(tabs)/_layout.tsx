@@ -1,15 +1,10 @@
 import { Tabs } from "expo-router";
 import React from "react";
 import { Platform, Image } from "react-native";
-import { BookA, BookOpen, Timer, Bot } from "lucide-react-native";
 import { HapticTab } from "@/components/HapticTab";
-import TabBarBackground from "@/components/ui/TabBarBackground";
 import { Colors } from "@/constants/Colors";
-import { useColorScheme } from "@/hooks/useColorScheme";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
@@ -43,7 +38,7 @@ export default function TabLayout() {
         name="timer"
         options={{
           title: "Hẹn giờ",
-          tabBarIcon: ({ color }) => <Image source={require('@/assets/images/tabbar/streak.png')} style={{ width: 28, height: 28 }} />,
+          tabBarIcon: () => <Image source={require('@/assets/images/tabbar/streak.png')} style={{ width: 28, height: 28 }} />,
         }}
       />
 
@@ -51,7 +46,7 @@ export default function TabLayout() {
         name="chat"
         options={{
           title: "Lixi AI",
-          tabBarIcon: ({ color }) => <Image source={require('@/assets/images/tabbar/bot.png')} style={{ width: 28, height: 28 }} />,
+          tabBarIcon: () => <Image source={require('@/assets/images/tabbar/bot.png')} style={{ width: 28, height: 28 }} />,
         }}
       />
 

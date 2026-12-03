@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React from "react";
 import {
   StyleSheet,
   View,
@@ -6,14 +6,10 @@ import {
   TouchableOpacity,
   ScrollView,
   SafeAreaView,
-  TextInput,
-  Animated,
-  Share,
-  Alert,
 } from "react-native";
 import Header from "@/components/ui/Header";
-import { Feather, Ionicons, MaterialIcons } from "@expo/vector-icons";
-import { useRoute, useNavigation, RouteProp } from "@react-navigation/native";
+import { Feather, Ionicons } from "@expo/vector-icons";
+import { useRoute, RouteProp } from "@react-navigation/native";
 import { playPronunciation } from "@/utils/playing-mp3";
 import { StatusBar } from "expo-status-bar";
 
@@ -49,21 +45,7 @@ type ParamList = {
 
 export default function WordDetailScreen() {
   const route = useRoute<RouteProp<ParamList, "WordDetail">>();
-  const navigation = useNavigation();
   const { word } = route.params;
-  const [status, setStatus] = useState(word.status || "Unknown");
-  const [isStarred, setIsStarred] = useState(word.starred || false);
-  const [activeSection, setActiveSection] = useState("definition");
-
-  // Function to go back
-  const goBack = () => {
-    navigation.goBack();
-  };
-
-  // Function to toggle star status
-  const toggleStar = () => {
-    setIsStarred(!isStarred);
-  };
 
   // Function to play pronunciation
   const handlePlayPronunciation = (type: string) => {
@@ -82,8 +64,7 @@ export default function WordDetailScreen() {
       
       {/* Header */}
      <Header title="Chi tiết từ" showBackButton={true}
-             rightIcon={<Feather name="bookmark" size={22} color="#333" />}
-             onRightPress={() => console.log("Right button pressed")} />
+             rightIcon={<Feather name="bookmark" size={22} color="#333" />} />
       
       <ScrollView style={styles.scrollContainer}>
         {/* Word header section */}
@@ -145,61 +126,6 @@ export default function WordDetailScreen() {
           ))}
         </View>
       </ScrollView>
-      
-      {/* Bottom tab bar */}
-      {/* <View style={styles.tabBar}>
-        <TouchableOpacity 
-          style={styles.tabItem} 
-          onPress={() => handleTabPress("vocabulary")}
-        >
-          <View style={[styles.tabIcon, activeSection === "vocabulary" && styles.activeTabIcon]}>
-            <Ionicons name="book-outline" size={22} color={activeSection === "vocabulary" ? "#4B79E4" : "#888"} />
-          </View>
-          <Text style={[styles.tabText, activeSection === "vocabulary" && styles.activeTabText]}>
-            Vocabulary
-          </Text>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={styles.tabItem} 
-          onPress={() => handleTabPress("studying")}
-        >
-          <Ionicons name="star-outline" size={22} color={activeSection === "studying" ? "#4B79E4" : "#888"} />
-          <Text style={[styles.tabText, activeSection === "studying" && styles.activeTabText]}>
-            Studying
-          </Text>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={styles.tabItem} 
-          onPress={() => handleTabPress("grammar")}
-        >
-          <Ionicons name="book-outline" size={22} color={activeSection === "grammar" ? "#4B79E4" : "#888"} />
-          <Text style={[styles.tabText, activeSection === "grammar" && styles.activeTabText]}>
-            Grammar
-          </Text>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={styles.tabItem} 
-          onPress={() => handleTabPress("streak")}
-        >
-          <Ionicons name="flame-outline" size={22} color={activeSection === "streak" ? "#4B79E4" : "#888"} />
-          <Text style={[styles.tabText, activeSection === "streak" && styles.activeTabText]}>
-            Streak
-          </Text>
-        </TouchableOpacity>
-        
-        <TouchableOpacity 
-          style={styles.tabItem} 
-          onPress={() => handleTabPress("settings")}
-        >
-          <Ionicons name="settings-outline" size={22} color={activeSection === "settings" ? "#4B79E4" : "#888"} />
-          <Text style={[styles.tabText, activeSection === "settings" && styles.activeTabText]}>
-            Settings
-          </Text>
-        </TouchableOpacity>
-      </View> */}
     </SafeAreaView>
   );
 }

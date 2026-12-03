@@ -11,68 +11,12 @@ import Header from "@/components/ui/Header";
 import Markdown from "react-native-markdown-display";
 import { useEffect, useState } from "react";
 import { Ionicons, Feather } from "@expo/vector-icons";
-import { router } from "expo-router";
 import { getTense } from "@/data/tenses";
-import * as Notifications from 'expo-notifications';
-import * as Device from 'expo-device';
-import Constants from 'expo-constants';
-interface Token {
-  id: number,
-  token: string,
-}
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: true,
-    shouldShowBanner: true,
-    shouldShowList: true,
-  }),
-});
-function handleRegistrationError(errorMessage: string) {
-  alert(errorMessage);
-  throw new Error(errorMessage);
-}
-async function getNotificationToken() {
-
-  if (Device.isDevice) {
-    const { status: existingStatus } = await Notifications.getPermissionsAsync();
-    let finalStatus = existingStatus;
-    if (existingStatus !== 'granted') {
-      const { status } = await Notifications.requestPermissionsAsync();
-      finalStatus = status;
-    }
-    if (finalStatus !== 'granted') {
-      handleRegistrationError('Permission not granted to get push token for push notification!');
-      return;
-    }
-    const projectId =
-      Constants?.expoConfig?.extra?.eas?.projectId ?? Constants?.easConfig?.projectId;
-    if (!projectId) {
-      handleRegistrationError('Project ID not found');
-    }
-    try {
-      const pushTokenString = (
-        await Notifications.getExpoPushTokenAsync({
-          projectId,
-        })
-      ).data;
-      console.log(pushTokenString);
-      return pushTokenString;
-    } catch (e: unknown) {
-      handleRegistrationError(`${e}`);
-    }
-  } else {
-    handleRegistrationError('Must use physical device for push notifications');
-  }
-}
-
 
 export default function TenseDetailScreen() {
   const { tense } = useLocalSearchParams<{ tense: string }>();
   const [markdown, setMarkdown] = useState<string>("");
   const [title, setTitle] = useState<string>("Tense Detail");
-  const [token, setToken] = useState<Token | undefined>()
 
   useEffect(() => {
     if (tense) {
@@ -91,27 +35,12 @@ export default function TenseDetailScreen() {
     }
   }, [tense]);
 
-  const goBack = () => {
-    router.back();
-  };
-
   return (
     <SafeAreaView style={styles.container}>
       <Header
         title={title}
         showBackButton={true}
         rightIcon={<Feather name="bookmark" size={22} color="#333" />}
-        onRightPress={async () => {
-          try {
-            const token = await getNotificationToken();
-            if (token) {
-              console.log(`Token from header: ${token}`);
-              setToken({ id: 1, token });
-            }
-          } catch (error) {
-            console.error("Error getting token:", error);
-          }
-        }}
       />
 
 

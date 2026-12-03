@@ -45,7 +45,6 @@ export default function SentenceDetailScreen() {
         title={title}
         showBackButton={true}
         rightIcon={<Feather name="bookmark" size={22} color="#333" />}
-        onRightPress={() => console.log("Right button pressed")}
       />
 
       <ScrollView

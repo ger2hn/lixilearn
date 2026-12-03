@@ -34,13 +34,11 @@ import {
   TextInput,
   ScrollView,
   Alert,
-  Image,
   ActivityIndicator,
-  Dimensions,
 } from "react-native";
 import Header from "@/components/ui/Header";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Feather, Ionicons, MaterialIcons } from "@expo/vector-icons";
+import { Feather, Ionicons } from "@expo/vector-icons";
 import { WordItem } from "@/components/home/WordItem";
 import { StatusBar } from "expo-status-bar";
 import {
@@ -50,10 +48,7 @@ import {
   VocabularyWord,
 } from "@/types/vocabulary";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useNavigation } from "expo-router";
 import { useIsFocused } from "@react-navigation/native";
-
-const { width } = Dimensions.get("window");
 
 const BOOKMARKED_WORDS_KEY = "@vocabulary_bookmarked_words";
 
@@ -136,7 +131,6 @@ export default function VocabularyScreen(): React.ReactElement {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [showSearch, setShowSearch] = useState<boolean>(false);
   const [showingBookmarks, setShowingBookmarks] = useState<boolean>(false);
-  const navigation = useNavigation();
   const isFocused = useIsFocused();
 
   // Load bookmarked words from AsyncStorage

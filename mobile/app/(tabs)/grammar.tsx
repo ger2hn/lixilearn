@@ -7,7 +7,6 @@ import {
   ScrollView,
   Image,
   StatusBar,
-  Dimensions,
 } from "react-native";
 import React from "react";
 import { Ionicons, MaterialIcons, Feather } from "@expo/vector-icons";
@@ -22,7 +21,6 @@ export default function Grammar(): React.ReactElement {
         title="Ngữ pháp"
         showBackButton={true}
         rightIcon={<Feather name="bookmark" size={22} color="#333" />}
-        onRightPress={() => console.log("Right button pressed")}
       />
 
       <View style={styles.searchContainer}>
@@ -83,42 +81,6 @@ export default function Grammar(): React.ReactElement {
           </TouchableOpacity>
           <MaterialIcons name="keyboard-arrow-right" size={24} color="#888" />
         </TouchableOpacity>
-
-        {/* <Text style={styles.sectionTitle}>Chủ đề nâng cao</Text>
-
-        <TouchableOpacity style={styles.boxItem}>
-          <View style={[styles.iconContainer, { backgroundColor: "#E5F5F3" }]}>
-          <Image source={require('@/assets/images/topics/words.png')} style={{width: 28, height: 28}} />
-          </View>
-          <View style={styles.textContainer}>
-            <Text style={styles.boxTitle}>Words (từ)</Text>
-            <Text style={styles.boxSubTitle}>Words in English</Text>
-            <View style={styles.progressContainer}>
-              <View style={styles.progressBar}>
-                <View style={[styles.progressFill, { width: "60%" }]} />
-              </View>
-              <Text style={styles.progressText}>60%</Text>
-            </View>
-          </View>
-          <MaterialIcons name="keyboard-arrow-right" size={24} color="#888" />
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.boxItem}>
-          <View style={[styles.iconContainer, { backgroundColor: "#F3E5F5" }]}>
-          <Image source={require('@/assets/images/topics/others.png')} style={{width: 28, height: 28}} />
-          </View>
-          <View style={styles.textContainer}>
-            <Text style={styles.boxTitle}>Others (Khác)</Text>
-            <Text style={styles.boxSubTitle}>Other grammar topics</Text>
-            <View style={styles.progressContainer}>
-              <View style={styles.progressBar}>
-                <View style={[styles.progressFill, { width: "20%" }]} />
-              </View>
-              <Text style={styles.progressText}>20%</Text>
-            </View>
-          </View>
-          <MaterialIcons name="keyboard-arrow-right" size={24} color="#888" />
-        </TouchableOpacity> */}
 
         <View style={styles.newGrammarSection}>
           <LinearGradient

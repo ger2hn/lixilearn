@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   SafeAreaView,
   StatusBar,
@@ -9,7 +8,6 @@ import {
   ScrollView,
   TextInput,
   Animated,
-  Image,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import Header from "@/components/ui/Header";
@@ -17,7 +15,6 @@ import { sentences } from '@/data/sentences';
 import { SentenceItem } from '@/components/sentences/SentenceItem';
 
 export default function Sentences() {
-  const [selectedType, setSelectedType] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [animatedValue] = useState(new Animated.Value(0));
 
@@ -43,7 +40,6 @@ export default function Sentences() {
         title="Các loại câu"
         showBackButton={true}
         rightIcon={<Feather name="more-vertical" size={22} color="#333" />}
-        onRightPress={() => console.log("Right button pressed")}
       />
 
       {/* Search Bar */}
@@ -71,17 +67,7 @@ export default function Sentences() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        {filteredSentenceTypes.map((item, index) => SentenceItem(item, index))}
-
-        {/* Practice Button */}
-        {selectedType && (
-          <TouchableOpacity style={styles.practiceButton} activeOpacity={0.9}>
-            <View style={styles.practiceButtonContent}>
-              <Text style={styles.practiceButtonText}>Practice Now</Text>
-              <Feather name="arrow-right" size={20} color="#FFFFFF" />
-            </View>
-          </TouchableOpacity>
-        )}
+        {filteredSentenceTypes.map((item) => SentenceItem(item))}
       </ScrollView>
 
     </SafeAreaView>

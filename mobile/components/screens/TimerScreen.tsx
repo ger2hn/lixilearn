@@ -54,7 +54,6 @@ export default function TimerScreen(): JSX.Element {
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [selectedTime, setSelectedTime] = useState<Date>(new Date());
   const [showTimePicker, setShowTimePicker] = useState<boolean>(false);
-  const [activeReminder, setActiveReminder] = useState<Reminder | null>(null);
   const [showModal, setShowModal] = useState<boolean>(false);
   const [streakCount, setStreakCount] = useState<number>(0);
   const [lastLearned, setLastLearned] = useState<string | null>(null);
@@ -207,7 +206,7 @@ export default function TimerScreen(): JSX.Element {
           data: { screen: "Learning" },
         },
         trigger: {
-          type: "calendar",
+          type: Notifications.SchedulableTriggerInputTypes.CALENDAR,
           hour: hours,
           minute: minutes,
           weekday: weekDay,

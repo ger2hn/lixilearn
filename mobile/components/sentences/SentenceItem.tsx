@@ -10,7 +10,7 @@ import {
     Text
 } from "react-native";
 
-export const SentenceItem = (item: any, index: number) => {
+export const SentenceItem = (item: any) => {
     const [animatedValue] = useState(new Animated.Value(0));
 
     useEffect(() => {
