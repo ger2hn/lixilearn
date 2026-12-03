@@ -1,72 +1,29 @@
 # LixiLearn
 
-**LixiLearn** is a modern English learning app developed with **React Native**, designed to provide an engaging, interactive, and effective experience for language learners at all levels.
+Ứng dụng học tiếng Anh cá nhân hóa (Expo + Node.js/Express + Random Forest).
 
-## 🚀 Features
+## Cấu trúc monorepo
 
-- 🎯 **Personalized Learning Paths**  
-  Tailored lessons for beginners to advanced learners, covering vocabulary, grammar, listening, and speaking.
+- `mobile/` — Ứng dụng di động (Expo 53, Expo Router, React Native, TypeScript)
+- `server/` — Backend API (Node.js, Express, TypeScript, Firebase Admin SDK) *(đang chuẩn bị)*
+- `ml-service/` — Pipeline huấn luyện mô hình Random Forest *(đang chuẩn bị)*
+- `design/` — Tài liệu / ảnh tham chiếu giao diện *(nếu có)*
 
-- 🧠 **AI-Powered Smart Review**  
-  Adaptive review system based on spaced repetition to help learners retain vocabulary effectively.
+## Hiện trạng `/mobile`
 
-- 🎤 **Speaking Practice with Voice Recognition**  
-  Train your pronunciation using speech recognition and get instant feedback.
+- **Từ vựng**: Danh sách từ vựng Oxford A–Z, lọc theo chữ cái và loại từ, tìm kiếm, phát âm (UK/US qua `expo-av`), đánh dấu từ đã lưu (`AsyncStorage`).
+- **Ngữ pháp**: Bài học markdown về các thì (`tenses`) và các loại câu (`sentences`).
+- **Hẹn giờ**: Nhắc nhở lịch học bằng thông báo cục bộ (`expo-notifications`) và theo dõi streak cục bộ (`AsyncStorage`).
+- **Lixi AI**: Giao diện chat AI Mentor (hiện trả thông báo chưa kết nối server; sẽ gọi proxy qua `server/`).
 
-- 🎧 **Interactive Listening Exercises**  
-  Practice listening skills through real-life conversations and audio clips.
+## Chạy `/mobile`
 
-- 📝 **Mini Quizzes & Challenges**  
-  Short, fun quizzes to reinforce what you’ve learned and keep you motivated.
+```bash
+cd mobile
+yarn install
+cp .env.example .env
+npx tsc --noEmit
+npx expo start
+```
 
-- 📱 **Cross-Platform Support**  
-  Built using **React Native**, LixiLearn runs smoothly on both Android and iOS devices.
-
-## 💡 Technologies Used
-
-- **React Native** — Cross-platform mobile development framework
-- **TypeScript** — Type-safe JavaScript
-- **Redux Toolkit** — State management
-- **Firebase** — Backend services (authentication, database, storage)
-- **React Navigation** — Seamless in-app navigation
-- **Expo** — Streamlined development and testing
-
-## 🎯 Target Audience
-
-- English learners from **A1 to B2** levels
-- Students preparing for tests (TOEIC, IELTS, CEFR)
-- Busy professionals seeking flexible learning options
-- Anyone wanting to improve their English communication skills
-
-## 🧭 Roadmap
-
-- [x] MVP: Vocabulary, Grammar, and Listening modules
-- [x] Firebase Auth & Realtime Database integration
-- [ ] Daily Streaks & Achievement System
-- [ ] Offline Mode
-- [ ] Native voice assistant integration
-
-## 📸 Screenshots
-
-Here are some screenshots of the LixiLearn app:
-
-<p align="center">
-     <img src="images/1.png" alt="Feature 1" width="20%">
-  <img src="images/2.png" alt="Feature 2" width="20%">
-  <img src="images/3.png" alt="Feature 3" width="20%">
-  <img src="images/4.png" alt="Feature 4" width="20%">
-</p>
-<br>
-<p align="center">
-  <img src="images/5.png" alt="Feature 5" width="20%">
-  <img src="images/6.png" alt="Feature 6" width="20%">
-    <img src="images/7.PNG" alt="Feature 5" width="20%">
-  <img src="images/8.PNG" alt="Feature 6" width="20%">
-</p>
-<br>
-<p align="center">
-    <img src="images/9.PNG" alt="Feature 5" width="20%">
-  <img src="images/10.PNG" alt="Feature 6" width="20%">
-</p>
-
-
+> Lưu ý khi chạy trên điện thoại thật: điện thoại không truy cập được `localhost`, hãy đặt `EXPO_PUBLIC_API_URL` trong `mobile/.env` thành địa chỉ IP mạng LAN của máy chạy server (ví dụ `http://192.168.1.x:3000/api`) hoặc dùng tunnel.
