@@ -3,7 +3,7 @@ export const tenses = [
     {
       title: "Simple Present",
       use: "S + to be/V + O",
-      link: "/tenses/simple_present",
+      link: "/tenses/present_simple",
       icon: 'repeat',
       bgColor: '#EFF6FF',
       iconColor: '#2563EB'
@@ -108,7 +108,7 @@ export const tenses = [
 
 export const getTense = (tense: string): string | undefined => {
   switch (tense) {
-    case "simple_present": {
+    case "present_simple": {
       return `#### **Definition**
 
 The **Present Simple Tense** describes actions that happen regularly, general truths, habits, fixed arrangements, and states.

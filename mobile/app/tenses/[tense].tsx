@@ -21,7 +21,7 @@ export default function TenseDetailScreen() {
   useEffect(() => {
     if (tense) {
       // If content exists for this tense
-      setMarkdown(getTense(tense) as string);
+      setMarkdown(getTense(tense) ?? "# 404\n\nTense content not found.");
       // Extract title from the tense ID
       const formattedTitle = tense
         .split("_")
