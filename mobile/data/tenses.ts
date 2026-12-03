@@ -538,52 +538,56 @@ The **Past Continuous Tense** describes actions that were happening at a specifi
 	- While he was reading, I was cooking.
 	- They were dancing when the brand was playing.
 3. An ongoing action interrupted by a shorter actions
-	- 
+	- I was taking a shower when the phone rang.
+	- They were walking home when it started to rain.
 #### **Structure**
 
 ✅ **Affirmative:**  
-👉 **S + has/have + been + V-ing + O.**
+👉 **S + was/were + V-ing + O.**
 
-- They **have been waiting** for an hour.
-- She **has been practicing** the piano.
+- I **was reading** a book at 9 PM.
+- They **were playing** football in the park.
 
 ✅ **Negative:**  
-👉 **S + has/have not + been + V-ing + O.**
+👉 **S + was/were not (wasn't/weren't) + V-ing + O.**
 
-- He **has not (hasn't) been feeling** well.
-- We **haven’t been sleeping** much lately.
+- She **was not (wasn't) watching** TV last night.
+- We **weren’t sleeping** when you called.
 
 ✅ **Interrogative:**  
-👉 **Has/Have + S + been + V-ing + O?**
+👉 **Was/Were + S + V-ing + O?**
 
-- **Have** you **been exercising** regularly?
-- **Has** she **been studying** hard?
+- **Were** you **studying** at 10 PM yesterday?
+- **Was** he **working** when the boss arrived?
 
 #### **Adverbs Commonly Used**
 
-| **Adverb**               | **Example Sentence**                             |
-| ------------------------ | ------------------------------------------------ |
-| **For**                  | I **have been working** here **for** 3 hours.    |
-| **Since**                | She **has been living** here **since** 2020.     |
-| **Lately/Recently**      | They **have been traveling** a lot **recently**. |
-| **All day/morning/week** | He **has been studying** all morning.            |
+| **Adverb**                     | **Example Sentence**                           |
+| ------------------------------ | ---------------------------------------------- |
+| **At + specific time in past** | At 7 PM yesterday, I **was having** dinner.    |
+| **At this time + past time**   | At this time last week, we **were traveling**. |
+| **While**                      | **While** she **was cooking**, he was cleaning.|
+| **When**                       | I **was studying** **when** my friend called.  |
+| **All day/night yesterday**    | It **was raining** all day yesterday.          |
 
-📌 **Position:** These adverbs usually appear at the end of the sentence.
+📌 **Position:** These adverbs usually appear at the beginning or end of the sentence.
 
 #### **Notes**
-1. **Present Perfect Continuous vs. Present Perfect**
-    - **Present Perfect** → Focus on result → **I have written three reports.**
-    - **Present Perfect Continuous** → Focus on duration → **I have been writing reports all day.**
-2. **Stative Verbs Are Not Used in Continuous Form**
-    - ❌ I **have been knowing** her for years.
-    - ✅ I **have known** her for years.
+1. **Past Continuous vs. Simple Past**
+    - **Past Continuous** → Focuses on an ongoing action in progress in the past.
+    - **Simple Past** → Focuses on a completed action or the interrupting shorter action.
+    - ✅ I **was watching** a movie when she **arrived**.
+2. **Stative verbs are not normally used in continuous form**
+    - ❌ I **was knowing** the answer at that time.
+    - ✅ I **knew** the answer at that time.
 
 #### **Examples**
 
-- **She has been learning** French for two years.
-- **It has been raining** since morning.
-- **Have you been feeling** okay lately?
-- **We haven’t been sleeping** well these days.`;
+- **I was doing** my homework at 8 PM last night.
+- **She wasn’t listening** when the teacher explained the lesson.
+- **Were they playing** tennis while it was raining?
+- **While we were waiting** for the bus, we saw an old friend.
+- **He was working** in the garden all afternoon.`;
     }
     case "past_perfect": {
       return `#### **Definition**
