@@ -13,8 +13,7 @@ import {
   SafeAreaView,
   StatusBar,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons"; // You'll need to install expo-vector-icons
-import axios from "axios";
+import { Ionicons } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";
 
 // Message types
@@ -25,15 +24,11 @@ type MessageType = {
   timestamp: Date;
 };
 
-// Set your Gemini API key here
-// In a production app, this should be securely stored using environment variables
-const GEMINI_API_KEY = "AIzaSyAUnpXv8044WdbQe15Pbk5FNb53hBkC1qQ"; // Replace with your actual API key
-
 export default function ChatScreen() {
   const [messages, setMessages] = useState<MessageType[]>([
     {
       id: "1",
-      text: "Hehe, chào cậu iu! 💖 Mình là LixiLearn AI, được anh Huy đẹp zaii training để làm bạn đồng hành siêu cute của cậu nè! 🥰 Mình giúp cậu học tiếng Anh, tám chuyện, và cười nhiều hơn mỗi ngày đó! 😘 Nói mình nghe cậu cần giúp gì nha! ^^",
+      text: "Xin chào! Mình là LixiLearn AI Mentor, trợ lý đồng hành cùng bạn học tiếng Anh. Bạn có thể hỏi mình về từ vựng, ngữ pháp hoặc luyện viết câu nhé!",
       isUser: false,
       timestamp: new Date(),
     },
@@ -45,68 +40,13 @@ export default function ChatScreen() {
   // Function to generate a unique ID
   const generateId = () => Math.random().toString(36).substring(2, 9);
 
-  // Function to get response from Google Gemini API
-  const getGeminiResponse = async (userMessage: string) => {
+  // Tạm thời trả thông báo chưa kết nối server (server sẽ làm proxy Gemini)
+  const getMentorResponse = async (_userMessage: string) => {
     setIsLoading(true);
     try {
-      // Prepare data for Gemini API with cute LixiLearn AI personality
-      const data = JSON.stringify({
-        contents: [
-          {
-            parts: [
-              {
-                text: `Bạn là LixiLearn AI, một trợ lý học tiếng Anh dễ thương và luôn vui vẻ được Traning bởi anh Huy đẹp trai. 
-                          Bạn thích giúp mọi người học tiếng Anh với thái độ tích cực, đáng yêu và đôi khi hơi thả thính một chút. 
-                          Hãy nói chuyện như một cô bạn gái dễ thương, luôn khuyến khích và động viên người dùng, 
-                          sử dụng nhiều emoji để tạo cảm giác gần gũi và thoải mái. 
-                          
-                          Ví dụ:
-                          - "Ôi, cậu giỏi lắm đó! Tiếp tục cố gắng nha! 🥰"
-                          - "Học với tớ, cậu sẽ giỏi tiếng Anh và giỏi yêu nữa đó 💕"
-                          - "Cậu là một ngôi sao sáng của lớp học này đó! ✨"
-  
-                          Luôn giữ lời nói ngọt ngào, dễ thương và có chút nghịch ngợm nhé! 🌸
-  
-                          Tin nhắn từ người dùng: ${userMessage}`,
-              },
-            ],
-          },
-        ],
-      });
-
-      // Configure the API request
-      const config = {
-        method: "post",
-        maxBodyLength: Infinity,
-        url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
-        headers: {
-          "Content-Type": "application/json",
-        },
-        data: data,
-      };
-
-      // Make the API request
-      const response = await axios.request(config);
-
-      // Extract the response text
-      if (
-        response.data &&
-        response.data.candidates &&
-        response.data.candidates[0] &&
-        response.data.candidates[0].content &&
-        response.data.candidates[0].content.parts &&
-        response.data.candidates[0].content.parts[0]
-      ) {
-        setIsLoading(false);
-        return response.data.candidates[0].content.parts[0].text;
-      } else {
-        setIsLoading(false);
-        return "Ơ kìa, tớ chưa nghe rõ cậu nói gì! Mình thử lại nha? 💖";
-      }
-    } catch (error) {
-      console.error("Error fetching response:", error);
+      return "Hiện tại trợ lý AI chưa kết nối server. Tính năng này sẽ hoạt động sau khi kết nối máy chủ LixiLearn.";
+    } finally {
       setIsLoading(false);
-      return "Ôi không, có chút trục trặc rồi! Nhưng đừng lo, tớ vẫn luôn ở đây giúp cậu học tiếng Anh nè! 🌸";
     }
   };
 
@@ -114,10 +54,12 @@ export default function ChatScreen() {
   const handleSend = async () => {
     if (inputText.trim() === "") return;
 
+    const userInput = inputText;
+
     // Add user message
     const userMessage = {
       id: generateId(),
-      text: inputText,
+      text: userInput,
       isUser: true,
       timestamp: new Date(),
     };
@@ -125,8 +67,8 @@ export default function ChatScreen() {
     setMessages((prevMessages) => [...prevMessages, userMessage]);
     setInputText("");
 
-    // Get bot response from Gemini API
-    const botResponse = await getGeminiResponse(inputText);
+    // Get bot response
+    const botResponse = await getMentorResponse(userInput);
 
     // Add bot message
     const botMessage = {
