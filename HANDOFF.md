@@ -1,0 +1,95 @@
+# LixiLearn - HANDOFF (toàn cảnh dự án)
+
+Chỉ chủ dự án hoặc agent "Tích hợp" được sửa file này. Ba agent song song (mobile, server, ml-service)
+chỉ ghi vào PROGRESS.md của thư mục mình. Ngoại lệ: AI sắp bị thay giữa chừng được phép cập nhật
+file này trước khi dừng.
+
+Cập nhật lần cuối: 03/12/2026 (tuần 9/18)
+
+## 1. Trạng thái hiện tại
+
+| Hạng mục | Agent | Nhánh | Trạng thái | Ghi chú |
+|---|---|---|---|---|
+| Giai đoạn 0: dọn dẹp repo | - | main | [ ] chưa làm | Chạy trước tiên, tuần tự |
+| /mobile | - | feat/mobile | [ ] chưa làm | Xem mobile/PROGRESS.md |
+| /server | - | feat/server | [ ] chưa làm | Xem server/PROGRESS.md |
+| /ml-service (RF Baseline E1) | - | feat/ml | [ ] chưa làm | Xem ml-service/PROGRESS.md |
+| Tích hợp 3 nhánh | - | main | [ ] chưa làm | |
+| Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
+| Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
+
+Ký hiệu: [ ] chưa làm, [~] đang làm, [x] xong.
+
+## 2. Quyết định đã chốt (không đổi nếu chưa hỏi chủ dự án)
+
+- Phạm vi: FE, BE, DB, ML. Bỏ Gamification (XP, bảng xếp hạng) và chấm phát âm. Streak/nhắc giờ giữ nguyên ở tab Hẹn giờ.
+- Ưu tiên P0: Auth, Từ vựng + SRS + Flashcard, Game Engine + ghi log, RF. P1: Ngữ pháp, AI Mentor, thống kê. P2: còn lại.
+- Giai đoạn hiện tại chỉ đến RF Baseline (E1). E2, E3, so sánh Logistic Regression/XGBoost làm sau, trên cùng snapshot và split.
+- Cấu trúc thư mục phẳng: /mobile /server /ml-service /design. Luật chung ở AGENTS.md.
+- Backend Node.js + TypeScript (Express). **Chờ chủ dự án xác nhận** (đề cương ghi Node.js; kế hoạch gốc từng ghi Spring Boot).
+- Mobile chỉ dùng Firebase cho đăng nhập; mọi dữ liệu học tập đi qua server để log `attempts` sạch.
+- Nhãn ML = `correct` (app). Duolingo: recalled = p_recall >= ngưỡng (đề xuất 0.8, chốt sau khi xem phân bố).
+- Chia train/test theo user_id; cả 3 phiên bản RF dùng cùng snapshot và cùng split.
+- wordId phải cố định (gán bằng script ở Giai đoạn 0).
+- Chạy song song bằng git worktree, mỗi agent một thư mục và một nhánh.
+- Firebase project và Gemini key chưa có: dùng Emulator, mock, thông báo thân thiện.
+
+## 3. Việc của chủ dự án (agent không làm được)
+
+- [ ] Revoke Gemini API key cũ trên Google AI Studio (từng nằm trong app/(tabs)/chat.tsx)
+- [ ] Xác nhận backend dùng Node.js
+- [ ] Báo TS. Nguyễn Đức Hiền việc bỏ Gamification và chấm phát âm (có trong đề cương đã ký)
+- [ ] Tạo Firebase project thật và Gemini key mới khi sẵn sàng (không chặn việc dev)
+- [ ] Duyệt tay nội dung ngữ pháp (cờ `reviewed: false`)
+- [ ] Lên danh sách và hẹn ngày phát bản thử cho người dùng (dự kiến tuần 11)
+- [ ] Đọc lại các chỗ dễ sai trước khi merge: SRS, transaction và các trường "trước lượt" của attempt, Security Rules, tạo nhãn và chia theo user trong data.py
+
+## 4. Mốc thời gian (đề cương ký 06/10/2026, tuần 18 sát Tết 06/02/2027)
+
+| Tuần | Mục tiêu |
+|---|---|
+| 9 | Giai đoạn 0 |
+| 10 | 3 agent song song |
+| 11 | Game Engine + log, tích hợp, phát bản thử |
+| 12 đến 13 | Thu dữ liệu, P1, /predict |
+| 14 | Đóng băng snapshot, chạy E1 chính thức |
+| 15 | Kiểm thử, E2/E3 nếu kịp |
+| 16 đến 18 | Báo cáo, bảo vệ |
+
+## 5. Vấn đề mở và rủi ro
+
+- Ít người dùng thử thì dữ liệu app nghèo: đã có Duolingo bổ sung, đánh giá GroupKFold, báo cáo riêng `source = app`.
+- (Ghi thêm các vấn đề mới phát sinh ở đây, kèm ngày.)
+
+## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
+
+| Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
+|---|---|---|---|
+| 03/12/2026 | Claude (lập kế hoạch) | Viết AGENTS.md, PROMPTS.md, HANDOFF.md | Chạy Giai đoạn 0 |
+
+---
+
+## 7. Đổi sang AI khác giữa chừng
+
+**Trước khi dừng AI cũ** (nếu còn hạn mức): bảo nó cập nhật PROGRESS.md thư mục của nó và bảng mục 1 + nhật ký mục 6
+ở file này, commit mọi thay đổi dang dở (hoặc `git stash` kèm ghi chú), rồi báo "file nào đang sửa dở".
+
+**Nếu AI cũ hết hạn mức đột ngột:** không sao, AI mới sẽ đối chiếu với lịch sử git như prompt dưới.
+
+**Mở thư mục đúng** (worktree của agent bị thay) và chọn công cụ đọc được AGENTS.md. Với Claude Code tạo
+`CLAUDE.md` một dòng `@AGENTS.md`; với Gemini CLI tạo `GEMINI.md` trỏ về AGENTS.md. Không viết luật thứ hai.
+
+**Prompt đầu tiên cho AI mới:**
+
+```
+Bạn là agent mới tiếp quản dự án LixiLearn giữa chừng. CHƯA sửa code. Làm theo thứ tự:
+1. Đọc AGENTS.md, HANDOFF.md ở gốc repo, rồi PROGRESS.md của thư mục bạn được giao (<mobile|server|ml-service>).
+2. Chạy: git status, git log --oneline -30, git diff main...HEAD --stat. Xem các file thay đổi gần nhất.
+3. Nếu PROGRESS.md khác với thực tế trong code/git thì tin code/git và báo chỗ lệch.
+4. Chạy test hoặc tsc của thư mục bạn để biết hiện đang xanh hay đỏ.
+Sau đó báo cho tôi: (a) đã xong gì, (b) đang dở gì và ở file nào, (c) chỗ lệch giữa ghi chép và thực tế,
+(d) đề xuất 3 bước tiếp theo theo mục tasks trong prompt đã giao. Chờ tôi duyệt rồi mới làm.
+Chỉ được sửa trong thư mục được giao. Hợp đồng API/schema không được tự đổi.
+```
+
+Sau khi AI mới nhận việc, dán lại phần nhiệm vụ còn lại của thư mục đó từ PROMPTS.md (bỏ các bước đã xong).
