@@ -1,38 +1,46 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-04 bởi Antigravity   Nhánh: main   Commit mới nhất: 50ad394 (trước commit PROGRESS.md)
+Cập nhật lần cuối: 2026-12-04 bởi Antigravity   Nhánh: main   Commit mới nhất: af7f3db (trước commit PROGRESS.md)
 
 ## Trạng thái
 xanh:
-- `yarn install` trong `mobile/`: exit code 0 (đã cập nhật `yarn.lock` sau khi gỡ 4 package thừa).
-- `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` trong `mobile/`: exit code 0, 0 lỗi.
-- `npx expo start --port 8081` trong `mobile/`: khởi động thành công tới `Starting Metro Bundler` / `Waiting on http://localhost:8081` (tiến trình còn sống, không crash; có cảnh báo phiên bản minor/patch của một số package Expo SDK 53).
-- `node mobile/scripts/assign-word-ids.js`: gán 5.946 `id` duy nhất trên 26 file JSON (44 hậu tố trùng `(word, pos)`), đã kiểm tra không trùng lặp.
+- `npx expo install --fix` trong `mobile/`: exit code 0, đồng bộ 18 gói trong phạm vi Expo SDK 53 / RN 0.79.6 (không nâng bản major; tự thêm config plugins `@react-native-community/datetimepicker`, `expo-audio`, `expo-font`, `expo-web-browser` vào `app.json`).
+- `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` trong `mobile/`: exit code 0, 0 lỗi (đã kiểm tra khi có `.expo/types/router.d.ts`).
+- `npx expo start --port 8081` trong `mobile/`: khởi động sạch tới `Starting Metro Bundler` / `Waiting on http://localhost:8081`, không còn cảnh báo lệch phiên bản gói.
+- `node mobile/scripts/assign-word-ids.js`: gán 5.946 `id` duy nhất trên 26 file JSON (44 hậu tố trùng `(word, pos)`).
 
 ## Đã xong
-- [x] Khởi tạo git (`main`) và commit baseline trước khi di chuyển (`b424255`)
-- [x] Tạo `/mobile`, `/server/.gitkeep`, `/ml-service/.gitkeep`, `/design/.gitkeep` và `git mv` project Expo vào `/mobile` (`af2f17f`)
-- [x] Dọn dẹp thư viện thừa (`expo-ads-admob`, `@react-native-firebase/admob`, `react-native-google-mobile-ads`, `@react-native-firebase/app`), xóa `mobile/images/`, `react-logo*`, `partial-react-logo.png`, `scripts/reset-project.js`, `data/vocabulary.ts`, `assets/images/grammar/tabbar/*`, code chết, import không dùng, `console.log` thừa và sửa 3 lỗi TypeScript có sẵn (`194596c`)
-- [x] Xóa Gemini API key hard-code trong `mobile/app/(tabs)/chat.tsx`, đổi sang thông báo chưa kết nối server và persona AI Mentor trung tính (`bcb1f4b`)
-- [x] Tạo `mobile/scripts/assign-word-ids.js`, gán `id` cố định cho toàn bộ `mobile/assets/json/oxford_words/*.json`, cập nhật `mobile/app/(tabs)/index.tsx` dùng `word.id` (`97dddf2`)
-- [x] Kiểm tra `mobile/data/tenses.ts` và sửa link `/tenses/simple_present` -> `/tenses/present_simple` (`case "present_simple"`) khớp `present_simple.md` (`042f8a5`)
-- [x] Chuẩn hóa `.gitignore` ở gốc, `mobile/.env.example`, `README.md`, `.github/copilot-instructions.md` (`50ad394`)
+- [x] Khởi tạo git (`main`), commit baseline (`b424255`), tạo cấu trúc monorepo và chuyển Expo vào `/mobile` (`af2f17f`)
+- [x] Dọn dẹp thư viện thừa, file mẫu, ảnh trùng, code chết, import thừa, `console.log` (`194596c`)
+- [x] Xóa Gemini API key hard-code trong `mobile/app/(tabs)/chat.tsx`, đổi persona AI Mentor trung tính (`bcb1f4b`)
+- [x] Tạo `mobile/scripts/assign-word-ids.js`, gán `id` cố định cho `oxford_words/*.json`, cập nhật `index.tsx` (`97dddf2`)
+- [x] Sửa link `simple_present` -> `present_simple` trong `mobile/data/tenses.ts` (`042f8a5`)
+- [x] Chuẩn hóa `.gitignore`, `mobile/.env.example`, `README.md`, `.github/copilot-instructions.md` (`50ad394`)
+- [x] Đổi tên `mobile/assets/md/grammar/tenses/future/future_perfect_continous.md` -> `future_perfect_continuous.md` (`15513c1`)
+- [x] Viết lại Usage 3, Structure, Adverbs Commonly Used, Notes, Examples cho `case "past_continuous"` trong `mobile/data/tenses.ts` (`7fd94f0`)
+- [x] Sửa kiểu `Href` cho `tense.link` trong `mobile/app/tenses/index.tsx` để pass `typedRoutes` sau khi sinh `.expo/types/router.d.ts` (`d61ee26`)
+- [x] Chạy `npx expo install --fix` đồng bộ patch/minor SDK 53 và xác minh `tsc` + `expo start` xanh (`af7f3db`)
 
 ## Đang làm (dở dang)
-- Không có (hoàn thành Giai đoạn 0).
+- Không có (hoàn thành Giai đoạn 0 và phần bổ sung).
 
 ## Chưa làm
-- [ ] Giai đoạn tiếp theo trên nhánh riêng: Auth (Firebase JS SDK), `services/api.ts`, Game Engine, SRS, tích hợp `/server` và `/ml-service`.
+- [ ] Giai đoạn tiếp theo trên nhánh riêng (`feat/mobile`): Auth (Firebase JS SDK), `services/api.ts`, Game Engine, SRS, tích hợp `/server` và `/ml-service`.
 
 ## Vướng mắc / cần chủ dự án quyết định
-- File luật chung ở gốc repo hiện tên là `AGENT.md` (không có chữ `S`), trong khi `HANDOFF.md` và `.github/copilot-instructions.md` nhắc tới `AGENTS.md`. Chưa tự ý đổi tên để tuân thủ quy tắc không tự sửa file luật chung.
-- `mobile/assets/md/grammar/tenses/future/future_perfect_continous.md` bị sai chính tả (`continous`), trong khi `mobile/data/tenses.ts` dùng đúng chính tả `future_perfect_continuous` (và `[tense].tsx` lấy param này hiển thị tiêu đề trang). Hiện giữ nguyên `future_perfect_continuous` trong `tenses.ts`; cần chủ dự án quyết định có đổi tên file `.md` về `future_perfect_continuous.md` hay không.
-- Trong `mobile/data/tenses.ts`: 8 thì còn lại không có file `.md` trong `mobile/assets/md/grammar/tenses/`, và `case "past_continuous"` đang bị dán nhầm nội dung Structure/Adverbs/Notes/Examples của Present Perfect Continuous.
-- `expo` báo cảnh báo tương thích phiên bản phụ (ví dụ `expo@53.0.8` vs `~53.0.27`, `react-native@0.79.2` vs `0.79.6`); hiện giữ nguyên theo `yarn.lock` để không tự đổi phiên bản ngoài phạm vi.
+- **Chờ chủ dự án duyệt**: Nội dung mới viết lại cho `case "past_continuous"` trong `mobile/data/tenses.ts` (Usage 3, Structure, Adverbs Commonly Used, Notes, Examples).
+- **Rà soát 12 thì còn lại trong `mobile/data/tenses.ts`** (chưa sửa theo chỉ đạo):
+  - `present_continuous`: tiêu đề & mô tả bảng trạng từ (dòng 295–296) bị copy nhầm từ `present_simple` (`Adverbs of Frequency`); `#### **Notes` thiếu `**` đóng (dòng 311); dòng 280 thiếu dấu chấm.
+  - `future_continuous`: thiếu mục `#### **Examples**`; lỗi viết hoa trong bảng trạng từ (dòng 236–237).
+  - `near_future`: thiếu mục `Adverbs Commonly Used` (khác với 11 thì còn lại).
+  - `present_simple`: `#### **Notes` thiếu `**` đóng (dòng 172).
+  - `future_simple`: lỗi `**` ở Usage 2 (`Predictions...` và `It will likely rain**`, dòng 742–743).
+  - `present_perfect`, `simple_past`, `past_perfect`: vài lỗi chính tả/ngữ pháp nhỏ trong câu ví dụ (`The job done`, `Pasts facts`, `Did you visited grandparents.`, `two year ago`, `When I arrived. she...`).
+- Ảnh `mobile/assets/images/grammar/others.png`, `sentences.png`, `words.png` chưa được import ở đâu.
 
 ## Quyết định kỹ thuật đã đưa ra (nằm trong phạm vi thư mục)
-- `mobile/scripts/assign-word-ids.js`: chuẩn hóa `slug(word)_slug(pos)` bằng NFKD bỏ dấu, chuyển chữ thường, thay chuỗi ký tự không phải `[a-z0-9]` bằng `_`, thêm hậu tố `_2`, `_3` nếu trùng `(word, pos)` và kiểm tra regex `/^[a-z0-9_]+$/` + độ duy nhất toàn bộ 5.946 mục.
-- Xóa code đăng ký push token thử nghiệm gắn nhầm vào nút bookmark ở `mobile/app/tenses/[tense].tsx`, giữ nguyên icon header.
+- `mobile/scripts/assign-word-ids.js`: chuẩn hóa `slug(word)_slug(pos)` bằng NFKD bỏ dấu, chỉ giữ `[a-z0-9_]`, thêm hậu tố `_2`, `_3` khi trùng `(word, pos)`.
+- Sửa `router.push(tense.link.toString())` -> `router.push(tense.link as Href)` ở `mobile/app/tenses/index.tsx` vì `typedRoutes` từ `.expo/types/router.d.ts` không nhận kiểu `string` chung chung.
 
 ## Cách chạy và kiểm tra nhanh
 - `cd mobile && yarn install`
@@ -40,6 +48,6 @@ xanh:
 - `cd mobile && npx expo start`
 
 ## Bước tiếp theo đề xuất
-1. Chủ dự án revoke Gemini API key cũ trên Google AI Studio (từng nằm trong `chat.tsx`).
-2. Quyết định thống nhất tên `AGENT.md` vs `AGENTS.md` và `future_perfect_continous.md` nếu cần.
-3. Tạo worktree/nhánh `feat/mobile`, `feat/server`, `feat/ml` để triển khai song song.
+1. Chủ dự án duyệt nội dung `past_continuous` mới trong `mobile/data/tenses.ts` (và các lỗi rà soát ở 12 thì còn lại nếu muốn sửa trước khi `/server` import).
+2. Chủ dự án revoke Gemini API key cũ trên Google AI Studio.
+3. Khởi tạo worktree/nhánh `feat/mobile`, `feat/server`, `feat/ml`.
