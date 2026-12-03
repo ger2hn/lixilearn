@@ -1,5 +1,6 @@
 [
   {
+    "id": "cabin_noun",
     "word": "cabin",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cab/cabin/cabin__gb_2.mp3",
@@ -37,6 +38,7 @@
     ]
   },
   {
+    "id": "cabinet_noun",
     "word": "cabinet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cab/cabin/cabinet__gb_3.mp3",
@@ -85,6 +87,7 @@
     ]
   },
   {
+    "id": "cable_noun",
     "word": "cable",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cab/cable/cable__gb_2.mp3",
@@ -149,6 +152,7 @@
     ]
   },
   {
+    "id": "cafe_noun",
     "word": "cafe",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/caf/cafe_/cafe__gb_3.mp3",
@@ -184,6 +188,7 @@
     ]
   },
   {
+    "id": "cake_noun",
     "word": "cake",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cak/cake_/cake__gb_2.mp3",
@@ -278,6 +283,7 @@
     ]
   },
   {
+    "id": "calculate_verb",
     "word": "calculate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cal/calcu/calculate__gb_3.mp3",
@@ -354,6 +360,7 @@
     ]
   },
   {
+    "id": "calculation_noun",
     "word": "calculation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cal/calcu/calculation__gb_3.mp3",
@@ -399,6 +406,7 @@
     ]
   },
   {
+    "id": "call_noun",
     "word": "call",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cal/call_/call__gb_3.mp3",
@@ -650,6 +658,7 @@
     ]
   },
   {
+    "id": "call_verb",
     "word": "call",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cal/call_/call__gb_3.mp3",
@@ -1112,6 +1121,7 @@
     ]
   },
   {
+    "id": "calm_adjective",
     "word": "calm",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cal/calm_/calm__gb_1.mp3",
@@ -1177,6 +1187,7 @@
     ]
   },
   {
+    "id": "calm_noun",
     "word": "calm",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cal/calm_/calm__gb_1.mp3",
@@ -1242,6 +1253,7 @@
     ]
   },
   {
+    "id": "calm_verb",
     "word": "calm",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cal/calm_/calm__gb_1.mp3",
@@ -1277,6 +1289,7 @@
     ]
   },
   {
+    "id": "camera_noun",
     "word": "camera",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cam/camer/camera__gb_2.mp3",
@@ -1355,6 +1368,7 @@
     ]
   },
   {
+    "id": "camp_noun",
     "word": "camp",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cam/camp_/camp__gb_2.mp3",
@@ -1467,6 +1481,7 @@
     ]
   },
   {
+    "id": "camp_verb",
     "word": "camp",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cam/camp_/camp__gb_2.mp3",
@@ -1513,6 +1528,7 @@
     ]
   },
   {
+    "id": "campaign_noun",
     "word": "campaign",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cam/campa/campaign__gb_2.mp3",
@@ -1605,6 +1621,7 @@
     ]
   },
   {
+    "id": "campaign_verb",
     "word": "campaign",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cam/campa/campaign__gb_2.mp3",
@@ -1644,6 +1661,7 @@
     ]
   },
   {
+    "id": "camping_noun",
     "word": "camping",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cam/campi/camping__gb_3.mp3",
@@ -1679,6 +1697,7 @@
     ]
   },
   {
+    "id": "campus_noun",
     "word": "campus",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cam/campu/campus__gb_1.mp3",
@@ -1726,6 +1745,7 @@
     ]
   },
   {
+    "id": "can_noun",
     "word": "can",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/can/can__/can__gb_7.mp3",
@@ -1821,6 +1841,7 @@
     ]
   },
   {
+    "id": "can_modal_verb",
     "word": "can",
     "pos": "modal verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/can/can__/can__gb_1.mp3",
@@ -2020,6 +2041,7 @@
     ]
   },
   {
+    "id": "canal_noun",
     "word": "canal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/can/canal/canal__gb_1.mp3",
@@ -2047,6 +2069,7 @@
     ]
   },
   {
+    "id": "cancel_verb",
     "word": "cancel",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/can/cance/cancel__gb_1.mp3",
@@ -2128,6 +2151,7 @@
     ]
   },
   {
+    "id": "cancer_noun",
     "word": "cancer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/can/cance/cancer__gb_2.mp3",
@@ -2192,6 +2216,7 @@
     ]
   },
   {
+    "id": "candidate_noun",
     "word": "candidate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/can/candi/candidate__gb_1.mp3",
@@ -2273,6 +2298,7 @@
     ]
   },
   {
+    "id": "candle_noun",
     "word": "candle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/can/candl/candle__gb_1.mp3",
@@ -2322,6 +2348,7 @@
     ]
   },
   {
+    "id": "cannot_modal_verb",
     "word": "cannot",
     "pos": "modal verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/can/canno/cannot__gb_2.mp3",
@@ -2341,6 +2368,7 @@
     ]
   },
   {
+    "id": "canvas_noun",
     "word": "canvas",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/can/canva/canvas__gb_1.mp3",
@@ -2391,6 +2419,7 @@
     ]
   },
   {
+    "id": "cap_noun",
     "word": "cap",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/cap__/cap__gb_2.mp3",
@@ -2522,6 +2551,7 @@
     ]
   },
   {
+    "id": "capability_noun",
     "word": "capability",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/capab/capability__gb_1.mp3",
@@ -2570,6 +2600,7 @@
     ]
   },
   {
+    "id": "capable_adjective",
     "word": "capable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/capab/capable__gb_2.mp3",
@@ -2626,6 +2657,7 @@
     ]
   },
   {
+    "id": "capacity_noun",
     "word": "capacity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/capac/capacity__gb_3.mp3",
@@ -2737,6 +2769,7 @@
     ]
   },
   {
+    "id": "capital_adjective",
     "word": "capital",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/capit/capital__gb_1.mp3",
@@ -2782,6 +2815,7 @@
     ]
   },
   {
+    "id": "capital_noun",
     "word": "capital",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/capit/capital__gb_1.mp3",
@@ -2911,6 +2945,7 @@
     ]
   },
   {
+    "id": "capitalism_noun",
     "word": "capitalism",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/capit/capitalism__gb_1.mp3",
@@ -2930,6 +2965,7 @@
     ]
   },
   {
+    "id": "capitalist_adjective",
     "word": "capitalist",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/capit/capitalist__gb_1.mp3",
@@ -2949,6 +2985,7 @@
     ]
   },
   {
+    "id": "captain_noun",
     "word": "captain",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/capta/captain__gb_1.mp3",
@@ -3026,6 +3063,7 @@
     ]
   },
   {
+    "id": "capture_noun",
     "word": "capture",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/captu/capture__gb_1.mp3",
@@ -3079,6 +3117,7 @@
     ]
   },
   {
+    "id": "capture_verb",
     "word": "capture",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cap/captu/capture__gb_1.mp3",
@@ -3175,6 +3214,7 @@
     ]
   },
   {
+    "id": "car_noun",
     "word": "car",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/car__/car__gb_1.mp3",
@@ -3244,6 +3284,7 @@
     ]
   },
   {
+    "id": "carbon_noun",
     "word": "carbon",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/carbo/carbon__gb_1.mp3",
@@ -3288,6 +3329,7 @@
     ]
   },
   {
+    "id": "card_noun",
     "word": "card",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/card_/card__gb_1.mp3",
@@ -3526,6 +3568,7 @@
     ]
   },
   {
+    "id": "care_noun",
     "word": "care",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/care_/care__gb_1.mp3",
@@ -3715,6 +3758,7 @@
     ]
   },
   {
+    "id": "care_verb",
     "word": "care",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/care_/care__gb_1.mp3",
@@ -3850,6 +3894,7 @@
     ]
   },
   {
+    "id": "career_noun",
     "word": "career",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/caree/career__gb_2.mp3",
@@ -3934,6 +3979,7 @@
     ]
   },
   {
+    "id": "careful_adjective",
     "word": "careful",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/caref/careful__gb_1.mp3",
@@ -4044,6 +4090,7 @@
     ]
   },
   {
+    "id": "carefully_adverb",
     "word": "carefully",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/caref/carefully__gb_1.mp3",
@@ -4121,6 +4168,7 @@
     ]
   },
   {
+    "id": "careless_adjective",
     "word": "careless",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/carel/careless__gb_1.mp3",
@@ -4199,6 +4247,7 @@
     ]
   },
   {
+    "id": "cargo_noun",
     "word": "cargo",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/cargo/cargo__gb_1.mp3",
@@ -4222,6 +4271,7 @@
     ]
   },
   {
+    "id": "carpet_noun",
     "word": "carpet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/carpe/carpet__gb_2.mp3",
@@ -4280,6 +4330,7 @@
     ]
   },
   {
+    "id": "carriage_noun",
     "word": "carriage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/carri/carriage__gb_1.mp3",
@@ -4343,6 +4394,7 @@
     ]
   },
   {
+    "id": "carrot_noun",
     "word": "carrot",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/carro/carrot__gb_2.mp3",
@@ -4404,6 +4456,7 @@
     ]
   },
   {
+    "id": "carry_verb",
     "word": "carry",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/carry/carry__gb_1.mp3",
@@ -4723,6 +4776,7 @@
     ]
   },
   {
+    "id": "cartoon_noun",
     "word": "cartoon",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/carto/cartoon__gb_2.mp3",
@@ -4776,6 +4830,7 @@
     ]
   },
   {
+    "id": "carve_verb",
     "word": "carve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/car/carve/carve__gb_2.mp3",
@@ -4863,6 +4918,7 @@
     ]
   },
   {
+    "id": "case_noun",
     "word": "case",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cas/case_/case__gb_2.mp3",
@@ -5226,6 +5282,7 @@
     ]
   },
   {
+    "id": "cash_noun",
     "word": "cash",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cas/cash_/cash__gb_2.mp3",
@@ -5308,6 +5365,7 @@
     ]
   },
   {
+    "id": "casino_noun",
     "word": "casino",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cas/casin/casino__gb_2.mp3",
@@ -5327,6 +5385,7 @@
     ]
   },
   {
+    "id": "cast_noun",
     "word": "cast",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cas/cast_/cast__gb_5.mp3",
@@ -5412,6 +5471,7 @@
     ]
   },
   {
+    "id": "cast_verb",
     "word": "cast",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cas/cast_/cast__gb_5.mp3",
@@ -5633,6 +5693,7 @@
     ]
   },
   {
+    "id": "castle_noun",
     "word": "castle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cas/castl/castle__gb_2.mp3",
@@ -5681,6 +5742,7 @@
     ]
   },
   {
+    "id": "casual_adjective",
     "word": "casual",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cas/casua/casual__gb_4.mp3",
@@ -5793,6 +5855,7 @@
     ]
   },
   {
+    "id": "casualty_noun",
     "word": "casualty",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cas/casua/casualty__gb_5.mp3",
@@ -5846,6 +5909,7 @@
     ]
   },
   {
+    "id": "cat_noun",
     "word": "cat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cat/cat__/cat__gb_2.mp3",
@@ -6003,6 +6067,7 @@
     ]
   },
   {
+    "id": "catalogue_noun",
     "word": "catalogue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cat/catal/catalogue__gb_6.mp3",
@@ -6039,6 +6104,7 @@
     ]
   },
   {
+    "id": "catch_noun",
     "word": "catch",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cat/catch/catch__gb_2.mp3",
@@ -6119,6 +6185,7 @@
     ]
   },
   {
+    "id": "catch_verb",
     "word": "catch",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cat/catch/catch__gb_2.mp3",
@@ -6580,6 +6647,7 @@
     ]
   },
   {
+    "id": "category_noun",
     "word": "category",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cat/categ/category__gb_3.mp3",
@@ -6623,6 +6691,7 @@
     ]
   },
   {
+    "id": "cater_verb",
     "word": "cater",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cat/cater/cater__gb_1.mp3",
@@ -6646,6 +6715,7 @@
     ]
   },
   {
+    "id": "cattle_noun",
     "word": "cattle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cat/cattl/cattle__gb_2.mp3",
@@ -6677,6 +6747,7 @@
     ]
   },
   {
+    "id": "cause_noun",
     "word": "cause",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cau/cause/cause__gb_2.mp3",
@@ -6796,6 +6867,7 @@
     ]
   },
   {
+    "id": "cause_verb",
     "word": "cause",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cau/cause/cause__gb_2.mp3",
@@ -6851,6 +6923,7 @@
     ]
   },
   {
+    "id": "caution_noun",
     "word": "caution",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cau/cauti/caution__gb_2.mp3",
@@ -6913,6 +6986,7 @@
     ]
   },
   {
+    "id": "cautious_adjective",
     "word": "cautious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cau/cauti/cautious__gb_2.mp3",
@@ -6944,6 +7018,7 @@
     ]
   },
   {
+    "id": "cave_noun",
     "word": "cave",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cav/cave_/cave__gb_4.mp3",
@@ -6979,6 +7054,7 @@
     ]
   },
   {
+    "id": "cd_noun",
     "word": "CD",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cd_/cd_1_/cd_1_gb_1_abbr.mp3",
@@ -7010,6 +7086,7 @@
     ]
   },
   {
+    "id": "cease_verb",
     "word": "cease",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cea/cease/cease__gb_2.mp3",
@@ -7054,6 +7131,7 @@
     ]
   },
   {
+    "id": "ceiling_noun",
     "word": "ceiling",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cei/ceili/ceiling__gb_2.mp3",
@@ -7115,6 +7193,7 @@
     ]
   },
   {
+    "id": "celebrate_verb",
     "word": "celebrate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cel/celeb/celebrate__gb_1.mp3",
@@ -7195,6 +7274,7 @@
     ]
   },
   {
+    "id": "celebration_noun",
     "word": "celebration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cel/celeb/celebration__gb_1.mp3",
@@ -7267,6 +7347,7 @@
     ]
   },
   {
+    "id": "celebrity_noun",
     "word": "celebrity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cel/celeb/celebrity__gb_1.mp3",
@@ -7311,6 +7392,7 @@
     ]
   },
   {
+    "id": "cell_noun",
     "word": "cell",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cel/cell_/cell__gb_2.mp3",
@@ -7390,6 +7472,7 @@
     ]
   },
   {
+    "id": "cemetery_noun",
     "word": "cemetery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cem/cemet/cemetery__gb_1.mp3",
@@ -7409,6 +7492,7 @@
     ]
   },
   {
+    "id": "cent_noun",
     "word": "cent",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cen/cent_/cent__gb_2.mp3",
@@ -7440,6 +7524,7 @@
     ]
   },
   {
+    "id": "central_adjective",
     "word": "central",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cen/centr/central__gb_3.mp3",
@@ -7534,6 +7619,7 @@
     ]
   },
   {
+    "id": "centre_noun",
     "word": "centre",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cen/centr/centre__gb_1.mp3",
@@ -7693,6 +7779,7 @@
     ]
   },
   {
+    "id": "centre_verb",
     "word": "centre",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cen/centr/centre__gb_1.mp3",
@@ -7742,6 +7829,7 @@
     ]
   },
   {
+    "id": "century_noun",
     "word": "century",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cen/centu/century__gb_3.mp3",
@@ -7855,6 +7943,7 @@
     ]
   },
   {
+    "id": "ceremony_noun",
     "word": "ceremony",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cer/cerem/ceremony__gb_1.mp3",
@@ -7941,6 +8030,7 @@
     ]
   },
   {
+    "id": "certain_adjective",
     "word": "certain",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cer/certa/certain__gb_3.mp3",
@@ -8116,6 +8206,7 @@
     ]
   },
   {
+    "id": "certainly_adverb",
     "word": "certainly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cer/certa/certainly__gb_3.mp3",
@@ -8172,6 +8263,7 @@
     ]
   },
   {
+    "id": "certainty_noun",
     "word": "certainty",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cer/certa/certainty__gb_3.mp3",
@@ -8208,6 +8300,7 @@
     ]
   },
   {
+    "id": "certificate_noun",
     "word": "certificate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cer/certi/certificate__gb_4.mp3",
@@ -8244,6 +8337,7 @@
     ]
   },
   {
+    "id": "chain_noun",
     "word": "chain",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chain/chain__gb_2.mp3",
@@ -8361,6 +8455,7 @@
     ]
   },
   {
+    "id": "chain_verb",
     "word": "chain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chain/chain__gb_2.mp3",
@@ -8416,6 +8511,7 @@
     ]
   },
   {
+    "id": "chair_noun",
     "word": "chair",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chair/chair__gb_3.mp3",
@@ -8521,6 +8617,7 @@
     ]
   },
   {
+    "id": "chair_verb",
     "word": "chair",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chair/chair__gb_3.mp3",
@@ -8548,6 +8645,7 @@
     ]
   },
   {
+    "id": "chairman_noun",
     "word": "chairman",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chair/chairman__gb_3.mp3",
@@ -8604,6 +8702,7 @@
     ]
   },
   {
+    "id": "challenge_noun",
     "word": "challenge",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chall/challenge__gb_3.mp3",
@@ -8701,6 +8800,7 @@
     ]
   },
   {
+    "id": "challenge_verb",
     "word": "challenge",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chall/challenge__gb_3.mp3",
@@ -8804,6 +8904,7 @@
     ]
   },
   {
+    "id": "challenging_adjective",
     "word": "challenging",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chall/challenging__gb_3.mp3",
@@ -8840,6 +8941,7 @@
     ]
   },
   {
+    "id": "chamber_noun",
     "word": "chamber",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chamb/chamber__gb_1.mp3",
@@ -8928,6 +9030,7 @@
     ]
   },
   {
+    "id": "champion_noun",
     "word": "champion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/champ/champion__gb_2.mp3",
@@ -8992,6 +9095,7 @@
     ]
   },
   {
+    "id": "championship_noun",
     "word": "championship",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/champ/championship__gb_2.mp3",
@@ -9028,6 +9132,7 @@
     ]
   },
   {
+    "id": "chance_noun",
     "word": "chance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chanc/chance__gb_4.mp3",
@@ -9385,6 +9490,7 @@
     ]
   },
   {
+    "id": "change_noun",
     "word": "change",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chang/change__gb_2.mp3",
@@ -9619,6 +9725,7 @@
     ]
   },
   {
+    "id": "change_verb",
     "word": "change",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chang/change__gb_2.mp3",
@@ -9964,6 +10071,7 @@
     ]
   },
   {
+    "id": "channel_noun",
     "word": "channel",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chann/channel__gb_2.mp3",
@@ -10098,6 +10206,7 @@
     ]
   },
   {
+    "id": "chaos_noun",
     "word": "chaos",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chaos/chaos__gb_2.mp3",
@@ -10129,6 +10238,7 @@
     ]
   },
   {
+    "id": "chapter_noun",
     "word": "chapter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chapt/chapter__gb_2.mp3",
@@ -10241,6 +10351,7 @@
     ]
   },
   {
+    "id": "character_noun",
     "word": "character",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chara/character__gb_1.mp3",
@@ -10435,6 +10546,7 @@
     ]
   },
   {
+    "id": "characteristic_adjective",
     "word": "characteristic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chara/characteristic__gb_1.mp3",
@@ -10466,6 +10578,7 @@
     ]
   },
   {
+    "id": "characteristic_noun",
     "word": "characteristic",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chara/characteristic__gb_1.mp3",
@@ -10509,6 +10622,7 @@
     ]
   },
   {
+    "id": "characterize_verb",
     "word": "characterize",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chara/characterize__gb_2.mp3",
@@ -10545,6 +10659,7 @@
     ]
   },
   {
+    "id": "charge_noun",
     "word": "charge",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/charg/charge__gb_2.mp3",
@@ -10748,6 +10863,7 @@
     ]
   },
   {
+    "id": "charge_verb",
     "word": "charge",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/charg/charge__gb_2.mp3",
@@ -10945,6 +11061,7 @@
     ]
   },
   {
+    "id": "charity_noun",
     "word": "charity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chari/charity__gb_1.mp3",
@@ -11038,6 +11155,7 @@
     ]
   },
   {
+    "id": "charm_noun",
     "word": "charm",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/charm/charm__gb_2.mp3",
@@ -11104,6 +11222,7 @@
     ]
   },
   {
+    "id": "charming_adjective",
     "word": "charming",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/charm/charming__gb_3.mp3",
@@ -11140,6 +11259,7 @@
     ]
   },
   {
+    "id": "chart_noun",
     "word": "chart",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chart/chart__gb_2.mp3",
@@ -11230,6 +11350,7 @@
     ]
   },
   {
+    "id": "chart_verb",
     "word": "chart",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chart/chart__gb_2.mp3",
@@ -11275,6 +11396,7 @@
     ]
   },
   {
+    "id": "charter_noun",
     "word": "charter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chart/charter__gb_1.mp3",
@@ -11346,6 +11468,7 @@
     ]
   },
   {
+    "id": "chase_noun",
     "word": "chase",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chase/chase__gb_3.mp3",
@@ -11441,6 +11564,7 @@
     ]
   },
   {
+    "id": "chase_verb",
     "word": "chase",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chase/chase__gb_3.mp3",
@@ -11542,6 +11666,7 @@
     ]
   },
   {
+    "id": "chat_noun",
     "word": "chat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chat_/chat__gb_2.mp3",
@@ -11623,6 +11748,7 @@
     ]
   },
   {
+    "id": "chat_verb",
     "word": "chat",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cha/chat_/chat__gb_2.mp3",
@@ -11675,6 +11801,7 @@
     ]
   },
   {
+    "id": "cheap_adjective",
     "word": "cheap",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/cheap/cheap__gb_3.mp3",
@@ -11853,6 +11980,7 @@
     ]
   },
   {
+    "id": "cheap_adverb",
     "word": "cheap",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/cheap/cheap__gb_3.mp3",
@@ -11914,6 +12042,7 @@
     ]
   },
   {
+    "id": "cheat_noun",
     "word": "cheat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/cheat/cheat__gb_2.mp3",
@@ -11971,6 +12100,7 @@
     ]
   },
   {
+    "id": "cheat_verb",
     "word": "cheat",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/cheat/cheat__gb_2.mp3",
@@ -12044,6 +12174,7 @@
     ]
   },
   {
+    "id": "check_noun",
     "word": "check",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/check/check__gb_2.mp3",
@@ -12239,6 +12370,7 @@
     ]
   },
   {
+    "id": "check_verb",
     "word": "check",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/check/check__gb_2.mp3",
@@ -12400,6 +12532,7 @@
     ]
   },
   {
+    "id": "cheek_noun",
     "word": "cheek",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/cheek/cheek__gb_2.mp3",
@@ -12478,6 +12611,7 @@
     ]
   },
   {
+    "id": "cheer_noun",
     "word": "cheer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/cheer/cheer__gb_1.mp3",
@@ -12513,6 +12647,7 @@
     ]
   },
   {
+    "id": "cheer_verb",
     "word": "cheer",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/cheer/cheer__gb_1.mp3",
@@ -12553,6 +12688,7 @@
     ]
   },
   {
+    "id": "cheerful_adjective",
     "word": "cheerful",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/cheer/cheerful__gb_3.mp3",
@@ -12621,6 +12757,7 @@
     ]
   },
   {
+    "id": "cheese_noun",
     "word": "cheese",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/chees/cheese__gb_3.mp3",
@@ -12697,6 +12834,7 @@
     ]
   },
   {
+    "id": "chef_noun",
     "word": "chef",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/chef_/chef__gb_2.mp3",
@@ -12724,6 +12862,7 @@
     ]
   },
   {
+    "id": "chemical_adjective",
     "word": "chemical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/chemi/chemical__gb_2.mp3",
@@ -12781,6 +12920,7 @@
     ]
   },
   {
+    "id": "chemical_noun",
     "word": "chemical",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/chemi/chemical__gb_2.mp3",
@@ -12816,6 +12956,7 @@
     ]
   },
   {
+    "id": "chemistry_noun",
     "word": "chemistry",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/chemi/chemistry__gb_2.mp3",
@@ -12885,6 +13026,7 @@
     ]
   },
   {
+    "id": "chest_noun",
     "word": "chest",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/che/chest/chest__gb_2.mp3",
@@ -12975,6 +13117,7 @@
     ]
   },
   {
+    "id": "chicken_noun",
     "word": "chicken",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/chi/chick/chicken__gb_3.mp3",
@@ -13085,6 +13228,7 @@
     ]
   },
   {
+    "id": "chief_adjective",
     "word": "chief",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/chi/chief/chief__gb_2.mp3",
@@ -13170,6 +13314,7 @@
     ]
   },
   {
+    "id": "chief_noun",
     "word": "chief",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/chi/chief/chief__gb_2.mp3",
@@ -13222,6 +13367,7 @@
     ]
   },
   {
+    "id": "child_noun",
     "word": "child",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/chi/child/child__gb_2.mp3",
@@ -13304,6 +13450,7 @@
     ]
   },
   {
+    "id": "childhood_noun",
     "word": "childhood",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/chi/child/childhood__gb_2.mp3",
@@ -13387,6 +13534,7 @@
     ]
   },
   {
+    "id": "chip_noun",
     "word": "chip",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/chi/chip_/chip__gb_3.mp3",
@@ -13514,6 +13662,7 @@
     ]
   },
   {
+    "id": "chocolate_noun",
     "word": "chocolate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cho/choco/chocolate__gb_2.mp3",
@@ -13579,6 +13728,7 @@
     ]
   },
   {
+    "id": "choice_noun",
     "word": "choice",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cho/choic/choice__gb_2.mp3",
@@ -13728,6 +13878,7 @@
     ]
   },
   {
+    "id": "choir_noun",
     "word": "choir",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cho/choir/choir__gb_1.mp3",
@@ -13780,6 +13931,7 @@
     ]
   },
   {
+    "id": "choose_verb",
     "word": "choose",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cho/choos/choose__gb_2.mp3",
@@ -13881,6 +14033,7 @@
     ]
   },
   {
+    "id": "chop_verb",
     "word": "chop",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cho/chop_/chop__gb_6.mp3",
@@ -13938,6 +14091,7 @@
     ]
   },
   {
+    "id": "chronic_adjective",
     "word": "chronic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/chr/chron/chronic__gb_2.mp3",
@@ -13988,6 +14142,7 @@
     ]
   },
   {
+    "id": "chunk_noun",
     "word": "chunk",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/chu/chunk/chunk__gb_2.mp3",
@@ -14033,6 +14188,7 @@
     ]
   },
   {
+    "id": "church_noun",
     "word": "church",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/chu/churc/church__gb_2.mp3",
@@ -14136,6 +14292,7 @@
     ]
   },
   {
+    "id": "cigarette_noun",
     "word": "cigarette",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cig/cigar/cigarette__gb_1.mp3",
@@ -14183,6 +14340,7 @@
     ]
   },
   {
+    "id": "cinema_noun",
     "word": "cinema",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cin/cinem/cinema__gb_4.mp3",
@@ -14268,6 +14426,7 @@
     ]
   },
   {
+    "id": "circle_noun",
     "word": "circle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cir/circl/circle__gb_3.mp3",
@@ -14404,6 +14563,7 @@
     ]
   },
   {
+    "id": "circle_verb",
     "word": "circle",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cir/circl/circle__gb_3.mp3",
@@ -14485,6 +14645,7 @@
     ]
   },
   {
+    "id": "circuit_noun",
     "word": "circuit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cir/circu/circuit__gb_1.mp3",
@@ -14565,6 +14726,7 @@
     ]
   },
   {
+    "id": "circulate_verb",
     "word": "circulate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cir/circu/circulate__gb_1.mp3",
@@ -14630,6 +14792,7 @@
     ]
   },
   {
+    "id": "circulation_noun",
     "word": "circulation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cir/circu/circulation__gb_1.mp3",
@@ -14713,6 +14876,7 @@
     ]
   },
   {
+    "id": "circumstance_noun",
     "word": "circumstance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cir/circu/circumstance__gb_1.mp3",
@@ -14849,6 +15013,7 @@
     ]
   },
   {
+    "id": "cite_verb",
     "word": "cite",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cit/cite_/cite__gb_2.mp3",
@@ -14931,6 +15096,7 @@
     ]
   },
   {
+    "id": "citizen_noun",
     "word": "citizen",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cit/citiz/citizen__gb_2.mp3",
@@ -15007,6 +15173,7 @@
     ]
   },
   {
+    "id": "citizenship_noun",
     "word": "citizenship",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cit/citiz/citizenship__gb_1.mp3",
@@ -15039,6 +15206,7 @@
     ]
   },
   {
+    "id": "city_noun",
     "word": "city",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cit/city_/city__gb_2.mp3",
@@ -15134,6 +15302,7 @@
     ]
   },
   {
+    "id": "civic_adjective",
     "word": "civic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/civ/civic/civic__gb_1.mp3",
@@ -15174,6 +15343,7 @@
     ]
   },
   {
+    "id": "civil_adjective",
     "word": "civil",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/civ/civil/civil__gb_1.mp3",
@@ -15240,6 +15410,7 @@
     ]
   },
   {
+    "id": "civilian_adjective",
     "word": "civilian",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/civ/civil/civilian__gb_1.mp3",
@@ -15267,6 +15438,7 @@
     ]
   },
   {
+    "id": "civilian_noun",
     "word": "civilian",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/civ/civil/civilian__gb_1.mp3",
@@ -15298,6 +15470,7 @@
     ]
   },
   {
+    "id": "civilization_noun",
     "word": "civilization",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/civ/civil/civilization__gb_5.mp3",
@@ -15356,6 +15529,7 @@
     ]
   },
   {
+    "id": "claim_noun",
     "word": "claim",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/claim/claim__gb_2.mp3",
@@ -15490,6 +15664,7 @@
     ]
   },
   {
+    "id": "claim_verb",
     "word": "claim",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/claim/claim__gb_2.mp3",
@@ -15619,6 +15794,7 @@
     ]
   },
   {
+    "id": "clarify_verb",
     "word": "clarify",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/clari/clarify__gb_1.mp3",
@@ -15663,6 +15839,7 @@
     ]
   },
   {
+    "id": "clarity_noun",
     "word": "clarity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/clari/clarity__gb_1.mp3",
@@ -15708,6 +15885,7 @@
     ]
   },
   {
+    "id": "clash_noun",
     "word": "clash",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/clash/clash__gb_1.mp3",
@@ -15788,6 +15966,7 @@
     ]
   },
   {
+    "id": "class_noun",
     "word": "class",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/class/class__gb_3.mp3",
@@ -15990,6 +16169,7 @@
     ]
   },
   {
+    "id": "classic_adjective",
     "word": "classic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/class/classic__gb_1.mp3",
@@ -16068,6 +16248,7 @@
     ]
   },
   {
+    "id": "classic_noun",
     "word": "classic",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/class/classic__gb_1.mp3",
@@ -16146,6 +16327,7 @@
     ]
   },
   {
+    "id": "classical_adjective",
     "word": "classical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/class/classical__gb_1.mp3",
@@ -16230,6 +16412,7 @@
     ]
   },
   {
+    "id": "classification_noun",
     "word": "classification",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/class/classification__gb_1.mp3",
@@ -16287,6 +16470,7 @@
     ]
   },
   {
+    "id": "classify_verb",
     "word": "classify",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/class/classify__gb_2.mp3",
@@ -16340,6 +16524,7 @@
     ]
   },
   {
+    "id": "classroom_noun",
     "word": "classroom",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/class/classroom__gb_1.mp3",
@@ -16367,6 +16552,7 @@
     ]
   },
   {
+    "id": "clause_noun",
     "word": "clause",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cla/claus/clause__gb_1.mp3",
@@ -16419,6 +16605,7 @@
     ]
   },
   {
+    "id": "clean_adjective",
     "word": "clean",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cle/clean/clean__gb_2.mp3",
@@ -16706,6 +16893,7 @@
     ]
   },
   {
+    "id": "clean_verb",
     "word": "clean",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cle/clean/clean__gb_2.mp3",
@@ -16812,6 +17000,7 @@
     ]
   },
   {
+    "id": "cleaning_noun",
     "word": "cleaning",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cle/clean/cleaning__gb_1.mp3",
@@ -16831,6 +17020,7 @@
     ]
   },
   {
+    "id": "clear_adjective",
     "word": "clear",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cle/clear/clear__gb_1.mp3",
@@ -17198,6 +17388,7 @@
     ]
   },
   {
+    "id": "clear_verb",
     "word": "clear",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cle/clear/clear__gb_1.mp3",
@@ -17508,6 +17699,7 @@
     ]
   },
   {
+    "id": "clearly_adverb",
     "word": "clearly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cle/clear/clearly__gb_1.mp3",
@@ -17577,6 +17769,7 @@
     ]
   },
   {
+    "id": "clerk_noun",
     "word": "clerk",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cle/clerk/clerk__gb_1.mp3",
@@ -17627,6 +17820,7 @@
     ]
   },
   {
+    "id": "clever_adjective",
     "word": "clever",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cle/cleve/clever__gb_1.mp3",
@@ -17734,6 +17928,7 @@
     ]
   },
   {
+    "id": "click_noun",
     "word": "click",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/click/click__gb_1.mp3",
@@ -17791,6 +17986,7 @@
     ]
   },
   {
+    "id": "click_verb",
     "word": "click",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/click/click__gb_1.mp3",
@@ -17902,6 +18098,7 @@
     ]
   },
   {
+    "id": "client_noun",
     "word": "client",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/clien/client__gb_1.mp3",
@@ -17945,6 +18142,7 @@
     ]
   },
   {
+    "id": "cliff_noun",
     "word": "cliff",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/cliff/cliff__gb_1.mp3",
@@ -17985,6 +18183,7 @@
     ]
   },
   {
+    "id": "climate_noun",
     "word": "climate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/clima/climate__gb_1.mp3",
@@ -18046,6 +18245,7 @@
     ]
   },
   {
+    "id": "climb_noun",
     "word": "climb",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/climb/climb__gb_2.mp3",
@@ -18108,6 +18308,7 @@
     ]
   },
   {
+    "id": "climb_verb",
     "word": "climb",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/climb/climb__gb_2.mp3",
@@ -18295,6 +18496,7 @@
     ]
   },
   {
+    "id": "cling_verb",
     "word": "cling",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/cling/cling__gb_1.mp3",
@@ -18360,6 +18562,7 @@
     ]
   },
   {
+    "id": "clinic_noun",
     "word": "clinic",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/clini/clinic__gb_1.mp3",
@@ -18430,6 +18633,7 @@
     ]
   },
   {
+    "id": "clinical_adjective",
     "word": "clinical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/clini/clinical__gb_1.mp3",
@@ -18479,6 +18683,7 @@
     ]
   },
   {
+    "id": "clip_noun",
     "word": "clip",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cli/clip_/clip__gb_1.mp3",
@@ -18555,6 +18760,7 @@
     ]
   },
   {
+    "id": "clock_noun",
     "word": "clock",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/clock/clock__gb_1.mp3",
@@ -18751,6 +18957,7 @@
     ]
   },
   {
+    "id": "close_adjective",
     "word": "close",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/close/close__gb_2.mp3",
@@ -19182,6 +19389,7 @@
     ]
   },
   {
+    "id": "close_adverb",
     "word": "close",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/close/close__gb_2.mp3",
@@ -19358,6 +19566,7 @@
     ]
   },
   {
+    "id": "close_noun",
     "word": "close",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/close/close__gb_1.mp3",
@@ -19406,6 +19615,7 @@
     ]
   },
   {
+    "id": "close_verb",
     "word": "close",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/close/close__gb_1.mp3",
@@ -19699,6 +19909,7 @@
     ]
   },
   {
+    "id": "closed_adjective",
     "word": "closed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/close/closed__gb_1.mp3",
@@ -19796,6 +20007,7 @@
     ]
   },
   {
+    "id": "closely_adverb",
     "word": "closely",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/close/closely__gb_1.mp3",
@@ -19927,6 +20139,7 @@
     ]
   },
   {
+    "id": "closure_noun",
     "word": "closure",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/closu/closure__gb_1.mp3",
@@ -19980,6 +20193,7 @@
     ]
   },
   {
+    "id": "cloth_noun",
     "word": "cloth",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/cloth/cloth__gb_1.mp3",
@@ -20054,6 +20268,7 @@
     ]
   },
   {
+    "id": "clothes_noun",
     "word": "clothes",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/cloth/clothes__gb_1.mp3",
@@ -20130,6 +20345,7 @@
     ]
   },
   {
+    "id": "clothing_noun",
     "word": "clothing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/cloth/clothing__gb_1.mp3",
@@ -20197,6 +20413,7 @@
     ]
   },
   {
+    "id": "cloud_noun",
     "word": "cloud",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clo/cloud/cloud__gb_1.mp3",
@@ -20320,6 +20537,7 @@
     ]
   },
   {
+    "id": "club_noun",
     "word": "club",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clu/club_/club__gb_1.mp3",
@@ -20471,6 +20689,7 @@
     ]
   },
   {
+    "id": "clue_noun",
     "word": "clue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clu/clue_/clue__gb_1.mp3",
@@ -20550,6 +20769,7 @@
     ]
   },
   {
+    "id": "cluster_noun",
     "word": "cluster",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/clu/clust/cluster__gb_1.mp3",
@@ -20599,6 +20819,7 @@
     ]
   },
   {
+    "id": "coach_noun",
     "word": "coach",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coa/coach/coach__gb_2.mp3",
@@ -20755,6 +20976,7 @@
     ]
   },
   {
+    "id": "coach_verb",
     "word": "coach",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coa/coach/coach__gb_2.mp3",
@@ -20807,6 +21029,7 @@
     ]
   },
   {
+    "id": "coal_noun",
     "word": "coal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coa/coal_/coal__gb_1.mp3",
@@ -20872,6 +21095,7 @@
     ]
   },
   {
+    "id": "coalition_noun",
     "word": "coalition",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coa/coali/coalition__gb_1.mp3",
@@ -20924,6 +21148,7 @@
     ]
   },
   {
+    "id": "coast_noun",
     "word": "coast",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coa/coast/coast__gb_1.mp3",
@@ -20996,6 +21221,7 @@
     ]
   },
   {
+    "id": "coastal_adjective",
     "word": "coastal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coa/coast/coastal__gb_1.mp3",
@@ -21019,6 +21245,7 @@
     ]
   },
   {
+    "id": "coat_noun",
     "word": "coat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coa/coat_/coat__gb_2.mp3",
@@ -21101,6 +21328,7 @@
     ]
   },
   {
+    "id": "cocktail_noun",
     "word": "cocktail",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coc/cockt/cocktail__gb_1.mp3",
@@ -21146,6 +21374,7 @@
     ]
   },
   {
+    "id": "code_noun",
     "word": "code",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cod/code_/code__gb_2.mp3",
@@ -21237,6 +21466,7 @@
     ]
   },
   {
+    "id": "coffee_noun",
     "word": "coffee",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cof/coffe/coffee__gb_2.mp3",
@@ -21358,6 +21588,7 @@
     ]
   },
   {
+    "id": "cognitive_adjective",
     "word": "cognitive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cog/cogni/cognitive__gb_1.mp3",
@@ -21389,6 +21620,7 @@
     ]
   },
   {
+    "id": "coin_noun",
     "word": "coin",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coi/coin_/coin__gb_1.mp3",
@@ -21441,6 +21673,7 @@
     ]
   },
   {
+    "id": "coincide_verb",
     "word": "coincide",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coi/coinc/coincide__gb_1.mp3",
@@ -21494,6 +21727,7 @@
     ]
   },
   {
+    "id": "coincidence_noun",
     "word": "coincidence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coi/coinc/coincidence__gb_2.mp3",
@@ -21543,6 +21777,7 @@
     ]
   },
   {
+    "id": "cold_adjective",
     "word": "cold",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/cold_/cold__gb_3.mp3",
@@ -21794,6 +22029,7 @@
     ]
   },
   {
+    "id": "cold_noun",
     "word": "cold",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/cold_/cold__gb_3.mp3",
@@ -21892,6 +22128,7 @@
     ]
   },
   {
+    "id": "collaborate_verb",
     "word": "collaborate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colla/collaborate__gb_2.mp3",
@@ -21928,6 +22165,7 @@
     ]
   },
   {
+    "id": "collaboration_noun",
     "word": "collaboration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colla/collaboration__gb_1.mp3",
@@ -21989,6 +22227,7 @@
     ]
   },
   {
+    "id": "collapse_noun",
     "word": "collapse",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colla/collapse__gb_2.mp3",
@@ -22075,6 +22314,7 @@
     ]
   },
   {
+    "id": "collapse_verb",
     "word": "collapse",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colla/collapse__gb_2.mp3",
@@ -22167,6 +22407,7 @@
     ]
   },
   {
+    "id": "colleague_noun",
     "word": "colleague",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colle/colleague__gb_2.mp3",
@@ -22222,6 +22463,7 @@
     ]
   },
   {
+    "id": "collect_verb",
     "word": "collect",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colle/collect__gb_2.mp3",
@@ -22423,6 +22665,7 @@
     ]
   },
   {
+    "id": "collection_noun",
     "word": "collection",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colle/collection__gb_1.mp3",
@@ -22531,6 +22774,7 @@
     ]
   },
   {
+    "id": "collective_adjective",
     "word": "collective",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colle/collective__gb_1.mp3",
@@ -22563,6 +22807,7 @@
     ]
   },
   {
+    "id": "collector_noun",
     "word": "collector",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colle/collector__gb_1.mp3",
@@ -22594,6 +22839,7 @@
     ]
   },
   {
+    "id": "college_noun",
     "word": "college",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colle/college__gb_1.mp3",
@@ -22743,6 +22989,7 @@
     ]
   },
   {
+    "id": "collision_noun",
     "word": "collision",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colli/collision__gb_1.mp3",
@@ -22813,6 +23060,7 @@
     ]
   },
   {
+    "id": "colonial_adjective",
     "word": "colonial",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colon/colonial__gb_1.mp3",
@@ -22853,6 +23101,7 @@
     ]
   },
   {
+    "id": "colony_noun",
     "word": "colony",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colon/colony__gb_1.mp3",
@@ -22919,6 +23168,7 @@
     ]
   },
   {
+    "id": "colour_noun",
     "word": "colour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colou/colour__gb_1.mp3",
@@ -23162,6 +23412,7 @@
     ]
   },
   {
+    "id": "coloured_adjective",
     "word": "coloured",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colou/coloured__gb_1.mp3",
@@ -23213,6 +23464,7 @@
     ]
   },
   {
+    "id": "colourful_adjective",
     "word": "colourful",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colou/colourful__gb_3.mp3",
@@ -23253,6 +23505,7 @@
     ]
   },
   {
+    "id": "column_noun",
     "word": "column",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colum/column__gb_1.mp3",
@@ -23381,6 +23634,7 @@
     ]
   },
   {
+    "id": "columnist_noun",
     "word": "columnist",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/col/colum/columnist__gb_1.mp3",
@@ -23400,6 +23654,7 @@
     ]
   },
   {
+    "id": "combat_noun",
     "word": "combat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comba/combat__gb_1.mp3",
@@ -23439,6 +23694,7 @@
     ]
   },
   {
+    "id": "combat_verb",
     "word": "combat",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comba/combat__gb_1.mp3",
@@ -23467,6 +23723,7 @@
     ]
   },
   {
+    "id": "combination_noun",
     "word": "combination",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/combi/combination__gb_1.mp3",
@@ -23560,6 +23817,7 @@
     ]
   },
   {
+    "id": "combine_verb",
     "word": "combine",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/combi/combine__gb_1.mp3",
@@ -23695,6 +23953,7 @@
     ]
   },
   {
+    "id": "come_verb",
     "word": "come",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/come_/come__gb_1.mp3",
@@ -24154,6 +24413,7 @@
     ]
   },
   {
+    "id": "comedy_noun",
     "word": "comedy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comed/comedy__gb_1.mp3",
@@ -24227,6 +24487,7 @@
     ]
   },
   {
+    "id": "comfort_noun",
     "word": "comfort",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comfo/comfort__gb_1.mp3",
@@ -24370,6 +24631,7 @@
     ]
   },
   {
+    "id": "comfort_verb",
     "word": "comfort",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comfo/comfort__gb_1.mp3",
@@ -24409,6 +24671,7 @@
     ]
   },
   {
+    "id": "comfortable_adjective",
     "word": "comfortable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comfo/comfortable__gb_1.mp3",
@@ -24540,6 +24803,7 @@
     ]
   },
   {
+    "id": "comic_adjective",
     "word": "comic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comic/comic__gb_1.mp3",
@@ -24592,6 +24856,7 @@
     ]
   },
   {
+    "id": "comic_noun",
     "word": "comic",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comic/comic__gb_1.mp3",
@@ -24619,6 +24884,7 @@
     ]
   },
   {
+    "id": "command_noun",
     "word": "command",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comma/command__gb_1.mp3",
@@ -24756,6 +25022,7 @@
     ]
   },
   {
+    "id": "command_verb",
     "word": "command",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comma/command__gb_1.mp3",
@@ -24855,6 +25122,7 @@
     ]
   },
   {
+    "id": "commander_noun",
     "word": "commander",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comma/commander__gb_1.mp3",
@@ -24894,6 +25162,7 @@
     ]
   },
   {
+    "id": "commence_verb",
     "word": "commence",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comme/commence__gb_2.mp3",
@@ -24941,6 +25210,7 @@
     ]
   },
   {
+    "id": "comment_noun",
     "word": "comment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comme/comment__gb_3.mp3",
@@ -25026,6 +25296,7 @@
     ]
   },
   {
+    "id": "comment_verb",
     "word": "comment",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comme/comment__gb_3.mp3",
@@ -25077,6 +25348,7 @@
     ]
   },
   {
+    "id": "commentary_noun",
     "word": "commentary",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comme/commentary__gb_1.mp3",
@@ -25130,6 +25402,7 @@
     ]
   },
   {
+    "id": "commentator_noun",
     "word": "commentator",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comme/commentator__gb_2.mp3",
@@ -25162,6 +25435,7 @@
     ]
   },
   {
+    "id": "commerce_noun",
     "word": "commerce",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comme/commerce__gb_2.mp3",
@@ -25181,6 +25455,7 @@
     ]
   },
   {
+    "id": "commercial_adjective",
     "word": "commercial",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comme/commercial__gb_3.mp3",
@@ -25283,6 +25558,7 @@
     ]
   },
   {
+    "id": "commercial_noun",
     "word": "commercial",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/comme/commercial__gb_3.mp3",
@@ -25326,6 +25602,7 @@
     ]
   },
   {
+    "id": "commission_noun",
     "word": "commission",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commi/commission__gb_2.mp3",
@@ -25451,6 +25728,7 @@
     ]
   },
   {
+    "id": "commission_verb",
     "word": "commission",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commi/commission__gb_2.mp3",
@@ -25507,6 +25785,7 @@
     ]
   },
   {
+    "id": "commissioner_noun",
     "word": "commissioner",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commi/commissioner__gb_1.mp3",
@@ -25568,6 +25847,7 @@
     ]
   },
   {
+    "id": "commit_verb",
     "word": "commit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commi/commit__gb_2.mp3",
@@ -25707,6 +25987,7 @@
     ]
   },
   {
+    "id": "commitment_noun",
     "word": "commitment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commi/commitment__gb_2.mp3",
@@ -25809,6 +26090,7 @@
     ]
   },
   {
+    "id": "committee_noun",
     "word": "committee",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commi/committee__gb_1.mp3",
@@ -25900,6 +26182,7 @@
     ]
   },
   {
+    "id": "commodity_noun",
     "word": "commodity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commo/commodity__gb_3.mp3",
@@ -25944,6 +26227,7 @@
     ]
   },
   {
+    "id": "common_adjective",
     "word": "common",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commo/common__gb_2.mp3",
@@ -26112,6 +26396,7 @@
     ]
   },
   {
+    "id": "commonly_adverb",
     "word": "commonly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commo/commonly__gb_1.mp3",
@@ -26155,6 +26440,7 @@
     ]
   },
   {
+    "id": "communicate_verb",
     "word": "communicate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commu/communicate__gb_2.mp3",
@@ -26245,6 +26531,7 @@
     ]
   },
   {
+    "id": "communication_noun",
     "word": "communication",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commu/communication__gb_2.mp3",
@@ -26318,6 +26605,7 @@
     ]
   },
   {
+    "id": "communist_adjective",
     "word": "communist",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commu/communist__gb_1.mp3",
@@ -26346,6 +26634,7 @@
     ]
   },
   {
+    "id": "community_noun",
     "word": "community",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/commu/community__gb_3.mp3",
@@ -26461,6 +26750,7 @@
     ]
   },
   {
+    "id": "companion_noun",
     "word": "companion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compa/companion__gb_3.mp3",
@@ -26540,6 +26830,7 @@
     ]
   },
   {
+    "id": "company_noun",
     "word": "company",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compa/company__gb_4.mp3",
@@ -26783,6 +27074,7 @@
     ]
   },
   {
+    "id": "comparable_adjective",
     "word": "comparable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compa/comparable__gb_1.mp3",
@@ -26814,6 +27106,7 @@
     ]
   },
   {
+    "id": "comparative_adjective",
     "word": "comparative",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compa/comparative__gb_1.mp3",
@@ -26854,6 +27147,7 @@
     ]
   },
   {
+    "id": "compare_verb",
     "word": "compare",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compa/compare__gb_3.mp3",
@@ -26981,6 +27275,7 @@
     ]
   },
   {
+    "id": "comparison_noun",
     "word": "comparison",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compa/comparison__gb_1.mp3",
@@ -27097,6 +27392,7 @@
     ]
   },
   {
+    "id": "compassion_noun",
     "word": "compassion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compa/compassion__gb_1.mp3",
@@ -27124,6 +27420,7 @@
     ]
   },
   {
+    "id": "compel_verb",
     "word": "compel",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compe/compel__gb_1.mp3",
@@ -27164,6 +27461,7 @@
     ]
   },
   {
+    "id": "compelling_adjective",
     "word": "compelling",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compe/compelling__gb_3.mp3",
@@ -27213,6 +27511,7 @@
     ]
   },
   {
+    "id": "compensate_verb",
     "word": "compensate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compe/compensate__gb_1.mp3",
@@ -27250,6 +27549,7 @@
     ]
   },
   {
+    "id": "compensation_noun",
     "word": "compensation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compe/compensation__gb_1.mp3",
@@ -27303,6 +27603,7 @@
     ]
   },
   {
+    "id": "compete_verb",
     "word": "compete",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compe/compete__gb_2.mp3",
@@ -27379,6 +27680,7 @@
     ]
   },
   {
+    "id": "competence_noun",
     "word": "competence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compe/competence__gb_1.mp3",
@@ -27428,6 +27730,7 @@
     ]
   },
   {
+    "id": "competent_adjective",
     "word": "competent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compe/competent__gb_1.mp3",
@@ -27477,6 +27780,7 @@
     ]
   },
   {
+    "id": "competition_noun",
     "word": "competition",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compe/competition__gb_3.mp3",
@@ -27574,6 +27878,7 @@
     ]
   },
   {
+    "id": "competitive_adjective",
     "word": "competitive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compe/competitive__gb_4.mp3",
@@ -27639,6 +27944,7 @@
     ]
   },
   {
+    "id": "competitor_noun",
     "word": "competitor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compe/competitor__gb_1.mp3",
@@ -27691,6 +27997,7 @@
     ]
   },
   {
+    "id": "compile_verb",
     "word": "compile",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compi/compile__gb_2.mp3",
@@ -27722,6 +28029,7 @@
     ]
   },
   {
+    "id": "complain_verb",
     "word": "complain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/complain__gb_1.mp3",
@@ -27773,6 +28081,7 @@
     ]
   },
   {
+    "id": "complaint_noun",
     "word": "complaint",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/complaint__gb_1.mp3",
@@ -27874,6 +28183,7 @@
     ]
   },
   {
+    "id": "complement_verb",
     "word": "complement",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/complement__gb_1.mp3",
@@ -27901,6 +28211,7 @@
     ]
   },
   {
+    "id": "complete_adjective",
     "word": "complete",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/complete__gb_2.mp3",
@@ -28023,6 +28334,7 @@
     ]
   },
   {
+    "id": "complete_verb",
     "word": "complete",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/complete__gb_2.mp3",
@@ -28096,6 +28408,7 @@
     ]
   },
   {
+    "id": "completely_adverb",
     "word": "completely",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/completely__gb_2.mp3",
@@ -28147,6 +28460,7 @@
     ]
   },
   {
+    "id": "completion_noun",
     "word": "completion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/completion__gb_1.mp3",
@@ -28195,6 +28509,7 @@
     ]
   },
   {
+    "id": "complex_adjective",
     "word": "complex",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/complex__gb_3.mp3",
@@ -28247,6 +28562,7 @@
     ]
   },
   {
+    "id": "complex_noun",
     "word": "complex",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/complex__gb_3.mp3",
@@ -28309,6 +28625,7 @@
     ]
   },
   {
+    "id": "complexity_noun",
     "word": "complexity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/complexity__gb_1.mp3",
@@ -28341,6 +28658,7 @@
     ]
   },
   {
+    "id": "compliance_noun",
     "word": "compliance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/compliance__gb_1.mp3",
@@ -28377,6 +28695,7 @@
     ]
   },
   {
+    "id": "complicated_adjective",
     "word": "complicated",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/complicated__gb_1.mp3",
@@ -28420,6 +28739,7 @@
     ]
   },
   {
+    "id": "complication_noun",
     "word": "complication",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/complication__gb_1.mp3",
@@ -28452,6 +28772,7 @@
     ]
   },
   {
+    "id": "comply_verb",
     "word": "comply",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compl/comply__gb_1.mp3",
@@ -28483,6 +28804,7 @@
     ]
   },
   {
+    "id": "component_noun",
     "word": "component",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compo/component__gb_2.mp3",
@@ -28538,6 +28860,7 @@
     ]
   },
   {
+    "id": "compose_verb",
     "word": "compose",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compo/compose__gb_1.mp3",
@@ -28592,6 +28915,7 @@
     ]
   },
   {
+    "id": "composer_noun",
     "word": "composer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compo/composer__gb_1.mp3",
@@ -28611,6 +28935,7 @@
     ]
   },
   {
+    "id": "composition_noun",
     "word": "composition",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compo/composition__gb_2.mp3",
@@ -28677,6 +29002,7 @@
     ]
   },
   {
+    "id": "compound_noun",
     "word": "compound",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compo/compound__gb_1.mp3",
@@ -28727,6 +29053,7 @@
     ]
   },
   {
+    "id": "comprehensive_adjective",
     "word": "comprehensive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compr/comprehensive__gb_2.mp3",
@@ -28767,6 +29094,7 @@
     ]
   },
   {
+    "id": "comprise_verb",
     "word": "comprise",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compr/comprise__gb_2.mp3",
@@ -28803,6 +29131,7 @@
     ]
   },
   {
+    "id": "compromise_noun",
     "word": "compromise",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compr/compromise__gb_1.mp3",
@@ -28860,6 +29189,7 @@
     ]
   },
   {
+    "id": "compromise_verb",
     "word": "compromise",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compr/compromise__gb_1.mp3",
@@ -28930,6 +29260,7 @@
     ]
   },
   {
+    "id": "compulsory_adjective",
     "word": "compulsory",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compu/compulsory__gb_1.mp3",
@@ -28961,6 +29292,7 @@
     ]
   },
   {
+    "id": "compute_verb",
     "word": "compute",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compu/compute__gb_1.mp3",
@@ -28993,6 +29325,7 @@
     ]
   },
   {
+    "id": "computer_noun",
     "word": "computer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/com/compu/computer__gb_2.mp3",
@@ -29044,6 +29377,7 @@
     ]
   },
   {
+    "id": "conceal_verb",
     "word": "conceal",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconceal__gb_1.mp3",
@@ -29075,6 +29409,7 @@
     ]
   },
   {
+    "id": "concede_verb",
     "word": "concede",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcede__gb_1.mp3",
@@ -29148,6 +29483,7 @@
     ]
   },
   {
+    "id": "conceive_verb",
     "word": "conceive",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconceive__gb_1.mp3",
@@ -29205,6 +29541,7 @@
     ]
   },
   {
+    "id": "concentrate_verb",
     "word": "concentrate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcentrate__gb_2.mp3",
@@ -29269,6 +29606,7 @@
     ]
   },
   {
+    "id": "concentration_noun",
     "word": "concentration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcentration__gb_2.mp3",
@@ -29331,6 +29669,7 @@
     ]
   },
   {
+    "id": "concept_noun",
     "word": "concept",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcept__gb_2.mp3",
@@ -29387,6 +29726,7 @@
     ]
   },
   {
+    "id": "conception_noun",
     "word": "conception",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconception__gb_1.mp3",
@@ -29436,6 +29776,7 @@
     ]
   },
   {
+    "id": "concern_noun",
     "word": "concern",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcern__gb_1.mp3",
@@ -29604,6 +29945,7 @@
     ]
   },
   {
+    "id": "concern_verb",
     "word": "concern",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcern__gb_1.mp3",
@@ -29686,6 +30028,7 @@
     ]
   },
   {
+    "id": "concerned_adjective",
     "word": "concerned",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcerned__gb_1.mp3",
@@ -29814,6 +30157,7 @@
     ]
   },
   {
+    "id": "concert_noun",
     "word": "concert",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcert__gb_1.mp3",
@@ -29881,6 +30225,7 @@
     ]
   },
   {
+    "id": "concession_noun",
     "word": "concession",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcession__gb_1.mp3",
@@ -29976,6 +30321,7 @@
     ]
   },
   {
+    "id": "conclude_verb",
     "word": "conclude",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconclude__gb_3.mp3",
@@ -30077,6 +30423,7 @@
     ]
   },
   {
+    "id": "conclusion_noun",
     "word": "conclusion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconclusion__gb_3.mp3",
@@ -30180,6 +30527,7 @@
     ]
   },
   {
+    "id": "concrete_adjective",
     "word": "concrete",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcrete__gb_1.mp3",
@@ -30220,6 +30568,7 @@
     ]
   },
   {
+    "id": "concrete_noun",
     "word": "concrete",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconc/xconcrete__gb_1.mp3",
@@ -30243,6 +30592,7 @@
     ]
   },
   {
+    "id": "condemn_verb",
     "word": "condemn",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcond/xcondemn__gb_1.mp3",
@@ -30314,6 +30664,7 @@
     ]
   },
   {
+    "id": "condition_noun",
     "word": "condition",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcond/xcondition__gb_1.mp3",
@@ -30554,6 +30905,7 @@
     ]
   },
   {
+    "id": "conduct_noun",
     "word": "conduct",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcond/xconduct__gb_2.mp3",
@@ -30598,6 +30950,7 @@
     ]
   },
   {
+    "id": "conduct_verb",
     "word": "conduct",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcond/xconduct__gb_4.mp3",
@@ -30705,6 +31058,7 @@
     ]
   },
   {
+    "id": "confer_verb",
     "word": "confer",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfer__gb_1.mp3",
@@ -30733,6 +31087,7 @@
     ]
   },
   {
+    "id": "conference_noun",
     "word": "conference",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconference__gb_1.mp3",
@@ -30822,6 +31177,7 @@
     ]
   },
   {
+    "id": "confess_verb",
     "word": "confess",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfess__gb_1.mp3",
@@ -30895,6 +31251,7 @@
     ]
   },
   {
+    "id": "confession_noun",
     "word": "confession",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfession__gb_1.mp3",
@@ -30949,6 +31306,7 @@
     ]
   },
   {
+    "id": "confidence_noun",
     "word": "confidence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfidence__gb_1.mp3",
@@ -31114,6 +31472,7 @@
     ]
   },
   {
+    "id": "confident_adjective",
     "word": "confident",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfident__gb_1.mp3",
@@ -31182,6 +31541,7 @@
     ]
   },
   {
+    "id": "configuration_noun",
     "word": "configuration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfiguration__gb_1.mp3",
@@ -31218,6 +31578,7 @@
     ]
   },
   {
+    "id": "confine_verb",
     "word": "confine",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfine__gb_1.mp3",
@@ -31271,6 +31632,7 @@
     ]
   },
   {
+    "id": "confirm_verb",
     "word": "confirm",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfirm__gb_2.mp3",
@@ -31381,6 +31743,7 @@
     ]
   },
   {
+    "id": "confirmation_noun",
     "word": "confirmation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfirmation__gb_1.mp3",
@@ -31413,6 +31776,7 @@
     ]
   },
   {
+    "id": "conflict_noun",
     "word": "conflict",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconflict__gb_1.mp3",
@@ -31539,6 +31903,7 @@
     ]
   },
   {
+    "id": "conflict_verb",
     "word": "conflict",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconflict__gb_2.mp3",
@@ -31566,6 +31931,7 @@
     ]
   },
   {
+    "id": "confront_verb",
     "word": "confront",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfront__gb_1.mp3",
@@ -31641,6 +32007,7 @@
     ]
   },
   {
+    "id": "confrontation_noun",
     "word": "confrontation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfrontation__gb_1.mp3",
@@ -31664,6 +32031,7 @@
     ]
   },
   {
+    "id": "confuse_verb",
     "word": "confuse",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfuse__gb_1.mp3",
@@ -31713,6 +32081,7 @@
     ]
   },
   {
+    "id": "confused_adjective",
     "word": "confused",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfused__gb_1.mp3",
@@ -31773,6 +32142,7 @@
     ]
   },
   {
+    "id": "confusing_adjective",
     "word": "confusing",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfusing__gb_1.mp3",
@@ -31828,6 +32198,7 @@
     ]
   },
   {
+    "id": "confusion_noun",
     "word": "confusion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconf/xconfusion__gb_1.mp3",
@@ -31894,6 +32265,7 @@
     ]
   },
   {
+    "id": "congratulate_verb",
     "word": "congratulate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcong/xcongratulate__gb_1.mp3",
@@ -31930,6 +32302,7 @@
     ]
   },
   {
+    "id": "congregation_noun",
     "word": "congregation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcong/xcongregation__gb_1.mp3",
@@ -31971,6 +32344,7 @@
     ]
   },
   {
+    "id": "congressional_adjective",
     "word": "congressional",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcong/xcongressional__gb_1.mp3",
@@ -31994,6 +32368,7 @@
     ]
   },
   {
+    "id": "connect_verb",
     "word": "connect",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconn/xconnect__gb_1.mp3",
@@ -32132,6 +32507,7 @@
     ]
   },
   {
+    "id": "connected_adjective",
     "word": "connected",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconn/xconnected__gb_2.mp3",
@@ -32175,6 +32551,7 @@
     ]
   },
   {
+    "id": "connection_noun",
     "word": "connection",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconn/xconnection__gb_2.mp3",
@@ -32309,6 +32686,7 @@
     ]
   },
   {
+    "id": "conquer_verb",
     "word": "conquer",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconq/xconquer__gb_1.mp3",
@@ -32379,6 +32757,7 @@
     ]
   },
   {
+    "id": "conscience_noun",
     "word": "conscience",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconscience__gb_1.mp3",
@@ -32463,6 +32842,7 @@
     ]
   },
   {
+    "id": "conscious_adjective",
     "word": "conscious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconscious__gb_1.mp3",
@@ -32558,6 +32938,7 @@
     ]
   },
   {
+    "id": "consciousness_noun",
     "word": "consciousness",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsciousness__gb_1.mp3",
@@ -32607,6 +32988,7 @@
     ]
   },
   {
+    "id": "consecutive_adjective",
     "word": "consecutive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsecutive__gb_1.mp3",
@@ -32642,6 +33024,7 @@
     ]
   },
   {
+    "id": "consensus_noun",
     "word": "consensus",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsensus__gb_1.mp3",
@@ -32689,6 +33072,7 @@
     ]
   },
   {
+    "id": "consent_noun",
     "word": "consent",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsent__gb_2.mp3",
@@ -32742,6 +33126,7 @@
     ]
   },
   {
+    "id": "consent_verb",
     "word": "consent",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsent__gb_2.mp3",
@@ -32769,6 +33154,7 @@
     ]
   },
   {
+    "id": "consequence_noun",
     "word": "consequence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsequence__gb_2.mp3",
@@ -32858,6 +33244,7 @@
     ]
   },
   {
+    "id": "consequently_adverb",
     "word": "consequently",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsequently__gb_1.mp3",
@@ -32881,6 +33268,7 @@
     ]
   },
   {
+    "id": "conservation_noun",
     "word": "conservation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconservation__gb_2.mp3",
@@ -32930,6 +33318,7 @@
     ]
   },
   {
+    "id": "conservative_adjective",
     "word": "conservative",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconservative__gb_1.mp3",
@@ -32987,6 +33376,7 @@
     ]
   },
   {
+    "id": "conservative_noun",
     "word": "conservative",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconservative__gb_1.mp3",
@@ -33023,6 +33413,7 @@
     ]
   },
   {
+    "id": "conserve_verb",
     "word": "conserve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconserve__gb_3.mp3",
@@ -33055,6 +33446,7 @@
     ]
   },
   {
+    "id": "consider_verb",
     "word": "consider",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsider__gb_2.mp3",
@@ -33207,6 +33599,7 @@
     ]
   },
   {
+    "id": "considerable_adjective",
     "word": "considerable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsiderable__gb_2.mp3",
@@ -33234,6 +33627,7 @@
     ]
   },
   {
+    "id": "considerably_adverb",
     "word": "considerably",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsiderably__gb_2.mp3",
@@ -33265,6 +33659,7 @@
     ]
   },
   {
+    "id": "consideration_noun",
     "word": "consideration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsideration__gb_1.mp3",
@@ -33393,6 +33788,7 @@
     ]
   },
   {
+    "id": "consist_verb",
     "word": "consist",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsist__gb_1.mp3",
@@ -33402,6 +33798,7 @@
     "senses": []
   },
   {
+    "id": "consistency_noun",
     "word": "consistency",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsistency__gb_1.mp3",
@@ -33438,6 +33835,7 @@
     ]
   },
   {
+    "id": "consistent_adjective",
     "word": "consistent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsistent__gb_1.mp3",
@@ -33528,6 +33926,7 @@
     ]
   },
   {
+    "id": "consistently_adverb",
     "word": "consistently",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsistently__gb_1.mp3",
@@ -33569,6 +33968,7 @@
     ]
   },
   {
+    "id": "consolidate_verb",
     "word": "consolidate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsolidate__gb_1.mp3",
@@ -33609,6 +34009,7 @@
     ]
   },
   {
+    "id": "conspiracy_noun",
     "word": "conspiracy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconspiracy__gb_1.mp3",
@@ -33640,6 +34041,7 @@
     ]
   },
   {
+    "id": "constant_adjective",
     "word": "constant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconstant__gb_2.mp3",
@@ -33704,6 +34106,7 @@
     ]
   },
   {
+    "id": "constantly_adverb",
     "word": "constantly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconstantly__gb_1.mp3",
@@ -33743,6 +34146,7 @@
     ]
   },
   {
+    "id": "constituency_noun",
     "word": "constituency",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconstituency__gb_4.mp3",
@@ -33792,6 +34196,7 @@
     ]
   },
   {
+    "id": "constitute_verb",
     "word": "constitute",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconstitute__gb_1.mp3",
@@ -33845,6 +34250,7 @@
     ]
   },
   {
+    "id": "constitution_noun",
     "word": "constitution",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconstitution__gb_2.mp3",
@@ -33907,6 +34313,7 @@
     ]
   },
   {
+    "id": "constitutional_noun",
     "word": "constitutional",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconstitutional__gb_1.mp3",
@@ -33921,6 +34328,7 @@
     ]
   },
   {
+    "id": "constraint_noun",
     "word": "constraint",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconstraint__gb_2.mp3",
@@ -33957,6 +34365,7 @@
     ]
   },
   {
+    "id": "construct_verb",
     "word": "construct",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconstruct__gb_3.mp3",
@@ -34026,6 +34435,7 @@
     ]
   },
   {
+    "id": "construction_noun",
     "word": "construction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconstruction__gb_1.mp3",
@@ -34155,6 +34565,7 @@
     ]
   },
   {
+    "id": "consult_verb",
     "word": "consult",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsult__gb_3.mp3",
@@ -34220,6 +34631,7 @@
     ]
   },
   {
+    "id": "consultant_noun",
     "word": "consultant",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsultant__gb_1.mp3",
@@ -34264,6 +34676,7 @@
     ]
   },
   {
+    "id": "consultation_noun",
     "word": "consultation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsultation__gb_1.mp3",
@@ -34318,6 +34731,7 @@
     ]
   },
   {
+    "id": "consume_verb",
     "word": "consume",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsume__gb_1.mp3",
@@ -34380,6 +34794,7 @@
     ]
   },
   {
+    "id": "consumer_noun",
     "word": "consumer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsumer__gb_2.mp3",
@@ -34435,6 +34850,7 @@
     ]
   },
   {
+    "id": "consumption_noun",
     "word": "consumption",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcons/xconsumption__gb_1.mp3",
@@ -34491,6 +34907,7 @@
     ]
   },
   {
+    "id": "contact_noun",
     "word": "contact",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontact__gb_1.mp3",
@@ -34684,6 +35101,7 @@
     ]
   },
   {
+    "id": "contact_verb",
     "word": "contact",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontact__gb_1.mp3",
@@ -34727,6 +35145,7 @@
     ]
   },
   {
+    "id": "contain_verb",
     "word": "contain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontain__gb_2.mp3",
@@ -34812,6 +35231,7 @@
     ]
   },
   {
+    "id": "container_noun",
     "word": "container",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontainer__gb_1.mp3",
@@ -34865,6 +35285,7 @@
     ]
   },
   {
+    "id": "contemplate_verb",
     "word": "contemplate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontemplate__gb_1.mp3",
@@ -34939,6 +35360,7 @@
     ]
   },
   {
+    "id": "contemporary_adjective",
     "word": "contemporary",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontemporary__gb_2.mp3",
@@ -35000,6 +35422,7 @@
     ]
   },
   {
+    "id": "contempt_noun",
     "word": "contempt",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontempt__gb_1.mp3",
@@ -35069,6 +35492,7 @@
     ]
   },
   {
+    "id": "contend_verb",
     "word": "contend",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontend__gb_1.mp3",
@@ -35097,6 +35521,7 @@
     ]
   },
   {
+    "id": "contender_noun",
     "word": "contender",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontender__gb_1.mp3",
@@ -35124,6 +35549,7 @@
     ]
   },
   {
+    "id": "content_adjective",
     "word": "content",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontent__gb_2.mp3",
@@ -35164,6 +35590,7 @@
     ]
   },
   {
+    "id": "content_noun",
     "word": "content",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontent__gb_3.mp3",
@@ -35275,6 +35702,7 @@
     ]
   },
   {
+    "id": "contention_noun",
     "word": "contention",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontention__gb_1.mp3",
@@ -35342,6 +35770,7 @@
     ]
   },
   {
+    "id": "contest_noun",
     "word": "contest",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontest__gb_1.mp3",
@@ -35414,6 +35843,7 @@
     ]
   },
   {
+    "id": "contest_verb",
     "word": "contest",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontest__gb_2.mp3",
@@ -35462,6 +35892,7 @@
     ]
   },
   {
+    "id": "context_noun",
     "word": "context",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontext__gb_2.mp3",
@@ -35542,6 +35973,7 @@
     ]
   },
   {
+    "id": "continent_noun",
     "word": "continent",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontinent__gb_2.mp3",
@@ -35586,6 +36018,7 @@
     ]
   },
   {
+    "id": "continually_adverb",
     "word": "continually",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontinually__gb_1.mp3",
@@ -35618,6 +36051,7 @@
     ]
   },
   {
+    "id": "continue_verb",
     "word": "continue",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontinue__gb_2.mp3",
@@ -35818,6 +36252,7 @@
     ]
   },
   {
+    "id": "continuous_adjective",
     "word": "continuous",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontinuous__gb_2.mp3",
@@ -35892,6 +36327,7 @@
     ]
   },
   {
+    "id": "contract_noun",
     "word": "contract",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontract__gb_3.mp3",
@@ -35988,6 +36424,7 @@
     ]
   },
   {
+    "id": "contract_verb",
     "word": "contract",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontract__gb_4.mp3",
@@ -36070,6 +36507,7 @@
     ]
   },
   {
+    "id": "contractor_noun",
     "word": "contractor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontractor__gb_1.mp3",
@@ -36101,6 +36539,7 @@
     ]
   },
   {
+    "id": "contradiction_noun",
     "word": "contradiction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontradiction__gb_1.mp3",
@@ -36154,6 +36593,7 @@
     ]
   },
   {
+    "id": "contrary_adjective",
     "word": "contrary",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontrary__gb_1.mp3",
@@ -36194,6 +36634,7 @@
     ]
   },
   {
+    "id": "contrary_noun",
     "word": "contrary",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontrary__gb_1.mp3",
@@ -36244,6 +36685,7 @@
     ]
   },
   {
+    "id": "contrast_noun",
     "word": "contrast",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontrast__gb_3.mp3",
@@ -36326,6 +36768,7 @@
     ]
   },
   {
+    "id": "contrast_verb",
     "word": "contrast",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontrast__gb_4.mp3",
@@ -36366,6 +36809,7 @@
     ]
   },
   {
+    "id": "contribute_verb",
     "word": "contribute",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontribute__gb_1.mp3",
@@ -36484,6 +36928,7 @@
     ]
   },
   {
+    "id": "contribution_noun",
     "word": "contribution",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontribution__gb_1.mp3",
@@ -36623,6 +37068,7 @@
     ]
   },
   {
+    "id": "contributor_noun",
     "word": "contributor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontributor__gb_1.mp3",
@@ -36668,6 +37114,7 @@
     ]
   },
   {
+    "id": "control_noun",
     "word": "control",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontrol__gb_2.mp3",
@@ -36897,6 +37344,7 @@
     ]
   },
   {
+    "id": "control_verb",
     "word": "control",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontrol__gb_2.mp3",
@@ -37036,6 +37484,7 @@
     ]
   },
   {
+    "id": "controversial_adjective",
     "word": "controversial",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontroversial__gb_2.mp3",
@@ -37067,6 +37516,7 @@
     ]
   },
   {
+    "id": "controversy_noun",
     "word": "controversy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xcont/xcontroversy__gb_1.mp3",
@@ -37098,6 +37548,7 @@
     ]
   },
   {
+    "id": "convenience_noun",
     "word": "convenience",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconvenience__gb_1.mp3",
@@ -37160,6 +37611,7 @@
     ]
   },
   {
+    "id": "convenient_adjective",
     "word": "convenient",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconvenient__gb_1.mp3",
@@ -37240,6 +37692,7 @@
     ]
   },
   {
+    "id": "convention_noun",
     "word": "convention",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconvention__gb_1.mp3",
@@ -37306,6 +37759,7 @@
     ]
   },
   {
+    "id": "conventional_adjective",
     "word": "conventional",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconventional__gb_2.mp3",
@@ -37385,6 +37839,7 @@
     ]
   },
   {
+    "id": "conversation_noun",
     "word": "conversation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconversation__gb_1.mp3",
@@ -37464,6 +37919,7 @@
     ]
   },
   {
+    "id": "conversion_noun",
     "word": "conversion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconversion__gb_1.mp3",
@@ -37538,6 +37994,7 @@
     ]
   },
   {
+    "id": "convert_verb",
     "word": "convert",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconvert__gb_3.mp3",
@@ -37657,6 +38114,7 @@
     ]
   },
   {
+    "id": "convey_verb",
     "word": "convey",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconvey__gb_1.mp3",
@@ -37701,6 +38159,7 @@
     ]
   },
   {
+    "id": "convict_verb",
     "word": "convict",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconvict__gb_1.mp3",
@@ -37728,6 +38187,7 @@
     ]
   },
   {
+    "id": "conviction_noun",
     "word": "conviction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconviction__gb_1.mp3",
@@ -37798,6 +38258,7 @@
     ]
   },
   {
+    "id": "convince_verb",
     "word": "convince",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconvince__gb_2.mp3",
@@ -37854,6 +38315,7 @@
     ]
   },
   {
+    "id": "convinced_adjective",
     "word": "convinced",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconvinced__gb_1.mp3",
@@ -37898,6 +38360,7 @@
     ]
   },
   {
+    "id": "convincing_adjective",
     "word": "convincing",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/x/xco/xconv/xconvincing__gb_3.mp3",
@@ -37925,6 +38388,7 @@
     ]
   },
   {
+    "id": "cook_noun",
     "word": "cook",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/cook_/cook__gb_3.mp3",
@@ -37956,6 +38420,7 @@
     ]
   },
   {
+    "id": "cook_verb",
     "word": "cook",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/cook_/cook__gb_3.mp3",
@@ -38046,6 +38511,7 @@
     ]
   },
   {
+    "id": "cooker_noun",
     "word": "cooker",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/cooke/cooker__gb_2.mp3",
@@ -38073,6 +38539,7 @@
     ]
   },
   {
+    "id": "cooking_noun",
     "word": "cooking",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/cooki/cooking__gb_1.mp3",
@@ -38117,6 +38584,7 @@
     ]
   },
   {
+    "id": "cool_adjective",
     "word": "cool",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/cool_/cool__gb_2.mp3",
@@ -38349,6 +38817,7 @@
     ]
   },
   {
+    "id": "cool_verb",
     "word": "cool",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/cool_/cool__gb_2.mp3",
@@ -38418,6 +38887,7 @@
     ]
   },
   {
+    "id": "cooperate_verb",
     "word": "cooperate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/coope/cooperate__gb_1.mp3",
@@ -38454,6 +38924,7 @@
     ]
   },
   {
+    "id": "cooperative_adjective",
     "word": "cooperative",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/coope/cooperative__gb_2.mp3",
@@ -38503,6 +38974,7 @@
     ]
   },
   {
+    "id": "coordinate_verb",
     "word": "coordinate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/coord/coordinate__gb_1.mp3",
@@ -38556,6 +39028,7 @@
     ]
   },
   {
+    "id": "coordination_noun",
     "word": "coordination",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/coord/coordination__gb_2.mp3",
@@ -38600,6 +39073,7 @@
     ]
   },
   {
+    "id": "coordinator_noun",
     "word": "coordinator",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/coo/coord/coordinator__gb_1.mp3",
@@ -38619,6 +39093,7 @@
     ]
   },
   {
+    "id": "cop_noun",
     "word": "cop",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cop/cop__/cop__gb_1.mp3",
@@ -38659,6 +39134,7 @@
     ]
   },
   {
+    "id": "cope_verb",
     "word": "cope",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cop/cope_/cope__gb_1.mp3",
@@ -38686,6 +39162,7 @@
     ]
   },
   {
+    "id": "copper_noun",
     "word": "copper",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cop/coppe/copper__gb_1.mp3",
@@ -38735,6 +39212,7 @@
     ]
   },
   {
+    "id": "copy_noun",
     "word": "copy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cop/copy_/copy__gb_1.mp3",
@@ -38829,6 +39307,7 @@
     ]
   },
   {
+    "id": "copy_verb",
     "word": "copy",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cop/copy_/copy__gb_1.mp3",
@@ -38953,6 +39432,7 @@
     ]
   },
   {
+    "id": "copyright_noun",
     "word": "copyright",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cop/copyr/copyright__gb_1.mp3",
@@ -38992,6 +39472,7 @@
     ]
   },
   {
+    "id": "core_adjective",
     "word": "core",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/core_/core__gb_3.mp3",
@@ -39049,6 +39530,7 @@
     ]
   },
   {
+    "id": "core_noun",
     "word": "core",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/core_/core__gb_3.mp3",
@@ -39145,6 +39627,7 @@
     ]
   },
   {
+    "id": "corner_noun",
     "word": "corner",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corne/corner__gb_1.mp3",
@@ -39427,6 +39910,7 @@
     ]
   },
   {
+    "id": "corporate_adjective",
     "word": "corporate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corpo/corporate__gb_1.mp3",
@@ -39492,6 +39976,7 @@
     ]
   },
   {
+    "id": "corporation_noun",
     "word": "corporation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corpo/corporation__gb_2.mp3",
@@ -39533,6 +40018,7 @@
     ]
   },
   {
+    "id": "correct_adjective",
     "word": "correct",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corre/correct__gb_2.mp3",
@@ -39622,6 +40108,7 @@
     ]
   },
   {
+    "id": "correct_verb",
     "word": "correct",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corre/correct__gb_2.mp3",
@@ -39695,6 +40182,7 @@
     ]
   },
   {
+    "id": "correction_noun",
     "word": "correction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corre/correction__gb_1.mp3",
@@ -39736,6 +40224,7 @@
     ]
   },
   {
+    "id": "correctly_adverb",
     "word": "correctly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corre/correctly__gb_1.mp3",
@@ -39785,6 +40274,7 @@
     ]
   },
   {
+    "id": "correlate_verb",
     "word": "correlate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corre/correlate__gb_1.mp3",
@@ -39825,6 +40315,7 @@
     ]
   },
   {
+    "id": "correlation_noun",
     "word": "correlation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corre/correlation__gb_2.mp3",
@@ -39848,6 +40339,7 @@
     ]
   },
   {
+    "id": "correspond_verb",
     "word": "correspond",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corre/correspond__gb_1.mp3",
@@ -39897,6 +40389,7 @@
     ]
   },
   {
+    "id": "correspondence_noun",
     "word": "correspondence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corre/correspondence__gb_3.mp3",
@@ -39954,6 +40447,7 @@
     ]
   },
   {
+    "id": "correspondent_noun",
     "word": "correspondent",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corre/correspondent__gb_1.mp3",
@@ -39994,6 +40488,7 @@
     ]
   },
   {
+    "id": "corresponding_adjective",
     "word": "corresponding",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corre/corresponding__gb_1.mp3",
@@ -40029,6 +40524,7 @@
     ]
   },
   {
+    "id": "corridor_noun",
     "word": "corridor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corri/corridor__gb_1.mp3",
@@ -40083,6 +40579,7 @@
     ]
   },
   {
+    "id": "corrupt_adjective",
     "word": "corrupt",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corru/corrupt__gb_1.mp3",
@@ -40136,6 +40633,7 @@
     ]
   },
   {
+    "id": "corruption_noun",
     "word": "corruption",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cor/corru/corruption__gb_1.mp3",
@@ -40190,6 +40688,7 @@
     ]
   },
   {
+    "id": "cost_noun",
     "word": "cost",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cos/cost_/cost__gb_1.mp3",
@@ -40357,6 +40856,7 @@
     ]
   },
   {
+    "id": "cost_verb",
     "word": "cost",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cos/cost_/cost__gb_1.mp3",
@@ -40514,6 +41014,7 @@
     ]
   },
   {
+    "id": "costly_adjective",
     "word": "costly",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cos/costl/costly__gb_1.mp3",
@@ -40546,6 +41047,7 @@
     ]
   },
   {
+    "id": "costume_noun",
     "word": "costume",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cos/costu/costume__gb_1.mp3",
@@ -40619,6 +41121,7 @@
     ]
   },
   {
+    "id": "cottage_noun",
     "word": "cottage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cot/cotta/cottage__gb_1.mp3",
@@ -40646,6 +41149,7 @@
     ]
   },
   {
+    "id": "cotton_noun",
     "word": "cotton",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cot/cotto/cotton__gb_1.mp3",
@@ -40728,6 +41232,7 @@
     ]
   },
   {
+    "id": "could_modal_verb",
     "word": "could",
     "pos": "modal verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/could/could__gb_1.mp3",
@@ -40842,6 +41347,7 @@
     ]
   },
   {
+    "id": "council_noun",
     "word": "council",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/counc/council__gb_1.mp3",
@@ -40948,6 +41454,7 @@
     ]
   },
   {
+    "id": "councillor_noun",
     "word": "councillor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/counc/councillor__gb_1.mp3",
@@ -40971,6 +41478,7 @@
     ]
   },
   {
+    "id": "counselling_noun",
     "word": "counselling",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/couns/counselling__gb_1.mp3",
@@ -40998,6 +41506,7 @@
     ]
   },
   {
+    "id": "counsellor_noun",
     "word": "counsellor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/couns/counsellor__gb_1.mp3",
@@ -41025,6 +41534,7 @@
     ]
   },
   {
+    "id": "count_noun",
     "word": "count",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/count/count__gb_2.mp3",
@@ -41164,6 +41674,7 @@
     ]
   },
   {
+    "id": "count_verb",
     "word": "count",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/count/count__gb_2.mp3",
@@ -41361,6 +41872,7 @@
     ]
   },
   {
+    "id": "counter_noun",
     "word": "counter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/count/counter__gb_1.mp3",
@@ -41450,6 +41962,7 @@
     ]
   },
   {
+    "id": "counter_verb",
     "word": "counter",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/count/counter__gb_1.mp3",
@@ -41490,6 +42003,7 @@
     ]
   },
   {
+    "id": "counterpart_noun",
     "word": "counterpart",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/count/counterpart__gb_1.mp3",
@@ -41513,6 +42027,7 @@
     ]
   },
   {
+    "id": "countless_adjective",
     "word": "countless",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/count/countless__gb_1.mp3",
@@ -41536,6 +42051,7 @@
     ]
   },
   {
+    "id": "country_noun",
     "word": "country",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/count/country__gb_3.mp3",
@@ -41677,6 +42193,7 @@
     ]
   },
   {
+    "id": "countryside_noun",
     "word": "countryside",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/count/countryside__gb_1.mp3",
@@ -41712,6 +42229,7 @@
     ]
   },
   {
+    "id": "county_noun",
     "word": "county",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/count/county__gb_1.mp3",
@@ -41763,6 +42281,7 @@
     ]
   },
   {
+    "id": "coup_noun",
     "word": "coup",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/coup_/coup__gb_3.mp3",
@@ -41811,6 +42330,7 @@
     ]
   },
   {
+    "id": "couple_noun",
     "word": "couple",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/coupl/couple__gb_1.mp3",
@@ -41917,6 +42437,7 @@
     ]
   },
   {
+    "id": "courage_noun",
     "word": "courage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/coura/courage__gb_1.mp3",
@@ -42007,6 +42528,7 @@
     ]
   },
   {
+    "id": "course_noun",
     "word": "course",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/cours/course__gb_2.mp3",
@@ -42447,6 +42969,7 @@
     ]
   },
   {
+    "id": "court_noun",
     "word": "court",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/court/court__gb_2.mp3",
@@ -42635,6 +43158,7 @@
     ]
   },
   {
+    "id": "courtesy_noun",
     "word": "courtesy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/court/courtesy__gb_1.mp3",
@@ -42728,6 +43252,7 @@
     ]
   },
   {
+    "id": "cousin_noun",
     "word": "cousin",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cou/cousi/cousin__gb_3.mp3",
@@ -42802,6 +43327,7 @@
     ]
   },
   {
+    "id": "cover_noun",
     "word": "cover",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cov/cover/cover__gb_1.mp3",
@@ -43056,6 +43582,7 @@
     ]
   },
   {
+    "id": "cover_verb",
     "word": "cover",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cov/cover/cover__gb_1.mp3",
@@ -43329,6 +43856,7 @@
     ]
   },
   {
+    "id": "coverage_noun",
     "word": "coverage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cov/cover/coverage__gb_1.mp3",
@@ -43399,6 +43927,7 @@
     ]
   },
   {
+    "id": "covered_adjective",
     "word": "covered",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cov/cover/covered__gb_1.mp3",
@@ -43448,6 +43977,7 @@
     ]
   },
   {
+    "id": "cow_noun",
     "word": "cow",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cow/cow__/cow__gb_1.mp3",
@@ -43505,6 +44035,7 @@
     ]
   },
   {
+    "id": "crack_noun",
     "word": "crack",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cra/crack/crack__gb_1.mp3",
@@ -43642,6 +44173,7 @@
     ]
   },
   {
+    "id": "crack_verb",
     "word": "crack",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cra/crack/crack__gb_1.mp3",
@@ -43807,6 +44339,7 @@
     ]
   },
   {
+    "id": "craft_noun",
     "word": "craft",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cra/craft/craft__gb_1.mp3",
@@ -43869,6 +44402,7 @@
     ]
   },
   {
+    "id": "craft_verb",
     "word": "craft",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cra/craft/craft__gb_1.mp3",
@@ -43892,6 +44426,7 @@
     ]
   },
   {
+    "id": "crash_noun",
     "word": "crash",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cra/crash/crash__gb_2.mp3",
@@ -43990,6 +44525,7 @@
     ]
   },
   {
+    "id": "crash_verb",
     "word": "crash",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cra/crash/crash__gb_2.mp3",
@@ -44156,6 +44692,7 @@
     ]
   },
   {
+    "id": "crawl_verb",
     "word": "crawl",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cra/crawl/crawl__gb_1.mp3",
@@ -44241,6 +44778,7 @@
     ]
   },
   {
+    "id": "crazy_adjective",
     "word": "crazy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cra/crazy/crazy__gb_1.mp3",
@@ -44361,6 +44899,7 @@
     ]
   },
   {
+    "id": "cream_adjective",
     "word": "cream",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/cream/cream__gb_1.mp3",
@@ -44388,6 +44927,7 @@
     ]
   },
   {
+    "id": "cream_noun",
     "word": "cream",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/cream/cream__gb_1.mp3",
@@ -44504,6 +45044,7 @@
     ]
   },
   {
+    "id": "create_verb",
     "word": "create",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/creat/create__gb_5.mp3",
@@ -44606,6 +45147,7 @@
     ]
   },
   {
+    "id": "creation_noun",
     "word": "creation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/creat/creation__gb_1.mp3",
@@ -44683,6 +45225,7 @@
     ]
   },
   {
+    "id": "creative_adjective",
     "word": "creative",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/creat/creative__gb_3.mp3",
@@ -44743,6 +45286,7 @@
     ]
   },
   {
+    "id": "creativity_noun",
     "word": "creativity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/creat/creativity__gb_1.mp3",
@@ -44762,6 +45306,7 @@
     ]
   },
   {
+    "id": "creator_noun",
     "word": "creator",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/creat/creator__gb_1.mp3",
@@ -44785,6 +45330,7 @@
     ]
   },
   {
+    "id": "creature_noun",
     "word": "creature",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/creat/creature__gb_1.mp3",
@@ -44837,6 +45383,7 @@
     ]
   },
   {
+    "id": "credibility_noun",
     "word": "credibility",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/credi/credibility__gb_1.mp3",
@@ -44868,6 +45415,7 @@
     ]
   },
   {
+    "id": "credible_adjective",
     "word": "credible",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/credi/credible__gb_3.mp3",
@@ -44900,6 +45448,7 @@
     ]
   },
   {
+    "id": "credit_noun",
     "word": "credit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/credi/credit__gb_1.mp3",
@@ -45171,6 +45720,7 @@
     ]
   },
   {
+    "id": "credit_verb",
     "word": "credit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/credi/credit__gb_1.mp3",
@@ -45270,6 +45820,7 @@
     ]
   },
   {
+    "id": "creep_verb",
     "word": "creep",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/creep/creep__gb_1.mp3",
@@ -45336,6 +45887,7 @@
     ]
   },
   {
+    "id": "crew_noun",
     "word": "crew",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cre/crew_/crew__gb_1.mp3",
@@ -45436,6 +45988,7 @@
     ]
   },
   {
+    "id": "crime_noun",
     "word": "crime",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/crime/crime__gb_2.mp3",
@@ -45549,6 +46102,7 @@
     ]
   },
   {
+    "id": "criminal_adjective",
     "word": "criminal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/crimi/criminal__gb_2.mp3",
@@ -45622,6 +46176,7 @@
     ]
   },
   {
+    "id": "criminal_noun",
     "word": "criminal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/crimi/criminal__gb_2.mp3",
@@ -45665,6 +46220,7 @@
     ]
   },
   {
+    "id": "crisis_noun",
     "word": "crisis",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/crisi/crisis__gb_3.mp3",
@@ -45745,6 +46301,7 @@
     ]
   },
   {
+    "id": "criterion_noun",
     "word": "criterion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/crite/criterion__gb_2.mp3",
@@ -45776,6 +46333,7 @@
     ]
   },
   {
+    "id": "critic_noun",
     "word": "critic",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/criti/critic__gb_2.mp3",
@@ -45820,6 +46378,7 @@
     ]
   },
   {
+    "id": "critical_adjective",
     "word": "critical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/criti/critical__gb_2.mp3",
@@ -45927,6 +46486,7 @@
     ]
   },
   {
+    "id": "critically_adverb",
     "word": "critically",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/criti/critically__gb_1.mp3",
@@ -45982,6 +46542,7 @@
     ]
   },
   {
+    "id": "criticism_noun",
     "word": "criticism",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/criti/criticism__gb_2.mp3",
@@ -46078,6 +46639,7 @@
     ]
   },
   {
+    "id": "criticize_verb",
     "word": "criticize",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/criti/criticize__gb_1.mp3",
@@ -46138,6 +46700,7 @@
     ]
   },
   {
+    "id": "critique_noun",
     "word": "critique",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cri/criti/critique__gb_2.mp3",
@@ -46161,6 +46724,7 @@
     ]
   },
   {
+    "id": "crop_noun",
     "word": "crop",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cro/crop_/crop__gb_1.mp3",
@@ -46269,6 +46833,7 @@
     ]
   },
   {
+    "id": "cross_noun",
     "word": "cross",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cro/cross/cross__gb_1.mp3",
@@ -46378,6 +46943,7 @@
     ]
   },
   {
+    "id": "cross_verb",
     "word": "cross",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cro/cross/cross__gb_1.mp3",
@@ -46617,6 +47183,7 @@
     ]
   },
   {
+    "id": "crowd_noun",
     "word": "crowd",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cro/crowd/crowd__gb_1.mp3",
@@ -46734,6 +47301,7 @@
     ]
   },
   {
+    "id": "crowded_adjective",
     "word": "crowded",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cro/crowd/crowded__gb_1.mp3",
@@ -46782,6 +47350,7 @@
     ]
   },
   {
+    "id": "crown_noun",
     "word": "crown",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cro/crown/crown__gb_1.mp3",
@@ -46930,6 +47499,7 @@
     ]
   },
   {
+    "id": "crucial_adjective",
     "word": "crucial",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cru/cruci/crucial__gb_2.mp3",
@@ -46997,6 +47567,7 @@
     ]
   },
   {
+    "id": "crude_adjective",
     "word": "crude",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cru/crude/crude__gb_1.mp3",
@@ -47056,6 +47627,7 @@
     ]
   },
   {
+    "id": "cruel_adjective",
     "word": "cruel",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cru/cruel/cruel__gb_1.mp3",
@@ -47129,6 +47701,7 @@
     ]
   },
   {
+    "id": "cruise_noun",
     "word": "cruise",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cru/cruis/cruise__gb_1.mp3",
@@ -47152,6 +47725,7 @@
     ]
   },
   {
+    "id": "cruise_verb",
     "word": "cruise",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cru/cruis/cruise__gb_1.mp3",
@@ -47214,6 +47788,7 @@
     ]
   },
   {
+    "id": "crush_verb",
     "word": "crush",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cru/crush/crush__gb_1.mp3",
@@ -47311,6 +47886,7 @@
     ]
   },
   {
+    "id": "cry_noun",
     "word": "cry",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cry/cry__/cry__gb_1.mp3",
@@ -47442,6 +48018,7 @@
     ]
   },
   {
+    "id": "cry_verb",
     "word": "cry",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cry/cry__/cry__gb_1.mp3",
@@ -47570,6 +48147,7 @@
     ]
   },
   {
+    "id": "crystal_noun",
     "word": "crystal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cry/cryst/crystal__gb_1.mp3",
@@ -47628,6 +48206,7 @@
     ]
   },
   {
+    "id": "cue_noun",
     "word": "cue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cue/cue__/cue__gb_1.mp3",
@@ -47694,6 +48273,7 @@
     ]
   },
   {
+    "id": "cult_adjective",
     "word": "cult",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cul/cult_/cult__gb_1.mp3",
@@ -47725,6 +48305,7 @@
     ]
   },
   {
+    "id": "cult_noun",
     "word": "cult",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cul/cult_/cult__gb_1.mp3",
@@ -47770,6 +48351,7 @@
     ]
   },
   {
+    "id": "cultivate_verb",
     "word": "cultivate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cul/culti/cultivate__gb_1.mp3",
@@ -47832,6 +48414,7 @@
     ]
   },
   {
+    "id": "cultural_adjective",
     "word": "cultural",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cul/cultu/cultural__gb_4.mp3",
@@ -47912,6 +48495,7 @@
     ]
   },
   {
+    "id": "culture_noun",
     "word": "culture",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cul/cultu/culture__gb_2.mp3",
@@ -48032,6 +48616,7 @@
     ]
   },
   {
+    "id": "cup_noun",
     "word": "cup",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cup/cup__/cup__gb_3.mp3",
@@ -48167,6 +48752,7 @@
     ]
   },
   {
+    "id": "cupboard_noun",
     "word": "cupboard",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cup/cupbo/cupboard__gb_2.mp3",
@@ -48236,6 +48822,7 @@
     ]
   },
   {
+    "id": "cure_noun",
     "word": "cure",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/cure_/cure__gb_1.mp3",
@@ -48314,6 +48901,7 @@
     ]
   },
   {
+    "id": "cure_verb",
     "word": "cure",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/cure_/cure__gb_1.mp3",
@@ -48401,6 +48989,7 @@
     ]
   },
   {
+    "id": "curiosity_noun",
     "word": "curiosity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curio/curiosity__gb_1.mp3",
@@ -48457,6 +49046,7 @@
     ]
   },
   {
+    "id": "curious_adjective",
     "word": "curious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curio/curious__gb_1.mp3",
@@ -48505,6 +49095,7 @@
     ]
   },
   {
+    "id": "curly_adjective",
     "word": "curly",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curly/curly__gb_1.mp3",
@@ -48552,6 +49143,7 @@
     ]
   },
   {
+    "id": "currency_noun",
     "word": "currency",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curre/currency__gb_2.mp3",
@@ -48592,6 +49184,7 @@
     ]
   },
   {
+    "id": "current_adjective",
     "word": "current",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curre/current__gb_4.mp3",
@@ -48636,6 +49229,7 @@
     ]
   },
   {
+    "id": "current_noun",
     "word": "current",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curre/current__gb_4.mp3",
@@ -48706,6 +49300,7 @@
     ]
   },
   {
+    "id": "currently_adverb",
     "word": "currently",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curre/currently__gb_3.mp3",
@@ -48741,6 +49336,7 @@
     ]
   },
   {
+    "id": "curriculum_noun",
     "word": "curriculum",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curri/curriculum__gb_1.mp3",
@@ -48768,6 +49364,7 @@
     ]
   },
   {
+    "id": "curtain_noun",
     "word": "curtain",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curta/curtain__gb_2.mp3",
@@ -48880,6 +49477,7 @@
     ]
   },
   {
+    "id": "curve_noun",
     "word": "curve",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curve/curve__gb_2.mp3",
@@ -48980,6 +49578,7 @@
     ]
   },
   {
+    "id": "curve_verb",
     "word": "curve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curve/curve__gb_2.mp3",
@@ -49019,6 +49618,7 @@
     ]
   },
   {
+    "id": "curved_adjective",
     "word": "curved",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cur/curve/curved__gb_1.mp3",
@@ -49058,6 +49658,7 @@
     ]
   },
   {
+    "id": "custody_noun",
     "word": "custody",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cus/custo/custody__gb_1.mp3",
@@ -49110,6 +49711,7 @@
     ]
   },
   {
+    "id": "custom_noun",
     "word": "custom",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cus/custo/custom__gb_2.mp3",
@@ -49183,6 +49785,7 @@
     ]
   },
   {
+    "id": "customer_noun",
     "word": "customer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cus/custo/customer__gb_3.mp3",
@@ -49247,6 +49850,7 @@
     ]
   },
   {
+    "id": "cut_noun",
     "word": "cut",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cut/cut__/cut__gb_1.mp3",
@@ -49439,6 +50043,7 @@
     ]
   },
   {
+    "id": "cut_verb",
     "word": "cut",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cut/cut__/cut__gb_1.mp3",
@@ -49772,6 +50377,7 @@
     ]
   },
   {
+    "id": "cute_adjective",
     "word": "cute",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cut/cute_/cute__gb_1.mp3",
@@ -49821,6 +50427,7 @@
     ]
   },
   {
+    "id": "cutting_noun",
     "word": "cutting",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cut/cutti/cutting__gb_1.mp3",
@@ -49853,6 +50460,7 @@
     ]
   },
   {
+    "id": "cycle_noun",
     "word": "cycle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cyc/cycle/cycle__gb_2.mp3",
@@ -49930,6 +50538,7 @@
     ]
   },
   {
+    "id": "cycle_verb",
     "word": "cycle",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cyc/cycle/cycle__gb_2.mp3",
@@ -49957,6 +50566,7 @@
     ]
   },
   {
+    "id": "cynical_adjective",
     "word": "cynical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/c/cyn/cynic/cynical__gb_1.mp3",
@@ -50010,6 +50620,7 @@
     ]
   },
   {
+    "id": "ice_cream_noun",
     "word": "ice cream",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ice/ice_c/ice_cream_1_gb_3.mp3",
@@ -50037,6 +50648,7 @@
     ]
   },
   {
+    "id": "o_clock_adverb",
     "word": "o’clock",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/o_c/o_clo/o_clock_1_gb_1.mp3",
@@ -50060,6 +50672,7 @@
     ]
   },
   {
+    "id": "per_cent_adjective_adverb",
     "word": "per cent",
     "pos": "adjective, adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/p/per/per_c/per_cent_1_gb_2.mp3",
@@ -50117,6 +50730,7 @@
     ]
   },
   {
+    "id": "per_cent_adjective_adverb_2",
     "word": "per cent",
     "pos": "adjective, adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/p/per/per_c/per_cent_1_gb_2.mp3",
@@ -50174,6 +50788,7 @@
     ]
   },
   {
+    "id": "per_cent_noun",
     "word": "per cent",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/p/per/per_c/per_cent_1_gb_2.mp3",
@@ -50214,6 +50829,7 @@
     ]
   },
   {
+    "id": "so_called_adjective",
     "word": "so-called",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/s/so_/so_ca/so_called_1_gb_2.mp3",

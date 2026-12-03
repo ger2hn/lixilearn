@@ -1,5 +1,6 @@
 [
   {
+    "id": "lab_noun",
     "word": "lab",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lab/lab__/lab__gb_2.mp3",
@@ -35,6 +36,7 @@
     ]
   },
   {
+    "id": "label_noun",
     "word": "label",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lab/label/label__gb_2.mp3",
@@ -101,6 +103,7 @@
     ]
   },
   {
+    "id": "label_verb",
     "word": "label",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lab/label/label__gb_2.mp3",
@@ -141,6 +144,7 @@
     ]
   },
   {
+    "id": "laboratory_noun",
     "word": "laboratory",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lab/labor/laboratory__gb_2.mp3",
@@ -176,6 +180,7 @@
     ]
   },
   {
+    "id": "labour_noun",
     "word": "labour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lab/labou/labour__gb_2.mp3",
@@ -292,6 +297,7 @@
     ]
   },
   {
+    "id": "lack_noun",
     "word": "lack",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lac/lack_/lack__gb_2.mp3",
@@ -360,6 +366,7 @@
     ]
   },
   {
+    "id": "lack_verb",
     "word": "lack",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lac/lack_/lack__gb_2.mp3",
@@ -405,6 +412,7 @@
     ]
   },
   {
+    "id": "lad_noun",
     "word": "lad",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lad/lad__/lad__gb_2.mp3",
@@ -458,6 +466,7 @@
     ]
   },
   {
+    "id": "ladder_noun",
     "word": "ladder",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lad/ladde/ladder__gb_2.mp3",
@@ -508,6 +517,7 @@
     ]
   },
   {
+    "id": "lady_noun",
     "word": "lady",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lad/lady_/lady__gb_1.mp3",
@@ -650,6 +660,7 @@
     ]
   },
   {
+    "id": "lake_noun",
     "word": "lake",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lak/lake_/lake__gb_1.mp3",
@@ -681,6 +692,7 @@
     ]
   },
   {
+    "id": "lamp_noun",
     "word": "lamp",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lam/lamp_/lamp__gb_2.mp3",
@@ -737,6 +749,7 @@
     ]
   },
   {
+    "id": "land_noun",
     "word": "land",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lan/land_/land__gb_1.mp3",
@@ -950,6 +963,7 @@
     ]
   },
   {
+    "id": "land_verb",
     "word": "land",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lan/land_/land__gb_1.mp3",
@@ -1111,6 +1125,7 @@
     ]
   },
   {
+    "id": "landing_noun",
     "word": "landing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lan/landi/landing__gb_1.mp3",
@@ -1163,6 +1178,7 @@
     ]
   },
   {
+    "id": "landlord_noun",
     "word": "landlord",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lan/landl/landlord__gb_1.mp3",
@@ -1186,6 +1202,7 @@
     ]
   },
   {
+    "id": "landmark_noun",
     "word": "landmark",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lan/landm/landmark__gb_1.mp3",
@@ -1235,6 +1252,7 @@
     ]
   },
   {
+    "id": "landscape_noun",
     "word": "landscape",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lan/lands/landscape__gb_1.mp3",
@@ -1314,6 +1332,7 @@
     ]
   },
   {
+    "id": "lane_noun",
     "word": "lane",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lan/lane_/lane__gb_1.mp3",
@@ -1411,6 +1430,7 @@
     ]
   },
   {
+    "id": "language_noun",
     "word": "language",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lan/langu/language__gb_1.mp3",
@@ -1551,6 +1571,7 @@
     ]
   },
   {
+    "id": "lap_noun",
     "word": "lap",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lap/lap__/lap__gb_1.mp3",
@@ -1643,6 +1664,7 @@
     ]
   },
   {
+    "id": "laptop_noun",
     "word": "laptop",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lap/lapto/laptop__gb_1.mp3",
@@ -1666,6 +1688,7 @@
     ]
   },
   {
+    "id": "large_adjective",
     "word": "large",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lar/large/large__gb_1.mp3",
@@ -1852,6 +1875,7 @@
     ]
   },
   {
+    "id": "largely_adverb",
     "word": "largely",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lar/large/largely__gb_2.mp3",
@@ -1891,6 +1915,7 @@
     ]
   },
   {
+    "id": "laser_noun",
     "word": "laser",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/las/laser/laser__gb_1.mp3",
@@ -1930,6 +1955,7 @@
     ]
   },
   {
+    "id": "last_adverb",
     "word": "last",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/las/last_/last__gb_6.mp3",
@@ -1996,6 +2022,7 @@
     ]
   },
   {
+    "id": "last_determiner",
     "word": "last",
     "pos": "determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/las/last_/last__gb_6.mp3",
@@ -2236,6 +2263,7 @@
     ]
   },
   {
+    "id": "last_noun",
     "word": "last",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/las/last_/last__gb_6.mp3",
@@ -2356,6 +2384,7 @@
     ]
   },
   {
+    "id": "last_verb",
     "word": "last",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/las/last_/last__gb_6.mp3",
@@ -2458,6 +2487,7 @@
     ]
   },
   {
+    "id": "late_adjective",
     "word": "late",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lat/late_/late__gb_1.mp3",
@@ -2601,6 +2631,7 @@
     ]
   },
   {
+    "id": "late_adverb",
     "word": "late",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lat/late_/late__gb_1.mp3",
@@ -2734,6 +2765,7 @@
     ]
   },
   {
+    "id": "lately_adverb",
     "word": "lately",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lat/latel/lately__gb_1.mp3",
@@ -2765,6 +2797,7 @@
     ]
   },
   {
+    "id": "later_adjective",
     "word": "later",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lat/later/later__gb_1.mp3",
@@ -2813,6 +2846,7 @@
     ]
   },
   {
+    "id": "later_adverb",
     "word": "later",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lat/later/later__gb_1.mp3",
@@ -2901,6 +2935,7 @@
     ]
   },
   {
+    "id": "latest_adjective",
     "word": "latest",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lat/lates/latest__gb_1.mp3",
@@ -2948,6 +2983,7 @@
     ]
   },
   {
+    "id": "latest_noun",
     "word": "latest",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lat/lates/latest__gb_1.mp3",
@@ -2984,6 +3020,7 @@
     ]
   },
   {
+    "id": "latter_adjective",
     "word": "latter",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lat/latte/latter__gb_2.mp3",
@@ -3033,6 +3070,7 @@
     ]
   },
   {
+    "id": "latter_noun",
     "word": "latter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lat/latte/latter__gb_2.mp3",
@@ -3056,6 +3094,7 @@
     ]
   },
   {
+    "id": "laugh_noun",
     "word": "laugh",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lau/laugh/laugh__gb_1.mp3",
@@ -3153,6 +3192,7 @@
     ]
   },
   {
+    "id": "laugh_verb",
     "word": "laugh",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lau/laugh/laugh__gb_1.mp3",
@@ -3323,6 +3363,7 @@
     ]
   },
   {
+    "id": "laughter_noun",
     "word": "laughter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lau/laugh/laughter__gb_1.mp3",
@@ -3366,6 +3407,7 @@
     ]
   },
   {
+    "id": "launch_noun",
     "word": "launch",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lau/launc/launch__gb_1.mp3",
@@ -3427,6 +3469,7 @@
     ]
   },
   {
+    "id": "launch_verb",
     "word": "launch",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lau/launc/launch__gb_1.mp3",
@@ -3548,6 +3591,7 @@
     ]
   },
   {
+    "id": "law_noun",
     "word": "law",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/law/law__/law__gb_2.mp3",
@@ -3873,6 +3917,7 @@
     ]
   },
   {
+    "id": "lawn_noun",
     "word": "lawn",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/law/lawn_/lawn__gb_1.mp3",
@@ -3904,6 +3949,7 @@
     ]
   },
   {
+    "id": "lawsuit_noun",
     "word": "lawsuit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/law/lawsu/lawsuit__gb_1.mp3",
@@ -3931,6 +3977,7 @@
     ]
   },
   {
+    "id": "lawyer_noun",
     "word": "lawyer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/law/lawye/lawyer__gb_5.mp3",
@@ -3974,6 +4021,7 @@
     ]
   },
   {
+    "id": "lay_verb",
     "word": "lay",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lay/lay__/lay__gb_1.mp3",
@@ -4191,6 +4239,7 @@
     ]
   },
   {
+    "id": "layer_noun",
     "word": "layer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lay/layer/layer__gb_3.mp3",
@@ -4247,6 +4296,7 @@
     ]
   },
   {
+    "id": "layout_noun",
     "word": "layout",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lay/layou/layout__gb_1.mp3",
@@ -4278,6 +4328,7 @@
     ]
   },
   {
+    "id": "lazy_adjective",
     "word": "lazy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/laz/lazy_/lazy__gb_1.mp3",
@@ -4340,6 +4391,7 @@
     ]
   },
   {
+    "id": "lead_noun",
     "word": "lead",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/lead_/lead__gb_1.mp3",
@@ -4508,6 +4560,7 @@
     ]
   },
   {
+    "id": "lead_verb",
     "word": "lead",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/lead_/lead__gb_1.mp3",
@@ -4797,6 +4850,7 @@
     ]
   },
   {
+    "id": "leader_noun",
     "word": "leader",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leade/leader__gb_1.mp3",
@@ -4865,6 +4919,7 @@
     ]
   },
   {
+    "id": "leadership_noun",
     "word": "leadership",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leade/leadership__gb_1.mp3",
@@ -4938,6 +4993,7 @@
     ]
   },
   {
+    "id": "leading_adjective",
     "word": "leading",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leadi/leading__gb_1.mp3",
@@ -4994,6 +5050,7 @@
     ]
   },
   {
+    "id": "leaf_noun",
     "word": "leaf",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leaf_/leaf__gb_1.mp3",
@@ -5072,6 +5129,7 @@
     ]
   },
   {
+    "id": "leaflet_noun",
     "word": "leaflet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leafl/leaflet__gb_1.mp3",
@@ -5095,6 +5153,7 @@
     ]
   },
   {
+    "id": "league_noun",
     "word": "league",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leagu/league__gb_1.mp3",
@@ -5193,6 +5252,7 @@
     ]
   },
   {
+    "id": "leak_noun",
     "word": "leak",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leak_/leak__gb_1.mp3",
@@ -5255,6 +5315,7 @@
     ]
   },
   {
+    "id": "leak_verb",
     "word": "leak",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leak_/leak__gb_1.mp3",
@@ -5304,6 +5365,7 @@
     ]
   },
   {
+    "id": "lean_verb",
     "word": "lean",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/lean_/lean__gb_1.mp3",
@@ -5386,6 +5448,7 @@
     ]
   },
   {
+    "id": "leap_noun",
     "word": "leap",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leap_/leap__gb_1.mp3",
@@ -5478,6 +5541,7 @@
     ]
   },
   {
+    "id": "leap_verb",
     "word": "leap",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leap_/leap__gb_1.mp3",
@@ -5577,6 +5641,7 @@
     ]
   },
   {
+    "id": "learn_verb",
     "word": "learn",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/learn/learn__gb_1.mp3",
@@ -5744,6 +5809,7 @@
     ]
   },
   {
+    "id": "learning_noun",
     "word": "learning",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/learn/learning__gb_1.mp3",
@@ -5809,6 +5875,7 @@
     ]
   },
   {
+    "id": "least_adverb",
     "word": "least",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/least/least__gb_1.mp3",
@@ -5926,6 +5993,7 @@
     ]
   },
   {
+    "id": "least_determiner_pronoun",
     "word": "least",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/least/least__gb_1.mp3",
@@ -6005,6 +6073,7 @@
     ]
   },
   {
+    "id": "least_determiner_pronoun_2",
     "word": "least",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/least/least__gb_1.mp3",
@@ -6084,6 +6153,7 @@
     ]
   },
   {
+    "id": "leather_noun",
     "word": "leather",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leath/leather__gb_1.mp3",
@@ -6133,6 +6203,7 @@
     ]
   },
   {
+    "id": "leave_noun",
     "word": "leave",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leave/leave__gb_1.mp3",
@@ -6224,6 +6295,7 @@
     ]
   },
   {
+    "id": "leave_verb",
     "word": "leave",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lea/leave/leave__gb_1.mp3",
@@ -6625,6 +6697,7 @@
     ]
   },
   {
+    "id": "lecture_noun",
     "word": "lecture",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lec/lectu/lecture__gb_2.mp3",
@@ -6693,6 +6766,7 @@
     ]
   },
   {
+    "id": "lecture_verb",
     "word": "lecture",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lec/lectu/lecture__gb_2.mp3",
@@ -6741,6 +6815,7 @@
     ]
   },
   {
+    "id": "left_adjective",
     "word": "left",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lef/left_/left__gb_4.mp3",
@@ -6788,6 +6863,7 @@
     ]
   },
   {
+    "id": "left_adverb",
     "word": "left",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lef/left_/left__gb_4.mp3",
@@ -6824,6 +6900,7 @@
     ]
   },
   {
+    "id": "left_noun",
     "word": "left",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lef/left_/left__gb_4.mp3",
@@ -6951,6 +7028,7 @@
     ]
   },
   {
+    "id": "leg_noun",
     "word": "leg",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/leg/leg__/leg__gb_6.mp3",
@@ -7154,6 +7232,7 @@
     ]
   },
   {
+    "id": "legacy_noun",
     "word": "legacy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/leg/legac/legacy__gb_1.mp3",
@@ -7194,6 +7273,7 @@
     ]
   },
   {
+    "id": "legal_adjective",
     "word": "legal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/leg/legal/legal__gb_2.mp3",
@@ -7266,6 +7346,7 @@
     ]
   },
   {
+    "id": "legend_noun",
     "word": "legend",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/leg/legen/legend__gb_1.mp3",
@@ -7326,6 +7407,7 @@
     ]
   },
   {
+    "id": "legendary_adjective",
     "word": "legendary",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/leg/legen/legendary__gb_1.mp3",
@@ -7370,6 +7452,7 @@
     ]
   },
   {
+    "id": "legislation_noun",
     "word": "legislation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/leg/legis/legislation__gb_3.mp3",
@@ -7410,6 +7493,7 @@
     ]
   },
   {
+    "id": "legislative_adjective",
     "word": "legislative",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/leg/legis/legislative__gb_1.mp3",
@@ -7433,6 +7517,7 @@
     ]
   },
   {
+    "id": "legislature_noun",
     "word": "legislature",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/leg/legis/legislature__gb_2.mp3",
@@ -7456,6 +7541,7 @@
     ]
   },
   {
+    "id": "legitimate_adjective",
     "word": "legitimate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/leg/legit/legitimate__gb_1.mp3",
@@ -7504,6 +7590,7 @@
     ]
   },
   {
+    "id": "leisure_noun",
     "word": "leisure",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lei/leisu/leisure__gb_1.mp3",
@@ -7579,6 +7666,7 @@
     ]
   },
   {
+    "id": "lemon_noun",
     "word": "lemon",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lem/lemon/lemon__gb_2.mp3",
@@ -7634,6 +7722,7 @@
     ]
   },
   {
+    "id": "lend_verb",
     "word": "lend",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/len/lend_/lend__gb_3.mp3",
@@ -7780,6 +7869,7 @@
     ]
   },
   {
+    "id": "length_noun",
     "word": "length",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/len/lengt/length__gb_2.mp3",
@@ -7983,6 +8073,7 @@
     ]
   },
   {
+    "id": "lengthy_adjective",
     "word": "lengthy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/len/lengt/lengthy__gb_2.mp3",
@@ -8010,6 +8101,7 @@
     ]
   },
   {
+    "id": "lens_noun",
     "word": "lens",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/len/lens_/lens__gb_1.mp3",
@@ -8063,6 +8155,7 @@
     ]
   },
   {
+    "id": "lesbian_adjective",
     "word": "lesbian",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/les/lesbi/lesbian__gb_1.mp3",
@@ -8094,6 +8187,7 @@
     ]
   },
   {
+    "id": "less_adverb",
     "word": "less",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/les/less_/less__gb_1.mp3",
@@ -8173,6 +8267,7 @@
     ]
   },
   {
+    "id": "less_determiner_pronoun",
     "word": "less",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/les/less_/less__gb_1.mp3",
@@ -8256,6 +8351,7 @@
     ]
   },
   {
+    "id": "less_determiner_pronoun_2",
     "word": "less",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/les/less_/less__gb_1.mp3",
@@ -8339,6 +8435,7 @@
     ]
   },
   {
+    "id": "lesser_adjective",
     "word": "lesser",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/les/lesse/lesser__gb_1.mp3",
@@ -8391,6 +8488,7 @@
     ]
   },
   {
+    "id": "lesson_noun",
     "word": "lesson",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/les/lesso/lesson__gb_1.mp3",
@@ -8517,6 +8615,7 @@
     ]
   },
   {
+    "id": "let_verb",
     "word": "let",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/let/let__/let__gb_1.mp3",
@@ -8884,6 +8983,7 @@
     ]
   },
   {
+    "id": "lethal_adjective",
     "word": "lethal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/let/letha/lethal__gb_1.mp3",
@@ -8928,6 +9028,7 @@
     ]
   },
   {
+    "id": "letter_noun",
     "word": "letter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/let/lette/letter__gb_2.mp3",
@@ -9042,6 +9143,7 @@
     ]
   },
   {
+    "id": "level_adjective",
     "word": "level",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lev/level/level__gb_2.mp3",
@@ -9141,6 +9243,7 @@
     ]
   },
   {
+    "id": "level_noun",
     "word": "level",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lev/level/level__gb_2.mp3",
@@ -9378,6 +9481,7 @@
     ]
   },
   {
+    "id": "level_verb",
     "word": "level",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lev/level/level__gb_2.mp3",
@@ -9448,6 +9552,7 @@
     ]
   },
   {
+    "id": "liable_adjective",
     "word": "liable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lia/liabl/liable__gb_1.mp3",
@@ -9519,6 +9624,7 @@
     ]
   },
   {
+    "id": "liberal_adjective",
     "word": "liberal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lib/liber/liberal__gb_4.mp3",
@@ -9631,6 +9737,7 @@
     ]
   },
   {
+    "id": "liberal_noun",
     "word": "liberal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lib/liber/liberal__gb_4.mp3",
@@ -9688,6 +9795,7 @@
     ]
   },
   {
+    "id": "liberation_noun",
     "word": "liberation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lib/liber/liberation__gb_1.mp3",
@@ -9720,6 +9828,7 @@
     ]
   },
   {
+    "id": "liberty_noun",
     "word": "liberty",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lib/liber/liberty__gb_1.mp3",
@@ -9814,6 +9923,7 @@
     ]
   },
   {
+    "id": "library_noun",
     "word": "library",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lib/libra/library__gb_1.mp3",
@@ -9904,6 +10014,7 @@
     ]
   },
   {
+    "id": "licence_noun",
     "word": "licence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lic/licen/licence__gb_1.mp3",
@@ -9997,6 +10108,7 @@
     ]
   },
   {
+    "id": "license_verb",
     "word": "license",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lic/licen/license__gb_1.mp3",
@@ -10024,6 +10136,7 @@
     ]
   },
   {
+    "id": "lie_noun",
     "word": "lie",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lie/lie__/lie__gb_1.mp3",
@@ -10098,6 +10211,7 @@
     ]
   },
   {
+    "id": "lie_verb",
     "word": "lie",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lie/lie__/lie__gb_1.mp3",
@@ -10354,6 +10468,7 @@
     ]
   },
   {
+    "id": "lie_verb_2",
     "word": "lie",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lie/lie__/lie__gb_1.mp3",
@@ -10406,6 +10521,7 @@
     ]
   },
   {
+    "id": "life_noun",
     "word": "life",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lif/life_/life__gb_3.mp3",
@@ -11301,6 +11417,7 @@
     ]
   },
   {
+    "id": "lifelong_adjective",
     "word": "lifelong",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lif/lifel/lifelong__gb_1.mp3",
@@ -11328,6 +11445,7 @@
     ]
   },
   {
+    "id": "lifestyle_noun",
     "word": "lifestyle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lif/lifes/lifestyle__gb_2.mp3",
@@ -11367,6 +11485,7 @@
     ]
   },
   {
+    "id": "lifetime_noun",
     "word": "lifetime",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lif/lifet/lifetime__gb_1.mp3",
@@ -11440,6 +11559,7 @@
     ]
   },
   {
+    "id": "lift_noun",
     "word": "lift",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lif/lift_/lift__gb_2.mp3",
@@ -11544,6 +11664,7 @@
     ]
   },
   {
+    "id": "lift_verb",
     "word": "lift",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lif/lift_/lift__gb_2.mp3",
@@ -11722,6 +11843,7 @@
     ]
   },
   {
+    "id": "light_adjective",
     "word": "light",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lig/light/light__gb_2.mp3",
@@ -12082,6 +12204,7 @@
     ]
   },
   {
+    "id": "light_noun",
     "word": "light",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lig/light/light__gb_2.mp3",
@@ -12472,6 +12595,7 @@
     ]
   },
   {
+    "id": "light_verb",
     "word": "light",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lig/light/light__gb_2.mp3",
@@ -12554,6 +12678,7 @@
     ]
   },
   {
+    "id": "lighting_noun",
     "word": "lighting",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lig/light/lighting__gb_1.mp3",
@@ -12606,6 +12731,7 @@
     ]
   },
   {
+    "id": "like_noun",
     "word": "like",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lik/like_/like__gb_1.mp3",
@@ -12676,6 +12802,7 @@
     ]
   },
   {
+    "id": "like_preposition",
     "word": "like",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lik/like_/like__gb_1.mp3",
@@ -12807,6 +12934,7 @@
     ]
   },
   {
+    "id": "like_verb",
     "word": "like",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lik/like_/like__gb_1.mp3",
@@ -13041,6 +13169,7 @@
     ]
   },
   {
+    "id": "likelihood_noun",
     "word": "likelihood",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lik/likel/likelihood__gb_1.mp3",
@@ -13072,6 +13201,7 @@
     ]
   },
   {
+    "id": "likely_adjective",
     "word": "likely",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lik/likel/likely__gb_2.mp3",
@@ -13149,6 +13279,7 @@
     ]
   },
   {
+    "id": "likewise_adverb",
     "word": "likewise",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lik/likew/likewise__gb_1.mp3",
@@ -13186,6 +13317,7 @@
     ]
   },
   {
+    "id": "limb_noun",
     "word": "limb",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lim/limb_/limb__gb_1.mp3",
@@ -13252,6 +13384,7 @@
     ]
   },
   {
+    "id": "limit_noun",
     "word": "limit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lim/limit/limit__gb_2.mp3",
@@ -13409,6 +13542,7 @@
     ]
   },
   {
+    "id": "limit_verb",
     "word": "limit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lim/limit/limit__gb_2.mp3",
@@ -13457,6 +13591,7 @@
     ]
   },
   {
+    "id": "limitation_noun",
     "word": "limitation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lim/limit/limitation__gb_2.mp3",
@@ -13510,6 +13645,7 @@
     ]
   },
   {
+    "id": "limited_adjective",
     "word": "limited",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lim/limit/limited__gb_1.mp3",
@@ -13558,6 +13694,7 @@
     ]
   },
   {
+    "id": "line_noun",
     "word": "line",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lin/line_/line__gb_1.mp3",
@@ -14477,6 +14614,7 @@
     ]
   },
   {
+    "id": "line_verb",
     "word": "line",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lin/line_/line__gb_1.mp3",
@@ -14547,6 +14685,7 @@
     ]
   },
   {
+    "id": "linear_adjective",
     "word": "linear",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lin/linea/linear__gb_1.mp3",
@@ -14610,6 +14749,7 @@
     ]
   },
   {
+    "id": "linger_verb",
     "word": "linger",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lin/linge/linger__gb_1.mp3",
@@ -14664,6 +14804,7 @@
     ]
   },
   {
+    "id": "link_noun",
     "word": "link",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lin/link_/link__gb_2.mp3",
@@ -14810,6 +14951,7 @@
     ]
   },
   {
+    "id": "link_verb",
     "word": "link",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lin/link_/link__gb_2.mp3",
@@ -14917,6 +15059,7 @@
     ]
   },
   {
+    "id": "lion_noun",
     "word": "lion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lio/lion_/lion__gb_2.mp3",
@@ -14964,6 +15107,7 @@
     ]
   },
   {
+    "id": "lip_noun",
     "word": "lip",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lip/lip__/lip__gb_1.mp3",
@@ -15111,6 +15255,7 @@
     ]
   },
   {
+    "id": "liquid_adjective",
     "word": "liquid",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/liq/liqui/liquid__gb_1.mp3",
@@ -15177,6 +15322,7 @@
     ]
   },
   {
+    "id": "liquid_noun",
     "word": "liquid",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/liq/liqui/liquid__gb_1.mp3",
@@ -15208,6 +15354,7 @@
     ]
   },
   {
+    "id": "list_noun",
     "word": "list",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lis/list_/list__gb_1.mp3",
@@ -15285,6 +15432,7 @@
     ]
   },
   {
+    "id": "list_verb",
     "word": "list",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lis/list_/list__gb_1.mp3",
@@ -15364,6 +15512,7 @@
     ]
   },
   {
+    "id": "listen_verb",
     "word": "listen",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lis/liste/listen__gb_1.mp3",
@@ -15441,6 +15590,7 @@
     ]
   },
   {
+    "id": "listener_noun",
     "word": "listener",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lis/liste/listener__gb_1.mp3",
@@ -15485,6 +15635,7 @@
     ]
   },
   {
+    "id": "listing_noun",
     "word": "listing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lis/listi/listing__gb_1.mp3",
@@ -15522,6 +15673,7 @@
     ]
   },
   {
+    "id": "literacy_noun",
     "word": "literacy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lit/liter/literacy__gb_2.mp3",
@@ -15562,6 +15714,7 @@
     ]
   },
   {
+    "id": "literally_adverb",
     "word": "literally",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lit/liter/literally__gb_1.mp3",
@@ -15607,6 +15760,7 @@
     ]
   },
   {
+    "id": "literary_adjective",
     "word": "literary",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lit/liter/literary__gb_1.mp3",
@@ -15648,6 +15802,7 @@
     ]
   },
   {
+    "id": "literature_noun",
     "word": "literature",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lit/liter/literature__gb_3.mp3",
@@ -15704,6 +15859,7 @@
     ]
   },
   {
+    "id": "litre_noun",
     "word": "litre",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lit/litre/litre__gb_1.mp3",
@@ -15731,6 +15887,7 @@
     ]
   },
   {
+    "id": "litter_noun",
     "word": "litter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lit/litte/litter__gb_1.mp3",
@@ -15805,6 +15962,7 @@
     ]
   },
   {
+    "id": "little_adjective",
     "word": "little",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lit/littl/little__gb_2.mp3",
@@ -15965,6 +16123,7 @@
     ]
   },
   {
+    "id": "little_adverb",
     "word": "little",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lit/littl/little__gb_2.mp3",
@@ -16021,6 +16180,7 @@
     ]
   },
   {
+    "id": "little_determiner_pronoun",
     "word": "little",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lit/littl/little__gb_2.mp3",
@@ -16094,6 +16254,7 @@
     ]
   },
   {
+    "id": "little_determiner_pronoun_2",
     "word": "little",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lit/littl/little__gb_2.mp3",
@@ -16167,6 +16328,7 @@
     ]
   },
   {
+    "id": "live_adjective",
     "word": "live",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/liv/live_/live__gb_2.mp3",
@@ -16322,6 +16484,7 @@
     ]
   },
   {
+    "id": "live_adverb",
     "word": "live",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/liv/live_/live__gb_2.mp3",
@@ -16362,6 +16525,7 @@
     ]
   },
   {
+    "id": "live_verb",
     "word": "live",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/liv/live_/live__gb_1.mp3",
@@ -16712,6 +16876,7 @@
     ]
   },
   {
+    "id": "lively_adjective",
     "word": "lively",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/liv/livel/lively__gb_1.mp3",
@@ -16790,6 +16955,7 @@
     ]
   },
   {
+    "id": "liver_noun",
     "word": "liver",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/liv/liver/liver__gb_1.mp3",
@@ -16830,6 +16996,7 @@
     ]
   },
   {
+    "id": "living_adjective",
     "word": "living",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/liv/livin/living__gb_1.mp3",
@@ -16922,6 +17089,7 @@
     ]
   },
   {
+    "id": "living_noun",
     "word": "living",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/liv/livin/living__gb_1.mp3",
@@ -17032,6 +17200,7 @@
     ]
   },
   {
+    "id": "load_noun",
     "word": "load",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loa/load_/load__gb_1.mp3",
@@ -17194,6 +17363,7 @@
     ]
   },
   {
+    "id": "load_verb",
     "word": "load",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loa/load_/load__gb_1.mp3",
@@ -17306,6 +17476,7 @@
     ]
   },
   {
+    "id": "loan_noun",
     "word": "loan",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loa/loan_/loan__gb_2.mp3",
@@ -17370,6 +17541,7 @@
     ]
   },
   {
+    "id": "lobby_noun",
     "word": "lobby",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lob/lobby/lobby__gb_1.mp3",
@@ -17419,6 +17591,7 @@
     ]
   },
   {
+    "id": "lobby_verb",
     "word": "lobby",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lob/lobby/lobby__gb_1.mp3",
@@ -17442,6 +17615,7 @@
     ]
   },
   {
+    "id": "local_adjective",
     "word": "local",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loc/local/local__gb_3.mp3",
@@ -17502,6 +17676,7 @@
     ]
   },
   {
+    "id": "local_noun",
     "word": "local",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loc/local/local__gb_3.mp3",
@@ -17550,6 +17725,7 @@
     ]
   },
   {
+    "id": "locate_verb",
     "word": "locate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loc/locat/locate__gb_1.mp3",
@@ -17603,6 +17779,7 @@
     ]
   },
   {
+    "id": "located_adjective",
     "word": "located",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loc/locat/located__gb_3.mp3",
@@ -17634,6 +17811,7 @@
     ]
   },
   {
+    "id": "location_noun",
     "word": "location",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loc/locat/location__gb_2.mp3",
@@ -17704,6 +17882,7 @@
     ]
   },
   {
+    "id": "lock_noun",
     "word": "lock",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loc/lock_/lock__gb_1.mp3",
@@ -17840,6 +18019,7 @@
     ]
   },
   {
+    "id": "lock_verb",
     "word": "lock",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loc/lock_/lock__gb_1.mp3",
@@ -17945,6 +18125,7 @@
     ]
   },
   {
+    "id": "log_noun",
     "word": "log",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/log/log__/log__gb_1.mp3",
@@ -18016,6 +18197,7 @@
     ]
   },
   {
+    "id": "log_verb",
     "word": "log",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/log/log__/log__gb_1.mp3",
@@ -18048,6 +18230,7 @@
     ]
   },
   {
+    "id": "logic_noun",
     "word": "logic",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/log/logic/logic__gb_1.mp3",
@@ -18105,6 +18288,7 @@
     ]
   },
   {
+    "id": "logical_adjective",
     "word": "logical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/log/logic/logical__gb_2.mp3",
@@ -18153,6 +18337,7 @@
     ]
   },
   {
+    "id": "logo_noun",
     "word": "logo",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/log/logo_/logo__gb_1.mp3",
@@ -18172,6 +18357,7 @@
     ]
   },
   {
+    "id": "lonely_adjective",
     "word": "lonely",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lon/lonel/lonely__gb_1.mp3",
@@ -18229,6 +18415,7 @@
     ]
   },
   {
+    "id": "long_adjective",
     "word": "long",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lon/long_/long__gb_2.mp3",
@@ -18645,6 +18832,7 @@
     ]
   },
   {
+    "id": "long_adverb",
     "word": "long",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lon/long_/long__gb_2.mp3",
@@ -18832,6 +19020,7 @@
     ]
   },
   {
+    "id": "look_noun",
     "word": "look",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loo/look_/look__gb_1.mp3",
@@ -19023,6 +19212,7 @@
     ]
   },
   {
+    "id": "look_verb",
     "word": "look",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loo/look_/look__gb_1.mp3",
@@ -19323,6 +19513,7 @@
     ]
   },
   {
+    "id": "loom_verb",
     "word": "loom",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loo/loom_/loom__gb_1.mp3",
@@ -19364,6 +19555,7 @@
     ]
   },
   {
+    "id": "loop_noun",
     "word": "loop",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loo/loop_/loop__gb_1.mp3",
@@ -19460,6 +19652,7 @@
     ]
   },
   {
+    "id": "loose_adjective",
     "word": "loose",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loo/loose/loose__gb_1.mp3",
@@ -19699,6 +19892,7 @@
     ]
   },
   {
+    "id": "lord_noun",
     "word": "lord",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lor/lord_/lord__gb_1.mp3",
@@ -19830,6 +20024,7 @@
     ]
   },
   {
+    "id": "lorry_noun",
     "word": "lorry",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lor/lorry/lorry__gb_2.mp3",
@@ -19861,6 +20056,7 @@
     ]
   },
   {
+    "id": "lose_verb",
     "word": "lose",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/los/lose_/lose__gb_1.mp3",
@@ -20132,6 +20328,7 @@
     ]
   },
   {
+    "id": "loss_noun",
     "word": "loss",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/los/loss_/loss__gb_3.mp3",
@@ -20316,6 +20513,7 @@
     ]
   },
   {
+    "id": "lost_adjective",
     "word": "lost",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/los/lost_/lost__gb_2.mp3",
@@ -20518,6 +20716,7 @@
     ]
   },
   {
+    "id": "lot_adverb",
     "word": "lot",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lot/lot__/lot__gb_1.mp3",
@@ -20570,6 +20769,7 @@
     ]
   },
   {
+    "id": "lot_determiner",
     "word": "lot",
     "pos": "determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lot/lot__/lot__gb_1.mp3",
@@ -20601,6 +20801,7 @@
     ]
   },
   {
+    "id": "lot_pronoun",
     "word": "lot",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lot/lot__/lot__gb_1.mp3",
@@ -20636,6 +20837,7 @@
     ]
   },
   {
+    "id": "lottery_noun",
     "word": "lottery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lot/lotte/lottery__gb_1.mp3",
@@ -20672,6 +20874,7 @@
     ]
   },
   {
+    "id": "loud_adjective",
     "word": "loud",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lou/loud_/loud__gb_1.mp3",
@@ -20749,6 +20952,7 @@
     ]
   },
   {
+    "id": "loud_adverb",
     "word": "loud",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lou/loud_/loud__gb_1.mp3",
@@ -20819,6 +21023,7 @@
     ]
   },
   {
+    "id": "loudly_adverb",
     "word": "loudly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lou/loudl/loudly__gb_1.mp3",
@@ -20846,6 +21051,7 @@
     ]
   },
   {
+    "id": "love_noun",
     "word": "love",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lov/love_/love__gb_1.mp3",
@@ -21087,6 +21293,7 @@
     ]
   },
   {
+    "id": "love_verb",
     "word": "love",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lov/love_/love__gb_1.mp3",
@@ -21217,6 +21424,7 @@
     ]
   },
   {
+    "id": "lovely_adjective",
     "word": "lovely",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lov/lovel/lovely__gb_1.mp3",
@@ -21319,6 +21527,7 @@
     ]
   },
   {
+    "id": "low_adjective",
     "word": "low",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/low/low__/low__gb_3.mp3",
@@ -21600,6 +21809,7 @@
     ]
   },
   {
+    "id": "low_adverb",
     "word": "low",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/low/low__/low__gb_3.mp3",
@@ -21725,6 +21935,7 @@
     ]
   },
   {
+    "id": "low_noun",
     "word": "low",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/low/low__/low__gb_3.mp3",
@@ -21799,6 +22010,7 @@
     ]
   },
   {
+    "id": "lower_verb",
     "word": "lower",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/low/lower/lower__gb_1.mp3",
@@ -21919,6 +22131,7 @@
     ]
   },
   {
+    "id": "loyal_adjective",
     "word": "loyal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loy/loyal/loyal__gb_2.mp3",
@@ -21942,6 +22155,7 @@
     ]
   },
   {
+    "id": "loyalty_noun",
     "word": "loyalty",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/loy/loyal/loyalty__gb_1.mp3",
@@ -21974,6 +22188,7 @@
     ]
   },
   {
+    "id": "luck_noun",
     "word": "luck",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/luc/luck_/luck__gb_1.mp3",
@@ -22290,6 +22505,7 @@
     ]
   },
   {
+    "id": "lucky_adjective",
     "word": "lucky",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/luc/lucky/lucky__gb_1.mp3",
@@ -22449,6 +22665,7 @@
     ]
   },
   {
+    "id": "lunch_noun",
     "word": "lunch",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lun/lunch/lunch__gb_1.mp3",
@@ -22516,6 +22733,7 @@
     ]
   },
   {
+    "id": "lung_noun",
     "word": "lung",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lun/lung_/lung__gb_1.mp3",
@@ -22563,6 +22781,7 @@
     ]
   },
   {
+    "id": "luxury_adjective",
     "word": "luxury",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lux/luxur/luxury__gb_1.mp3",
@@ -22590,6 +22809,7 @@
     ]
   },
   {
+    "id": "luxury_noun",
     "word": "luxury",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lux/luxur/luxury__gb_1.mp3",
@@ -22652,6 +22872,7 @@
     ]
   },
   {
+    "id": "lyric_noun",
     "word": "lyric",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lyr/lyric/lyric__gb_1.mp3",

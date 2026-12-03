@@ -1,5 +1,6 @@
 [
   {
+    "id": "i_pronoun",
     "word": "I",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/i_1/i_1_g/i_1_gb_1_abbr.mp3",
@@ -39,6 +40,7 @@
     ]
   },
   {
+    "id": "ice_noun",
     "word": "ice",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ice/ice__/ice__gb_1.mp3",
@@ -178,6 +180,7 @@
     ]
   },
   {
+    "id": "icon_noun",
     "word": "icon",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ico/icon_/icon__gb_1.mp3",
@@ -222,6 +225,7 @@
     ]
   },
   {
+    "id": "id_noun",
     "word": "ID",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/i_d/i_d__/i_d__1_gb_1_abbr.mp3",
@@ -258,6 +262,7 @@
     ]
   },
   {
+    "id": "idea_noun",
     "word": "idea",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ide/idea_/idea__gb_1.mp3",
@@ -519,6 +524,7 @@
     ]
   },
   {
+    "id": "ideal_adjective",
     "word": "ideal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ide/ideal/ideal__gb_1.mp3",
@@ -580,6 +586,7 @@
     ]
   },
   {
+    "id": "ideal_noun",
     "word": "ideal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ide/ideal/ideal__gb_1.mp3",
@@ -620,6 +627,7 @@
     ]
   },
   {
+    "id": "identical_adjective",
     "word": "identical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ide/ident/identical__gb_2.mp3",
@@ -660,6 +668,7 @@
     ]
   },
   {
+    "id": "identification_noun",
     "word": "identification",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ide/ident/identification__gb_1.mp3",
@@ -747,6 +756,7 @@
     ]
   },
   {
+    "id": "identify_verb",
     "word": "identify",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ide/ident/identify__gb_2.mp3",
@@ -820,6 +830,7 @@
     ]
   },
   {
+    "id": "identity_noun",
     "word": "identity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ide/ident/identity__gb_3.mp3",
@@ -917,6 +928,7 @@
     ]
   },
   {
+    "id": "ideological_adjective",
     "word": "ideological",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ide/ideol/ideological__gb_1.mp3",
@@ -944,6 +956,7 @@
     ]
   },
   {
+    "id": "ideology_noun",
     "word": "ideology",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ide/ideol/ideology__gb_2.mp3",
@@ -976,6 +989,7 @@
     ]
   },
   {
+    "id": "idiot_noun",
     "word": "idiot",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/idi/idiot/idiot__gb_1.mp3",
@@ -1003,6 +1017,7 @@
     ]
   },
   {
+    "id": "if_conjunction",
     "word": "if",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/if_/if__g/if__gb_1.mp3",
@@ -1306,6 +1321,7 @@
     ]
   },
   {
+    "id": "ignorance_noun",
     "word": "ignorance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ign/ignor/ignorance__gb_1.mp3",
@@ -1367,6 +1383,7 @@
     ]
   },
   {
+    "id": "ignore_verb",
     "word": "ignore",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ign/ignor/ignore__gb_2.mp3",
@@ -1431,6 +1448,7 @@
     ]
   },
   {
+    "id": "ill_adjective",
     "word": "ill",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ill/ill__/ill__gb_1.mp3",
@@ -1551,6 +1569,7 @@
     ]
   },
   {
+    "id": "illegal_adjective",
     "word": "illegal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ill/illeg/illegal__gb_2.mp3",
@@ -1598,6 +1617,7 @@
     ]
   },
   {
+    "id": "illness_noun",
     "word": "illness",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ill/illne/illness__gb_1.mp3",
@@ -1650,6 +1670,7 @@
     ]
   },
   {
+    "id": "illusion_noun",
     "word": "illusion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ill/illus/illusion__gb_1.mp3",
@@ -1698,6 +1719,7 @@
     ]
   },
   {
+    "id": "illustrate_verb",
     "word": "illustrate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ill/illus/illustrate__gb_3.mp3",
@@ -1763,6 +1785,7 @@
     ]
   },
   {
+    "id": "illustration_noun",
     "word": "illustration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ill/illus/illustration__gb_2.mp3",
@@ -1820,6 +1843,7 @@
     ]
   },
   {
+    "id": "image_noun",
     "word": "image",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ima/image/image__gb_1.mp3",
@@ -1972,6 +1996,7 @@
     ]
   },
   {
+    "id": "imagery_noun",
     "word": "imagery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ima/image/imagery__gb_1.mp3",
@@ -2000,6 +2025,7 @@
     ]
   },
   {
+    "id": "imaginary_adjective",
     "word": "imaginary",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ima/imagi/imaginary__gb_1.mp3",
@@ -2031,6 +2057,7 @@
     ]
   },
   {
+    "id": "imagination_noun",
     "word": "imagination",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ima/imagi/imagination__gb_1.mp3",
@@ -2138,6 +2165,7 @@
     ]
   },
   {
+    "id": "imagine_verb",
     "word": "imagine",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ima/imagi/imagine__gb_1.mp3",
@@ -2235,6 +2263,7 @@
     ]
   },
   {
+    "id": "immediate_adjective",
     "word": "immediate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imm/immed/immediate__gb_1.mp3",
@@ -2351,6 +2380,7 @@
     ]
   },
   {
+    "id": "immediately_adverb",
     "word": "immediately",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imm/immed/immediately__gb_1.mp3",
@@ -2428,6 +2458,7 @@
     ]
   },
   {
+    "id": "immense_adjective",
     "word": "immense",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imm/immen/immense__gb_1.mp3",
@@ -2459,6 +2490,7 @@
     ]
   },
   {
+    "id": "immigrant_noun",
     "word": "immigrant",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imm/immig/immigrant__gb_2.mp3",
@@ -2498,6 +2530,7 @@
     ]
   },
   {
+    "id": "immigration_noun",
     "word": "immigration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imm/immig/immigration__gb_1.mp3",
@@ -2550,6 +2583,7 @@
     ]
   },
   {
+    "id": "imminent_adjective",
     "word": "imminent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imm/immin/imminent__gb_1.mp3",
@@ -2581,6 +2615,7 @@
     ]
   },
   {
+    "id": "immune_adjective",
     "word": "immune",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imm/immun/immune__gb_1.mp3",
@@ -2630,6 +2665,7 @@
     ]
   },
   {
+    "id": "impact_noun",
     "word": "impact",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impac/impact__gb_3.mp3",
@@ -2722,6 +2758,7 @@
     ]
   },
   {
+    "id": "impact_verb",
     "word": "impact",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impac/impact__gb_4.mp3",
@@ -2757,6 +2794,7 @@
     ]
   },
   {
+    "id": "impatient_adjective",
     "word": "impatient",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impat/impatient__gb_1.mp3",
@@ -2818,6 +2856,7 @@
     ]
   },
   {
+    "id": "implement_verb",
     "word": "implement",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/imple/implement__gb_3.mp3",
@@ -2841,6 +2880,7 @@
     ]
   },
   {
+    "id": "implementation_noun",
     "word": "implementation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/imple/implementation__gb_1.mp3",
@@ -2860,6 +2900,7 @@
     ]
   },
   {
+    "id": "implication_noun",
     "word": "implication",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impli/implication__gb_2.mp3",
@@ -2905,6 +2946,7 @@
     ]
   },
   {
+    "id": "imply_verb",
     "word": "imply",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/imply/imply__gb_1.mp3",
@@ -2970,6 +3012,7 @@
     ]
   },
   {
+    "id": "import_noun",
     "word": "import",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impor/import__gb_1.mp3",
@@ -3048,6 +3091,7 @@
     ]
   },
   {
+    "id": "import_verb",
     "word": "import",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impor/import__gb_2.mp3",
@@ -3088,6 +3132,7 @@
     ]
   },
   {
+    "id": "importance_noun",
     "word": "importance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impor/importance__gb_2.mp3",
@@ -3139,6 +3184,7 @@
     ]
   },
   {
+    "id": "important_adjective",
     "word": "important",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impor/important__gb_2.mp3",
@@ -3235,6 +3281,7 @@
     ]
   },
   {
+    "id": "impose_verb",
     "word": "impose",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impos/impose__gb_1.mp3",
@@ -3318,6 +3365,7 @@
     ]
   },
   {
+    "id": "impossible_adjective",
     "word": "impossible",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impos/impossible__gb_3.mp3",
@@ -3412,6 +3460,7 @@
     ]
   },
   {
+    "id": "impress_verb",
     "word": "impress",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impre/impress__gb_1.mp3",
@@ -3473,6 +3522,7 @@
     ]
   },
   {
+    "id": "impressed_adjective",
     "word": "impressed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impre/impressed__gb_1.mp3",
@@ -3516,6 +3566,7 @@
     ]
   },
   {
+    "id": "impression_noun",
     "word": "impression",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impre/impression__gb_1.mp3",
@@ -3665,6 +3716,7 @@
     ]
   },
   {
+    "id": "impressive_adjective",
     "word": "impressive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impre/impressive__gb_1.mp3",
@@ -3712,6 +3764,7 @@
     ]
   },
   {
+    "id": "imprison_verb",
     "word": "imprison",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impri/imprison__gb_1.mp3",
@@ -3735,6 +3788,7 @@
     ]
   },
   {
+    "id": "imprisonment_noun",
     "word": "imprisonment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impri/imprisonment__gb_1.mp3",
@@ -3754,6 +3808,7 @@
     ]
   },
   {
+    "id": "improve_verb",
     "word": "improve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impro/improve__gb_3.mp3",
@@ -3821,6 +3876,7 @@
     ]
   },
   {
+    "id": "improvement_noun",
     "word": "improvement",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impro/improvement__gb_1.mp3",
@@ -3897,6 +3953,7 @@
     ]
   },
   {
+    "id": "in_adverb",
     "word": "in",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/in_/in__g/in__gb_1.mp3",
@@ -4047,6 +4104,7 @@
     ]
   },
   {
+    "id": "in_preposition",
     "word": "in",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/in_/in__g/in__gb_1.mp3",
@@ -4384,6 +4442,7 @@
     ]
   },
   {
+    "id": "inability_noun",
     "word": "inability",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ina/inabi/inability__gb_1.mp3",
@@ -4407,6 +4466,7 @@
     ]
   },
   {
+    "id": "inadequate_adjective",
     "word": "inadequate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ina/inade/inadequate__gb_1.mp3",
@@ -4443,6 +4503,7 @@
     ]
   },
   {
+    "id": "inappropriate_adjective",
     "word": "inappropriate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ina/inapp/inappropriate__gb_1.mp3",
@@ -4470,6 +4531,7 @@
     ]
   },
   {
+    "id": "incentive_noun",
     "word": "incentive",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incen/incentive__gb_2.mp3",
@@ -4502,6 +4564,7 @@
     ]
   },
   {
+    "id": "inch_noun",
     "word": "inch",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/inch_/inch__gb_1.mp3",
@@ -4643,6 +4706,7 @@
     ]
   },
   {
+    "id": "incidence_noun",
     "word": "incidence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incid/incidence__gb_2.mp3",
@@ -4671,6 +4735,7 @@
     ]
   },
   {
+    "id": "incident_noun",
     "word": "incident",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incid/incident__gb_1.mp3",
@@ -4752,6 +4817,7 @@
     ]
   },
   {
+    "id": "inclined_adjective",
     "word": "inclined",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incli/inclined__gb_1.mp3",
@@ -4822,6 +4888,7 @@
     ]
   },
   {
+    "id": "include_verb",
     "word": "include",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/inclu/include__gb_3.mp3",
@@ -4874,6 +4941,7 @@
     ]
   },
   {
+    "id": "included_adjective",
     "word": "included",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/inclu/included__gb_2.mp3",
@@ -4905,6 +4973,7 @@
     ]
   },
   {
+    "id": "including_preposition",
     "word": "including",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/inclu/including__gb_1.mp3",
@@ -4932,6 +5001,7 @@
     ]
   },
   {
+    "id": "inclusion_noun",
     "word": "inclusion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/inclu/inclusion__gb_1.mp3",
@@ -4973,6 +5043,7 @@
     ]
   },
   {
+    "id": "income_noun",
     "word": "income",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incom/income__gb_3.mp3",
@@ -5044,6 +5115,7 @@
     ]
   },
   {
+    "id": "incorporate_verb",
     "word": "incorporate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incor/incorporate__gb_1.mp3",
@@ -5080,6 +5152,7 @@
     ]
   },
   {
+    "id": "incorrect_adjective",
     "word": "incorrect",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incor/incorrect__gb_1.mp3",
@@ -5107,6 +5180,7 @@
     ]
   },
   {
+    "id": "increase_noun",
     "word": "increase",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incre/increase__gb_3.mp3",
@@ -5174,6 +5248,7 @@
     ]
   },
   {
+    "id": "increase_verb",
     "word": "increase",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incre/increase__gb_4.mp3",
@@ -5245,6 +5320,7 @@
     ]
   },
   {
+    "id": "increasingly_adverb",
     "word": "increasingly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incre/increasingly__gb_2.mp3",
@@ -5284,6 +5360,7 @@
     ]
   },
   {
+    "id": "incredible_adjective",
     "word": "incredible",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incre/incredible__gb_1.mp3",
@@ -5369,6 +5446,7 @@
     ]
   },
   {
+    "id": "incredibly_adverb",
     "word": "incredibly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incre/incredibly__gb_1.mp3",
@@ -5413,6 +5491,7 @@
     ]
   },
   {
+    "id": "incur_verb",
     "word": "incur",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inc/incur/incur__gb_1.mp3",
@@ -5441,6 +5520,7 @@
     ]
   },
   {
+    "id": "indeed_adverb",
     "word": "indeed",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indee/indeed__gb_1.mp3",
@@ -5524,6 +5604,7 @@
     ]
   },
   {
+    "id": "independence_noun",
     "word": "independence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indep/independence__gb_1.mp3",
@@ -5569,6 +5650,7 @@
     ]
   },
   {
+    "id": "independent_adjective",
     "word": "independent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indep/independent__gb_3.mp3",
@@ -5723,6 +5805,7 @@
     ]
   },
   {
+    "id": "index_noun",
     "word": "index",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/index/index__gb_2.mp3",
@@ -5810,6 +5893,7 @@
     ]
   },
   {
+    "id": "indicate_verb",
     "word": "indicate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indic/indicate__gb_2.mp3",
@@ -5977,6 +6061,7 @@
     ]
   },
   {
+    "id": "indication_noun",
     "word": "indication",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indic/indication__gb_1.mp3",
@@ -6017,6 +6102,7 @@
     ]
   },
   {
+    "id": "indicator_noun",
     "word": "indicator",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indic/indicator__gb_2.mp3",
@@ -6062,6 +6148,7 @@
     ]
   },
   {
+    "id": "indictment_noun",
     "word": "indictment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indic/indictment__gb_1.mp3",
@@ -6135,6 +6222,7 @@
     ]
   },
   {
+    "id": "indigenous_adjective",
     "word": "indigenous",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indig/indigenous__gb_1.mp3",
@@ -6179,6 +6267,7 @@
     ]
   },
   {
+    "id": "indirect_adjective",
     "word": "indirect",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indir/indirect__gb_1.mp3",
@@ -6245,6 +6334,7 @@
     ]
   },
   {
+    "id": "individual_adjective",
     "word": "individual",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indiv/individual__gb_3.mp3",
@@ -6306,6 +6396,7 @@
     ]
   },
   {
+    "id": "individual_noun",
     "word": "individual",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indiv/individual__gb_3.mp3",
@@ -6396,6 +6487,7 @@
     ]
   },
   {
+    "id": "indoor_adjective",
     "word": "indoor",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indoo/indoor__gb_1.mp3",
@@ -6432,6 +6524,7 @@
     ]
   },
   {
+    "id": "indoors_adverb",
     "word": "indoors",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indoo/indoors__gb_1.mp3",
@@ -6467,6 +6560,7 @@
     ]
   },
   {
+    "id": "induce_verb",
     "word": "induce",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/induc/induce__gb_1.mp3",
@@ -6520,6 +6614,7 @@
     ]
   },
   {
+    "id": "indulge_verb",
     "word": "indulge",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indul/indulge__gb_1.mp3",
@@ -6589,6 +6684,7 @@
     ]
   },
   {
+    "id": "industrial_adjective",
     "word": "industrial",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indus/industrial__gb_1.mp3",
@@ -6675,6 +6771,7 @@
     ]
   },
   {
+    "id": "industry_noun",
     "word": "industry",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ind/indus/industry__gb_2.mp3",
@@ -6748,6 +6845,7 @@
     ]
   },
   {
+    "id": "inequality_noun",
     "word": "inequality",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ine/inequ/inequality__gb_3.mp3",
@@ -6775,6 +6873,7 @@
     ]
   },
   {
+    "id": "inevitable_adjective",
     "word": "inevitable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ine/inevi/inevitable__gb_2.mp3",
@@ -6824,6 +6923,7 @@
     ]
   },
   {
+    "id": "inevitably_adverb",
     "word": "inevitably",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ine/inevi/inevitably__gb_1.mp3",
@@ -6852,6 +6952,7 @@
     ]
   },
   {
+    "id": "infamous_adjective",
     "word": "infamous",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infam/infamous__gb_1.mp3",
@@ -6879,6 +6980,7 @@
     ]
   },
   {
+    "id": "infant_noun",
     "word": "infant",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infan/infant__gb_1.mp3",
@@ -6923,6 +7025,7 @@
     ]
   },
   {
+    "id": "infect_verb",
     "word": "infect",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infec/infect__gb_1.mp3",
@@ -6972,6 +7075,7 @@
     ]
   },
   {
+    "id": "infection_noun",
     "word": "infection",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infec/infection__gb_2.mp3",
@@ -7052,6 +7156,7 @@
     ]
   },
   {
+    "id": "infer_verb",
     "word": "infer",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infer/infer__gb_2.mp3",
@@ -7088,6 +7193,7 @@
     ]
   },
   {
+    "id": "inflation_noun",
     "word": "inflation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infla/inflation__gb_1.mp3",
@@ -7153,6 +7259,7 @@
     ]
   },
   {
+    "id": "inflict_verb",
     "word": "inflict",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infli/inflict__gb_1.mp3",
@@ -7192,6 +7299,7 @@
     ]
   },
   {
+    "id": "influence_noun",
     "word": "influence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/influ/influence__gb_1.mp3",
@@ -7302,6 +7410,7 @@
     ]
   },
   {
+    "id": "influence_verb",
     "word": "influence",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/influ/influence__gb_1.mp3",
@@ -7382,6 +7491,7 @@
     ]
   },
   {
+    "id": "influential_adjective",
     "word": "influential",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/influ/influential__gb_1.mp3",
@@ -7413,6 +7523,7 @@
     ]
   },
   {
+    "id": "info_noun",
     "word": "info",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/info_/info__gb_1.mp3",
@@ -7457,6 +7568,7 @@
     ]
   },
   {
+    "id": "inform_verb",
     "word": "inform",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infor/inform__gb_1.mp3",
@@ -7534,6 +7646,7 @@
     ]
   },
   {
+    "id": "informal_adjective",
     "word": "informal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infor/informal__gb_1.mp3",
@@ -7620,6 +7733,7 @@
     ]
   },
   {
+    "id": "information_noun",
     "word": "information",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infor/information__gb_2.mp3",
@@ -7760,6 +7874,7 @@
     ]
   },
   {
+    "id": "infrastructure_noun",
     "word": "infrastructure",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inf/infra/infrastructure__gb_2.mp3",
@@ -7774,6 +7889,7 @@
     ]
   },
   {
+    "id": "ingredient_noun",
     "word": "ingredient",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ing/ingre/ingredient__gb_1.mp3",
@@ -7826,6 +7942,7 @@
     ]
   },
   {
+    "id": "inhabitant_noun",
     "word": "inhabitant",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inh/inhab/inhabitant__gb_1.mp3",
@@ -7849,6 +7966,7 @@
     ]
   },
   {
+    "id": "inherent_adjective",
     "word": "inherent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inh/inher/inherent__gb_2.mp3",
@@ -7876,6 +7994,7 @@
     ]
   },
   {
+    "id": "inherit_verb",
     "word": "inherit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inh/inher/inherit__gb_1.mp3",
@@ -7937,6 +8056,7 @@
     ]
   },
   {
+    "id": "inhibit_verb",
     "word": "inhibit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inh/inhib/inhibit__gb_1.mp3",
@@ -7977,6 +8097,7 @@
     ]
   },
   {
+    "id": "initial_adjective",
     "word": "initial",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ini/initi/initial__gb_2.mp3",
@@ -8020,6 +8141,7 @@
     ]
   },
   {
+    "id": "initially_adverb",
     "word": "initially",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ini/initi/initially__gb_4.mp3",
@@ -8051,6 +8173,7 @@
     ]
   },
   {
+    "id": "initiate_verb",
     "word": "initiate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ini/initi/initiate__gb_3.mp3",
@@ -8096,6 +8219,7 @@
     ]
   },
   {
+    "id": "initiative_noun",
     "word": "initiative",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ini/initi/initiative__gb_1.mp3",
@@ -8194,6 +8318,7 @@
     ]
   },
   {
+    "id": "inject_verb",
     "word": "inject",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inj/injec/inject__gb_1.mp3",
@@ -8272,6 +8397,7 @@
     ]
   },
   {
+    "id": "injection_noun",
     "word": "injection",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inj/injec/injection__gb_1.mp3",
@@ -8325,6 +8451,7 @@
     ]
   },
   {
+    "id": "injure_verb",
     "word": "injure",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inj/injur/injure__gb_1.mp3",
@@ -8381,6 +8508,7 @@
     ]
   },
   {
+    "id": "injured_adjective",
     "word": "injured",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inj/injur/injured__gb_1.mp3",
@@ -8446,6 +8574,7 @@
     ]
   },
   {
+    "id": "injury_noun",
     "word": "injury",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inj/injur/injury__gb_2.mp3",
@@ -8543,6 +8672,7 @@
     ]
   },
   {
+    "id": "injustice_noun",
     "word": "injustice",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inj/injus/injustice__gb_1.mp3",
@@ -8591,6 +8721,7 @@
     ]
   },
   {
+    "id": "ink_noun",
     "word": "ink",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ink/ink__/ink__gb_1.mp3",
@@ -8627,6 +8758,7 @@
     ]
   },
   {
+    "id": "inmate_noun",
     "word": "inmate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inm/inmat/inmate__gb_1.mp3",
@@ -8650,6 +8782,7 @@
     ]
   },
   {
+    "id": "inner_adjective",
     "word": "inner",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inn/inner/inner__gb_1.mp3",
@@ -8702,6 +8835,7 @@
     ]
   },
   {
+    "id": "innocent_adjective",
     "word": "innocent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inn/innoc/innocent__gb_2.mp3",
@@ -8792,6 +8926,7 @@
     ]
   },
   {
+    "id": "innovation_noun",
     "word": "innovation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inn/innov/innovation__gb_2.mp3",
@@ -8836,6 +8971,7 @@
     ]
   },
   {
+    "id": "innovative_adjective",
     "word": "innovative",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inn/innov/innovative__gb_1.mp3",
@@ -8855,6 +8991,7 @@
     ]
   },
   {
+    "id": "input_noun",
     "word": "input",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inp/input/input__gb_2.mp3",
@@ -8920,6 +9057,7 @@
     ]
   },
   {
+    "id": "inquiry_noun",
     "word": "inquiry",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/e/enq/enqui/enquiry__gb_1.mp3",
@@ -9006,6 +9144,7 @@
     ]
   },
   {
+    "id": "insect_noun",
     "word": "insect",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insec/insect__gb_2.mp3",
@@ -9049,6 +9188,7 @@
     ]
   },
   {
+    "id": "insert_verb",
     "word": "insert",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/inser/insert__gb_3.mp3",
@@ -9097,6 +9237,7 @@
     ]
   },
   {
+    "id": "insertion_noun",
     "word": "insertion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/inser/insertion__gb_1.mp3",
@@ -9129,6 +9270,7 @@
     ]
   },
   {
+    "id": "inside_adjective",
     "word": "inside",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insid/inside__gb_2.mp3",
@@ -9173,6 +9315,7 @@
     ]
   },
   {
+    "id": "inside_adverb",
     "word": "inside",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insid/inside__gb_1.mp3",
@@ -9217,6 +9360,7 @@
     ]
   },
   {
+    "id": "inside_noun",
     "word": "inside",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insid/inside__gb_1.mp3",
@@ -9336,6 +9480,7 @@
     ]
   },
   {
+    "id": "inside_preposition",
     "word": "inside",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insid/inside__gb_1.mp3",
@@ -9380,6 +9525,7 @@
     ]
   },
   {
+    "id": "insider_noun",
     "word": "insider",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insid/insider__gb_1.mp3",
@@ -9403,6 +9549,7 @@
     ]
   },
   {
+    "id": "insight_noun",
     "word": "insight",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insig/insight__gb_2.mp3",
@@ -9459,6 +9606,7 @@
     ]
   },
   {
+    "id": "insist_verb",
     "word": "insist",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insis/insist__gb_1.mp3",
@@ -9523,6 +9671,7 @@
     ]
   },
   {
+    "id": "inspect_verb",
     "word": "inspect",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/inspe/inspect__gb_1.mp3",
@@ -9563,6 +9712,7 @@
     ]
   },
   {
+    "id": "inspection_noun",
     "word": "inspection",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/inspe/inspection__gb_1.mp3",
@@ -9607,6 +9757,7 @@
     ]
   },
   {
+    "id": "inspector_noun",
     "word": "inspector",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/inspe/inspector__gb_1.mp3",
@@ -9643,6 +9794,7 @@
     ]
   },
   {
+    "id": "inspiration_noun",
     "word": "inspiration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/inspi/inspiration__gb_1.mp3",
@@ -9717,6 +9869,7 @@
     ]
   },
   {
+    "id": "inspire_verb",
     "word": "inspire",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/inspi/inspire__gb_1.mp3",
@@ -9778,6 +9931,7 @@
     ]
   },
   {
+    "id": "install_verb",
     "word": "install",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insta/install__gb_2.mp3",
@@ -9848,6 +10002,7 @@
     ]
   },
   {
+    "id": "installation_noun",
     "word": "installation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insta/installation__gb_1.mp3",
@@ -9911,6 +10066,7 @@
     ]
   },
   {
+    "id": "instance_noun",
     "word": "instance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insta/instance__gb_1.mp3",
@@ -9984,6 +10140,7 @@
     ]
   },
   {
+    "id": "instant_adjective",
     "word": "instant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insta/instant__gb_1.mp3",
@@ -10020,6 +10177,7 @@
     ]
   },
   {
+    "id": "instantly_adverb",
     "word": "instantly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insta/instantly__gb_1.mp3",
@@ -10043,6 +10201,7 @@
     ]
   },
   {
+    "id": "instead_adverb",
     "word": "instead",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/inste/instead__gb_1.mp3",
@@ -10082,6 +10241,7 @@
     ]
   },
   {
+    "id": "instinct_noun",
     "word": "instinct",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insti/instinct__gb_1.mp3",
@@ -10142,6 +10302,7 @@
     ]
   },
   {
+    "id": "institute_noun",
     "word": "institute",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insti/institute__gb_1.mp3",
@@ -10173,6 +10334,7 @@
     ]
   },
   {
+    "id": "institution_noun",
     "word": "institution",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insti/institution__gb_2.mp3",
@@ -10252,6 +10414,7 @@
     ]
   },
   {
+    "id": "institutional_adjective",
     "word": "institutional",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insti/institutional__gb_1.mp3",
@@ -10293,6 +10456,7 @@
     ]
   },
   {
+    "id": "instruct_verb",
     "word": "instruct",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/instr/instruct__gb_1.mp3",
@@ -10354,6 +10518,7 @@
     ]
   },
   {
+    "id": "instruction_noun",
     "word": "instruction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/instr/instruction__gb_2.mp3",
@@ -10489,6 +10654,7 @@
     ]
   },
   {
+    "id": "instructor_noun",
     "word": "instructor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/instr/instructor__gb_1.mp3",
@@ -10520,6 +10686,7 @@
     ]
   },
   {
+    "id": "instrument_noun",
     "word": "instrument",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/instr/instrument__gb_3.mp3",
@@ -10632,6 +10799,7 @@
     ]
   },
   {
+    "id": "instrumental_adjective",
     "word": "instrumental",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/instr/instrumental__gb_1.mp3",
@@ -10681,6 +10849,7 @@
     ]
   },
   {
+    "id": "insufficient_adjective",
     "word": "insufficient",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insuf/insufficient__gb_1.mp3",
@@ -10720,6 +10889,7 @@
     ]
   },
   {
+    "id": "insult_noun",
     "word": "insult",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insul/insult__gb_2.mp3",
@@ -10764,6 +10934,7 @@
     ]
   },
   {
+    "id": "insult_verb",
     "word": "insult",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insul/insult__gb_1.mp3",
@@ -10791,6 +10962,7 @@
     ]
   },
   {
+    "id": "insurance_noun",
     "word": "insurance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ins/insur/insurance__gb_1.mp3",
@@ -10909,6 +11081,7 @@
     ]
   },
   {
+    "id": "intact_adjective",
     "word": "intact",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/intac/intact__gb_1.mp3",
@@ -10932,6 +11105,7 @@
     ]
   },
   {
+    "id": "intake_noun",
     "word": "intake",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/intak/intake__gb_1.mp3",
@@ -10994,6 +11168,7 @@
     ]
   },
   {
+    "id": "integral_adjective",
     "word": "integral",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/integ/integral__gb_1.mp3",
@@ -11035,6 +11210,7 @@
     ]
   },
   {
+    "id": "integrate_verb",
     "word": "integrate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/integ/integrate__gb_2.mp3",
@@ -11071,6 +11247,7 @@
     ]
   },
   {
+    "id": "integrated_adjective",
     "word": "integrated",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/integ/integrated__gb_1.mp3",
@@ -11107,6 +11284,7 @@
     ]
   },
   {
+    "id": "integration_noun",
     "word": "integration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/integ/integration__gb_1.mp3",
@@ -11147,6 +11325,7 @@
     ]
   },
   {
+    "id": "integrity_noun",
     "word": "integrity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/integ/integrity__gb_1.mp3",
@@ -11183,6 +11362,7 @@
     ]
   },
   {
+    "id": "intellectual_adjective",
     "word": "intellectual",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/intel/intellectual__gb_1.mp3",
@@ -11215,6 +11395,7 @@
     ]
   },
   {
+    "id": "intellectual_noun",
     "word": "intellectual",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/intel/intellectual__gb_1.mp3",
@@ -11234,6 +11415,7 @@
     ]
   },
   {
+    "id": "intelligence_noun",
     "word": "intelligence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/intel/intelligence__gb_1.mp3",
@@ -11314,6 +11496,7 @@
     ]
   },
   {
+    "id": "intelligent_adjective",
     "word": "intelligent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/intel/intelligent__gb_1.mp3",
@@ -11367,6 +11550,7 @@
     ]
   },
   {
+    "id": "intend_verb",
     "word": "intend",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inten/intend__gb_1.mp3",
@@ -11435,6 +11619,7 @@
     ]
   },
   {
+    "id": "intended_adjective",
     "word": "intended",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inten/intended__gb_1.mp3",
@@ -11491,6 +11676,7 @@
     ]
   },
   {
+    "id": "intense_adjective",
     "word": "intense",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inten/intense__gb_1.mp3",
@@ -11560,6 +11746,7 @@
     ]
   },
   {
+    "id": "intensify_verb",
     "word": "intensify",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inten/intensify__gb_1.mp3",
@@ -11591,6 +11778,7 @@
     ]
   },
   {
+    "id": "intensity_noun",
     "word": "intensity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inten/intensity__gb_1.mp3",
@@ -11635,6 +11823,7 @@
     ]
   },
   {
+    "id": "intensive_adjective",
     "word": "intensive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inten/intensive__gb_1.mp3",
@@ -11688,6 +11877,7 @@
     ]
   },
   {
+    "id": "intent_noun",
     "word": "intent",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inten/intent__gb_1.mp3",
@@ -11732,6 +11922,7 @@
     ]
   },
   {
+    "id": "intention_noun",
     "word": "intention",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inten/intention__gb_1.mp3",
@@ -11791,6 +11982,7 @@
     ]
   },
   {
+    "id": "interact_verb",
     "word": "interact",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interact__gb_1.mp3",
@@ -11835,6 +12027,7 @@
     ]
   },
   {
+    "id": "interaction_noun",
     "word": "interaction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interaction__gb_2.mp3",
@@ -11863,6 +12056,7 @@
     ]
   },
   {
+    "id": "interactive_adjective",
     "word": "interactive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interactive__gb_1.mp3",
@@ -11907,6 +12101,7 @@
     ]
   },
   {
+    "id": "interest_noun",
     "word": "interest",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interest__gb_1.mp3",
@@ -12189,6 +12384,7 @@
     ]
   },
   {
+    "id": "interest_verb",
     "word": "interest",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interest__gb_1.mp3",
@@ -12220,6 +12416,7 @@
     ]
   },
   {
+    "id": "interested_adjective",
     "word": "interested",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interested__gb_1.mp3",
@@ -12284,6 +12481,7 @@
     ]
   },
   {
+    "id": "interesting_adjective",
     "word": "interesting",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interesting__gb_6.mp3",
@@ -12371,6 +12569,7 @@
     ]
   },
   {
+    "id": "interface_noun",
     "word": "interface",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interface__gb_1.mp3",
@@ -12408,6 +12607,7 @@
     ]
   },
   {
+    "id": "interfere_verb",
     "word": "interfere",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interfere__gb_1.mp3",
@@ -12431,6 +12631,7 @@
     ]
   },
   {
+    "id": "interference_noun",
     "word": "interference",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interference__gb_1.mp3",
@@ -12475,6 +12676,7 @@
     ]
   },
   {
+    "id": "interim_adjective",
     "word": "interim",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interim__gb_1.mp3",
@@ -12515,6 +12717,7 @@
     ]
   },
   {
+    "id": "interior_adjective",
     "word": "interior",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interior__gb_2.mp3",
@@ -12552,6 +12755,7 @@
     ]
   },
   {
+    "id": "interior_noun",
     "word": "interior",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interior__gb_2.mp3",
@@ -12593,6 +12797,7 @@
     ]
   },
   {
+    "id": "intermediate_adjective",
     "word": "intermediate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/intermediate__gb_1.mp3",
@@ -12633,6 +12838,7 @@
     ]
   },
   {
+    "id": "internal_adjective",
     "word": "internal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/internal__gb_2.mp3",
@@ -12745,6 +12951,7 @@
     ]
   },
   {
+    "id": "international_adjective",
     "word": "international",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/international__gb_2.mp3",
@@ -12821,6 +13028,7 @@
     ]
   },
   {
+    "id": "internet_noun",
     "word": "internet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/internet__gb_2.mp3",
@@ -12876,6 +13084,7 @@
     ]
   },
   {
+    "id": "interpret_verb",
     "word": "interpret",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interpret__gb_3.mp3",
@@ -12942,6 +13151,7 @@
     ]
   },
   {
+    "id": "interpretation_noun",
     "word": "interpretation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interpretation__gb_1.mp3",
@@ -12978,6 +13188,7 @@
     ]
   },
   {
+    "id": "interrupt_verb",
     "word": "interrupt",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interrupt__gb_2.mp3",
@@ -13043,6 +13254,7 @@
     ]
   },
   {
+    "id": "interval_noun",
     "word": "interval",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interval__gb_2.mp3",
@@ -13136,6 +13348,7 @@
     ]
   },
   {
+    "id": "intervene_verb",
     "word": "intervene",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/intervene__gb_2.mp3",
@@ -13202,6 +13415,7 @@
     ]
   },
   {
+    "id": "intervention_noun",
     "word": "intervention",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/intervention__gb_1.mp3",
@@ -13273,6 +13487,7 @@
     ]
   },
   {
+    "id": "interview_noun",
     "word": "interview",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interview__gb_1.mp3",
@@ -13370,6 +13585,7 @@
     ]
   },
   {
+    "id": "interview_verb",
     "word": "interview",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/inter/interview__gb_1.mp3",
@@ -13444,6 +13660,7 @@
     ]
   },
   {
+    "id": "intimate_adjective",
     "word": "intimate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/intim/intimate__gb_1.mp3",
@@ -13515,6 +13732,7 @@
     ]
   },
   {
+    "id": "into_preposition",
     "word": "into",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/into_/into__gb_1.mp3",
@@ -13651,6 +13869,7 @@
     ]
   },
   {
+    "id": "intriguing_adjective",
     "word": "intriguing",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/intri/intriguing__gb_1.mp3",
@@ -13682,6 +13901,7 @@
     ]
   },
   {
+    "id": "introduce_verb",
     "word": "introduce",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/intro/introduce__gb_2.mp3",
@@ -13886,6 +14106,7 @@
     ]
   },
   {
+    "id": "introduction_noun",
     "word": "introduction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/int/intro/introduction__gb_2.mp3",
@@ -14015,6 +14236,7 @@
     ]
   },
   {
+    "id": "invade_verb",
     "word": "invade",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/invad/invade__gb_1.mp3",
@@ -14068,6 +14290,7 @@
     ]
   },
   {
+    "id": "invasion_noun",
     "word": "invasion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/invas/invasion__gb_1.mp3",
@@ -14121,6 +14344,7 @@
     ]
   },
   {
+    "id": "invent_verb",
     "word": "invent",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/inven/invent__gb_1.mp3",
@@ -14161,6 +14385,7 @@
     ]
   },
   {
+    "id": "invention_noun",
     "word": "invention",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/inven/invention__gb_2.mp3",
@@ -14231,6 +14456,7 @@
     ]
   },
   {
+    "id": "invest_verb",
     "word": "invest",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/inves/invest__gb_2.mp3",
@@ -14329,6 +14555,7 @@
     ]
   },
   {
+    "id": "investigate_verb",
     "word": "investigate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/inves/investigate__gb_2.mp3",
@@ -14410,6 +14637,7 @@
     ]
   },
   {
+    "id": "investigation_noun",
     "word": "investigation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/inves/investigation__gb_2.mp3",
@@ -14482,6 +14710,7 @@
     ]
   },
   {
+    "id": "investigator_noun",
     "word": "investigator",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/inves/investigator__gb_1.mp3",
@@ -14505,6 +14734,7 @@
     ]
   },
   {
+    "id": "investment_noun",
     "word": "investment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/inves/investment__gb_2.mp3",
@@ -14611,6 +14841,7 @@
     ]
   },
   {
+    "id": "investor_noun",
     "word": "investor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/inves/investor__gb_1.mp3",
@@ -14634,6 +14865,7 @@
     ]
   },
   {
+    "id": "invisible_adjective",
     "word": "invisible",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/invis/invisible__gb_1.mp3",
@@ -14683,6 +14915,7 @@
     ]
   },
   {
+    "id": "invitation_noun",
     "word": "invitation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/invit/invitation__gb_1.mp3",
@@ -14765,6 +14998,7 @@
     ]
   },
   {
+    "id": "invite_verb",
     "word": "invite",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/invit/invite__gb_1.mp3",
@@ -14858,6 +15092,7 @@
     ]
   },
   {
+    "id": "invoke_verb",
     "word": "invoke",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/invok/invoke__gb_1.mp3",
@@ -14921,6 +15156,7 @@
     ]
   },
   {
+    "id": "involve_verb",
     "word": "involve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/invol/involve__gb_2.mp3",
@@ -14991,6 +15227,7 @@
     ]
   },
   {
+    "id": "involved_adjective",
     "word": "involved",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/invol/involved__gb_1.mp3",
@@ -15081,6 +15318,7 @@
     ]
   },
   {
+    "id": "involvement_noun",
     "word": "involvement",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/inv/invol/involvement__gb_1.mp3",
@@ -15134,6 +15372,7 @@
     ]
   },
   {
+    "id": "iron_noun",
     "word": "iron",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/iro/iron_/iron__gb_1.mp3",
@@ -15232,6 +15471,7 @@
     ]
   },
   {
+    "id": "iron_verb",
     "word": "iron",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/iro/iron_/iron__gb_1.mp3",
@@ -15255,6 +15495,7 @@
     ]
   },
   {
+    "id": "ironic_adjective",
     "word": "ironic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/iro/ironi/ironic__gb_1.mp3",
@@ -15283,6 +15524,7 @@
     ]
   },
   {
+    "id": "ironically_adverb",
     "word": "ironically",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/iro/ironi/ironically__gb_1.mp3",
@@ -15311,6 +15553,7 @@
     ]
   },
   {
+    "id": "irony_noun",
     "word": "irony",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/iro/irony/irony__gb_1.mp3",
@@ -15351,6 +15594,7 @@
     ]
   },
   {
+    "id": "irrelevant_adjective",
     "word": "irrelevant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/irr/irrel/irrelevant__gb_1.mp3",
@@ -15386,6 +15630,7 @@
     ]
   },
   {
+    "id": "island_noun",
     "word": "island",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/isl/islan/island__gb_2.mp3",
@@ -15446,6 +15691,7 @@
     ]
   },
   {
+    "id": "isolate_verb",
     "word": "isolate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/iso/isola/isolate__gb_1.mp3",
@@ -15495,6 +15741,7 @@
     ]
   },
   {
+    "id": "isolated_adjective",
     "word": "isolated",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/iso/isola/isolated__gb_3.mp3",
@@ -15540,6 +15787,7 @@
     ]
   },
   {
+    "id": "isolation_noun",
     "word": "isolation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/iso/isola/isolation__gb_1.mp3",
@@ -15597,6 +15845,7 @@
     ]
   },
   {
+    "id": "issue_noun",
     "word": "issue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/iss/issue/issue__gb_3.mp3",
@@ -15792,6 +16041,7 @@
     ]
   },
   {
+    "id": "issue_verb",
     "word": "issue",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/iss/issue/issue__gb_3.mp3",
@@ -15887,6 +16137,7 @@
     ]
   },
   {
+    "id": "it_noun",
     "word": "IT",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/i_t/i_t__/i_t__1_gb_1_abbr.mp3",
@@ -15926,6 +16177,7 @@
     ]
   },
   {
+    "id": "it_pronoun",
     "word": "it",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/it_/it__g/it__gb_2.mp3",
@@ -16145,6 +16397,7 @@
     ]
   },
   {
+    "id": "item_noun",
     "word": "item",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/ite/item_/item__gb_2.mp3",
@@ -16243,6 +16496,7 @@
     ]
   },
   {
+    "id": "its_determiner",
     "word": "its",
     "pos": "determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/its/its__/its__gb_1.mp3",
@@ -16274,6 +16528,7 @@
     ]
   },
   {
+    "id": "itself_pronoun",
     "word": "itself",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/its/itsel/itself__gb_1.mp3",
@@ -16359,6 +16614,7 @@
     ]
   },
   {
+    "id": "impossible_adjective_2",
     "word": "impossible",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/i/imp/impos/impossible__gb_3.mp3",

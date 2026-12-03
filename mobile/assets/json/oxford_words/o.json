@@ -1,5 +1,6 @@
 [
   {
+    "id": "no_one_pronoun",
     "word": "no one",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/n/no_/no_on/no_one_1_gb_1.mp3",
@@ -27,6 +28,7 @@
     ]
   },
   {
+    "id": "obesity_noun",
     "word": "obesity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obe/obesi/obesity__gb_1.mp3",
@@ -46,6 +48,7 @@
     ]
   },
   {
+    "id": "obey_verb",
     "word": "obey",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obe/obey_/obey__gb_1.mp3",
@@ -85,6 +88,7 @@
     ]
   },
   {
+    "id": "object_noun",
     "word": "object",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obj/objec/object__gb_1.mp3",
@@ -179,6 +183,7 @@
     ]
   },
   {
+    "id": "object_verb",
     "word": "object",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obj/objec/object__gb_2.mp3",
@@ -227,6 +232,7 @@
     ]
   },
   {
+    "id": "objection_noun",
     "word": "objection",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obj/objec/objection__gb_1.mp3",
@@ -278,6 +284,7 @@
     ]
   },
   {
+    "id": "objective_adjective",
     "word": "objective",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obj/objec/objective__gb_2.mp3",
@@ -326,6 +333,7 @@
     ]
   },
   {
+    "id": "objective_noun",
     "word": "objective",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obj/objec/objective__gb_2.mp3",
@@ -377,6 +385,7 @@
     ]
   },
   {
+    "id": "obligation_noun",
     "word": "obligation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obl/oblig/obligation__gb_1.mp3",
@@ -449,6 +458,7 @@
     ]
   },
   {
+    "id": "oblige_verb",
     "word": "oblige",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obl/oblig/oblige__gb_1.mp3",
@@ -501,6 +511,7 @@
     ]
   },
   {
+    "id": "observation_noun",
     "word": "observation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obs/obser/observation__gb_3.mp3",
@@ -569,6 +580,7 @@
     ]
   },
   {
+    "id": "observe_verb",
     "word": "observe",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obs/obser/observe__gb_2.mp3",
@@ -684,6 +696,7 @@
     ]
   },
   {
+    "id": "observer_noun",
     "word": "observer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obs/obser/observer__gb_1.mp3",
@@ -729,6 +742,7 @@
     ]
   },
   {
+    "id": "obsess_verb",
     "word": "obsess",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obs/obses/obsess__gb_1.mp3",
@@ -765,6 +779,7 @@
     ]
   },
   {
+    "id": "obsession_noun",
     "word": "obsession",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obs/obses/obsession__gb_1.mp3",
@@ -801,6 +816,7 @@
     ]
   },
   {
+    "id": "obstacle_noun",
     "word": "obstacle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obs/obsta/obstacle__gb_1.mp3",
@@ -854,6 +870,7 @@
     ]
   },
   {
+    "id": "obtain_verb",
     "word": "obtain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obt/obtai/obtain__gb_2.mp3",
@@ -898,6 +915,7 @@
     ]
   },
   {
+    "id": "obvious_adjective",
     "word": "obvious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obv/obvio/obvious__gb_2.mp3",
@@ -995,6 +1013,7 @@
     ]
   },
   {
+    "id": "obviously_adverb",
     "word": "obviously",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/obv/obvio/obviously__gb_1.mp3",
@@ -1051,6 +1070,7 @@
     ]
   },
   {
+    "id": "occasion_noun",
     "word": "occasion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/occ/occas/occasion__gb_1.mp3",
@@ -1203,6 +1223,7 @@
     ]
   },
   {
+    "id": "occasional_adjective",
     "word": "occasional",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/occ/occas/occasional__gb_1.mp3",
@@ -1234,6 +1255,7 @@
     ]
   },
   {
+    "id": "occasionally_adverb",
     "word": "occasionally",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/occ/occas/occasionally__gb_2.mp3",
@@ -1269,6 +1291,7 @@
     ]
   },
   {
+    "id": "occupation_noun",
     "word": "occupation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/occ/occup/occupation__gb_3.mp3",
@@ -1331,6 +1354,7 @@
     ]
   },
   {
+    "id": "occupy_verb",
     "word": "occupy",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/occ/occup/occupy__gb_1.mp3",
@@ -1422,6 +1446,7 @@
     ]
   },
   {
+    "id": "occur_verb",
     "word": "occur",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/occ/occur/occur__gb_2.mp3",
@@ -1482,6 +1507,7 @@
     ]
   },
   {
+    "id": "occurrence_noun",
     "word": "occurrence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/occ/occur/occurrence__gb_2.mp3",
@@ -1518,6 +1544,7 @@
     ]
   },
   {
+    "id": "ocean_noun",
     "word": "ocean",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/oce/ocean/ocean__gb_1.mp3",
@@ -1595,6 +1622,7 @@
     ]
   },
   {
+    "id": "october_noun",
     "word": "October",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/oct/octob/october_1_gb_1.mp3",
@@ -1638,6 +1666,7 @@
     ]
   },
   {
+    "id": "odd_adjective",
     "word": "odd",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/odd/odd__/odd__gb_2.mp3",
@@ -1789,6 +1818,7 @@
     ]
   },
   {
+    "id": "odds_noun",
     "word": "odds",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/odd/odds_/odds__gb_1.mp3",
@@ -1910,6 +1940,7 @@
     ]
   },
   {
+    "id": "of_preposition",
     "word": "of",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/of_/of__g/of__gb_1.mp3",
@@ -2163,6 +2194,7 @@
     ]
   },
   {
+    "id": "off_adverb",
     "word": "off",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/off__/off__gb_1.mp3",
@@ -2353,6 +2385,7 @@
     ]
   },
   {
+    "id": "off_preposition",
     "word": "off",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/off__/off__gb_1.mp3",
@@ -2471,6 +2504,7 @@
     ]
   },
   {
+    "id": "offence_noun",
     "word": "offence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offen/offence__gb_1.mp3",
@@ -2576,6 +2610,7 @@
     ]
   },
   {
+    "id": "offend_verb",
     "word": "offend",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offen/offend__gb_1.mp3",
@@ -2650,6 +2685,7 @@
     ]
   },
   {
+    "id": "offender_noun",
     "word": "offender",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offen/offender__gb_1.mp3",
@@ -2686,6 +2722,7 @@
     ]
   },
   {
+    "id": "offensive_adjective",
     "word": "offensive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offen/offensive__gb_1.mp3",
@@ -2756,6 +2793,7 @@
     ]
   },
   {
+    "id": "offer_noun",
     "word": "offer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offer/offer__gb_1.mp3",
@@ -2880,6 +2918,7 @@
     ]
   },
   {
+    "id": "offer_verb",
     "word": "offer",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offer/offer__gb_1.mp3",
@@ -3025,6 +3064,7 @@
     ]
   },
   {
+    "id": "offering_noun",
     "word": "offering",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offer/offering__gb_1.mp3",
@@ -3053,6 +3093,7 @@
     ]
   },
   {
+    "id": "office_noun",
     "word": "office",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offic/office__gb_2.mp3",
@@ -3213,6 +3254,7 @@
     ]
   },
   {
+    "id": "officer_noun",
     "word": "officer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offic/officer__gb_1.mp3",
@@ -3295,6 +3337,7 @@
     ]
   },
   {
+    "id": "official_adjective",
     "word": "official",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offic/official__gb_1.mp3",
@@ -3406,6 +3449,7 @@
     ]
   },
   {
+    "id": "official_noun",
     "word": "official",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offic/official__gb_1.mp3",
@@ -3441,6 +3485,7 @@
     ]
   },
   {
+    "id": "offspring_noun",
     "word": "offspring",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/off/offsp/offspring__gb_1.mp3",
@@ -3477,6 +3522,7 @@
     ]
   },
   {
+    "id": "often_adverb",
     "word": "often",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/oft/often/often__gb_1.mp3",
@@ -3572,6 +3618,7 @@
     ]
   },
   {
+    "id": "oh_exclamation",
     "word": "oh",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/owe/owe__/owe__gb_2.mp3",
@@ -3634,6 +3681,7 @@
     ]
   },
   {
+    "id": "oil_noun",
     "word": "oil",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/oil/oil__/oil__gb_1.mp3",
@@ -3786,6 +3834,7 @@
     ]
   },
   {
+    "id": "ok_adjective_adverb",
     "word": "OK",
     "pos": "adjective, adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ok_/ok__g/ok__gb_1.mp3",
@@ -3834,6 +3883,7 @@
     ]
   },
   {
+    "id": "ok_adjective_adverb_2",
     "word": "OK",
     "pos": "adjective, adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ok_/ok__g/ok__gb_1.mp3",
@@ -3882,6 +3932,7 @@
     ]
   },
   {
+    "id": "ok_exclamation",
     "word": "OK",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ok_/ok__g/ok__gb_1.mp3",
@@ -3932,6 +3983,7 @@
     ]
   },
   {
+    "id": "old_adjective",
     "word": "old",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/old/old__/old__gb_3.mp3",
@@ -4299,6 +4351,7 @@
     ]
   },
   {
+    "id": "on_adverb",
     "word": "on",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/on_/on__g/on__gb_1.mp3",
@@ -4508,6 +4561,7 @@
     ]
   },
   {
+    "id": "on_preposition",
     "word": "on",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/on_/on__g/on__gb_1.mp3",
@@ -4820,6 +4874,7 @@
     ]
   },
   {
+    "id": "once_adverb",
     "word": "once",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/onc/once_/once__gb_1.mp3",
@@ -5058,6 +5113,7 @@
     ]
   },
   {
+    "id": "once_conjunction",
     "word": "once",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/onc/once_/once__gb_1.mp3",
@@ -5081,6 +5137,7 @@
     ]
   },
   {
+    "id": "one_number_determiner",
     "word": "one",
     "pos": "number, determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/one/one__/one__gb_2.mp3",
@@ -5368,6 +5425,7 @@
     ]
   },
   {
+    "id": "one_number_determiner_2",
     "word": "one",
     "pos": "number, determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/one/one__/one__gb_2.mp3",
@@ -5655,6 +5713,7 @@
     ]
   },
   {
+    "id": "one_pronoun",
     "word": "one",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/one/one__/one__gb_2.mp3",
@@ -5781,6 +5840,7 @@
     ]
   },
   {
+    "id": "ongoing_adjective",
     "word": "ongoing",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ong/ongoi/ongoing__gb_3.mp3",
@@ -5808,6 +5868,7 @@
     ]
   },
   {
+    "id": "onion_noun",
     "word": "onion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/oni/onion/onion__gb_2.mp3",
@@ -5839,6 +5900,7 @@
     ]
   },
   {
+    "id": "online_adjective",
     "word": "online",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/onl/onlin/online__gb_1.mp3",
@@ -5891,6 +5953,7 @@
     ]
   },
   {
+    "id": "online_adverb",
     "word": "online",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/onl/onlin/online__gb_1.mp3",
@@ -5935,6 +5998,7 @@
     ]
   },
   {
+    "id": "only_adjective",
     "word": "only",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/onl/only_/only__gb_1.mp3",
@@ -6030,6 +6094,7 @@
     ]
   },
   {
+    "id": "only_adverb",
     "word": "only",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/onl/only_/only__gb_1.mp3",
@@ -6287,6 +6352,7 @@
     ]
   },
   {
+    "id": "onto_preposition",
     "word": "onto",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ont/onto_/onto__gb_1.mp3",
@@ -6319,6 +6385,7 @@
     ]
   },
   {
+    "id": "open_adjective",
     "word": "open",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ope/open_/open__gb_2.mp3",
@@ -6824,6 +6891,7 @@
     ]
   },
   {
+    "id": "open_verb",
     "word": "open",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ope/open_/open__gb_2.mp3",
@@ -7165,6 +7233,7 @@
     ]
   },
   {
+    "id": "opening_noun",
     "word": "opening",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ope/openi/opening__gb_1.mp3",
@@ -7290,6 +7359,7 @@
     ]
   },
   {
+    "id": "openly_adverb",
     "word": "openly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ope/openl/openly__gb_1.mp3",
@@ -7313,6 +7383,7 @@
     ]
   },
   {
+    "id": "opera_noun",
     "word": "opera",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ope/opera/opera__gb_1.mp3",
@@ -7353,6 +7424,7 @@
     ]
   },
   {
+    "id": "operate_verb",
     "word": "operate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ope/opera/operate__gb_1.mp3",
@@ -7486,6 +7558,7 @@
     ]
   },
   {
+    "id": "operation_noun",
     "word": "operation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ope/opera/operation__gb_1.mp3",
@@ -7669,6 +7742,7 @@
     ]
   },
   {
+    "id": "operational_adjective",
     "word": "operational",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ope/opera/operational__gb_1.mp3",
@@ -7706,6 +7780,7 @@
     ]
   },
   {
+    "id": "operator_noun",
     "word": "operator",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ope/opera/operator__gb_1.mp3",
@@ -7764,6 +7839,7 @@
     ]
   },
   {
+    "id": "opinion_noun",
     "word": "opinion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opi/opini/opinion__gb_3.mp3",
@@ -7916,6 +7992,7 @@
     ]
   },
   {
+    "id": "opponent_noun",
     "word": "opponent",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opp/oppon/opponent__gb_2.mp3",
@@ -7968,6 +8045,7 @@
     ]
   },
   {
+    "id": "opportunity_noun",
     "word": "opportunity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opp/oppor/opportunity__gb_1.mp3",
@@ -8039,6 +8117,7 @@
     ]
   },
   {
+    "id": "oppose_verb",
     "word": "oppose",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opp/oppos/oppose__gb_1.mp3",
@@ -8099,6 +8178,7 @@
     ]
   },
   {
+    "id": "opposed_adjective",
     "word": "opposed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opp/oppos/opposed__gb_1.mp3",
@@ -8164,6 +8244,7 @@
     ]
   },
   {
+    "id": "opposite_adjective",
     "word": "opposite",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opp/oppos/opposite__gb_1.mp3",
@@ -8256,6 +8337,7 @@
     ]
   },
   {
+    "id": "opposite_adverb",
     "word": "opposite",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opp/oppos/opposite__gb_1.mp3",
@@ -8279,6 +8361,7 @@
     ]
   },
   {
+    "id": "opposite_noun",
     "word": "opposite",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opp/oppos/opposite__gb_1.mp3",
@@ -8334,6 +8417,7 @@
     ]
   },
   {
+    "id": "opposite_preposition",
     "word": "opposite",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opp/oppos/opposite__gb_1.mp3",
@@ -8370,6 +8454,7 @@
     ]
   },
   {
+    "id": "opposition_noun",
     "word": "opposition",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opp/oppos/opposition__gb_1.mp3",
@@ -8528,6 +8613,7 @@
     ]
   },
   {
+    "id": "opt_verb",
     "word": "opt",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opt/opt__/opt__gb_1.mp3",
@@ -8555,6 +8641,7 @@
     ]
   },
   {
+    "id": "optical_adjective",
     "word": "optical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opt/optic/optical__gb_1.mp3",
@@ -8600,6 +8687,7 @@
     ]
   },
   {
+    "id": "optimism_noun",
     "word": "optimism",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opt/optim/optimism__gb_1.mp3",
@@ -8635,6 +8723,7 @@
     ]
   },
   {
+    "id": "optimistic_adjective",
     "word": "optimistic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opt/optim/optimistic__gb_1.mp3",
@@ -8674,6 +8763,7 @@
     ]
   },
   {
+    "id": "option_noun",
     "word": "option",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/opt/optio/option__gb_2.mp3",
@@ -8838,6 +8928,7 @@
     ]
   },
   {
+    "id": "or_conjunction",
     "word": "or",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/or_/or__g/or__gb_1.mp3",
@@ -8949,6 +9040,7 @@
     ]
   },
   {
+    "id": "oral_adjective",
     "word": "oral",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ora/oral_/oral__gb_1.mp3",
@@ -8997,6 +9089,7 @@
     ]
   },
   {
+    "id": "orange_adjective",
     "word": "orange",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ora/orang/orange__gb_3.mp3",
@@ -9037,6 +9130,7 @@
     ]
   },
   {
+    "id": "orange_noun",
     "word": "orange",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ora/orang/orange__gb_3.mp3",
@@ -9119,6 +9213,7 @@
     ]
   },
   {
+    "id": "orchestra_noun",
     "word": "orchestra",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/orc/orche/orchestra__gb_1.mp3",
@@ -9154,6 +9249,7 @@
     ]
   },
   {
+    "id": "order_noun",
     "word": "order",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ord/order/order__gb_1.mp3",
@@ -9668,6 +9764,7 @@
     ]
   },
   {
+    "id": "order_verb",
     "word": "order",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ord/order/order__gb_1.mp3",
@@ -9798,6 +9895,7 @@
     ]
   },
   {
+    "id": "ordinary_adjective",
     "word": "ordinary",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ord/ordin/ordinary__gb_1.mp3",
@@ -9868,6 +9966,7 @@
     ]
   },
   {
+    "id": "organ_noun",
     "word": "organ",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/org/organ/organ__gb_1.mp3",
@@ -9972,6 +10071,7 @@
     ]
   },
   {
+    "id": "organic_adjective",
     "word": "organic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/org/organ/organic__gb_1.mp3",
@@ -10048,6 +10148,7 @@
     ]
   },
   {
+    "id": "organization_noun",
     "word": "organization",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/org/organ/organization__gb_3.mp3",
@@ -10138,6 +10239,7 @@
     ]
   },
   {
+    "id": "organizational_adjective",
     "word": "organizational",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/org/organ/organizational__gb_1.mp3",
@@ -10170,6 +10272,7 @@
     ]
   },
   {
+    "id": "organize_verb",
     "word": "organize",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/org/organ/organize__gb_4.mp3",
@@ -10260,6 +10363,7 @@
     ]
   },
   {
+    "id": "organized_adjective",
     "word": "organized",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/org/organ/organized__gb_1.mp3",
@@ -10325,6 +10429,7 @@
     ]
   },
   {
+    "id": "organizer_noun",
     "word": "organizer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/org/organ/organizer__gb_1.mp3",
@@ -10352,6 +10457,7 @@
     ]
   },
   {
+    "id": "orientation_noun",
     "word": "orientation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ori/orien/orientation__gb_1.mp3",
@@ -10410,6 +10516,7 @@
     ]
   },
   {
+    "id": "origin_noun",
     "word": "origin",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ori/origi/origin__gb_1.mp3",
@@ -10486,6 +10593,7 @@
     ]
   },
   {
+    "id": "original_adjective",
     "word": "original",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ori/origi/original__gb_1.mp3",
@@ -10571,6 +10679,7 @@
     ]
   },
   {
+    "id": "original_noun",
     "word": "original",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ori/origi/original__gb_1.mp3",
@@ -10636,6 +10745,7 @@
     ]
   },
   {
+    "id": "originally_adverb",
     "word": "originally",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ori/origi/originally__gb_1.mp3",
@@ -10687,6 +10797,7 @@
     ]
   },
   {
+    "id": "originate_verb",
     "word": "originate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ori/origi/originate__gb_1.mp3",
@@ -10740,6 +10851,7 @@
     ]
   },
   {
+    "id": "other_adjective_pronoun",
     "word": "other",
     "pos": "adjective, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/oth/other/other__gb_1.mp3",
@@ -10897,6 +11009,7 @@
     ]
   },
   {
+    "id": "other_adjective_pronoun_2",
     "word": "other",
     "pos": "adjective, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/oth/other/other__gb_1.mp3",
@@ -11054,6 +11167,7 @@
     ]
   },
   {
+    "id": "otherwise_adverb",
     "word": "otherwise",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/oth/other/otherwise__gb_1.mp3",
@@ -11153,6 +11267,7 @@
     ]
   },
   {
+    "id": "our_determiner",
     "word": "our",
     "pos": "determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/our/our__/our__gb_1.mp3",
@@ -11197,6 +11312,7 @@
     ]
   },
   {
+    "id": "ours_pronoun",
     "word": "ours",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/our/ours_/ours__gb_1.mp3",
@@ -11233,6 +11349,7 @@
     ]
   },
   {
+    "id": "ourselves_pronoun",
     "word": "ourselves",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/our/ourse/ourselves__gb_1.mp3",
@@ -11290,6 +11407,7 @@
     ]
   },
   {
+    "id": "out_adverb_preposition",
     "word": "out",
     "pos": "adverb, preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/out__/out__gb_1.mp3",
@@ -11783,6 +11901,7 @@
     ]
   },
   {
+    "id": "out_adverb_preposition_2",
     "word": "out",
     "pos": "adverb, preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/out__/out__gb_1.mp3",
@@ -12276,6 +12395,7 @@
     ]
   },
   {
+    "id": "outbreak_noun",
     "word": "outbreak",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outbr/outbreak__gb_1.mp3",
@@ -12311,6 +12431,7 @@
     ]
   },
   {
+    "id": "outcome_noun",
     "word": "outcome",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outco/outcome__gb_1.mp3",
@@ -12370,6 +12491,7 @@
     ]
   },
   {
+    "id": "outdoor_adjective",
     "word": "outdoor",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outdo/outdoor__gb_1.mp3",
@@ -12405,6 +12527,7 @@
     ]
   },
   {
+    "id": "outdoors_adverb",
     "word": "outdoors",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outdo/outdoors__gb_1.mp3",
@@ -12436,6 +12559,7 @@
     ]
   },
   {
+    "id": "outer_adjective",
     "word": "outer",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outer/outer__gb_1.mp3",
@@ -12488,6 +12612,7 @@
     ]
   },
   {
+    "id": "outfit_noun",
     "word": "outfit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outfi/outfit__gb_2.mp3",
@@ -12541,6 +12666,7 @@
     ]
   },
   {
+    "id": "outing_noun",
     "word": "outing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outin/outing__gb_1.mp3",
@@ -12576,6 +12702,7 @@
     ]
   },
   {
+    "id": "outlet_noun",
     "word": "outlet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outle/outlet__gb_1.mp3",
@@ -12643,6 +12770,7 @@
     ]
   },
   {
+    "id": "outline_noun",
     "word": "outline",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outli/outline__gb_2.mp3",
@@ -12707,6 +12835,7 @@
     ]
   },
   {
+    "id": "outline_verb",
     "word": "outline",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outli/outline__gb_2.mp3",
@@ -12759,6 +12888,7 @@
     ]
   },
   {
+    "id": "outlook_noun",
     "word": "outlook",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outlo/outlook__gb_1.mp3",
@@ -12820,6 +12950,7 @@
     ]
   },
   {
+    "id": "output_noun",
     "word": "output",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outpu/output__gb_1.mp3",
@@ -12870,6 +13001,7 @@
     ]
   },
   {
+    "id": "outrage_noun",
     "word": "outrage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outra/outrage__gb_1.mp3",
@@ -12906,6 +13038,7 @@
     ]
   },
   {
+    "id": "outrage_verb",
     "word": "outrage",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outra/outrage__gb_1.mp3",
@@ -12933,6 +13066,7 @@
     ]
   },
   {
+    "id": "outside_adjective",
     "word": "outside",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outsi/outside__gb_2.mp3",
@@ -13019,6 +13153,7 @@
     ]
   },
   {
+    "id": "outside_adverb",
     "word": "outside",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outsi/outside__gb_1.mp3",
@@ -13063,6 +13198,7 @@
     ]
   },
   {
+    "id": "outside_noun",
     "word": "outside",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outsi/outside__gb_1.mp3",
@@ -13151,6 +13287,7 @@
     ]
   },
   {
+    "id": "outside_preposition",
     "word": "outside",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outsi/outside__gb_1.mp3",
@@ -13214,6 +13351,7 @@
     ]
   },
   {
+    "id": "outsider_noun",
     "word": "outsider",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outsi/outsider__gb_1.mp3",
@@ -13255,6 +13393,7 @@
     ]
   },
   {
+    "id": "outstanding_adjective",
     "word": "outstanding",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/out/outst/outstanding__gb_1.mp3",
@@ -13304,6 +13443,7 @@
     ]
   },
   {
+    "id": "oven_noun",
     "word": "oven",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/oven_/oven__gb_1.mp3",
@@ -13347,6 +13487,7 @@
     ]
   },
   {
+    "id": "over_adverb",
     "word": "over",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/over_/over__gb_1.mp3",
@@ -13537,6 +13678,7 @@
     ]
   },
   {
+    "id": "over_preposition",
     "word": "over",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/over_/over__gb_1.mp3",
@@ -13762,6 +13904,7 @@
     ]
   },
   {
+    "id": "overall_adjective",
     "word": "overall",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overa/overall__gb_4.mp3",
@@ -13821,6 +13964,7 @@
     ]
   },
   {
+    "id": "overall_adverb",
     "word": "overall",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overa/overall__gb_4.mp3",
@@ -13865,6 +14009,7 @@
     ]
   },
   {
+    "id": "overcome_verb",
     "word": "overcome",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overc/overcome__gb_1.mp3",
@@ -13922,6 +14067,7 @@
     ]
   },
   {
+    "id": "overlook_verb",
     "word": "overlook",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overl/overlook__gb_1.mp3",
@@ -13984,6 +14130,7 @@
     ]
   },
   {
+    "id": "overly_adverb",
     "word": "overly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overl/overly__gb_1.mp3",
@@ -14007,6 +14154,7 @@
     ]
   },
   {
+    "id": "overnight_adverb",
     "word": "overnight",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overn/overnight__gb_1.mp3",
@@ -14039,6 +14187,7 @@
     ]
   },
   {
+    "id": "overseas_adjective",
     "word": "overseas",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overs/overseas__gb_2.mp3",
@@ -14070,6 +14219,7 @@
     ]
   },
   {
+    "id": "overseas_adverb",
     "word": "overseas",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overs/overseas__gb_2.mp3",
@@ -14097,6 +14247,7 @@
     ]
   },
   {
+    "id": "oversee_verb",
     "word": "oversee",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overs/oversee__gb_1.mp3",
@@ -14116,6 +14267,7 @@
     ]
   },
   {
+    "id": "overturn_verb",
     "word": "overturn",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overt/overturn__gb_1.mp3",
@@ -14169,6 +14321,7 @@
     ]
   },
   {
+    "id": "overwhelm_verb",
     "word": "overwhelm",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overw/overwhelm__gb_1.mp3",
@@ -14223,6 +14376,7 @@
     ]
   },
   {
+    "id": "overwhelming_adjective",
     "word": "overwhelming",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/ove/overw/overwhelming__gb_3.mp3",
@@ -14262,6 +14416,7 @@
     ]
   },
   {
+    "id": "owe_verb",
     "word": "owe",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/owe/owe__/owe__gb_2.mp3",
@@ -14380,6 +14535,7 @@
     ]
   },
   {
+    "id": "own_adjective_pronoun",
     "word": "own",
     "pos": "adjective, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/own/own__/own__gb_1.mp3",
@@ -14560,6 +14716,7 @@
     ]
   },
   {
+    "id": "own_adjective_pronoun_2",
     "word": "own",
     "pos": "adjective, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/own/own__/own__gb_1.mp3",
@@ -14740,6 +14897,7 @@
     ]
   },
   {
+    "id": "own_verb",
     "word": "own",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/own/own__/own__gb_1.mp3",
@@ -14839,6 +14997,7 @@
     ]
   },
   {
+    "id": "owner_noun",
     "word": "owner",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/own/owner/owner__gb_1.mp3",
@@ -14878,6 +15037,7 @@
     ]
   },
   {
+    "id": "ownership_noun",
     "word": "ownership",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/own/owner/ownership__gb_1.mp3",
@@ -14909,6 +15069,7 @@
     ]
   },
   {
+    "id": "oxygen_noun",
     "word": "oxygen",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/oxy/oxyge/oxygen__gb_1.mp3",

@@ -1,5 +1,6 @@
 [
   {
+    "id": "zero_number",
     "word": "zero",
     "pos": "number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/z/zer/zero_/zero__gb_1.mp3",
@@ -45,6 +46,7 @@
     ]
   },
   {
+    "id": "zone_noun",
     "word": "zone",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/z/zon/zone_/zone__gb_1.mp3",

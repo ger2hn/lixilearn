@@ -1,5 +1,6 @@
 [
   {
+    "id": "vacation_noun",
     "word": "vacation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vac/vacat/vacation__gb_2.mp3",
@@ -64,6 +65,7 @@
     ]
   },
   {
+    "id": "vacuum_noun",
     "word": "vacuum",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vac/vacuu/vacuum__gb_2.mp3",
@@ -118,6 +120,7 @@
     ]
   },
   {
+    "id": "vague_adjective",
     "word": "vague",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vag/vague/vague__gb_1.mp3",
@@ -188,6 +191,7 @@
     ]
   },
   {
+    "id": "valid_adjective",
     "word": "valid",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/val/valid/valid__gb_2.mp3",
@@ -241,6 +245,7 @@
     ]
   },
   {
+    "id": "validity_noun",
     "word": "validity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/val/valid/validity__gb_1.mp3",
@@ -269,6 +274,7 @@
     ]
   },
   {
+    "id": "valley_noun",
     "word": "valley",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/val/valle/valley__gb_1.mp3",
@@ -316,6 +322,7 @@
     ]
   },
   {
+    "id": "valuable_adjective",
     "word": "valuable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/val/valua/valuable__gb_3.mp3",
@@ -396,6 +403,7 @@
     ]
   },
   {
+    "id": "value_noun",
     "word": "value",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/val/value/value__gb_2.mp3",
@@ -547,6 +555,7 @@
     ]
   },
   {
+    "id": "value_verb",
     "word": "value",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/val/value/value__gb_2.mp3",
@@ -595,6 +604,7 @@
     ]
   },
   {
+    "id": "van_noun",
     "word": "van",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/van/van__/van__gb_10.mp3",
@@ -664,6 +674,7 @@
     ]
   },
   {
+    "id": "vanish_verb",
     "word": "vanish",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/van/vanis/vanish__gb_1.mp3",
@@ -743,6 +754,7 @@
     ]
   },
   {
+    "id": "variable_adjective",
     "word": "variable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/var/varia/variable__gb_4.mp3",
@@ -783,6 +795,7 @@
     ]
   },
   {
+    "id": "variable_noun",
     "word": "variable",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/var/varia/variable__gb_4.mp3",
@@ -806,6 +819,7 @@
     ]
   },
   {
+    "id": "variation_noun",
     "word": "variation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/var/varia/variation__gb_3.mp3",
@@ -855,6 +869,7 @@
     ]
   },
   {
+    "id": "varied_adjective",
     "word": "varied",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/var/varie/varied__gb_1.mp3",
@@ -891,6 +906,7 @@
     ]
   },
   {
+    "id": "variety_noun",
     "word": "variety",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/var/varie/variety__gb_1.mp3",
@@ -1001,6 +1017,7 @@
     ]
   },
   {
+    "id": "various_adjective",
     "word": "various",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/var/vario/various__gb_4.mp3",
@@ -1073,6 +1090,7 @@
     ]
   },
   {
+    "id": "vary_verb",
     "word": "vary",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/var/vary_/vary__gb_3.mp3",
@@ -1179,6 +1197,7 @@
     ]
   },
   {
+    "id": "vast_adjective",
     "word": "vast",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vas/vast_/vast__gb_1.mp3",
@@ -1250,6 +1269,7 @@
     ]
   },
   {
+    "id": "vegetable_noun",
     "word": "vegetable",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/veg/veget/vegetable__gb_1.mp3",
@@ -1314,6 +1334,7 @@
     ]
   },
   {
+    "id": "vehicle_noun",
     "word": "vehicle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/veh/vehic/vehicle__gb_5.mp3",
@@ -1367,6 +1388,7 @@
     ]
   },
   {
+    "id": "vein_noun",
     "word": "vein",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vei/vein_/vein__gb_1.mp3",
@@ -1441,6 +1463,7 @@
     ]
   },
   {
+    "id": "venture_noun",
     "word": "venture",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ven/ventu/venture__gb_1.mp3",
@@ -1460,6 +1483,7 @@
     ]
   },
   {
+    "id": "venture_verb",
     "word": "venture",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ven/ventu/venture__gb_1.mp3",
@@ -1521,6 +1545,7 @@
     ]
   },
   {
+    "id": "venue_noun",
     "word": "venue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ven/venue/venue__gb_1.mp3",
@@ -1548,6 +1573,7 @@
     ]
   },
   {
+    "id": "verbal_adjective",
     "word": "verbal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ver/verba/verbal__gb_1.mp3",
@@ -1593,6 +1619,7 @@
     ]
   },
   {
+    "id": "verdict_noun",
     "word": "verdict",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ver/verdi/verdict__gb_1.mp3",
@@ -1633,6 +1660,7 @@
     ]
   },
   {
+    "id": "verify_verb",
     "word": "verify",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ver/verif/verify__gb_1.mp3",
@@ -1677,6 +1705,7 @@
     ]
   },
   {
+    "id": "verse_noun",
     "word": "verse",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ver/verse/verse__gb_1.mp3",
@@ -1732,6 +1761,7 @@
     ]
   },
   {
+    "id": "version_noun",
     "word": "version",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ver/versi/version__gb_1.mp3",
@@ -1873,6 +1903,7 @@
     ]
   },
   {
+    "id": "versus_preposition",
     "word": "versus",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ver/versu/versus__gb_1.mp3",
@@ -1905,6 +1936,7 @@
     ]
   },
   {
+    "id": "vertical_adjective",
     "word": "vertical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ver/verti/vertical__gb_1.mp3",
@@ -1950,6 +1982,7 @@
     ]
   },
   {
+    "id": "very_adjective",
     "word": "very",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ver/very_/very__gb_1.mp3",
@@ -2060,6 +2093,7 @@
     ]
   },
   {
+    "id": "very_adverb",
     "word": "very",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ver/very_/very__gb_1.mp3",
@@ -2185,6 +2219,7 @@
     ]
   },
   {
+    "id": "vessel_noun",
     "word": "vessel",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/ves/vesse/vessel__gb_1.mp3",
@@ -2230,6 +2265,7 @@
     ]
   },
   {
+    "id": "veteran_noun",
     "word": "veteran",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vet/veter/veteran__gb_1.mp3",
@@ -2262,6 +2298,7 @@
     ]
   },
   {
+    "id": "via_preposition",
     "word": "via",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/via/via__/via__gb_3.mp3",
@@ -2294,6 +2331,7 @@
     ]
   },
   {
+    "id": "viable_adjective",
     "word": "viable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/via/viabl/viable__gb_1.mp3",
@@ -2334,6 +2372,7 @@
     ]
   },
   {
+    "id": "vibrant_adjective",
     "word": "vibrant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vib/vibra/vibrant__gb_1.mp3",
@@ -2375,6 +2414,7 @@
     ]
   },
   {
+    "id": "vice_noun",
     "word": "vice",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vic/vice_/vice__gb_1.mp3",
@@ -2424,6 +2464,7 @@
     ]
   },
   {
+    "id": "vicious_adjective",
     "word": "vicious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vic/vicio/vicious__gb_1.mp3",
@@ -2494,6 +2535,7 @@
     ]
   },
   {
+    "id": "victim_noun",
     "word": "victim",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vic/victi/victim__gb_1.mp3",
@@ -2601,6 +2643,7 @@
     ]
   },
   {
+    "id": "victory_noun",
     "word": "victory",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vic/victo/victory__gb_1.mp3",
@@ -2673,6 +2716,7 @@
     ]
   },
   {
+    "id": "video_noun",
     "word": "video",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vid/video/video__gb_1.mp3",
@@ -2765,6 +2809,7 @@
     ]
   },
   {
+    "id": "view_noun",
     "word": "view",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vie/view_/view__gb_3.mp3",
@@ -3018,6 +3063,7 @@
     ]
   },
   {
+    "id": "view_verb",
     "word": "view",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vie/view_/view__gb_3.mp3",
@@ -3104,6 +3150,7 @@
     ]
   },
   {
+    "id": "viewer_noun",
     "word": "viewer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vie/viewe/viewer__gb_1.mp3",
@@ -3160,6 +3207,7 @@
     ]
   },
   {
+    "id": "viewpoint_noun",
     "word": "viewpoint",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vie/viewp/viewpoint__gb_1.mp3",
@@ -3196,6 +3244,7 @@
     ]
   },
   {
+    "id": "village_noun",
     "word": "village",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vil/villa/village__gb_1.mp3",
@@ -3268,6 +3317,7 @@
     ]
   },
   {
+    "id": "villager_noun",
     "word": "villager",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vil/villa/villager__gb_1.mp3",
@@ -3287,6 +3337,7 @@
     ]
   },
   {
+    "id": "violate_verb",
     "word": "violate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vio/viola/violate__gb_2.mp3",
@@ -3333,6 +3384,7 @@
     ]
   },
   {
+    "id": "violation_noun",
     "word": "violation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vio/viola/violation__gb_1.mp3",
@@ -3374,6 +3426,7 @@
     ]
   },
   {
+    "id": "violence_noun",
     "word": "violence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vio/viole/violence__gb_1.mp3",
@@ -3451,6 +3504,7 @@
     ]
   },
   {
+    "id": "violent_adjective",
     "word": "violent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vio/viole/violent__gb_1.mp3",
@@ -3553,6 +3607,7 @@
     ]
   },
   {
+    "id": "virtual_adjective",
     "word": "virtual",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vir/virtu/virtual__gb_1.mp3",
@@ -3617,6 +3672,7 @@
     ]
   },
   {
+    "id": "virtue_noun",
     "word": "virtue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vir/virtu/virtue__gb_1.mp3",
@@ -3710,6 +3766,7 @@
     ]
   },
   {
+    "id": "virus_noun",
     "word": "virus",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vir/virus/virus__gb_2.mp3",
@@ -3791,6 +3848,7 @@
     ]
   },
   {
+    "id": "visa_noun",
     "word": "visa",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vis/visa_/visa__gb_1.mp3",
@@ -3814,6 +3872,7 @@
     ]
   },
   {
+    "id": "visible_adjective",
     "word": "visible",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vis/visib/visible__gb_3.mp3",
@@ -3866,6 +3925,7 @@
     ]
   },
   {
+    "id": "vision_noun",
     "word": "vision",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vis/visio/vision__gb_1.mp3",
@@ -3994,6 +4054,7 @@
     ]
   },
   {
+    "id": "visit_noun",
     "word": "visit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vis/visit/visit__gb_1.mp3",
@@ -4095,6 +4156,7 @@
     ]
   },
   {
+    "id": "visit_verb",
     "word": "visit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vis/visit/visit__gb_1.mp3",
@@ -4209,6 +4271,7 @@
     ]
   },
   {
+    "id": "visitor_noun",
     "word": "visitor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vis/visit/visitor__gb_1.mp3",
@@ -4261,6 +4324,7 @@
     ]
   },
   {
+    "id": "visual_adjective",
     "word": "visual",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vis/visua/visual__gb_2.mp3",
@@ -4312,6 +4376,7 @@
     ]
   },
   {
+    "id": "vital_adjective",
     "word": "vital",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vit/vital/vital__gb_1.mp3",
@@ -4384,6 +4449,7 @@
     ]
   },
   {
+    "id": "vitamin_noun",
     "word": "vitamin",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vit/vitam/vitamin__gb_1.mp3",
@@ -4431,6 +4497,7 @@
     ]
   },
   {
+    "id": "vocal_adjective",
     "word": "vocal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/voc/vocal/vocal__gb_1.mp3",
@@ -4467,6 +4534,7 @@
     ]
   },
   {
+    "id": "voice_noun",
     "word": "voice",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/voi/voice/voice__gb_1.mp3",
@@ -4684,6 +4752,7 @@
     ]
   },
   {
+    "id": "volume_noun",
     "word": "volume",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vol/volum/volume__gb_3.mp3",
@@ -4825,6 +4894,7 @@
     ]
   },
   {
+    "id": "voluntary_adjective",
     "word": "voluntary",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vol/volun/voluntary__gb_2.mp3",
@@ -4890,6 +4960,7 @@
     ]
   },
   {
+    "id": "volunteer_noun",
     "word": "volunteer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vol/volun/volunteer__gb_1.mp3",
@@ -4958,6 +5029,7 @@
     ]
   },
   {
+    "id": "volunteer_verb",
     "word": "volunteer",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vol/volun/volunteer__gb_1.mp3",
@@ -5056,6 +5128,7 @@
     ]
   },
   {
+    "id": "vote_noun",
     "word": "vote",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vot/vote_/vote__gb_2.mp3",
@@ -5187,6 +5260,7 @@
     ]
   },
   {
+    "id": "vote_verb",
     "word": "vote",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vot/vote_/vote__gb_2.mp3",
@@ -5315,6 +5389,7 @@
     ]
   },
   {
+    "id": "voting_noun",
     "word": "voting",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vot/votin/voting__gb_1.mp3",
@@ -5350,6 +5425,7 @@
     ]
   },
   {
+    "id": "vow_verb",
     "word": "vow",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vow/vow__/vow__gb_1.mp3",
@@ -5381,6 +5457,7 @@
     ]
   },
   {
+    "id": "vulnerability_noun",
     "word": "vulnerability",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vul/vulne/vulnerability__gb_1.mp3",
@@ -5408,6 +5485,7 @@
     ]
   },
   {
+    "id": "vulnerable_adjective",
     "word": "vulnerable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/v/vul/vulne/vulnerable__gb_1.mp3",

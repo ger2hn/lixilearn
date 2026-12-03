@@ -1,5 +1,6 @@
 [
   {
+    "id": "any_more_adverb",
     "word": "any more",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/a/any/any_m/any_more_1_gb_1.mp3",
@@ -27,6 +28,7 @@
     ]
   },
   {
+    "id": "decision_making_noun",
     "word": "decision-making",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decis/decision_making_1_gb_1.mp3",
@@ -50,6 +52,7 @@
     ]
   },
   {
+    "id": "film_maker_noun",
     "word": "film-maker",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fil/film_/film_maker_1_gb_1.mp3",
@@ -64,6 +67,7 @@
     ]
   },
   {
+    "id": "machine_noun",
     "word": "machine",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mac/machi/machine__gb_1.mp3",
@@ -183,6 +187,7 @@
     ]
   },
   {
+    "id": "machinery_noun",
     "word": "machinery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mac/machi/machinery__gb_1.mp3",
@@ -236,6 +241,7 @@
     ]
   },
   {
+    "id": "mad_adjective",
     "word": "mad",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mad/mad__/mad__gb_1.mp3",
@@ -415,6 +421,7 @@
     ]
   },
   {
+    "id": "magazine_noun",
     "word": "magazine",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mag/magaz/magazine__gb_1.mp3",
@@ -493,6 +500,7 @@
     ]
   },
   {
+    "id": "magic_adjective",
     "word": "magic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mag/magic/magic__gb_1.mp3",
@@ -546,6 +554,7 @@
     ]
   },
   {
+    "id": "magic_noun",
     "word": "magic",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mag/magic/magic__gb_1.mp3",
@@ -644,6 +653,7 @@
     ]
   },
   {
+    "id": "magical_adjective",
     "word": "magical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mag/magic/magical__gb_1.mp3",
@@ -688,6 +698,7 @@
     ]
   },
   {
+    "id": "magistrate_noun",
     "word": "magistrate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mag/magis/magistrate__gb_1.mp3",
@@ -707,6 +718,7 @@
     ]
   },
   {
+    "id": "magnetic_adjective",
     "word": "magnetic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mag/magne/magnetic__gb_1.mp3",
@@ -756,6 +768,7 @@
     ]
   },
   {
+    "id": "magnificent_adjective",
     "word": "magnificent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mag/magni/magnificent__gb_1.mp3",
@@ -783,6 +796,7 @@
     ]
   },
   {
+    "id": "magnitude_noun",
     "word": "magnitude",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mag/magni/magnitude__gb_1.mp3",
@@ -828,6 +842,7 @@
     ]
   },
   {
+    "id": "mail_noun",
     "word": "mail",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mai/mail_/mail__gb_1.mp3",
@@ -943,6 +958,7 @@
     ]
   },
   {
+    "id": "mail_verb",
     "word": "mail",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mai/mail_/mail__gb_1.mp3",
@@ -1007,6 +1023,7 @@
     ]
   },
   {
+    "id": "main_adjective",
     "word": "main",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mai/main_/main__gb_1.mp3",
@@ -1046,6 +1063,7 @@
     ]
   },
   {
+    "id": "the_mainland_noun",
     "word": "the mainland",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/t/the/the_m/the_mainland_1_gb_2.mp3",
@@ -1069,6 +1087,7 @@
     ]
   },
   {
+    "id": "mainly_adverb",
     "word": "mainly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mai/mainl/mainly__gb_1.mp3",
@@ -1121,6 +1140,7 @@
     ]
   },
   {
+    "id": "mainstream_adjective",
     "word": "mainstream",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mai/mains/mainstream__gb_1.mp3",
@@ -1152,6 +1172,7 @@
     ]
   },
   {
+    "id": "mainstream_noun",
     "word": "mainstream",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mai/mains/mainstream__gb_1.mp3",
@@ -1175,6 +1196,7 @@
     ]
   },
   {
+    "id": "maintain_verb",
     "word": "maintain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mai/maint/maintain__gb_3.mp3",
@@ -1249,6 +1271,7 @@
     ]
   },
   {
+    "id": "maintenance_noun",
     "word": "maintenance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mai/maint/maintenance__gb_1.mp3",
@@ -1303,6 +1326,7 @@
     ]
   },
   {
+    "id": "major_adjective",
     "word": "major",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/maj/major/major__gb_2.mp3",
@@ -1376,6 +1400,7 @@
     ]
   },
   {
+    "id": "major_noun",
     "word": "major",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/maj/major/major__gb_2.mp3",
@@ -1434,6 +1459,7 @@
     ]
   },
   {
+    "id": "majority_noun",
     "word": "majority",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/maj/major/majority__gb_3.mp3",
@@ -1532,6 +1558,7 @@
     ]
   },
   {
+    "id": "make_noun",
     "word": "make",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mak/make_/make__gb_1.mp3",
@@ -1567,6 +1594,7 @@
     ]
   },
   {
+    "id": "make_verb",
     "word": "make",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mak/make_/make__gb_1.mp3",
@@ -2095,6 +2123,7 @@
     ]
   },
   {
+    "id": "making_noun",
     "word": "making",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mak/makin/making__gb_1.mp3",
@@ -2169,6 +2198,7 @@
     ]
   },
   {
+    "id": "male_adjective",
     "word": "male",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mal/male_/male__gb_1.mp3",
@@ -2268,6 +2298,7 @@
     ]
   },
   {
+    "id": "male_noun",
     "word": "male",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mal/male_/male__gb_1.mp3",
@@ -2303,6 +2334,7 @@
     ]
   },
   {
+    "id": "mall_noun",
     "word": "mall",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mal/mall_/mall__gb_1.mp3",
@@ -2334,6 +2366,7 @@
     ]
   },
   {
+    "id": "man_noun",
     "word": "man",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/man__/man__gb_2.mp3",
@@ -2819,6 +2852,7 @@
     ]
   },
   {
+    "id": "manage_verb",
     "word": "manage",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manag/manage__gb_1.mp3",
@@ -3018,6 +3052,7 @@
     ]
   },
   {
+    "id": "management_noun",
     "word": "management",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manag/management__gb_2.mp3",
@@ -3119,6 +3154,7 @@
     ]
   },
   {
+    "id": "manager_noun",
     "word": "manager",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manag/manager__gb_1.mp3",
@@ -3201,6 +3237,7 @@
     ]
   },
   {
+    "id": "mandate_noun",
     "word": "mandate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manda/mandate__gb_1.mp3",
@@ -3263,6 +3300,7 @@
     ]
   },
   {
+    "id": "mandatory_adjective",
     "word": "mandatory",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manda/mandatory__gb_1.mp3",
@@ -3286,6 +3324,7 @@
     ]
   },
   {
+    "id": "manifest_verb",
     "word": "manifest",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manif/manifest__gb_1.mp3",
@@ -3314,6 +3353,7 @@
     ]
   },
   {
+    "id": "manipulate_verb",
     "word": "manipulate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manip/manipulate__gb_1.mp3",
@@ -3366,6 +3406,7 @@
     ]
   },
   {
+    "id": "manipulation_noun",
     "word": "manipulation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manip/manipulation__gb_1.mp3",
@@ -3407,6 +3448,7 @@
     ]
   },
   {
+    "id": "manner_noun",
     "word": "manner",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manne/manner__gb_1.mp3",
@@ -3542,6 +3584,7 @@
     ]
   },
   {
+    "id": "manufacture_verb",
     "word": "manufacture",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manuf/manufacture__gb_3.mp3",
@@ -3587,6 +3630,7 @@
     ]
   },
   {
+    "id": "manufacturing_noun",
     "word": "manufacturing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manuf/manufacturing__gb_1.mp3",
@@ -3614,6 +3658,7 @@
     ]
   },
   {
+    "id": "manuscript_noun",
     "word": "manuscript",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/manus/manuscript__gb_1.mp3",
@@ -3646,6 +3691,7 @@
     ]
   },
   {
+    "id": "many_determiner_pronoun",
     "word": "many",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/many_/many__gb_1.mp3",
@@ -3753,6 +3799,7 @@
     ]
   },
   {
+    "id": "many_determiner_pronoun_2",
     "word": "many",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/many_/many__gb_1.mp3",
@@ -3860,6 +3907,7 @@
     ]
   },
   {
+    "id": "map_noun",
     "word": "map",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/map/map__/map__gb_1.mp3",
@@ -3968,6 +4016,7 @@
     ]
   },
   {
+    "id": "map_verb",
     "word": "map",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/map/map__/map__gb_1.mp3",
@@ -4012,6 +4061,7 @@
     ]
   },
   {
+    "id": "marathon_noun",
     "word": "marathon",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marat/marathon__gb_1.mp3",
@@ -4048,6 +4098,7 @@
     ]
   },
   {
+    "id": "march_noun",
     "word": "March",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/march/march__gb_1.mp3",
@@ -4104,6 +4155,7 @@
     ]
   },
   {
+    "id": "march_noun_2",
     "word": "march",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/march/march__gb_2.mp3",
@@ -4180,6 +4232,7 @@
     ]
   },
   {
+    "id": "march_verb",
     "word": "march",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/march/march__gb_2.mp3",
@@ -4267,6 +4320,7 @@
     ]
   },
   {
+    "id": "margin_noun",
     "word": "margin",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/margi/margin__gb_1.mp3",
@@ -4359,6 +4413,7 @@
     ]
   },
   {
+    "id": "marginal_adjective",
     "word": "marginal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/margi/marginal__gb_1.mp3",
@@ -4430,6 +4485,7 @@
     ]
   },
   {
+    "id": "marine_adjective",
     "word": "marine",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marin/marine__gb_1.mp3",
@@ -4457,6 +4513,7 @@
     ]
   },
   {
+    "id": "mark_noun",
     "word": "mark",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/mark_/mark__gb_1.mp3",
@@ -4811,6 +4868,7 @@
     ]
   },
   {
+    "id": "mark_verb",
     "word": "mark",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/mark_/mark__gb_1.mp3",
@@ -5008,6 +5066,7 @@
     ]
   },
   {
+    "id": "marker_noun",
     "word": "marker",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marke/marker__gb_1.mp3",
@@ -5065,6 +5124,7 @@
     ]
   },
   {
+    "id": "market_noun",
     "word": "market",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marke/market__gb_3.mp3",
@@ -5284,6 +5344,7 @@
     ]
   },
   {
+    "id": "market_verb",
     "word": "market",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marke/market__gb_3.mp3",
@@ -5332,6 +5393,7 @@
     ]
   },
   {
+    "id": "marketing_noun",
     "word": "marketing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marke/marketing__gb_1.mp3",
@@ -5399,6 +5461,7 @@
     ]
   },
   {
+    "id": "marketplace_noun",
     "word": "marketplace",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marke/marketplace__gb_1.mp3",
@@ -5430,6 +5493,7 @@
     ]
   },
   {
+    "id": "marriage_noun",
     "word": "marriage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marri/marriage__gb_1.mp3",
@@ -5526,6 +5590,7 @@
     ]
   },
   {
+    "id": "married_adjective",
     "word": "married",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marri/married__gb_1.mp3",
@@ -5587,6 +5652,7 @@
     ]
   },
   {
+    "id": "marry_verb",
     "word": "marry",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marry/marry__gb_1.mp3",
@@ -5668,6 +5734,7 @@
     ]
   },
   {
+    "id": "martial_adjective",
     "word": "martial",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mar/marti/martial__gb_1.mp3",
@@ -5682,6 +5749,7 @@
     ]
   },
   {
+    "id": "mask_noun",
     "word": "mask",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mas/mask_/mask__gb_1.mp3",
@@ -5740,6 +5808,7 @@
     ]
   },
   {
+    "id": "mass_adjective",
     "word": "mass",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mas/mass_/mass__gb_2.mp3",
@@ -5771,6 +5840,7 @@
     ]
   },
   {
+    "id": "mass_noun",
     "word": "mass",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mas/mass_/mass__gb_2.mp3",
@@ -5909,6 +5979,7 @@
     ]
   },
   {
+    "id": "massacre_noun",
     "word": "massacre",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mas/massa/massacre__gb_1.mp3",
@@ -5941,6 +6012,7 @@
     ]
   },
   {
+    "id": "massive_adjective",
     "word": "massive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mas/massi/massive__gb_1.mp3",
@@ -6018,6 +6090,7 @@
     ]
   },
   {
+    "id": "master_noun",
     "word": "master",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mas/maste/master__gb_1.mp3",
@@ -6187,6 +6260,7 @@
     ]
   },
   {
+    "id": "master_verb",
     "word": "master",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mas/maste/master__gb_1.mp3",
@@ -6235,6 +6309,7 @@
     ]
   },
   {
+    "id": "match_noun",
     "word": "match",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/match/match__gb_1.mp3",
@@ -6393,6 +6468,7 @@
     ]
   },
   {
+    "id": "match_verb",
     "word": "match",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/match/match__gb_1.mp3",
@@ -6523,6 +6599,7 @@
     ]
   },
   {
+    "id": "matching_adjective",
     "word": "matching",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/match/matching__gb_1.mp3",
@@ -6563,6 +6640,7 @@
     ]
   },
   {
+    "id": "mate_noun",
     "word": "mate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/mate_/mate__gb_1.mp3",
@@ -6651,6 +6729,7 @@
     ]
   },
   {
+    "id": "mate_verb",
     "word": "mate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/mate_/mate__gb_1.mp3",
@@ -6694,6 +6773,7 @@
     ]
   },
   {
+    "id": "material_adjective",
     "word": "material",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/mater/material__gb_2.mp3",
@@ -6751,6 +6831,7 @@
     ]
   },
   {
+    "id": "material_noun",
     "word": "material",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/mater/material__gb_2.mp3",
@@ -6867,6 +6948,7 @@
     ]
   },
   {
+    "id": "mathematical_adjective",
     "word": "mathematical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/mathe/mathematical__gb_1.mp3",
@@ -6890,6 +6972,7 @@
     ]
   },
   {
+    "id": "mathematics_noun",
     "word": "mathematics",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/mathe/mathematics__gb_1.mp3",
@@ -6930,6 +7013,7 @@
     ]
   },
   {
+    "id": "maths_noun",
     "word": "maths",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/maths/maths__gb_3.mp3",
@@ -6983,6 +7067,7 @@
     ]
   },
   {
+    "id": "matter_noun",
     "word": "matter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/matte/matter__gb_1.mp3",
@@ -7338,6 +7423,7 @@
     ]
   },
   {
+    "id": "matter_verb",
     "word": "matter",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/matte/matter__gb_1.mp3",
@@ -7405,6 +7491,7 @@
     ]
   },
   {
+    "id": "mature_adjective",
     "word": "mature",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/matur/mature__gb_1.mp3",
@@ -7474,6 +7561,7 @@
     ]
   },
   {
+    "id": "mature_verb",
     "word": "mature",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mat/matur/mature__gb_1.mp3",
@@ -7537,6 +7625,7 @@
     ]
   },
   {
+    "id": "maximize_verb",
     "word": "maximize",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/max/maxim/maximize__gb_1.mp3",
@@ -7573,6 +7662,7 @@
     ]
   },
   {
+    "id": "maximum_adjective",
     "word": "maximum",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/max/maxim/maximum__gb_2.mp3",
@@ -7616,6 +7706,7 @@
     ]
   },
   {
+    "id": "maximum_noun",
     "word": "maximum",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/max/maxim/maximum__gb_2.mp3",
@@ -7651,6 +7742,7 @@
     ]
   },
   {
+    "id": "may_noun",
     "word": "May",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/may/may_1/may_1_gb_1.mp3",
@@ -7694,6 +7786,7 @@
     ]
   },
   {
+    "id": "may_modal_verb",
     "word": "may",
     "pos": "modal verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/may/may_1/may_1_gb_1.mp3",
@@ -7813,6 +7906,7 @@
     ]
   },
   {
+    "id": "maybe_adverb",
     "word": "maybe",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/may/maybe/maybe__gb_1.mp3",
@@ -7898,6 +7992,7 @@
     ]
   },
   {
+    "id": "mayor_noun",
     "word": "mayor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/may/mayor/mayor__gb_1.mp3",
@@ -7925,6 +8020,7 @@
     ]
   },
   {
+    "id": "me_pronoun",
     "word": "me",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/me_/me__g/me__gb_3.mp3",
@@ -7964,6 +8060,7 @@
     ]
   },
   {
+    "id": "meal_noun",
     "word": "meal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/meal_/meal__gb_1.mp3",
@@ -8034,6 +8131,7 @@
     ]
   },
   {
+    "id": "mean_verb",
     "word": "mean",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/mean_/mean__gb_2.mp3",
@@ -8347,6 +8445,7 @@
     ]
   },
   {
+    "id": "meaning_noun",
     "word": "meaning",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/meani/meaning__gb_1.mp3",
@@ -8446,6 +8545,7 @@
     ]
   },
   {
+    "id": "meaningful_adjective",
     "word": "meaningful",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/meani/meaningful__gb_1.mp3",
@@ -8483,6 +8583,7 @@
     ]
   },
   {
+    "id": "means_noun",
     "word": "means",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/means/means__gb_1.mp3",
@@ -8650,6 +8751,7 @@
     ]
   },
   {
+    "id": "meantime_noun",
     "word": "meantime",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/meant/meantime__gb_1.mp3",
@@ -8682,6 +8784,7 @@
     ]
   },
   {
+    "id": "meanwhile_adverb",
     "word": "meanwhile",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/meanw/meanwhile__gb_1.mp3",
@@ -8727,6 +8830,7 @@
     ]
   },
   {
+    "id": "measure_noun",
     "word": "measure",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/measu/measure__gb_3.mp3",
@@ -8982,6 +9086,7 @@
     ]
   },
   {
+    "id": "measure_verb",
     "word": "measure",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/measu/measure__gb_3.mp3",
@@ -9067,6 +9172,7 @@
     ]
   },
   {
+    "id": "measurement_noun",
     "word": "measurement",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/measu/measurement__gb_2.mp3",
@@ -9124,6 +9230,7 @@
     ]
   },
   {
+    "id": "meat_noun",
     "word": "meat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mea/meat_/meat__gb_1.mp3",
@@ -9240,6 +9347,7 @@
     ]
   },
   {
+    "id": "mechanic_noun",
     "word": "mechanic",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mec/mecha/mechanic__gb_1.mp3",
@@ -9290,6 +9398,7 @@
     ]
   },
   {
+    "id": "mechanical_adjective",
     "word": "mechanical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mec/mecha/mechanical__gb_3.mp3",
@@ -9352,6 +9461,7 @@
     ]
   },
   {
+    "id": "mechanism_noun",
     "word": "mechanism",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mec/mecha/mechanism__gb_1.mp3",
@@ -9401,6 +9511,7 @@
     ]
   },
   {
+    "id": "medal_noun",
     "word": "medal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/med/medal/medal__gb_1.mp3",
@@ -9437,6 +9548,7 @@
     ]
   },
   {
+    "id": "media_noun",
     "word": "media",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/med/media/media__gb_3.mp3",
@@ -9488,6 +9600,7 @@
     ]
   },
   {
+    "id": "medical_adjective",
     "word": "medical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/med/medic/medical__gb_2.mp3",
@@ -9548,6 +9661,7 @@
     ]
   },
   {
+    "id": "medication_noun",
     "word": "medication",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/med/medic/medication__gb_1.mp3",
@@ -9583,6 +9697,7 @@
     ]
   },
   {
+    "id": "medicine_noun",
     "word": "medicine",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/med/medic/medicine__gb_5.mp3",
@@ -9677,6 +9792,7 @@
     ]
   },
   {
+    "id": "medieval_adjective",
     "word": "medieval",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/med/medie/medieval__gb_1.mp3",
@@ -9700,6 +9816,7 @@
     ]
   },
   {
+    "id": "meditation_noun",
     "word": "meditation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/med/medit/meditation__gb_1.mp3",
@@ -9741,6 +9858,7 @@
     ]
   },
   {
+    "id": "medium_adjective",
     "word": "medium",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/med/mediu/medium__gb_2.mp3",
@@ -9797,6 +9915,7 @@
     ]
   },
   {
+    "id": "medium_noun",
     "word": "medium",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/med/mediu/medium__gb_2.mp3",
@@ -9885,6 +10004,7 @@
     ]
   },
   {
+    "id": "meet_verb",
     "word": "meet",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mee/meet_/meet__gb_1.mp3",
@@ -10212,6 +10332,7 @@
     ]
   },
   {
+    "id": "meeting_noun",
     "word": "meeting",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mee/meeti/meeting__gb_1.mp3",
@@ -10376,6 +10497,7 @@
     ]
   },
   {
+    "id": "melody_noun",
     "word": "melody",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mel/melod/melody__gb_1.mp3",
@@ -10417,6 +10539,7 @@
     ]
   },
   {
+    "id": "melt_verb",
     "word": "melt",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mel/melt_/melt__gb_1.mp3",
@@ -10491,6 +10614,7 @@
     ]
   },
   {
+    "id": "member_noun",
     "word": "member",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mem/membe/member__gb_1.mp3",
@@ -10597,6 +10721,7 @@
     ]
   },
   {
+    "id": "membership_noun",
     "word": "membership",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mem/membe/membership__gb_1.mp3",
@@ -10641,6 +10766,7 @@
     ]
   },
   {
+    "id": "memo_noun",
     "word": "memo",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mem/memo_/memo__gb_1.mp3",
@@ -10664,6 +10790,7 @@
     ]
   },
   {
+    "id": "memoir_noun",
     "word": "memoir",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mem/memoi/memoir__gb_1.mp3",
@@ -10696,6 +10823,7 @@
     ]
   },
   {
+    "id": "memorable_adjective",
     "word": "memorable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mem/memor/memorable__gb_1.mp3",
@@ -10735,6 +10863,7 @@
     ]
   },
   {
+    "id": "memorial_noun",
     "word": "memorial",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mem/memor/memorial__gb_1.mp3",
@@ -10784,6 +10913,7 @@
     ]
   },
   {
+    "id": "memory_noun",
     "word": "memory",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mem/memor/memory__gb_1.mp3",
@@ -10957,6 +11087,7 @@
     ]
   },
   {
+    "id": "mental_adjective",
     "word": "mental",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/men/menta/mental__gb_2.mp3",
@@ -11038,6 +11169,7 @@
     ]
   },
   {
+    "id": "mention_noun",
     "word": "mention",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/men/menti/mention__gb_1.mp3",
@@ -11086,6 +11218,7 @@
     ]
   },
   {
+    "id": "mention_verb",
     "word": "mention",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/men/menti/mention__gb_1.mp3",
@@ -11176,6 +11309,7 @@
     ]
   },
   {
+    "id": "mentor_noun",
     "word": "mentor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/men/mento/mentor__gb_1.mp3",
@@ -11212,6 +11346,7 @@
     ]
   },
   {
+    "id": "menu_noun",
     "word": "menu",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/men/menu_/menu__gb_1.mp3",
@@ -11268,6 +11403,7 @@
     ]
   },
   {
+    "id": "merchant_noun",
     "word": "merchant",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mer/merch/merchant__gb_1.mp3",
@@ -11331,6 +11467,7 @@
     ]
   },
   {
+    "id": "mercy_noun",
     "word": "mercy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mer/mercy/mercy__gb_1.mp3",
@@ -11414,6 +11551,7 @@
     ]
   },
   {
+    "id": "mere_adjective",
     "word": "mere",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mer/mere_/mere__gb_1.mp3",
@@ -11466,6 +11604,7 @@
     ]
   },
   {
+    "id": "merely_adverb",
     "word": "merely",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mer/merel/merely__gb_1.mp3",
@@ -11497,6 +11636,7 @@
     ]
   },
   {
+    "id": "merge_verb",
     "word": "merge",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mer/merge/merge__gb_1.mp3",
@@ -11561,6 +11701,7 @@
     ]
   },
   {
+    "id": "merger_noun",
     "word": "merger",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mer/merge/merger__gb_1.mp3",
@@ -11592,6 +11733,7 @@
     ]
   },
   {
+    "id": "merit_noun",
     "word": "merit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mer/merit/merit__gb_1.mp3",
@@ -11649,6 +11791,7 @@
     ]
   },
   {
+    "id": "mess_noun",
     "word": "mess",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mes/mess_/mess__gb_1.mp3",
@@ -11761,6 +11904,7 @@
     ]
   },
   {
+    "id": "message_noun",
     "word": "message",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mes/messa/message__gb_1.mp3",
@@ -11905,6 +12049,7 @@
     ]
   },
   {
+    "id": "metal_noun",
     "word": "metal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/met/metal/metal__gb_1.mp3",
@@ -11958,6 +12103,7 @@
     ]
   },
   {
+    "id": "metaphor_noun",
     "word": "metaphor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/met/metap/metaphor__gb_1.mp3",
@@ -11981,6 +12127,7 @@
     ]
   },
   {
+    "id": "method_noun",
     "word": "method",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/met/metho/method__gb_2.mp3",
@@ -12049,6 +12196,7 @@
     ]
   },
   {
+    "id": "methodology_noun",
     "word": "methodology",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/met/metho/methodology__gb_2.mp3",
@@ -12072,6 +12220,7 @@
     ]
   },
   {
+    "id": "metre_noun",
     "word": "metre",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/met/metre/metre__gb_1.mp3",
@@ -12137,6 +12286,7 @@
     ]
   },
   {
+    "id": "middle_adjective",
     "word": "middle",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mid/middl/middle__gb_1.mp3",
@@ -12180,6 +12330,7 @@
     ]
   },
   {
+    "id": "middle_noun",
     "word": "middle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mid/middl/middle__gb_1.mp3",
@@ -12304,6 +12455,7 @@
     ]
   },
   {
+    "id": "midnight_noun",
     "word": "midnight",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mid/midni/midnight__gb_2.mp3",
@@ -12355,6 +12507,7 @@
     ]
   },
   {
+    "id": "midst_noun",
     "word": "midst",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mid/midst/midst__gb_1.mp3",
@@ -12408,6 +12561,7 @@
     ]
   },
   {
+    "id": "might_modal_verb",
     "word": "might",
     "pos": "modal verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mig/might/might__gb_2.mp3",
@@ -12552,6 +12706,7 @@
     ]
   },
   {
+    "id": "migration_noun",
     "word": "migration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mig/migra/migration__gb_2.mp3",
@@ -12596,6 +12751,7 @@
     ]
   },
   {
+    "id": "mild_adjective",
     "word": "mild",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mil/mild_/mild__gb_1.mp3",
@@ -12699,6 +12855,7 @@
     ]
   },
   {
+    "id": "mile_noun",
     "word": "mile",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mil/mile_/mile__gb_1.mp3",
@@ -12852,6 +13009,7 @@
     ]
   },
   {
+    "id": "militant_adjective",
     "word": "militant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mil/milit/militant__gb_1.mp3",
@@ -12879,6 +13037,7 @@
     ]
   },
   {
+    "id": "militant_noun",
     "word": "militant",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mil/milit/militant__gb_1.mp3",
@@ -12898,6 +13057,7 @@
     ]
   },
   {
+    "id": "military_adjective",
     "word": "military",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mil/milit/military__gb_1.mp3",
@@ -12937,6 +13097,7 @@
     ]
   },
   {
+    "id": "military_noun",
     "word": "military",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mil/milit/military__gb_1.mp3",
@@ -12968,6 +13129,7 @@
     ]
   },
   {
+    "id": "militia_noun",
     "word": "militia",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mil/milit/militia__gb_1.mp3",
@@ -12999,6 +13161,7 @@
     ]
   },
   {
+    "id": "milk_noun",
     "word": "milk",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mil/milk_/milk__gb_1.mp3",
@@ -13097,6 +13260,7 @@
     ]
   },
   {
+    "id": "mill_noun",
     "word": "mill",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mil/mill_/mill__gb_1.mp3",
@@ -13172,6 +13336,7 @@
     ]
   },
   {
+    "id": "million_number",
     "word": "million",
     "pos": "number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mil/milli/million__gb_1.mp3",
@@ -13238,6 +13403,7 @@
     ]
   },
   {
+    "id": "mind_noun",
     "word": "mind",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/mind_/mind__gb_1.mp3",
@@ -13864,6 +14030,7 @@
     ]
   },
   {
+    "id": "mind_verb",
     "word": "mind",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/mind_/mind__gb_1.mp3",
@@ -14232,6 +14399,7 @@
     ]
   },
   {
+    "id": "mine_noun",
     "word": "mine",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/mine_/mine__gb_1.mp3",
@@ -14302,6 +14470,7 @@
     ]
   },
   {
+    "id": "mine_pronoun",
     "word": "mine",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/mine_/mine__gb_1.mp3",
@@ -14338,6 +14507,7 @@
     ]
   },
   {
+    "id": "miner_noun",
     "word": "miner",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/miner/miner__gb_1.mp3",
@@ -14357,6 +14527,7 @@
     ]
   },
   {
+    "id": "mineral_noun",
     "word": "mineral",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/miner/mineral__gb_1.mp3",
@@ -14397,6 +14568,7 @@
     ]
   },
   {
+    "id": "minimal_adjective",
     "word": "minimal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minim/minimal__gb_2.mp3",
@@ -14424,6 +14596,7 @@
     ]
   },
   {
+    "id": "minimize_verb",
     "word": "minimize",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minim/minimize__gb_2.mp3",
@@ -14465,6 +14638,7 @@
     ]
   },
   {
+    "id": "minimum_adjective",
     "word": "minimum",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minim/minimum__gb_2.mp3",
@@ -14504,6 +14678,7 @@
     ]
   },
   {
+    "id": "minimum_noun",
     "word": "minimum",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minim/minimum__gb_2.mp3",
@@ -14568,6 +14743,7 @@
     ]
   },
   {
+    "id": "mining_noun",
     "word": "mining",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minin/mining__gb_1.mp3",
@@ -14595,6 +14771,7 @@
     ]
   },
   {
+    "id": "minister_noun",
     "word": "minister",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minis/minister__gb_1.mp3",
@@ -14659,6 +14836,7 @@
     ]
   },
   {
+    "id": "ministry_noun",
     "word": "ministry",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minis/ministry__gb_2.mp3",
@@ -14700,6 +14878,7 @@
     ]
   },
   {
+    "id": "minor_adjective",
     "word": "minor",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minor/minor__gb_1.mp3",
@@ -14760,6 +14939,7 @@
     ]
   },
   {
+    "id": "minority_noun",
     "word": "minority",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minor/minority__gb_3.mp3",
@@ -14862,6 +15042,7 @@
     ]
   },
   {
+    "id": "minute_adjective",
     "word": "minute",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minut/minute__gb_2.mp3",
@@ -14898,6 +15079,7 @@
     ]
   },
   {
+    "id": "minute_noun",
     "word": "minute",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/min/minut/minute__gb_1.mp3",
@@ -15190,6 +15372,7 @@
     ]
   },
   {
+    "id": "miracle_noun",
     "word": "miracle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mir/mirac/miracle__gb_1.mp3",
@@ -15260,6 +15443,7 @@
     ]
   },
   {
+    "id": "mirror_noun",
     "word": "mirror",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mir/mirro/mirror__gb_3.mp3",
@@ -15313,6 +15497,7 @@
     ]
   },
   {
+    "id": "miserable_adjective",
     "word": "miserable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mis/miser/miserable__gb_1.mp3",
@@ -15383,6 +15568,7 @@
     ]
   },
   {
+    "id": "misery_noun",
     "word": "misery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mis/miser/misery__gb_1.mp3",
@@ -15476,6 +15662,7 @@
     ]
   },
   {
+    "id": "misleading_adjective",
     "word": "misleading",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mis/misle/misleading__gb_3.mp3",
@@ -15499,6 +15686,7 @@
     ]
   },
   {
+    "id": "miss_verb",
     "word": "miss",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mis/miss_/miss__gb_1.mp3",
@@ -15779,6 +15967,7 @@
     ]
   },
   {
+    "id": "missile_noun",
     "word": "missile",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mis/missi/missile__gb_1.mp3",
@@ -15811,6 +16000,7 @@
     ]
   },
   {
+    "id": "missing_adjective",
     "word": "missing",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mis/missi/missing__gb_1.mp3",
@@ -15913,6 +16103,7 @@
     ]
   },
   {
+    "id": "mistake_noun",
     "word": "mistake",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mis/mista/mistake__gb_2.mp3",
@@ -16033,6 +16224,7 @@
     ]
   },
   {
+    "id": "mistake_verb",
     "word": "mistake",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mis/mista/mistake__gb_2.mp3",
@@ -16072,6 +16264,7 @@
     ]
   },
   {
+    "id": "mix_noun",
     "word": "mix",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mix/mix__/mix__gb_1.mp3",
@@ -16158,6 +16351,7 @@
     ]
   },
   {
+    "id": "mix_verb",
     "word": "mix",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mix/mix__/mix__gb_1.mp3",
@@ -16309,6 +16503,7 @@
     ]
   },
   {
+    "id": "mixed_adjective",
     "word": "mixed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mix/mixed/mixed__gb_1.mp3",
@@ -16424,6 +16619,7 @@
     ]
   },
   {
+    "id": "mixture_noun",
     "word": "mixture",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mix/mixtu/mixture__gb_1.mp3",
@@ -16489,6 +16685,7 @@
     ]
   },
   {
+    "id": "mob_noun",
     "word": "mob",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mob/mob__/mob__gb_1.mp3",
@@ -16546,6 +16743,7 @@
     ]
   },
   {
+    "id": "mobile_adjective",
     "word": "mobile",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mob/mobil/mobile__gb_1.mp3",
@@ -16673,6 +16871,7 @@
     ]
   },
   {
+    "id": "mobile_noun",
     "word": "mobile",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mob/mobil/mobile__gb_1.mp3",
@@ -16726,6 +16925,7 @@
     ]
   },
   {
+    "id": "mobility_noun",
     "word": "mobility",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mob/mobil/mobility__gb_1.mp3",
@@ -16762,6 +16962,7 @@
     ]
   },
   {
+    "id": "mobilize_verb",
     "word": "mobilize",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mob/mobil/mobilize__gb_1.mp3",
@@ -16807,6 +17008,7 @@
     ]
   },
   {
+    "id": "mode_noun",
     "word": "mode",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mod/mode_/mode__gb_1.mp3",
@@ -16878,6 +17080,7 @@
     ]
   },
   {
+    "id": "model_noun",
     "word": "model",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mod/model/model__gb_2.mp3",
@@ -17012,6 +17215,7 @@
     ]
   },
   {
+    "id": "model_verb",
     "word": "model",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mod/model/model__gb_2.mp3",
@@ -17096,6 +17300,7 @@
     ]
   },
   {
+    "id": "moderate_adjective",
     "word": "moderate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mod/moder/moderate__gb_4.mp3",
@@ -17153,6 +17358,7 @@
     ]
   },
   {
+    "id": "modern_adjective",
     "word": "modern",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mod/moder/modern__gb_2.mp3",
@@ -17271,6 +17477,7 @@
     ]
   },
   {
+    "id": "modest_adjective",
     "word": "modest",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mod/modes/modest__gb_1.mp3",
@@ -17324,6 +17531,7 @@
     ]
   },
   {
+    "id": "modification_noun",
     "word": "modification",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mod/modif/modification__gb_2.mp3",
@@ -17347,6 +17555,7 @@
     ]
   },
   {
+    "id": "modify_verb",
     "word": "modify",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mod/modif/modify__gb_1.mp3",
@@ -17416,6 +17625,7 @@
     ]
   },
   {
+    "id": "moment_noun",
     "word": "moment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mom/momen/moment__gb_1.mp3",
@@ -17754,6 +17964,7 @@
     ]
   },
   {
+    "id": "momentum_noun",
     "word": "momentum",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mom/momen/momentum__gb_1.mp3",
@@ -17794,6 +18005,7 @@
     ]
   },
   {
+    "id": "monday_noun",
     "word": "Monday",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/monda/monday__gb_1.mp3",
@@ -17877,6 +18089,7 @@
     ]
   },
   {
+    "id": "money_noun",
     "word": "money",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/money/money__gb_1.mp3",
@@ -18226,6 +18439,7 @@
     ]
   },
   {
+    "id": "monitor_noun",
     "word": "monitor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/monit/monitor__gb_3.mp3",
@@ -18321,6 +18535,7 @@
     ]
   },
   {
+    "id": "monitor_verb",
     "word": "monitor",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/monit/monitor__gb_3.mp3",
@@ -18382,6 +18597,7 @@
     ]
   },
   {
+    "id": "monk_noun",
     "word": "monk",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/monk_/monk__gb_1.mp3",
@@ -18401,6 +18617,7 @@
     ]
   },
   {
+    "id": "monkey_noun",
     "word": "monkey",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/monke/monkey__gb_2.mp3",
@@ -18471,6 +18688,7 @@
     ]
   },
   {
+    "id": "monopoly_noun",
     "word": "monopoly",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/monop/monopoly__gb_1.mp3",
@@ -18511,6 +18729,7 @@
     ]
   },
   {
+    "id": "monster_noun",
     "word": "monster",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/monst/monster__gb_2.mp3",
@@ -18564,6 +18783,7 @@
     ]
   },
   {
+    "id": "month_noun",
     "word": "month",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/month/month__gb_1.mp3",
@@ -18711,6 +18931,7 @@
     ]
   },
   {
+    "id": "monthly_adjective",
     "word": "monthly",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/month/monthly__gb_1.mp3",
@@ -18747,6 +18968,7 @@
     ]
   },
   {
+    "id": "monument_noun",
     "word": "monument",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mon/monum/monument__gb_1.mp3",
@@ -18784,6 +19006,7 @@
     ]
   },
   {
+    "id": "mood_noun",
     "word": "mood",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/moo/mood_/mood__gb_1.mp3",
@@ -18878,6 +19101,7 @@
     ]
   },
   {
+    "id": "moon_noun",
     "word": "moon",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/moo/moon_/moon_1_gb_2.mp3",
@@ -18980,6 +19204,7 @@
     ]
   },
   {
+    "id": "moral_adjective",
     "word": "moral",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mor/moral/moral__gb_1.mp3",
@@ -19087,6 +19312,7 @@
     ]
   },
   {
+    "id": "moral_noun",
     "word": "moral",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mor/moral/moral__gb_1.mp3",
@@ -19131,6 +19357,7 @@
     ]
   },
   {
+    "id": "morality_noun",
     "word": "morality",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mor/moral/morality__gb_1.mp3",
@@ -19167,6 +19394,7 @@
     ]
   },
   {
+    "id": "more_adverb",
     "word": "more",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mor/more_/more__gb_1.mp3",
@@ -19285,6 +19513,7 @@
     ]
   },
   {
+    "id": "more_determiner_pronoun",
     "word": "more",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mor/more_/more__gb_1.mp3",
@@ -19345,6 +19574,7 @@
     ]
   },
   {
+    "id": "many_determiner_pronoun_3",
     "word": "many",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/many_/many__gb_1.mp3",
@@ -19452,6 +19682,7 @@
     ]
   },
   {
+    "id": "moreover_adverb",
     "word": "moreover",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mor/moreo/moreover__gb_1.mp3",
@@ -19471,6 +19702,7 @@
     ]
   },
   {
+    "id": "morning_noun",
     "word": "morning",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mor/morni/morning__gb_1.mp3",
@@ -19637,6 +19869,7 @@
     ]
   },
   {
+    "id": "mortgage_noun",
     "word": "mortgage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mor/mortg/mortgage__gb_2.mp3",
@@ -19672,6 +19905,7 @@
     ]
   },
   {
+    "id": "mosque_noun",
     "word": "mosque",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mos/mosqu/mosque__gb_1.mp3",
@@ -19695,6 +19929,7 @@
     ]
   },
   {
+    "id": "most_adverb",
     "word": "most",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mos/most_/most__gb_1.mp3",
@@ -19757,6 +19992,7 @@
     ]
   },
   {
+    "id": "most_determiner_pronoun",
     "word": "most",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mos/most_/most__gb_1.mp3",
@@ -19852,6 +20088,7 @@
     ]
   },
   {
+    "id": "many_determiner_pronoun_4",
     "word": "many",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/many_/many__gb_1.mp3",
@@ -19959,6 +20196,7 @@
     ]
   },
   {
+    "id": "mostly_adverb",
     "word": "mostly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mos/mostl/mostly__gb_1.mp3",
@@ -19990,6 +20228,7 @@
     ]
   },
   {
+    "id": "mother_noun",
     "word": "mother",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mot/mothe/mother__gb_2.mp3",
@@ -20075,6 +20314,7 @@
     ]
   },
   {
+    "id": "motion_noun",
     "word": "motion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mot/motio/motion__gb_1.mp3",
@@ -20161,6 +20401,7 @@
     ]
   },
   {
+    "id": "motivate_verb",
     "word": "motivate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mot/motiv/motivate__gb_1.mp3",
@@ -20210,6 +20451,7 @@
     ]
   },
   {
+    "id": "motivation_noun",
     "word": "motivation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mot/motiv/motivation__gb_3.mp3",
@@ -20251,6 +20493,7 @@
     ]
   },
   {
+    "id": "motive_noun",
     "word": "motive",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mot/motiv/motive__gb_1.mp3",
@@ -20282,6 +20525,7 @@
     ]
   },
   {
+    "id": "motor_adjective",
     "word": "motor",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mot/motor/motor__gb_1.mp3",
@@ -20339,6 +20583,7 @@
     ]
   },
   {
+    "id": "motor_noun",
     "word": "motor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mot/motor/motor__gb_1.mp3",
@@ -20396,6 +20641,7 @@
     ]
   },
   {
+    "id": "motorcycle_noun",
     "word": "motorcycle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mot/motor/motorcycle__gb_2.mp3",
@@ -20431,6 +20677,7 @@
     ]
   },
   {
+    "id": "motorist_noun",
     "word": "motorist",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mot/motor/motorist__gb_1.mp3",
@@ -20454,6 +20701,7 @@
     ]
   },
   {
+    "id": "mount_verb",
     "word": "mount",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mou/mount/mount__gb_1.mp3",
@@ -20574,6 +20822,7 @@
     ]
   },
   {
+    "id": "mountain_noun",
     "word": "mountain",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mou/mount/mountain__gb_1.mp3",
@@ -20667,6 +20916,7 @@
     ]
   },
   {
+    "id": "mouse_noun",
     "word": "mouse",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mou/mouse/mouse__gb_3.mp3",
@@ -20740,6 +20990,7 @@
     ]
   },
   {
+    "id": "mouth_noun",
     "word": "mouth",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mou/mouth/mouth__gb_3.mp3",
@@ -21031,6 +21282,7 @@
     ]
   },
   {
+    "id": "move_noun",
     "word": "move",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mov/move_/move__gb_1.mp3",
@@ -21271,6 +21523,7 @@
     ]
   },
   {
+    "id": "move_verb",
     "word": "move",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mov/move_/move__gb_1.mp3",
@@ -21585,6 +21838,7 @@
     ]
   },
   {
+    "id": "movement_noun",
     "word": "movement",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mov/movem/movement__gb_1.mp3",
@@ -21743,6 +21997,7 @@
     ]
   },
   {
+    "id": "movie_noun",
     "word": "movie",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mov/movie/movie__gb_1.mp3",
@@ -21820,6 +22075,7 @@
     ]
   },
   {
+    "id": "moving_adjective",
     "word": "moving",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mov/movin/moving__gb_1.mp3",
@@ -21860,6 +22116,7 @@
     ]
   },
   {
+    "id": "much_adverb",
     "word": "much",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/muc/much_/much__gb_1.mp3",
@@ -21962,6 +22219,7 @@
     ]
   },
   {
+    "id": "much_determiner_pronoun",
     "word": "much",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/muc/much_/much__gb_1.mp3",
@@ -22093,6 +22351,7 @@
     ]
   },
   {
+    "id": "many_determiner_pronoun_5",
     "word": "many",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/man/many_/many__gb_1.mp3",
@@ -22200,6 +22459,7 @@
     ]
   },
   {
+    "id": "mud_noun",
     "word": "mud",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mud/mud__/mud__gb_2.mp3",
@@ -22282,6 +22542,7 @@
     ]
   },
   {
+    "id": "multiple_adjective",
     "word": "multiple",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mul/multi/multiple__gb_1.mp3",
@@ -22354,6 +22615,7 @@
     ]
   },
   {
+    "id": "multiply_verb",
     "word": "multiply",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mul/multi/multiply__gb_4.mp3",
@@ -22423,6 +22685,7 @@
     ]
   },
   {
+    "id": "mum_noun",
     "word": "mum",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mum/mum_1/mum_1_gb_1.mp3",
@@ -22475,6 +22738,7 @@
     ]
   },
   {
+    "id": "municipal_adjective",
     "word": "municipal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mun/munic/municipal__gb_1.mp3",
@@ -22502,6 +22766,7 @@
     ]
   },
   {
+    "id": "murder_noun",
     "word": "murder",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mur/murde/murder__gb_1.mp3",
@@ -22583,6 +22848,7 @@
     ]
   },
   {
+    "id": "murder_verb",
     "word": "murder",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mur/murde/murder__gb_1.mp3",
@@ -22650,6 +22916,7 @@
     ]
   },
   {
+    "id": "muscle_noun",
     "word": "muscle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mus/muscl/muscle__gb_1.mp3",
@@ -22739,6 +23006,7 @@
     ]
   },
   {
+    "id": "museum_noun",
     "word": "museum",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mus/museu/museum__gb_1.mp3",
@@ -22782,6 +23050,7 @@
     ]
   },
   {
+    "id": "music_noun",
     "word": "music",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mus/music/music__gb_1.mp3",
@@ -22912,6 +23181,7 @@
     ]
   },
   {
+    "id": "musical_adjective",
     "word": "musical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mus/music/musical__gb_1.mp3",
@@ -22989,6 +23259,7 @@
     ]
   },
   {
+    "id": "musical_noun",
     "word": "musical",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mus/music/musical__gb_1.mp3",
@@ -23020,6 +23291,7 @@
     ]
   },
   {
+    "id": "musician_noun",
     "word": "musician",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mus/music/musician__gb_1.mp3",
@@ -23055,6 +23327,7 @@
     ]
   },
   {
+    "id": "must_modal_verb",
     "word": "must",
     "pos": "modal verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mus/must_/must__gb_1.mp3",
@@ -23170,6 +23443,7 @@
     ]
   },
   {
+    "id": "mutual_adjective",
     "word": "mutual",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mut/mutua/mutual__gb_1.mp3",
@@ -23214,6 +23488,7 @@
     ]
   },
   {
+    "id": "my_determiner",
     "word": "my",
     "pos": "determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/my_/my__g/my__gb_1.mp3",
@@ -23272,6 +23547,7 @@
     ]
   },
   {
+    "id": "myself_pronoun",
     "word": "myself",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mys/mysel/myself__gb_1.mp3",
@@ -23347,6 +23623,7 @@
     ]
   },
   {
+    "id": "mysterious_adjective",
     "word": "mysterious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mys/myste/mysterious__gb_1.mp3",
@@ -23421,6 +23698,7 @@
     ]
   },
   {
+    "id": "mystery_noun",
     "word": "mystery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mys/myste/mystery__gb_1.mp3",
@@ -23533,6 +23811,7 @@
     ]
   },
   {
+    "id": "myth_noun",
     "word": "myth",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/myt/myth_/myth__gb_1.mp3",

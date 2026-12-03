@@ -1,5 +1,6 @@
 [
   {
+    "id": "post_war_adjective",
     "word": "post-war",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/p/pos/post_/post_war_1_gb_1.mp3",
@@ -27,6 +28,7 @@
     ]
   },
   {
+    "id": "wage_noun",
     "word": "wage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wag/wage_/wage__gb_1.mp3",
@@ -110,6 +112,7 @@
     ]
   },
   {
+    "id": "wait_noun",
     "word": "wait",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wai/wait_/wait__gb_1.mp3",
@@ -158,6 +161,7 @@
     ]
   },
   {
+    "id": "wait_verb",
     "word": "wait",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wai/wait_/wait__gb_1.mp3",
@@ -482,6 +486,7 @@
     ]
   },
   {
+    "id": "waiter_noun",
     "word": "waiter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wai/waite/waiter__gb_2.mp3",
@@ -521,6 +526,7 @@
     ]
   },
   {
+    "id": "wake_verb",
     "word": "wake",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wak/wake_/wake__gb_1.mp3",
@@ -593,6 +599,7 @@
     ]
   },
   {
+    "id": "walk_noun",
     "word": "walk",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wal/walk_/walk__gb_1.mp3",
@@ -763,6 +770,7 @@
     ]
   },
   {
+    "id": "walk_verb",
     "word": "walk",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wal/walk_/walk__gb_1.mp3",
@@ -1086,6 +1094,7 @@
     ]
   },
   {
+    "id": "wall_noun",
     "word": "wall",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wal/wall_/wall__gb_2.mp3",
@@ -1336,6 +1345,7 @@
     ]
   },
   {
+    "id": "wander_verb",
     "word": "wander",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wan/wande/wander__gb_1.mp3",
@@ -1423,6 +1433,7 @@
     ]
   },
   {
+    "id": "want_verb",
     "word": "want",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wan/want_/want__gb_1.mp3",
@@ -1736,6 +1747,7 @@
     ]
   },
   {
+    "id": "war_noun",
     "word": "war",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/war__/war__gb_1.mp3",
@@ -1892,6 +1904,7 @@
     ]
   },
   {
+    "id": "ward_noun",
     "word": "ward",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/ward_/ward__gb_1.mp3",
@@ -1928,6 +1941,7 @@
     ]
   },
   {
+    "id": "warehouse_noun",
     "word": "warehouse",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/wareh/warehouse__gb_1.mp3",
@@ -1951,6 +1965,7 @@
     ]
   },
   {
+    "id": "warfare_noun",
     "word": "warfare",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/warfa/warfare__gb_1.mp3",
@@ -1991,6 +2006,7 @@
     ]
   },
   {
+    "id": "warm_adjective",
     "word": "warm",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/warm_/warm__gb_1.mp3",
@@ -2159,6 +2175,7 @@
     ]
   },
   {
+    "id": "warm_verb",
     "word": "warm",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/warm_/warm__gb_1.mp3",
@@ -2232,6 +2249,7 @@
     ]
   },
   {
+    "id": "warming_noun",
     "word": "warming",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/warmi/warming__gb_1.mp3",
@@ -2255,6 +2273,7 @@
     ]
   },
   {
+    "id": "warn_verb",
     "word": "warn",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/warn_/warn__gb_1.mp3",
@@ -2352,6 +2371,7 @@
     ]
   },
   {
+    "id": "warning_noun",
     "word": "warning",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/warni/warning__gb_1.mp3",
@@ -2436,6 +2456,7 @@
     ]
   },
   {
+    "id": "warrant_noun",
     "word": "warrant",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/warra/warrant__gb_1.mp3",
@@ -2481,6 +2502,7 @@
     ]
   },
   {
+    "id": "warrant_verb",
     "word": "warrant",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/warra/warrant__gb_1.mp3",
@@ -2516,6 +2538,7 @@
     ]
   },
   {
+    "id": "warrior_noun",
     "word": "warrior",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/war/warri/warrior__gb_1.mp3",
@@ -2548,6 +2571,7 @@
     ]
   },
   {
+    "id": "wash_noun",
     "word": "wash",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/was/wash_/wash__gb_1.mp3",
@@ -2639,6 +2663,7 @@
     ]
   },
   {
+    "id": "wash_verb",
     "word": "wash",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/was/wash_/wash__gb_1.mp3",
@@ -2755,6 +2780,7 @@
     ]
   },
   {
+    "id": "washing_noun",
     "word": "washing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/was/washi/washing__gb_1.mp3",
@@ -2795,6 +2821,7 @@
     ]
   },
   {
+    "id": "waste_adjective",
     "word": "waste",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/was/waste/waste__gb_2.mp3",
@@ -2840,6 +2867,7 @@
     ]
   },
   {
+    "id": "waste_noun",
     "word": "waste",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/was/waste/waste__gb_2.mp3",
@@ -2948,6 +2976,7 @@
     ]
   },
   {
+    "id": "waste_verb",
     "word": "waste",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/was/waste/waste__gb_2.mp3",
@@ -3050,6 +3079,7 @@
     ]
   },
   {
+    "id": "watch_noun",
     "word": "watch",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wat/watch/watch__gb_2.mp3",
@@ -3142,6 +3172,7 @@
     ]
   },
   {
+    "id": "watch_verb",
     "word": "watch",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wat/watch/watch__gb_2.mp3",
@@ -3364,6 +3395,7 @@
     ]
   },
   {
+    "id": "water_noun",
     "word": "water",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wat/water/water__gb_1.mp3",
@@ -3680,6 +3712,7 @@
     ]
   },
   {
+    "id": "water_verb",
     "word": "water",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wat/water/water__gb_1.mp3",
@@ -3752,6 +3785,7 @@
     ]
   },
   {
+    "id": "wave_noun",
     "word": "wave",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wav/wave_/wave__gb_1.mp3",
@@ -3926,6 +3960,7 @@
     ]
   },
   {
+    "id": "wave_verb",
     "word": "wave",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wav/wave_/wave__gb_1.mp3",
@@ -4058,6 +4093,7 @@
     ]
   },
   {
+    "id": "way_adverb",
     "word": "way",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/way/way__/way__gb_1.mp3",
@@ -4131,6 +4167,7 @@
     ]
   },
   {
+    "id": "way_noun",
     "word": "way",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/way/way__/way__gb_1.mp3",
@@ -5645,6 +5682,7 @@
     ]
   },
   {
+    "id": "we_pronoun",
     "word": "we",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/we_/we__g/we__gb_1.mp3",
@@ -5681,6 +5719,7 @@
     ]
   },
   {
+    "id": "weak_adjective",
     "word": "weak",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wea/weak_/weak__gb_2.mp3",
@@ -5887,6 +5926,7 @@
     ]
   },
   {
+    "id": "weaken_verb",
     "word": "weaken",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wea/weake/weaken__gb_1.mp3",
@@ -5970,6 +6010,7 @@
     ]
   },
   {
+    "id": "weakness_noun",
     "word": "weakness",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wea/weakn/weakness__gb_2.mp3",
@@ -6057,6 +6098,7 @@
     ]
   },
   {
+    "id": "wealth_noun",
     "word": "wealth",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wea/wealt/wealth__gb_1.mp3",
@@ -6130,6 +6172,7 @@
     ]
   },
   {
+    "id": "wealthy_adjective",
     "word": "wealthy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wea/wealt/wealthy__gb_1.mp3",
@@ -6169,6 +6212,7 @@
     ]
   },
   {
+    "id": "weapon_noun",
     "word": "weapon",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wea/weapo/weapon__gb_1.mp3",
@@ -6234,6 +6278,7 @@
     ]
   },
   {
+    "id": "wear_verb",
     "word": "wear",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wea/wear_/wear__gb_1.mp3",
@@ -6426,6 +6471,7 @@
     ]
   },
   {
+    "id": "weather_noun",
     "word": "weather",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wea/weath/weather__gb_1.mp3",
@@ -6585,6 +6631,7 @@
     ]
   },
   {
+    "id": "weave_verb",
     "word": "weave",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wea/weave/weave__gb_1.mp3",
@@ -6672,6 +6719,7 @@
     ]
   },
   {
+    "id": "web_noun",
     "word": "web",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/web/web__/web__gb_1.mp3",
@@ -6737,6 +6785,7 @@
     ]
   },
   {
+    "id": "website_noun",
     "word": "website",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/web/websi/website__gb_1.mp3",
@@ -6776,6 +6825,7 @@
     ]
   },
   {
+    "id": "wedding_noun",
     "word": "wedding",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wed/weddi/wedding__gb_1.mp3",
@@ -6831,6 +6881,7 @@
     ]
   },
   {
+    "id": "wednesday_noun",
     "word": "Wednesday",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wed/wedne/wednesday_1_gb_1.mp3",
@@ -6914,6 +6965,7 @@
     ]
   },
   {
+    "id": "weed_noun",
     "word": "weed",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wee/weed_/weed__gb_1.mp3",
@@ -6985,6 +7037,7 @@
     ]
   },
   {
+    "id": "week_noun",
     "word": "week",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wee/week_/week__gb_1.mp3",
@@ -7258,6 +7311,7 @@
     ]
   },
   {
+    "id": "weekend_noun",
     "word": "weekend",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wee/weeke/weekend__gb_1.mp3",
@@ -7346,6 +7400,7 @@
     ]
   },
   {
+    "id": "weekly_adjective",
     "word": "weekly",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wee/weekl/weekly__gb_1.mp3",
@@ -7369,6 +7424,7 @@
     ]
   },
   {
+    "id": "weigh_verb",
     "word": "weigh",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wei/weigh/weigh__gb_1.mp3",
@@ -7480,6 +7536,7 @@
     ]
   },
   {
+    "id": "weight_noun",
     "word": "weight",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wei/weigh/weight__gb_1.mp3",
@@ -7750,6 +7807,7 @@
     ]
   },
   {
+    "id": "weird_adjective",
     "word": "weird",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wei/weird/weird__gb_1.mp3",
@@ -7798,6 +7856,7 @@
     ]
   },
   {
+    "id": "welcome_adjective",
     "word": "welcome",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wel/welco/welcome__gb_1.mp3",
@@ -7921,6 +7980,7 @@
     ]
   },
   {
+    "id": "welcome_exclamation",
     "word": "welcome",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wel/welco/welcome__gb_1.mp3",
@@ -7948,6 +8008,7 @@
     ]
   },
   {
+    "id": "welcome_noun",
     "word": "welcome",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wel/welco/welcome__gb_1.mp3",
@@ -8017,6 +8078,7 @@
     ]
   },
   {
+    "id": "welcome_verb",
     "word": "welcome",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wel/welco/welcome__gb_1.mp3",
@@ -8102,6 +8164,7 @@
     ]
   },
   {
+    "id": "welfare_noun",
     "word": "welfare",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wel/welfa/welfare__gb_3.mp3",
@@ -8155,6 +8218,7 @@
     ]
   },
   {
+    "id": "well_adjective",
     "word": "well",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wel/well_/well__gb_2.mp3",
@@ -8256,6 +8320,7 @@
     ]
   },
   {
+    "id": "well_adverb",
     "word": "well",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wel/well_/well__gb_2.mp3",
@@ -8648,6 +8713,7 @@
     ]
   },
   {
+    "id": "well_exclamation",
     "word": "well",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wel/well_/well__gb_2.mp3",
@@ -8768,6 +8834,7 @@
     ]
   },
   {
+    "id": "well_noun",
     "word": "well",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wel/well_/well__gb_2.mp3",
@@ -8808,6 +8875,7 @@
     ]
   },
   {
+    "id": "west_adjective",
     "word": "west",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wes/west_/west__gb_1.mp3",
@@ -8852,6 +8920,7 @@
     ]
   },
   {
+    "id": "west_adverb",
     "word": "west",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wes/west_/west__gb_1.mp3",
@@ -8884,6 +8953,7 @@
     ]
   },
   {
+    "id": "west_noun",
     "word": "west",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wes/west_/west__gb_1.mp3",
@@ -8971,6 +9041,7 @@
     ]
   },
   {
+    "id": "western_adjective",
     "word": "western",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wes/weste/western__gb_1.mp3",
@@ -9019,6 +9090,7 @@
     ]
   },
   {
+    "id": "wet_adjective",
     "word": "wet",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wet/wet__/wet__gb_2.mp3",
@@ -9139,6 +9211,7 @@
     ]
   },
   {
+    "id": "what_pronoun_determiner",
     "word": "what",
     "pos": "pronoun, determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wha/what_/what__gb_1.mp3",
@@ -9413,6 +9486,7 @@
     ]
   },
   {
+    "id": "what_pronoun_determiner_2",
     "word": "what",
     "pos": "pronoun, determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wha/what_/what__gb_1.mp3",
@@ -9687,6 +9761,7 @@
     ]
   },
   {
+    "id": "whatever_adverb",
     "word": "whatever",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wha/whate/whatever__gb_1.mp3",
@@ -9719,6 +9794,7 @@
     ]
   },
   {
+    "id": "whatever_determiner_pronoun",
     "word": "whatever",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wha/whate/whatever__gb_1.mp3",
@@ -9808,6 +9884,7 @@
     ]
   },
   {
+    "id": "whatever_determiner_pronoun_2",
     "word": "whatever",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wha/whate/whatever__gb_1.mp3",
@@ -9897,6 +9974,7 @@
     ]
   },
   {
+    "id": "whatsoever_adverb",
     "word": "whatsoever",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wha/whats/whatsoever__gb_3.mp3",
@@ -9920,6 +9998,7 @@
     ]
   },
   {
+    "id": "wheat_noun",
     "word": "wheat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/wheat/wheat__gb_1.mp3",
@@ -9948,6 +10027,7 @@
     ]
   },
   {
+    "id": "wheel_noun",
     "word": "wheel",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/wheel/wheel__gb_1.mp3",
@@ -10121,6 +10201,7 @@
     ]
   },
   {
+    "id": "when_adverb",
     "word": "when",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/when_/when__gb_1.mp3",
@@ -10170,6 +10251,7 @@
     ]
   },
   {
+    "id": "when_conjunction",
     "word": "when",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/when_/when__gb_1.mp3",
@@ -10256,6 +10338,7 @@
     ]
   },
   {
+    "id": "when_pronoun",
     "word": "when",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/when_/when__gb_1.mp3",
@@ -10279,6 +10362,7 @@
     ]
   },
   {
+    "id": "whenever_conjunction",
     "word": "whenever",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/whene/whenever__gb_2.mp3",
@@ -10328,6 +10412,7 @@
     ]
   },
   {
+    "id": "where_adverb",
     "word": "where",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/where/where__gb_1.mp3",
@@ -10381,6 +10466,7 @@
     ]
   },
   {
+    "id": "where_conjunction",
     "word": "where",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/where/where__gb_1.mp3",
@@ -10412,6 +10498,7 @@
     ]
   },
   {
+    "id": "whereas_conjunction",
     "word": "whereas",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/where/whereas__gb_2.mp3",
@@ -10439,6 +10526,7 @@
     ]
   },
   {
+    "id": "whereby_adverb",
     "word": "whereby",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/where/whereby__gb_2.mp3",
@@ -10458,6 +10546,7 @@
     ]
   },
   {
+    "id": "wherever_conjunction",
     "word": "wherever",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/where/wherever__gb_1.mp3",
@@ -10508,6 +10597,7 @@
     ]
   },
   {
+    "id": "whether_conjunction",
     "word": "whether",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whe/wheth/whether__gb_1.mp3",
@@ -10560,6 +10650,7 @@
     ]
   },
   {
+    "id": "which_pronoun_determiner",
     "word": "which",
     "pos": "pronoun, determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whi/which/which__gb_1.mp3",
@@ -10618,6 +10709,7 @@
     ]
   },
   {
+    "id": "which_pronoun_determiner_2",
     "word": "which",
     "pos": "pronoun, determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whi/which/which__gb_1.mp3",
@@ -10676,6 +10768,7 @@
     ]
   },
   {
+    "id": "while_conjunction",
     "word": "while",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whi/while/while__gb_2.mp3",
@@ -10742,6 +10835,7 @@
     ]
   },
   {
+    "id": "while_noun",
     "word": "while",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whi/while/while__gb_2.mp3",
@@ -10827,6 +10921,7 @@
     ]
   },
   {
+    "id": "whilst_conjunction",
     "word": "whilst",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whi/whils/whilst__gb_1.mp3",
@@ -10868,6 +10963,7 @@
     ]
   },
   {
+    "id": "whip_verb",
     "word": "whip",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whi/whip_/whip__gb_1.mp3",
@@ -10964,6 +11060,7 @@
     ]
   },
   {
+    "id": "whisper_noun",
     "word": "whisper",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whi/whisp/whisper__gb_1.mp3",
@@ -11017,6 +11114,7 @@
     ]
   },
   {
+    "id": "whisper_verb",
     "word": "whisper",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whi/whisp/whisper__gb_1.mp3",
@@ -11086,6 +11184,7 @@
     ]
   },
   {
+    "id": "white_adjective",
     "word": "white",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whi/white/white_1_gb_1.mp3",
@@ -11192,6 +11291,7 @@
     ]
   },
   {
+    "id": "white_noun",
     "word": "white",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/whi/white/white_1_gb_1.mp3",
@@ -11310,6 +11410,7 @@
     ]
   },
   {
+    "id": "who_pronoun",
     "word": "who",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/who/who__/who__gb_2.mp3",
@@ -11376,6 +11477,7 @@
     ]
   },
   {
+    "id": "whoever_pronoun",
     "word": "whoever",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/who/whoev/whoever__gb_1.mp3",
@@ -11421,6 +11523,7 @@
     ]
   },
   {
+    "id": "whole_adjective",
     "word": "whole",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/who/whole/whole__gb_1.mp3",
@@ -11562,6 +11665,7 @@
     ]
   },
   {
+    "id": "whole_noun",
     "word": "whole",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/who/whole/whole__gb_1.mp3",
@@ -11632,6 +11736,7 @@
     ]
   },
   {
+    "id": "wholly_adverb",
     "word": "wholly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/who/wholl/wholly__gb_1.mp3",
@@ -11655,6 +11760,7 @@
     ]
   },
   {
+    "id": "whom_pronoun",
     "word": "whom",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/who/whom_/whom__gb_1.mp3",
@@ -11686,6 +11792,7 @@
     ]
   },
   {
+    "id": "whose_determiner_pronoun",
     "word": "whose",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/who/whose/whose__gb_1.mp3",
@@ -11731,6 +11838,7 @@
     ]
   },
   {
+    "id": "whose_determiner_pronoun_2",
     "word": "whose",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/who/whose/whose__gb_1.mp3",
@@ -11776,6 +11884,7 @@
     ]
   },
   {
+    "id": "why_adverb",
     "word": "why",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/why/why__/why__gb_1.mp3",
@@ -11863,6 +11972,7 @@
     ]
   },
   {
+    "id": "wide_adjective",
     "word": "wide",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wid/wide_/wide__gb_2.mp3",
@@ -12047,6 +12157,7 @@
     ]
   },
   {
+    "id": "widely_adverb",
     "word": "widely",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wid/widel/widely__gb_1.mp3",
@@ -12151,6 +12262,7 @@
     ]
   },
   {
+    "id": "widen_verb",
     "word": "widen",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wid/widen/widen__gb_1.mp3",
@@ -12212,6 +12324,7 @@
     ]
   },
   {
+    "id": "widespread_adjective",
     "word": "widespread",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wid/wides/widespread__gb_2.mp3",
@@ -12235,6 +12348,7 @@
     ]
   },
   {
+    "id": "widow_noun",
     "word": "widow",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wid/widow/widow__gb_1.mp3",
@@ -12254,6 +12368,7 @@
     ]
   },
   {
+    "id": "width_noun",
     "word": "width",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wid/width/width__gb_1.mp3",
@@ -12299,6 +12414,7 @@
     ]
   },
   {
+    "id": "wife_noun",
     "word": "wife",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wif/wife_/wife__gb_1.mp3",
@@ -12387,6 +12503,7 @@
     ]
   },
   {
+    "id": "wild_adjective",
     "word": "wild",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wil/wild_/wild__gb_2.mp3",
@@ -12601,6 +12718,7 @@
     ]
   },
   {
+    "id": "wildlife_noun",
     "word": "wildlife",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wil/wildl/wildlife__gb_1.mp3",
@@ -12632,6 +12750,7 @@
     ]
   },
   {
+    "id": "will_noun",
     "word": "will",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wil/will_/will__gb_1.mp3",
@@ -12785,6 +12904,7 @@
     ]
   },
   {
+    "id": "will_modal_verb",
     "word": "will",
     "pos": "modal verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wil/will_/will__gb_1.mp3",
@@ -12937,6 +13057,7 @@
     ]
   },
   {
+    "id": "willing_adjective",
     "word": "willing",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wil/willi/willing__gb_1.mp3",
@@ -13033,6 +13154,7 @@
     ]
   },
   {
+    "id": "willingness_noun",
     "word": "willingness",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wil/willi/willingness__gb_1.mp3",
@@ -13052,6 +13174,7 @@
     ]
   },
   {
+    "id": "win_noun",
     "word": "win",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/win/win__/win__gb_1.mp3",
@@ -13103,6 +13226,7 @@
     ]
   },
   {
+    "id": "win_verb",
     "word": "win",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/win/win__/win__gb_1.mp3",
@@ -13248,6 +13372,7 @@
     ]
   },
   {
+    "id": "wind_noun",
     "word": "wind",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/win/wind_/wind__gb_1.mp3",
@@ -13478,6 +13603,7 @@
     ]
   },
   {
+    "id": "wind_verb",
     "word": "wind",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/win/wind_/wind__gb_2.mp3",
@@ -13578,6 +13704,7 @@
     ]
   },
   {
+    "id": "window_noun",
     "word": "window",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/win/windo/window__gb_2.mp3",
@@ -13691,6 +13818,7 @@
     ]
   },
   {
+    "id": "wine_noun",
     "word": "wine",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/win/wine_/wine__gb_1.mp3",
@@ -13771,6 +13899,7 @@
     ]
   },
   {
+    "id": "wing_noun",
     "word": "wing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/win/wing_/wing__gb_1.mp3",
@@ -13946,6 +14075,7 @@
     ]
   },
   {
+    "id": "winner_noun",
     "word": "winner",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/win/winne/winner__gb_1.mp3",
@@ -14048,6 +14178,7 @@
     ]
   },
   {
+    "id": "winter_noun",
     "word": "winter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/win/winte/winter__gb_2.mp3",
@@ -14103,6 +14234,7 @@
     ]
   },
   {
+    "id": "wipe_verb",
     "word": "wipe",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wip/wipe_/wipe__gb_1.mp3",
@@ -14202,6 +14334,7 @@
     ]
   },
   {
+    "id": "wire_noun",
     "word": "wire",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wir/wire_/wire__gb_1.mp3",
@@ -14315,6 +14448,7 @@
     ]
   },
   {
+    "id": "wisdom_noun",
     "word": "wisdom",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wis/wisdo/wisdom__gb_1.mp3",
@@ -14387,6 +14521,7 @@
     ]
   },
   {
+    "id": "wise_adjective",
     "word": "wise",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wis/wise_/wise__gb_1.mp3",
@@ -14500,6 +14635,7 @@
     ]
   },
   {
+    "id": "wish_noun",
     "word": "wish",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wis/wish_/wish__gb_1.mp3",
@@ -14598,6 +14734,7 @@
     ]
   },
   {
+    "id": "wish_verb",
     "word": "wish",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wis/wish_/wish__gb_1.mp3",
@@ -14737,6 +14874,7 @@
     ]
   },
   {
+    "id": "wit_noun",
     "word": "wit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wit/wit__/wit__gb_1.mp3",
@@ -14864,6 +15002,7 @@
     ]
   },
   {
+    "id": "with_preposition",
     "word": "with",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wit/with_/with__gb_1.mp3",
@@ -15172,6 +15311,7 @@
     ]
   },
   {
+    "id": "withdraw_verb",
     "word": "withdraw",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wit/withd/withdraw__gb_1.mp3",
@@ -15276,6 +15416,7 @@
     ]
   },
   {
+    "id": "withdrawal_noun",
     "word": "withdrawal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wit/withd/withdrawal__gb_1.mp3",
@@ -15360,6 +15501,7 @@
     ]
   },
   {
+    "id": "within_preposition",
     "word": "within",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wit/withi/within__gb_1.mp3",
@@ -15434,6 +15576,7 @@
     ]
   },
   {
+    "id": "without_preposition",
     "word": "without",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wit/witho/without__gb_1.mp3",
@@ -15504,6 +15647,7 @@
     ]
   },
   {
+    "id": "witness_noun",
     "word": "witness",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wit/witne/witness__gb_2.mp3",
@@ -15624,6 +15768,7 @@
     ]
   },
   {
+    "id": "witness_verb",
     "word": "witness",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wit/witne/witness__gb_2.mp3",
@@ -15727,6 +15872,7 @@
     ]
   },
   {
+    "id": "woman_noun",
     "word": "woman",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wom/woman/woman__gb_2.mp3",
@@ -15887,6 +16033,7 @@
     ]
   },
   {
+    "id": "wonder_noun",
     "word": "wonder",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/won/wonde/wonder__gb_1.mp3",
@@ -16025,6 +16172,7 @@
     ]
   },
   {
+    "id": "wonder_verb",
     "word": "wonder",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/won/wonde/wonder__gb_1.mp3",
@@ -16122,6 +16270,7 @@
     ]
   },
   {
+    "id": "wonderful_adjective",
     "word": "wonderful",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/won/wonde/wonderful__gb_1.mp3",
@@ -16202,6 +16351,7 @@
     ]
   },
   {
+    "id": "wood_noun",
     "word": "wood",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/woo/wood_/wood__gb_1.mp3",
@@ -16305,6 +16455,7 @@
     ]
   },
   {
+    "id": "wooden_adjective",
     "word": "wooden",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/woo/woode/wooden__gb_1.mp3",
@@ -16345,6 +16496,7 @@
     ]
   },
   {
+    "id": "wool_noun",
     "word": "wool",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/woo/wool_/wool__gb_1.mp3",
@@ -16406,6 +16558,7 @@
     ]
   },
   {
+    "id": "word_noun",
     "word": "word",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/word_/word__gb_1.mp3",
@@ -16941,6 +17094,7 @@
     ]
   },
   {
+    "id": "work_noun",
     "word": "work",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/work_/work__gb_2.mp3",
@@ -17426,6 +17580,7 @@
     ]
   },
   {
+    "id": "work_verb",
     "word": "work",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/work_/work__gb_2.mp3",
@@ -17722,6 +17877,7 @@
     ]
   },
   {
+    "id": "worker_noun",
     "word": "worker",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worke/worker__gb_1.mp3",
@@ -17795,6 +17951,7 @@
     ]
   },
   {
+    "id": "workforce_noun",
     "word": "workforce",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/workf/workforce__gb_2.mp3",
@@ -17831,6 +17988,7 @@
     ]
   },
   {
+    "id": "working_adjective",
     "word": "working",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worki/working__gb_1.mp3",
@@ -17942,6 +18100,7 @@
     ]
   },
   {
+    "id": "workout_noun",
     "word": "workout",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worko/workout__gb_1.mp3",
@@ -17969,6 +18128,7 @@
     ]
   },
   {
+    "id": "workplace_noun",
     "word": "workplace",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/workp/workplace__gb_1.mp3",
@@ -17996,6 +18156,7 @@
     ]
   },
   {
+    "id": "workshop_noun",
     "word": "workshop",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/works/workshop__gb_1.mp3",
@@ -18032,6 +18193,7 @@
     ]
   },
   {
+    "id": "world_noun",
     "word": "world",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/world/world__gb_1.mp3",
@@ -18616,6 +18778,7 @@
     ]
   },
   {
+    "id": "worldwide_adjective_adverb",
     "word": "worldwide",
     "pos": "adjective, adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/world/worldwide__gb_1.mp3",
@@ -18655,6 +18818,7 @@
     ]
   },
   {
+    "id": "worldwide_adjective_adverb_2",
     "word": "worldwide",
     "pos": "adjective, adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/world/worldwide__gb_1.mp3",
@@ -18694,6 +18858,7 @@
     ]
   },
   {
+    "id": "worm_noun",
     "word": "worm",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worm_/worm__gb_1.mp3",
@@ -18755,6 +18920,7 @@
     ]
   },
   {
+    "id": "worried_adjective",
     "word": "worried",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worri/worried__gb_3.mp3",
@@ -18831,6 +18997,7 @@
     ]
   },
   {
+    "id": "worry_noun",
     "word": "worry",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worry/worry__gb_1.mp3",
@@ -18920,6 +19087,7 @@
     ]
   },
   {
+    "id": "worry_verb",
     "word": "worry",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worry/worry__gb_1.mp3",
@@ -19050,6 +19218,7 @@
     ]
   },
   {
+    "id": "worse_adjective",
     "word": "worse",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worse/worse__gb_1.mp3",
@@ -19181,6 +19350,7 @@
     ]
   },
   {
+    "id": "worse_adverb",
     "word": "worse",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worse/worse__gb_1.mp3",
@@ -19256,6 +19426,7 @@
     ]
   },
   {
+    "id": "worse_noun",
     "word": "worse",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worse/worse__gb_1.mp3",
@@ -19335,6 +19506,7 @@
     ]
   },
   {
+    "id": "worship_noun",
     "word": "worship",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worsh/worship__gb_1.mp3",
@@ -19375,6 +19547,7 @@
     ]
   },
   {
+    "id": "worship_verb",
     "word": "worship",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worsh/worship__gb_1.mp3",
@@ -19424,6 +19597,7 @@
     ]
   },
   {
+    "id": "worst_adjective",
     "word": "worst",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worst/worst__gb_1.mp3",
@@ -19476,6 +19650,7 @@
     ]
   },
   {
+    "id": "worst_adverb",
     "word": "worst",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worst/worst__gb_1.mp3",
@@ -19511,6 +19686,7 @@
     ]
   },
   {
+    "id": "worst_noun",
     "word": "worst",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worst/worst__gb_1.mp3",
@@ -19619,6 +19795,7 @@
     ]
   },
   {
+    "id": "worth_adjective",
     "word": "worth",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worth/worth__gb_1.mp3",
@@ -19801,6 +19978,7 @@
     ]
   },
   {
+    "id": "worth_noun",
     "word": "worth",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worth/worth__gb_1.mp3",
@@ -19866,6 +20044,7 @@
     ]
   },
   {
+    "id": "worthwhile_adjective",
     "word": "worthwhile",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worth/worthwhile__gb_1.mp3",
@@ -19909,6 +20088,7 @@
     ]
   },
   {
+    "id": "worthy_adjective",
     "word": "worthy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wor/worth/worthy__gb_1.mp3",
@@ -19996,6 +20176,7 @@
     ]
   },
   {
+    "id": "would_modal_verb",
     "word": "would",
     "pos": "modal verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wou/would/would__gb_3.mp3",
@@ -20196,6 +20377,7 @@
     ]
   },
   {
+    "id": "wound_noun",
     "word": "wound",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wou/wound/wound__gb_2.mp3",
@@ -20290,6 +20472,7 @@
     ]
   },
   {
+    "id": "wound_verb",
     "word": "wound",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wou/wound/wound__gb_2.mp3",
@@ -20350,6 +20533,7 @@
     ]
   },
   {
+    "id": "wow_exclamation",
     "word": "wow",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wow/wow__/wow__gb_1.mp3",
@@ -20369,6 +20553,7 @@
     ]
   },
   {
+    "id": "wrap_verb",
     "word": "wrap",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wra/wrap_/wrap__gb_1.mp3",
@@ -20493,6 +20678,7 @@
     ]
   },
   {
+    "id": "wrist_noun",
     "word": "wrist",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wri/wrist/wrist__gb_1.mp3",
@@ -20525,6 +20711,7 @@
     ]
   },
   {
+    "id": "write_verb",
     "word": "write",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rig/right/right__gb_4.mp3",
@@ -20758,6 +20945,7 @@
     ]
   },
   {
+    "id": "writer_noun",
     "word": "writer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wri/write/writer__gb_1.mp3",
@@ -20819,6 +21007,7 @@
     ]
   },
   {
+    "id": "writing_noun",
     "word": "writing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wri/writi/writing__gb_1.mp3",
@@ -20941,6 +21130,7 @@
     ]
   },
   {
+    "id": "written_adjective",
     "word": "written",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wri/writt/written__gb_2.mp3",
@@ -21019,6 +21209,7 @@
     ]
   },
   {
+    "id": "wrong_adjective",
     "word": "wrong",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wro/wrong/wrong__gb_1.mp3",
@@ -21305,6 +21496,7 @@
     ]
   },
   {
+    "id": "wrong_adverb",
     "word": "wrong",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wro/wrong/wrong__gb_1.mp3",
@@ -21440,6 +21632,7 @@
     ]
   },
   {
+    "id": "wrong_noun",
     "word": "wrong",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wro/wrong/wrong__gb_1.mp3",

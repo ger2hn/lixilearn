@@ -1,5 +1,6 @@
 [
   {
+    "id": "dad_noun",
     "word": "dad",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dad/dad_1/dad_1_gb_1.mp3",
@@ -36,6 +37,7 @@
     ]
   },
   {
+    "id": "daily_adjective",
     "word": "daily",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dai/daily/daily__gb_1.mp3",
@@ -92,6 +94,7 @@
     ]
   },
   {
+    "id": "daily_adverb",
     "word": "daily",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dai/daily/daily__gb_1.mp3",
@@ -119,6 +122,7 @@
     ]
   },
   {
+    "id": "dairy_adjective",
     "word": "dairy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dai/dairy/dairy__gb_1.mp3",
@@ -155,6 +159,7 @@
     ]
   },
   {
+    "id": "dairy_noun",
     "word": "dairy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dai/dairy/dairy__gb_1.mp3",
@@ -191,6 +196,7 @@
     ]
   },
   {
+    "id": "dam_noun",
     "word": "dam",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dam/dam__/dam__gb_1.mp3",
@@ -239,6 +245,7 @@
     ]
   },
   {
+    "id": "damage_noun",
     "word": "damage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dam/damag/damage__gb_2.mp3",
@@ -352,6 +359,7 @@
     ]
   },
   {
+    "id": "damage_verb",
     "word": "damage",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dam/damag/damage__gb_2.mp3",
@@ -391,6 +399,7 @@
     ]
   },
   {
+    "id": "damaging_adjective",
     "word": "damaging",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dam/damag/damaging__gb_1.mp3",
@@ -414,6 +423,7 @@
     ]
   },
   {
+    "id": "dance_noun",
     "word": "dance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dan/dance/dance__gb_1.mp3",
@@ -514,6 +524,7 @@
     ]
   },
   {
+    "id": "dance_verb",
     "word": "dance",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dan/dance/dance__gb_1.mp3",
@@ -603,6 +614,7 @@
     ]
   },
   {
+    "id": "dancer_noun",
     "word": "dancer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dan/dance/dancer__gb_1.mp3",
@@ -630,6 +642,7 @@
     ]
   },
   {
+    "id": "dancing_noun",
     "word": "dancing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dan/danci/dancing__gb_3.mp3",
@@ -657,6 +670,7 @@
     ]
   },
   {
+    "id": "danger_noun",
     "word": "danger",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dan/dange/danger__gb_1.mp3",
@@ -759,6 +773,7 @@
     ]
   },
   {
+    "id": "dangerous_adjective",
     "word": "dangerous",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dan/dange/dangerous__gb_1.mp3",
@@ -845,6 +860,7 @@
     ]
   },
   {
+    "id": "dare_verb",
     "word": "dare",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dar/dare_/dare__gb_1.mp3",
@@ -932,6 +948,7 @@
     ]
   },
   {
+    "id": "dark_adjective",
     "word": "dark",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dar/dark_/dark__gb_1.mp3",
@@ -1091,6 +1108,7 @@
     ]
   },
   {
+    "id": "dark_noun",
     "word": "dark",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dar/dark_/dark__gb_1.mp3",
@@ -1184,6 +1202,7 @@
     ]
   },
   {
+    "id": "darkness_noun",
     "word": "darkness",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dar/darkn/darkness__gb_1.mp3",
@@ -1245,6 +1264,7 @@
     ]
   },
   {
+    "id": "data_noun",
     "word": "data",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dat/data_/data__gb_5.mp3",
@@ -1338,6 +1358,7 @@
     ]
   },
   {
+    "id": "database_noun",
     "word": "database",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dat/datab/database__gb_1.mp3",
@@ -1373,6 +1394,7 @@
     ]
   },
   {
+    "id": "date_noun",
     "word": "date",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dat/date_/date__gb_1.mp3",
@@ -1550,6 +1572,7 @@
     ]
   },
   {
+    "id": "date_verb",
     "word": "date",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dat/date_/date__gb_1.mp3",
@@ -1625,6 +1648,7 @@
     ]
   },
   {
+    "id": "daughter_noun",
     "word": "daughter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dau/daugh/daughter__gb_2.mp3",
@@ -1673,6 +1697,7 @@
     ]
   },
   {
+    "id": "dawn_noun",
     "word": "dawn",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/daw/dawn_/dawn__gb_1.mp3",
@@ -1746,6 +1771,7 @@
     ]
   },
   {
+    "id": "day_noun",
     "word": "day",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/day/day__/day__gb_2.mp3",
@@ -2597,6 +2623,7 @@
     ]
   },
   {
+    "id": "dead_adjective",
     "word": "dead",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dea/dead_/dead__gb_1.mp3",
@@ -2972,6 +2999,7 @@
     ]
   },
   {
+    "id": "deadline_noun",
     "word": "deadline",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dea/deadl/deadline__gb_2.mp3",
@@ -2995,6 +3023,7 @@
     ]
   },
   {
+    "id": "deadly_adjective",
     "word": "deadly",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dea/deadl/deadly__gb_1.mp3",
@@ -3085,6 +3114,7 @@
     ]
   },
   {
+    "id": "deal_noun",
     "word": "deal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dea/deal_/deal__gb_1.mp3",
@@ -3262,6 +3292,7 @@
     ]
   },
   {
+    "id": "deal_verb",
     "word": "deal",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dea/deal_/deal__gb_1.mp3",
@@ -3328,6 +3359,7 @@
     ]
   },
   {
+    "id": "dealer_noun",
     "word": "dealer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dea/deale/dealer__gb_2.mp3",
@@ -3364,6 +3396,7 @@
     ]
   },
   {
+    "id": "dear_adjective",
     "word": "dear",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dea/dear_/dear__gb_2.mp3",
@@ -3493,6 +3526,7 @@
     ]
   },
   {
+    "id": "dear_exclamation",
     "word": "dear",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dea/dear_/dear__gb_2.mp3",
@@ -3524,6 +3558,7 @@
     ]
   },
   {
+    "id": "death_noun",
     "word": "death",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dea/death/death__gb_1.mp3",
@@ -3802,6 +3837,7 @@
     ]
   },
   {
+    "id": "debate_noun",
     "word": "debate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/deb/debat/debate__gb_2.mp3",
@@ -3882,6 +3918,7 @@
     ]
   },
   {
+    "id": "debate_verb",
     "word": "debate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/deb/debat/debate__gb_2.mp3",
@@ -3938,6 +3975,7 @@
     ]
   },
   {
+    "id": "debris_noun",
     "word": "debris",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/deb/debri/debris__gb_4.mp3",
@@ -3974,6 +4012,7 @@
     ]
   },
   {
+    "id": "debt_noun",
     "word": "debt",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/deb/debt_/debt__gb_2.mp3",
@@ -4068,6 +4107,7 @@
     ]
   },
   {
+    "id": "debut_noun",
     "word": "debut",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/deb/debut/debut__gb_1.mp3",
@@ -4095,6 +4135,7 @@
     ]
   },
   {
+    "id": "decade_noun",
     "word": "decade",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decad/decade__gb_3.mp3",
@@ -4130,6 +4171,7 @@
     ]
   },
   {
+    "id": "december_noun",
     "word": "December",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decem/december_1_gb_2.mp3",
@@ -4173,6 +4215,7 @@
     ]
   },
   {
+    "id": "decent_adjective",
     "word": "decent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decen/decent__gb_1.mp3",
@@ -4276,6 +4319,7 @@
     ]
   },
   {
+    "id": "decide_verb",
     "word": "decide",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decid/decide__gb_1.mp3",
@@ -4414,6 +4458,7 @@
     ]
   },
   {
+    "id": "decision_noun",
     "word": "decision",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decis/decision__gb_1.mp3",
@@ -4524,6 +4569,7 @@
     ]
   },
   {
+    "id": "decisive_adjective",
     "word": "decisive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decis/decisive__gb_1.mp3",
@@ -4568,6 +4614,7 @@
     ]
   },
   {
+    "id": "deck_noun",
     "word": "deck",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/deck_/deck__gb_1.mp3",
@@ -4677,6 +4724,7 @@
     ]
   },
   {
+    "id": "declaration_noun",
     "word": "declaration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decla/declaration__gb_2.mp3",
@@ -4768,6 +4816,7 @@
     ]
   },
   {
+    "id": "declare_verb",
     "word": "declare",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decla/declare__gb_3.mp3",
@@ -4912,6 +4961,7 @@
     ]
   },
   {
+    "id": "decline_noun",
     "word": "decline",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decli/decline__gb_2.mp3",
@@ -4955,6 +5005,7 @@
     ]
   },
   {
+    "id": "decline_verb",
     "word": "decline",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decli/decline__gb_2.mp3",
@@ -5031,6 +5082,7 @@
     ]
   },
   {
+    "id": "decorate_verb",
     "word": "decorate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decor/decorate__gb_3.mp3",
@@ -5117,6 +5169,7 @@
     ]
   },
   {
+    "id": "decoration_noun",
     "word": "decoration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decor/decoration__gb_2.mp3",
@@ -5211,6 +5264,7 @@
     ]
   },
   {
+    "id": "decrease_noun",
     "word": "decrease",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decre/decrease__gb_3.mp3",
@@ -5254,6 +5308,7 @@
     ]
   },
   {
+    "id": "decrease_verb",
     "word": "decrease",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dec/decre/decrease__gb_4.mp3",
@@ -5309,6 +5364,7 @@
     ]
   },
   {
+    "id": "dedicated_adjective",
     "word": "dedicated",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/ded/dedic/dedicated__gb_1.mp3",
@@ -5345,6 +5401,7 @@
     ]
   },
   {
+    "id": "dedication_noun",
     "word": "dedication",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/ded/dedic/dedication__gb_1.mp3",
@@ -5381,6 +5438,7 @@
     ]
   },
   {
+    "id": "deed_noun",
     "word": "deed",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dee/deed_/deed__gb_1.mp3",
@@ -5434,6 +5492,7 @@
     ]
   },
   {
+    "id": "deem_verb",
     "word": "deem",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dee/deem_/deem__gb_1.mp3",
@@ -5473,6 +5532,7 @@
     ]
   },
   {
+    "id": "deep_adjective",
     "word": "deep",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dee/deep_/deep__gb_2.mp3",
@@ -5752,6 +5812,7 @@
     ]
   },
   {
+    "id": "deep_adverb",
     "word": "deep",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dee/deep_/deep__gb_2.mp3",
@@ -5864,6 +5925,7 @@
     ]
   },
   {
+    "id": "deeply_adverb",
     "word": "deeply",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dee/deepl/deeply__gb_1.mp3",
@@ -5941,6 +6003,7 @@
     ]
   },
   {
+    "id": "default_noun",
     "word": "default",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defau/default__gb_1.mp3",
@@ -6012,6 +6075,7 @@
     ]
   },
   {
+    "id": "defeat_noun",
     "word": "defeat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defea/defeat__gb_1.mp3",
@@ -6088,6 +6152,7 @@
     ]
   },
   {
+    "id": "defeat_verb",
     "word": "defeat",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defea/defeat__gb_1.mp3",
@@ -6177,6 +6242,7 @@
     ]
   },
   {
+    "id": "defect_noun",
     "word": "defect",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defec/defect__gb_4.mp3",
@@ -6205,6 +6271,7 @@
     ]
   },
   {
+    "id": "defence_noun",
     "word": "defence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defen/defence__gb_1.mp3",
@@ -6373,6 +6440,7 @@
     ]
   },
   {
+    "id": "defend_verb",
     "word": "defend",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defen/defend__gb_1.mp3",
@@ -6517,6 +6585,7 @@
     ]
   },
   {
+    "id": "defender_noun",
     "word": "defender",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defen/defender__gb_2.mp3",
@@ -6540,6 +6609,7 @@
     ]
   },
   {
+    "id": "defensive_adjective",
     "word": "defensive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defen/defensive__gb_1.mp3",
@@ -6601,6 +6671,7 @@
     ]
   },
   {
+    "id": "deficiency_noun",
     "word": "deficiency",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defic/deficiency__gb_1.mp3",
@@ -6637,6 +6708,7 @@
     ]
   },
   {
+    "id": "deficit_noun",
     "word": "deficit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defic/deficit__gb_1.mp3",
@@ -6673,6 +6745,7 @@
     ]
   },
   {
+    "id": "define_verb",
     "word": "define",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defin/define__gb_2.mp3",
@@ -6755,6 +6828,7 @@
     ]
   },
   {
+    "id": "definite_adjective",
     "word": "definite",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defin/definite__gb_1.mp3",
@@ -6836,6 +6910,7 @@
     ]
   },
   {
+    "id": "definitely_adverb",
     "word": "definitely",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defin/definitely__gb_3.mp3",
@@ -6888,6 +6963,7 @@
     ]
   },
   {
+    "id": "definition_noun",
     "word": "definition",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defin/definition__gb_2.mp3",
@@ -6962,6 +7038,7 @@
     ]
   },
   {
+    "id": "defy_verb",
     "word": "defy",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/def/defy_/defy__gb_1.mp3",
@@ -7024,6 +7101,7 @@
     ]
   },
   {
+    "id": "degree_noun",
     "word": "degree",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/deg/degre/degree__gb_2.mp3",
@@ -7162,6 +7240,7 @@
     ]
   },
   {
+    "id": "delay_noun",
     "word": "delay",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/delay/delay__gb_1.mp3",
@@ -7226,6 +7305,7 @@
     ]
   },
   {
+    "id": "delay_verb",
     "word": "delay",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/delay/delay__gb_1.mp3",
@@ -7290,6 +7370,7 @@
     ]
   },
   {
+    "id": "delegate_noun",
     "word": "delegate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/deleg/delegate__gb_1.mp3",
@@ -7322,6 +7403,7 @@
     ]
   },
   {
+    "id": "delegation_noun",
     "word": "delegation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/deleg/delegation__gb_1.mp3",
@@ -7358,6 +7440,7 @@
     ]
   },
   {
+    "id": "delete_verb",
     "word": "delete",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/delet/delete__gb_2.mp3",
@@ -7389,6 +7472,7 @@
     ]
   },
   {
+    "id": "deliberate_adjective",
     "word": "deliberate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/delib/deliberate__gb_4.mp3",
@@ -7425,6 +7509,7 @@
     ]
   },
   {
+    "id": "deliberately_adverb",
     "word": "deliberately",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/delib/deliberately__gb_2.mp3",
@@ -7473,6 +7558,7 @@
     ]
   },
   {
+    "id": "delicate_adjective",
     "word": "delicate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/delic/delicate__gb_1.mp3",
@@ -7569,6 +7655,7 @@
     ]
   },
   {
+    "id": "delicious_adjective",
     "word": "delicious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/delic/delicious__gb_1.mp3",
@@ -7617,6 +7704,7 @@
     ]
   },
   {
+    "id": "delight_noun",
     "word": "delight",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/delig/delight__gb_1.mp3",
@@ -7677,6 +7765,7 @@
     ]
   },
   {
+    "id": "delight_verb",
     "word": "delight",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/delig/delight__gb_1.mp3",
@@ -7708,6 +7797,7 @@
     ]
   },
   {
+    "id": "delighted_adjective",
     "word": "delighted",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/delig/delighted__gb_1.mp3",
@@ -7759,6 +7849,7 @@
     ]
   },
   {
+    "id": "deliver_verb",
     "word": "deliver",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/deliv/deliver__gb_2.mp3",
@@ -7943,6 +8034,7 @@
     ]
   },
   {
+    "id": "delivery_noun",
     "word": "delivery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/del/deliv/delivery__gb_2.mp3",
@@ -8042,6 +8134,7 @@
     ]
   },
   {
+    "id": "demand_noun",
     "word": "demand",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dem/deman/demand__gb_1.mp3",
@@ -8162,6 +8255,7 @@
     ]
   },
   {
+    "id": "demand_verb",
     "word": "demand",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dem/deman/demand__gb_1.mp3",
@@ -8256,6 +8350,7 @@
     ]
   },
   {
+    "id": "democracy_noun",
     "word": "democracy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dem/democ/democracy__gb_2.mp3",
@@ -8309,6 +8404,7 @@
     ]
   },
   {
+    "id": "democratic_adjective",
     "word": "democratic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dem/democ/democratic__gb_2.mp3",
@@ -8383,6 +8479,7 @@
     ]
   },
   {
+    "id": "demon_noun",
     "word": "demon",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dem/demon/demon__gb_1.mp3",
@@ -8436,6 +8533,7 @@
     ]
   },
   {
+    "id": "demonstrate_verb",
     "word": "demonstrate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dem/demon/demonstrate__gb_2.mp3",
@@ -8542,6 +8640,7 @@
     ]
   },
   {
+    "id": "demonstration_noun",
     "word": "demonstration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dem/demon/demonstration__gb_2.mp3",
@@ -8652,6 +8751,7 @@
     ]
   },
   {
+    "id": "denial_noun",
     "word": "denial",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/den/denia/denial__gb_1.mp3",
@@ -8709,6 +8809,7 @@
     ]
   },
   {
+    "id": "denounce_verb",
     "word": "denounce",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/den/denou/denounce__gb_1.mp3",
@@ -8749,6 +8850,7 @@
     ]
   },
   {
+    "id": "dense_adjective",
     "word": "dense",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/den/dense/dense__gb_1.mp3",
@@ -8824,6 +8926,7 @@
     ]
   },
   {
+    "id": "density_noun",
     "word": "density",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/den/densi/density__gb_3.mp3",
@@ -8864,6 +8967,7 @@
     ]
   },
   {
+    "id": "dentist_noun",
     "word": "dentist",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/den/denti/dentist__gb_2.mp3",
@@ -8904,6 +9008,7 @@
     ]
   },
   {
+    "id": "deny_verb",
     "word": "deny",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/den/deny_/deny__gb_1.mp3",
@@ -8989,6 +9094,7 @@
     ]
   },
   {
+    "id": "depart_verb",
     "word": "depart",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depar/depart__gb_1.mp3",
@@ -9033,6 +9139,7 @@
     ]
   },
   {
+    "id": "department_noun",
     "word": "department",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depar/department__gb_2.mp3",
@@ -9106,6 +9213,7 @@
     ]
   },
   {
+    "id": "departure_noun",
     "word": "departure",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depar/departure__gb_3.mp3",
@@ -9205,6 +9313,7 @@
     ]
   },
   {
+    "id": "depend_verb",
     "word": "depend",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depen/depend__gb_1.mp3",
@@ -9253,6 +9362,7 @@
     ]
   },
   {
+    "id": "dependence_noun",
     "word": "dependence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depen/dependence__gb_1.mp3",
@@ -9306,6 +9416,7 @@
     ]
   },
   {
+    "id": "dependent_adjective",
     "word": "dependent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depen/dependent__gb_1.mp3",
@@ -9364,6 +9475,7 @@
     ]
   },
   {
+    "id": "depict_verb",
     "word": "depict",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depic/depict__gb_1.mp3",
@@ -9400,6 +9512,7 @@
     ]
   },
   {
+    "id": "deploy_verb",
     "word": "deploy",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/deplo/deploy__gb_1.mp3",
@@ -9440,6 +9553,7 @@
     ]
   },
   {
+    "id": "deployment_noun",
     "word": "deployment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/deplo/deployment__gb_1.mp3",
@@ -9472,6 +9586,7 @@
     ]
   },
   {
+    "id": "deposit_noun",
     "word": "deposit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depos/deposit__gb_1.mp3",
@@ -9569,6 +9684,7 @@
     ]
   },
   {
+    "id": "deposit_verb",
     "word": "deposit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depos/deposit__gb_1.mp3",
@@ -9627,6 +9743,7 @@
     ]
   },
   {
+    "id": "depressed_adjective",
     "word": "depressed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depre/depressed__gb_4.mp3",
@@ -9701,6 +9818,7 @@
     ]
   },
   {
+    "id": "depressing_adjective",
     "word": "depressing",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depre/depressing__gb_3.mp3",
@@ -9728,6 +9846,7 @@
     ]
   },
   {
+    "id": "depression_noun",
     "word": "depression",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depre/depression__gb_2.mp3",
@@ -9799,6 +9918,7 @@
     ]
   },
   {
+    "id": "deprive_verb",
     "word": "deprive",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depri/deprive__gb_2.mp3",
@@ -9808,6 +9928,7 @@
     "senses": []
   },
   {
+    "id": "depth_noun",
     "word": "depth",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/depth/depth__gb_1.mp3",
@@ -10030,6 +10151,7 @@
     ]
   },
   {
+    "id": "deputy_noun",
     "word": "deputy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dep/deput/deputy__gb_1.mp3",
@@ -10066,6 +10188,7 @@
     ]
   },
   {
+    "id": "derive_verb",
     "word": "derive",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/der/deriv/derive__gb_2.mp3",
@@ -10075,6 +10198,7 @@
     "senses": []
   },
   {
+    "id": "descend_verb",
     "word": "descend",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desce/descend__gb_1.mp3",
@@ -10124,6 +10248,7 @@
     ]
   },
   {
+    "id": "descent_noun",
     "word": "descent",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desce/descent__gb_1.mp3",
@@ -10169,6 +10294,7 @@
     ]
   },
   {
+    "id": "describe_verb",
     "word": "describe",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/descr/describe__gb_2.mp3",
@@ -10233,6 +10359,7 @@
     ]
   },
   {
+    "id": "description_noun",
     "word": "description",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/descr/description__gb_2.mp3",
@@ -10319,6 +10446,7 @@
     ]
   },
   {
+    "id": "desert_noun",
     "word": "desert",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/deser/desert__gb_3.mp3",
@@ -10354,6 +10482,7 @@
     ]
   },
   {
+    "id": "desert_verb",
     "word": "desert",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/deser/desert__gb_2.mp3",
@@ -10433,6 +10562,7 @@
     ]
   },
   {
+    "id": "deserve_verb",
     "word": "deserve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/deser/deserve__gb_1.mp3",
@@ -10522,6 +10652,7 @@
     ]
   },
   {
+    "id": "design_noun",
     "word": "design",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desig/design__gb_2.mp3",
@@ -10643,6 +10774,7 @@
     ]
   },
   {
+    "id": "design_verb",
     "word": "design",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desig/design__gb_2.mp3",
@@ -10707,6 +10839,7 @@
     ]
   },
   {
+    "id": "designate_verb",
     "word": "designate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desig/designate__gb_1.mp3",
@@ -10768,6 +10901,7 @@
     ]
   },
   {
+    "id": "designer_noun",
     "word": "designer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desig/designer__gb_2.mp3",
@@ -10795,6 +10929,7 @@
     ]
   },
   {
+    "id": "desirable_adjective",
     "word": "desirable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desir/desirable__gb_2.mp3",
@@ -10851,6 +10986,7 @@
     ]
   },
   {
+    "id": "desire_noun",
     "word": "desire",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desir/desire__gb_2.mp3",
@@ -10912,6 +11048,7 @@
     ]
   },
   {
+    "id": "desire_verb",
     "word": "desire",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desir/desire__gb_2.mp3",
@@ -10969,6 +11106,7 @@
     ]
   },
   {
+    "id": "desk_noun",
     "word": "desk",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desk_/desk__gb_1.mp3",
@@ -11026,6 +11164,7 @@
     ]
   },
   {
+    "id": "desktop_noun",
     "word": "desktop",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/deskt/desktop__gb_1.mp3",
@@ -11053,6 +11192,7 @@
     ]
   },
   {
+    "id": "desperate_adjective",
     "word": "desperate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/despe/desperate__gb_3.mp3",
@@ -11155,6 +11295,7 @@
     ]
   },
   {
+    "id": "desperately_adverb",
     "word": "desperately",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/despe/desperately__gb_1.mp3",
@@ -11200,6 +11341,7 @@
     ]
   },
   {
+    "id": "despite_preposition",
     "word": "despite",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/despi/despite__gb_2.mp3",
@@ -11236,6 +11378,7 @@
     ]
   },
   {
+    "id": "destination_noun",
     "word": "destination",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/desti/destination__gb_2.mp3",
@@ -11263,6 +11406,7 @@
     ]
   },
   {
+    "id": "destroy_verb",
     "word": "destroy",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/destr/destroy__gb_2.mp3",
@@ -11324,6 +11468,7 @@
     ]
   },
   {
+    "id": "destruction_noun",
     "word": "destruction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/destr/destruction__gb_2.mp3",
@@ -11351,6 +11496,7 @@
     ]
   },
   {
+    "id": "destructive_adjective",
     "word": "destructive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/des/destr/destructive__gb_2.mp3",
@@ -11395,6 +11541,7 @@
     ]
   },
   {
+    "id": "detail_noun",
     "word": "detail",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/detai/detail__gb_3.mp3",
@@ -11510,6 +11657,7 @@
     ]
   },
   {
+    "id": "detail_verb",
     "word": "detail",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/detai/detail__gb_3.mp3",
@@ -11559,6 +11707,7 @@
     ]
   },
   {
+    "id": "detailed_adjective",
     "word": "detailed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/detai/detailed__gb_1.mp3",
@@ -11598,6 +11747,7 @@
     ]
   },
   {
+    "id": "detain_verb",
     "word": "detain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/detai/detain__gb_1.mp3",
@@ -11630,6 +11780,7 @@
     ]
   },
   {
+    "id": "detect_verb",
     "word": "detect",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/detec/detect__gb_2.mp3",
@@ -11669,6 +11820,7 @@
     ]
   },
   {
+    "id": "detection_noun",
     "word": "detection",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/detec/detection__gb_1.mp3",
@@ -11700,6 +11852,7 @@
     ]
   },
   {
+    "id": "detective_noun",
     "word": "detective",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/detec/detective__gb_1.mp3",
@@ -11735,6 +11888,7 @@
     ]
   },
   {
+    "id": "detention_noun",
     "word": "detention",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/deten/detention__gb_1.mp3",
@@ -11779,6 +11933,7 @@
     ]
   },
   {
+    "id": "deteriorate_verb",
     "word": "deteriorate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/deter/deteriorate__gb_2.mp3",
@@ -11806,6 +11961,7 @@
     ]
   },
   {
+    "id": "determination_noun",
     "word": "determination",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/deter/determination__gb_1.mp3",
@@ -11855,6 +12011,7 @@
     ]
   },
   {
+    "id": "determine_verb",
     "word": "determine",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/deter/determine__gb_1.mp3",
@@ -11941,6 +12098,7 @@
     ]
   },
   {
+    "id": "determined_adjective",
     "word": "determined",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/det/deter/determined__gb_1.mp3",
@@ -12002,6 +12160,7 @@
     ]
   },
   {
+    "id": "devastate_verb",
     "word": "devastate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dev/devas/devastate__gb_1.mp3",
@@ -12025,6 +12184,7 @@
     ]
   },
   {
+    "id": "develop_verb",
     "word": "develop",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dev/devel/develop__gb_3.mp3",
@@ -12221,6 +12381,7 @@
     ]
   },
   {
+    "id": "development_noun",
     "word": "development",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dev/devel/development__gb_1.mp3",
@@ -12353,6 +12514,7 @@
     ]
   },
   {
+    "id": "device_noun",
     "word": "device",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dev/devic/device__gb_2.mp3",
@@ -12461,6 +12623,7 @@
     ]
   },
   {
+    "id": "devil_noun",
     "word": "devil",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dev/devil/devil__gb_1.mp3",
@@ -12615,6 +12778,7 @@
     ]
   },
   {
+    "id": "devise_verb",
     "word": "devise",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dev/devis/devise__gb_1.mp3",
@@ -12634,6 +12798,7 @@
     ]
   },
   {
+    "id": "devote_verb",
     "word": "devote",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dev/devot/devote__gb_1.mp3",
@@ -12643,6 +12808,7 @@
     "senses": []
   },
   {
+    "id": "diagnose_verb",
     "word": "diagnose",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dia/diagn/diagnose__gb_1.mp3",
@@ -12682,6 +12848,7 @@
     ]
   },
   {
+    "id": "diagnosis_noun",
     "word": "diagnosis",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dia/diagn/diagnosis__gb_2.mp3",
@@ -12713,6 +12880,7 @@
     ]
   },
   {
+    "id": "diagram_noun",
     "word": "diagram",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dia/diagr/diagram__gb_2.mp3",
@@ -12740,6 +12908,7 @@
     ]
   },
   {
+    "id": "dialogue_noun",
     "word": "dialogue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dia/dialo/dialogue__gb_1.mp3",
@@ -12792,6 +12961,7 @@
     ]
   },
   {
+    "id": "diamond_noun",
     "word": "diamond",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dia/diamo/diamond__gb_2.mp3",
@@ -12866,6 +13036,7 @@
     ]
   },
   {
+    "id": "diary_noun",
     "word": "diary",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dia/diary/diary__gb_2.mp3",
@@ -12930,6 +13101,7 @@
     ]
   },
   {
+    "id": "dictate_verb",
     "word": "dictate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dic/dicta/dictate__gb_1.mp3",
@@ -12987,6 +13159,7 @@
     ]
   },
   {
+    "id": "dictator_noun",
     "word": "dictator",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dic/dicta/dictator__gb_2.mp3",
@@ -13015,6 +13188,7 @@
     ]
   },
   {
+    "id": "dictionary_noun",
     "word": "dictionary",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dic/dicti/dictionary__gb_2.mp3",
@@ -13063,6 +13237,7 @@
     ]
   },
   {
+    "id": "die_verb",
     "word": "die",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/die/die__/die__gb_1.mp3",
@@ -13259,6 +13434,7 @@
     ]
   },
   {
+    "id": "diet_noun",
     "word": "diet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/die/diet_/diet__gb_1.mp3",
@@ -13328,6 +13504,7 @@
     ]
   },
   {
+    "id": "differ_verb",
     "word": "differ",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dif/diffe/differ__gb_2.mp3",
@@ -13398,6 +13575,7 @@
     ]
   },
   {
+    "id": "difference_noun",
     "word": "difference",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dif/diffe/difference__gb_4.mp3",
@@ -13612,6 +13790,7 @@
     ]
   },
   {
+    "id": "different_adjective",
     "word": "different",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dif/diffe/different__gb_3.mp3",
@@ -13775,6 +13954,7 @@
     ]
   },
   {
+    "id": "differentiate_verb",
     "word": "differentiate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dif/diffe/differentiate__gb_5.mp3",
@@ -13833,6 +14013,7 @@
     ]
   },
   {
+    "id": "differently_adverb",
     "word": "differently",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dif/diffe/differently__gb_4.mp3",
@@ -13868,6 +14049,7 @@
     ]
   },
   {
+    "id": "difficult_adjective",
     "word": "difficult",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dif/diffi/difficult__gb_2.mp3",
@@ -13978,6 +14160,7 @@
     ]
   },
   {
+    "id": "difficulty_noun",
     "word": "difficulty",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dif/diffi/difficulty__gb_1.mp3",
@@ -14087,6 +14270,7 @@
     ]
   },
   {
+    "id": "dig_verb",
     "word": "dig",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dig/dig__/dig__gb_1.mp3",
@@ -14212,6 +14396,7 @@
     ]
   },
   {
+    "id": "digital_adjective",
     "word": "digital",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dig/digit/digital__gb_2.mp3",
@@ -14277,6 +14462,7 @@
     ]
   },
   {
+    "id": "dignity_noun",
     "word": "dignity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dig/digni/dignity__gb_1.mp3",
@@ -14348,6 +14534,7 @@
     ]
   },
   {
+    "id": "dilemma_noun",
     "word": "dilemma",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dil/dilem/dilemma__gb_1.mp3",
@@ -14396,6 +14583,7 @@
     ]
   },
   {
+    "id": "dimension_noun",
     "word": "dimension",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dim/dimen/dimension__gb_3.mp3",
@@ -14441,6 +14629,7 @@
     ]
   },
   {
+    "id": "diminish_verb",
     "word": "diminish",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dim/dimin/diminish__gb_1.mp3",
@@ -14494,6 +14683,7 @@
     ]
   },
   {
+    "id": "dinner_noun",
     "word": "dinner",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/din/dinne/dinner__gb_3.mp3",
@@ -14607,6 +14797,7 @@
     ]
   },
   {
+    "id": "dip_verb",
     "word": "dip",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dip/dip__/dip__gb_2.mp3",
@@ -14681,6 +14872,7 @@
     ]
   },
   {
+    "id": "diplomat_noun",
     "word": "diplomat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dip/diplo/diplomat__gb_1.mp3",
@@ -14713,6 +14905,7 @@
     ]
   },
   {
+    "id": "diplomatic_adjective",
     "word": "diplomatic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dip/diplo/diplomatic__gb_1.mp3",
@@ -14753,6 +14946,7 @@
     ]
   },
   {
+    "id": "direct_adjective",
     "word": "direct",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dir/direc/direct__gb_7.mp3",
@@ -14906,6 +15100,7 @@
     ]
   },
   {
+    "id": "direct_adverb",
     "word": "direct",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dir/direc/direct__gb_7.mp3",
@@ -14954,6 +15149,7 @@
     ]
   },
   {
+    "id": "direct_verb",
     "word": "direct",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dir/direc/direct__gb_7.mp3",
@@ -15102,6 +15298,7 @@
     ]
   },
   {
+    "id": "direction_noun",
     "word": "direction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dir/direc/direction__gb_5.mp3",
@@ -15264,6 +15461,7 @@
     ]
   },
   {
+    "id": "directly_adverb",
     "word": "directly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dir/direc/directly__gb_4.mp3",
@@ -15367,6 +15565,7 @@
     ]
   },
   {
+    "id": "director_noun",
     "word": "director",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dir/direc/director__gb_4.mp3",
@@ -15448,6 +15647,7 @@
     ]
   },
   {
+    "id": "directory_noun",
     "word": "directory",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dir/direc/directory__gb_4.mp3",
@@ -15484,6 +15684,7 @@
     ]
   },
   {
+    "id": "dirt_noun",
     "word": "dirt",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dir/dirt_/dirt__gb_1.mp3",
@@ -15607,6 +15808,7 @@
     ]
   },
   {
+    "id": "dirty_adjective",
     "word": "dirty",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dir/dirty/dirty__gb_2.mp3",
@@ -15766,6 +15968,7 @@
     ]
   },
   {
+    "id": "disability_noun",
     "word": "disability",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disab/disability__gb_1.mp3",
@@ -15802,6 +16005,7 @@
     ]
   },
   {
+    "id": "disabled_adjective",
     "word": "disabled",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disab/disabled__gb_1.mp3",
@@ -15854,6 +16058,7 @@
     ]
   },
   {
+    "id": "disadvantage_noun",
     "word": "disadvantage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disad/disadvantage__gb_2.mp3",
@@ -15917,6 +16122,7 @@
     ]
   },
   {
+    "id": "disagree_verb",
     "word": "disagree",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disag/disagree__gb_2.mp3",
@@ -16014,6 +16220,7 @@
     ]
   },
   {
+    "id": "disagreement_noun",
     "word": "disagreement",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disag/disagreement__gb_2.mp3",
@@ -16074,6 +16281,7 @@
     ]
   },
   {
+    "id": "disappear_verb",
     "word": "disappear",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disap/disappear__gb_2.mp3",
@@ -16212,6 +16420,7 @@
     ]
   },
   {
+    "id": "disappoint_verb",
     "word": "disappoint",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disap/disappoint__gb_1.mp3",
@@ -16264,6 +16473,7 @@
     ]
   },
   {
+    "id": "disappointed_adjective",
     "word": "disappointed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disap/disappointed__gb_1.mp3",
@@ -16335,6 +16545,7 @@
     ]
   },
   {
+    "id": "disappointing_adjective",
     "word": "disappointing",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disap/disappointing__gb_1.mp3",
@@ -16370,6 +16581,7 @@
     ]
   },
   {
+    "id": "disappointment_noun",
     "word": "disappointment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disap/disappointment__gb_1.mp3",
@@ -16418,6 +16630,7 @@
     ]
   },
   {
+    "id": "disaster_noun",
     "word": "disaster",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disas/disaster__gb_2.mp3",
@@ -16520,6 +16733,7 @@
     ]
   },
   {
+    "id": "disastrous_adjective",
     "word": "disastrous",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disas/disastrous__gb_3.mp3",
@@ -16547,6 +16761,7 @@
     ]
   },
   {
+    "id": "disc_noun",
     "word": "disc",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disc_/disc__gb_1.mp3",
@@ -16613,6 +16828,7 @@
     ]
   },
   {
+    "id": "discard_verb",
     "word": "discard",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disca/discard__gb_1.mp3",
@@ -16648,6 +16864,7 @@
     ]
   },
   {
+    "id": "discharge_verb",
     "word": "discharge",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disch/discharge__gb_1.mp3",
@@ -16783,6 +17000,7 @@
     ]
   },
   {
+    "id": "discipline_noun",
     "word": "discipline",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disci/discipline__gb_2.mp3",
@@ -16857,6 +17075,7 @@
     ]
   },
   {
+    "id": "disclose_verb",
     "word": "disclose",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/discl/disclose__gb_1.mp3",
@@ -16897,6 +17116,7 @@
     ]
   },
   {
+    "id": "disclosure_noun",
     "word": "disclosure",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/discl/disclosure__gb_3.mp3",
@@ -16933,6 +17153,7 @@
     ]
   },
   {
+    "id": "discount_noun",
     "word": "discount",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disco/discount__gb_1.mp3",
@@ -17004,6 +17225,7 @@
     ]
   },
   {
+    "id": "discount_verb",
     "word": "discount",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disco/discount__gb_1.mp3",
@@ -17052,6 +17274,7 @@
     ]
   },
   {
+    "id": "discourage_verb",
     "word": "discourage",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disco/discourage__gb_3.mp3",
@@ -17092,6 +17315,7 @@
     ]
   },
   {
+    "id": "discourse_noun",
     "word": "discourse",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disco/discourse__gb_4.mp3",
@@ -17128,6 +17352,7 @@
     ]
   },
   {
+    "id": "discover_verb",
     "word": "discover",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disco/discover__gb_2.mp3",
@@ -17238,6 +17463,7 @@
     ]
   },
   {
+    "id": "discovery_noun",
     "word": "discovery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disco/discovery__gb_2.mp3",
@@ -17310,6 +17536,7 @@
     ]
   },
   {
+    "id": "discretion_noun",
     "word": "discretion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/discr/discretion__gb_2.mp3",
@@ -17367,6 +17594,7 @@
     ]
   },
   {
+    "id": "discrimination_noun",
     "word": "discrimination",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/discr/discrimination__gb_2.mp3",
@@ -17432,6 +17660,7 @@
     ]
   },
   {
+    "id": "discuss_verb",
     "word": "discuss",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/discu/discuss__gb_2.mp3",
@@ -17500,6 +17729,7 @@
     ]
   },
   {
+    "id": "discussion_noun",
     "word": "discussion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/discu/discussion__gb_2.mp3",
@@ -17584,6 +17814,7 @@
     ]
   },
   {
+    "id": "disease_noun",
     "word": "disease",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disea/disease__gb_2.mp3",
@@ -17664,6 +17895,7 @@
     ]
   },
   {
+    "id": "dish_noun",
     "word": "dish",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/dish_/dish__gb_1.mp3",
@@ -17755,6 +17987,7 @@
     ]
   },
   {
+    "id": "dishonest_adjective",
     "word": "dishonest",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disho/dishonest__gb_1.mp3",
@@ -17786,6 +18019,7 @@
     ]
   },
   {
+    "id": "disk_noun",
     "word": "disk",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disk_/disk__gb_1.mp3",
@@ -17822,6 +18056,7 @@
     ]
   },
   {
+    "id": "dislike_noun",
     "word": "dislike",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disli/dislike__gb_2.mp3",
@@ -17858,6 +18093,7 @@
     ]
   },
   {
+    "id": "dislike_verb",
     "word": "dislike",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disli/dislike__gb_2.mp3",
@@ -17905,6 +18141,7 @@
     ]
   },
   {
+    "id": "dismiss_verb",
     "word": "dismiss",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/dismi/dismiss__gb_1.mp3",
@@ -18004,6 +18241,7 @@
     ]
   },
   {
+    "id": "dismissal_noun",
     "word": "dismissal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/dismi/dismissal__gb_1.mp3",
@@ -18057,6 +18295,7 @@
     ]
   },
   {
+    "id": "disorder_noun",
     "word": "disorder",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disor/disorder__gb_2.mp3",
@@ -18118,6 +18357,7 @@
     ]
   },
   {
+    "id": "displace_verb",
     "word": "displace",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/displ/displace__gb_1.mp3",
@@ -18177,6 +18417,7 @@
     ]
   },
   {
+    "id": "display_noun",
     "word": "display",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/displ/display__gb_1.mp3",
@@ -18294,6 +18535,7 @@
     ]
   },
   {
+    "id": "display_verb",
     "word": "display",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/displ/display__gb_1.mp3",
@@ -18371,6 +18613,7 @@
     ]
   },
   {
+    "id": "disposal_noun",
     "word": "disposal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/dispo/disposal__gb_2.mp3",
@@ -18424,6 +18667,7 @@
     ]
   },
   {
+    "id": "dispose_verb",
     "word": "dispose",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/dispo/dispose__gb_1.mp3",
@@ -18456,6 +18700,7 @@
     ]
   },
   {
+    "id": "dispute_noun",
     "word": "dispute",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/dispu/dispute__gb_3.mp3",
@@ -18503,6 +18748,7 @@
     ]
   },
   {
+    "id": "dispute_verb",
     "word": "dispute",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/dispu/dispute__gb_3.mp3",
@@ -18568,6 +18814,7 @@
     ]
   },
   {
+    "id": "disrupt_verb",
     "word": "disrupt",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disru/disrupt__gb_2.mp3",
@@ -18600,6 +18847,7 @@
     ]
   },
   {
+    "id": "disruption_noun",
     "word": "disruption",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disru/disruption__gb_3.mp3",
@@ -18636,6 +18884,7 @@
     ]
   },
   {
+    "id": "dissolve_verb",
     "word": "dissolve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disso/dissolve__gb_1.mp3",
@@ -18732,6 +18981,7 @@
     ]
   },
   {
+    "id": "distance_noun",
     "word": "distance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/dista/distance__gb_1.mp3",
@@ -18957,6 +19207,7 @@
     ]
   },
   {
+    "id": "distant_adjective",
     "word": "distant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/dista/distant__gb_1.mp3",
@@ -19066,6 +19317,7 @@
     ]
   },
   {
+    "id": "distinct_adjective",
     "word": "distinct",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disti/distinct__gb_1.mp3",
@@ -19123,6 +19375,7 @@
     ]
   },
   {
+    "id": "distinction_noun",
     "word": "distinction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disti/distinction__gb_2.mp3",
@@ -19203,6 +19456,7 @@
     ]
   },
   {
+    "id": "distinctive_adjective",
     "word": "distinctive",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disti/distinctive__gb_1.mp3",
@@ -19226,6 +19480,7 @@
     ]
   },
   {
+    "id": "distinguish_verb",
     "word": "distinguish",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disti/distinguish__gb_1.mp3",
@@ -19308,6 +19563,7 @@
     ]
   },
   {
+    "id": "distort_verb",
     "word": "distort",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/disto/distort__gb_1.mp3",
@@ -19340,6 +19596,7 @@
     ]
   },
   {
+    "id": "distract_verb",
     "word": "distract",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/distr/distract__gb_2.mp3",
@@ -19375,6 +19632,7 @@
     ]
   },
   {
+    "id": "distress_noun",
     "word": "distress",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/distr/distress__gb_2.mp3",
@@ -19445,6 +19703,7 @@
     ]
   },
   {
+    "id": "distress_verb",
     "word": "distress",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/distr/distress__gb_2.mp3",
@@ -19468,6 +19727,7 @@
     ]
   },
   {
+    "id": "distribute_verb",
     "word": "distribute",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/distr/distribute__gb_3.mp3",
@@ -19537,6 +19797,7 @@
     ]
   },
   {
+    "id": "distribution_noun",
     "word": "distribution",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/distr/distribution__gb_2.mp3",
@@ -19618,6 +19879,7 @@
     ]
   },
   {
+    "id": "district_noun",
     "word": "district",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/distr/district__gb_2.mp3",
@@ -19678,6 +19940,7 @@
     ]
   },
   {
+    "id": "disturb_verb",
     "word": "disturb",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/distu/disturb__gb_1.mp3",
@@ -19748,6 +20011,7 @@
     ]
   },
   {
+    "id": "disturbing_adjective",
     "word": "disturbing",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dis/distu/disturbing__gb_1.mp3",
@@ -19771,6 +20035,7 @@
     ]
   },
   {
+    "id": "dive_noun",
     "word": "dive",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/dive_/dive__gb_2.mp3",
@@ -19860,6 +20125,7 @@
     ]
   },
   {
+    "id": "dive_verb",
     "word": "dive",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/dive_/dive__gb_2.mp3",
@@ -19960,6 +20226,7 @@
     ]
   },
   {
+    "id": "diverse_adjective",
     "word": "diverse",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/diver/diverse__gb_1.mp3",
@@ -19983,6 +20250,7 @@
     ]
   },
   {
+    "id": "diversity_noun",
     "word": "diversity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/diver/diversity__gb_3.mp3",
@@ -20028,6 +20296,7 @@
     ]
   },
   {
+    "id": "divert_verb",
     "word": "divert",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/diver/divert__gb_1.mp3",
@@ -20082,6 +20351,7 @@
     ]
   },
   {
+    "id": "divide_noun",
     "word": "divide",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/divid/divide__gb_2.mp3",
@@ -20126,6 +20396,7 @@
     ]
   },
   {
+    "id": "divide_verb",
     "word": "divide",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/divid/divide__gb_2.mp3",
@@ -20332,6 +20603,7 @@
     ]
   },
   {
+    "id": "divine_adjective",
     "word": "divine",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/divin/divine__gb_1.mp3",
@@ -20364,6 +20636,7 @@
     ]
   },
   {
+    "id": "division_noun",
     "word": "division",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/divis/division__gb_1.mp3",
@@ -20563,6 +20836,7 @@
     ]
   },
   {
+    "id": "divorce_noun",
     "word": "divorce",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/divor/divorce__gb_1.mp3",
@@ -20615,6 +20889,7 @@
     ]
   },
   {
+    "id": "divorce_verb",
     "word": "divorce",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/divor/divorce__gb_1.mp3",
@@ -20651,6 +20926,7 @@
     ]
   },
   {
+    "id": "divorced_adjective",
     "word": "divorced",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/div/divor/divorced__gb_1.mp3",
@@ -20687,6 +20963,7 @@
     ]
   },
   {
+    "id": "do_verb",
     "word": "do",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/do_/do__g/do__gb_3.mp3",
@@ -21222,6 +21499,7 @@
     ]
   },
   {
+    "id": "do_auxiliary_verb",
     "word": "do",
     "pos": "auxiliary verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/do_/do__g/do__gb_1.mp3",
@@ -21321,6 +21599,7 @@
     ]
   },
   {
+    "id": "doctor_noun",
     "word": "doctor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/doc/docto/doctor__gb_2.mp3",
@@ -21398,6 +21677,7 @@
     ]
   },
   {
+    "id": "doctrine_noun",
     "word": "doctrine",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/doc/doctr/doctrine__gb_2.mp3",
@@ -21434,6 +21714,7 @@
     ]
   },
   {
+    "id": "document_noun",
     "word": "document",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/doc/docum/document__gb_4.mp3",
@@ -21518,6 +21799,7 @@
     ]
   },
   {
+    "id": "document_verb",
     "word": "document",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/doc/docum/document__gb_2.mp3",
@@ -21558,6 +21840,7 @@
     ]
   },
   {
+    "id": "documentary_noun",
     "word": "documentary",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/doc/docum/documentary__gb_4.mp3",
@@ -21589,6 +21872,7 @@
     ]
   },
   {
+    "id": "documentation_noun",
     "word": "documentation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/doc/docum/documentation__gb_1.mp3",
@@ -21630,6 +21914,7 @@
     ]
   },
   {
+    "id": "dog_noun",
     "word": "dog",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dog/dog__/dog__gb_2.mp3",
@@ -21867,6 +22152,7 @@
     ]
   },
   {
+    "id": "dollar_noun",
     "word": "dollar",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dol/dolla/dollar__gb_2.mp3",
@@ -21937,6 +22223,7 @@
     ]
   },
   {
+    "id": "domain_noun",
     "word": "domain",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dom/domai/domain__gb_1.mp3",
@@ -21986,6 +22273,7 @@
     ]
   },
   {
+    "id": "domestic_adjective",
     "word": "domestic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dom/domes/domestic__gb_2.mp3",
@@ -22080,6 +22368,7 @@
     ]
   },
   {
+    "id": "dominance_noun",
     "word": "dominance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dom/domin/dominance__gb_1.mp3",
@@ -22116,6 +22405,7 @@
     ]
   },
   {
+    "id": "dominant_adjective",
     "word": "dominant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dom/domin/dominant__gb_1.mp3",
@@ -22143,6 +22433,7 @@
     ]
   },
   {
+    "id": "dominate_verb",
     "word": "dominate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dom/domin/dominate__gb_2.mp3",
@@ -22229,6 +22520,7 @@
     ]
   },
   {
+    "id": "donate_verb",
     "word": "donate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/don/donat/donate__gb_1.mp3",
@@ -22285,6 +22577,7 @@
     ]
   },
   {
+    "id": "donation_noun",
     "word": "donation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/don/donat/donation__gb_1.mp3",
@@ -22337,6 +22630,7 @@
     ]
   },
   {
+    "id": "donor_noun",
     "word": "donor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/don/donor/donor__gb_3.mp3",
@@ -22381,6 +22675,7 @@
     ]
   },
   {
+    "id": "door_noun",
     "word": "door",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/doo/door_/door__gb_2.mp3",
@@ -22700,6 +22995,7 @@
     ]
   },
   {
+    "id": "dose_noun",
     "word": "dose",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dos/dose_/dose__gb_1.mp3",
@@ -22770,6 +23066,7 @@
     ]
   },
   {
+    "id": "dot_noun",
     "word": "dot",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dot/dot__/dot__gb_1.mp3",
@@ -22853,6 +23150,7 @@
     ]
   },
   {
+    "id": "double_adjective",
     "word": "double",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dou/doubl/double__gb_1.mp3",
@@ -22952,6 +23250,7 @@
     ]
   },
   {
+    "id": "double_adverb",
     "word": "double",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dou/doubl/double__gb_1.mp3",
@@ -22988,6 +23287,7 @@
     ]
   },
   {
+    "id": "double_determiner",
     "word": "double",
     "pos": "determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dou/doubl/double__gb_1.mp3",
@@ -23015,6 +23315,7 @@
     ]
   },
   {
+    "id": "double_pronoun",
     "word": "double",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dou/doubl/double__gb_1.mp3",
@@ -23038,6 +23339,7 @@
     ]
   },
   {
+    "id": "double_verb",
     "word": "double",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dou/doubl/double__gb_1.mp3",
@@ -23091,6 +23393,7 @@
     ]
   },
   {
+    "id": "doubt_noun",
     "word": "doubt",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dou/doubt/doubt__gb_1.mp3",
@@ -23267,6 +23570,7 @@
     ]
   },
   {
+    "id": "doubt_verb",
     "word": "doubt",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dou/doubt/doubt__gb_1.mp3",
@@ -23315,6 +23619,7 @@
     ]
   },
   {
+    "id": "down_adverb",
     "word": "down",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dow/down_/down__gb_1.mp3",
@@ -23611,6 +23916,7 @@
     ]
   },
   {
+    "id": "down_preposition",
     "word": "down",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dow/down_/down__gb_1.mp3",
@@ -23664,6 +23970,7 @@
     ]
   },
   {
+    "id": "download_noun",
     "word": "download",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dow/downl/download__gb_2.mp3",
@@ -23712,6 +24019,7 @@
     ]
   },
   {
+    "id": "download_verb",
     "word": "download",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dow/downl/download__gb_1.mp3",
@@ -23759,6 +24067,7 @@
     ]
   },
   {
+    "id": "downstairs_adjective",
     "word": "downstairs",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dow/downs/downstairs__gb_2.mp3",
@@ -23782,6 +24091,7 @@
     ]
   },
   {
+    "id": "downstairs_adverb",
     "word": "downstairs",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dow/downs/downstairs__gb_2.mp3",
@@ -23813,6 +24123,7 @@
     ]
   },
   {
+    "id": "downtown_adjective",
     "word": "downtown",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dow/downt/downtown__gb_4.mp3",
@@ -23832,6 +24143,7 @@
     ]
   },
   {
+    "id": "downtown_adverb",
     "word": "downtown",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dow/downt/downtown__gb_4.mp3",
@@ -23851,6 +24163,7 @@
     ]
   },
   {
+    "id": "downtown_noun",
     "word": "downtown",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dow/downt/downtown__gb_4.mp3",
@@ -23870,6 +24183,7 @@
     ]
   },
   {
+    "id": "downwards_adverb",
     "word": "downwards",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dow/downw/downwards__gb_1.mp3",
@@ -23914,6 +24228,7 @@
     ]
   },
   {
+    "id": "dozen_noun_determiner",
     "word": "dozen",
     "pos": "noun, determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/doz/dozen/dozen__gb_1.mp3",
@@ -24012,6 +24327,7 @@
     ]
   },
   {
+    "id": "dozen_noun_determiner_2",
     "word": "dozen",
     "pos": "noun, determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/doz/dozen/dozen__gb_1.mp3",
@@ -24110,6 +24426,7 @@
     ]
   },
   {
+    "id": "draft_noun",
     "word": "draft",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dra/draft/draft__gb_3.mp3",
@@ -24206,6 +24523,7 @@
     ]
   },
   {
+    "id": "draft_verb",
     "word": "draft",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dra/draft/draft__gb_3.mp3",
@@ -24255,6 +24573,7 @@
     ]
   },
   {
+    "id": "drag_verb",
     "word": "drag",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dra/drag_/drag__gb_2.mp3",
@@ -24407,6 +24726,7 @@
     ]
   },
   {
+    "id": "drain_verb",
     "word": "drain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dra/drain/drain__gb_2.mp3",
@@ -24533,6 +24853,7 @@
     ]
   },
   {
+    "id": "drama_noun",
     "word": "drama",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dra/drama/drama__gb_2.mp3",
@@ -24611,6 +24932,7 @@
     ]
   },
   {
+    "id": "dramatic_adjective",
     "word": "dramatic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dra/drama/dramatic__gb_2.mp3",
@@ -24705,6 +25027,7 @@
     ]
   },
   {
+    "id": "dramatically_adverb",
     "word": "dramatically",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dra/drama/dramatically__gb_2.mp3",
@@ -24763,6 +25086,7 @@
     ]
   },
   {
+    "id": "draw_verb",
     "word": "draw",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dra/draw_/draw__gb_2.mp3",
@@ -25251,6 +25575,7 @@
     ]
   },
   {
+    "id": "drawing_noun",
     "word": "drawing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dra/drawi/drawing__gb_3.mp3",
@@ -25315,6 +25640,7 @@
     ]
   },
   {
+    "id": "dream_noun",
     "word": "dream",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dre/dream/dream__gb_2.mp3",
@@ -25494,6 +25820,7 @@
     ]
   },
   {
+    "id": "dream_verb",
     "word": "dream",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dre/dream/dream__gb_2.mp3",
@@ -25558,6 +25885,7 @@
     ]
   },
   {
+    "id": "dress_noun",
     "word": "dress",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dre/dress/dress__gb_2.mp3",
@@ -25606,6 +25934,7 @@
     ]
   },
   {
+    "id": "dress_verb",
     "word": "dress",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dre/dress/dress__gb_2.mp3",
@@ -25748,6 +26077,7 @@
     ]
   },
   {
+    "id": "dressed_adjective",
     "word": "dressed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dre/dress/dressed__gb_3.mp3",
@@ -25833,6 +26163,7 @@
     ]
   },
   {
+    "id": "drift_verb",
     "word": "drift",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dri/drift/drift__gb_2.mp3",
@@ -25945,6 +26276,7 @@
     ]
   },
   {
+    "id": "drink_noun",
     "word": "drink",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dri/drink/drink__gb_2.mp3",
@@ -26081,6 +26413,7 @@
     ]
   },
   {
+    "id": "drink_verb",
     "word": "drink",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dri/drink/drink__gb_2.mp3",
@@ -26212,6 +26545,7 @@
     ]
   },
   {
+    "id": "drive_noun",
     "word": "drive",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dri/drive/drive__gb_2.mp3",
@@ -26352,6 +26686,7 @@
     ]
   },
   {
+    "id": "drive_verb",
     "word": "drive",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dri/drive/drive__gb_2.mp3",
@@ -26624,6 +26959,7 @@
     ]
   },
   {
+    "id": "driver_noun",
     "word": "driver",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dri/drive/driver__gb_2.mp3",
@@ -26725,6 +27061,7 @@
     ]
   },
   {
+    "id": "driving_adjective",
     "word": "driving",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dri/drivi/driving__gb_2.mp3",
@@ -26757,6 +27094,7 @@
     ]
   },
   {
+    "id": "driving_noun",
     "word": "driving",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dri/drivi/driving__gb_2.mp3",
@@ -26788,6 +27126,7 @@
     ]
   },
   {
+    "id": "drop_noun",
     "word": "drop",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dro/drop_/drop__gb_2.mp3",
@@ -26931,6 +27270,7 @@
     ]
   },
   {
+    "id": "drop_verb",
     "word": "drop",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dro/drop_/drop__gb_2.mp3",
@@ -27355,6 +27695,7 @@
     ]
   },
   {
+    "id": "drought_noun",
     "word": "drought",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dro/droug/drought__gb_3.mp3",
@@ -27391,6 +27732,7 @@
     ]
   },
   {
+    "id": "drown_verb",
     "word": "drown",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dro/drown/drown__gb_2.mp3",
@@ -27461,6 +27803,7 @@
     ]
   },
   {
+    "id": "drug_noun",
     "word": "drug",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dru/drug_/drug__gb_2.mp3",
@@ -27553,6 +27896,7 @@
     ]
   },
   {
+    "id": "drum_noun",
     "word": "drum",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dru/drum_/drum__gb_2.mp3",
@@ -27632,6 +27976,7 @@
     ]
   },
   {
+    "id": "drunk_adjective",
     "word": "drunk",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dru/drunk/drunk__gb_5.mp3",
@@ -27707,6 +28052,7 @@
     ]
   },
   {
+    "id": "dry_adjective",
     "word": "dry",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dry/dry__/dry__gb_3.mp3",
@@ -27974,6 +28320,7 @@
     ]
   },
   {
+    "id": "dry_verb",
     "word": "dry",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dry/dry__/dry__gb_3.mp3",
@@ -28026,6 +28373,7 @@
     ]
   },
   {
+    "id": "dual_adjective",
     "word": "dual",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dua/dual_/dual__gb_1.mp3",
@@ -28053,6 +28401,7 @@
     ]
   },
   {
+    "id": "dub_verb",
     "word": "dub",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dub/dub__/dub__gb_1.mp3",
@@ -28089,6 +28438,7 @@
     ]
   },
   {
+    "id": "due_adjective",
     "word": "due",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/due/due__/due__gb_2.mp3",
@@ -28248,6 +28598,7 @@
     ]
   },
   {
+    "id": "dull_adjective",
     "word": "dull",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dul/dull_/dull__gb_1.mp3",
@@ -28362,6 +28713,7 @@
     ]
   },
   {
+    "id": "dumb_adjective",
     "word": "dumb",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dum/dumb_/dumb__gb_1.mp3",
@@ -28415,6 +28767,7 @@
     ]
   },
   {
+    "id": "dump_verb",
     "word": "dump",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dum/dump_/dump__gb_1.mp3",
@@ -28486,6 +28839,7 @@
     ]
   },
   {
+    "id": "duo_noun",
     "word": "duo",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/duo/duo__/duo__gb_1.mp3",
@@ -28513,6 +28867,7 @@
     ]
   },
   {
+    "id": "duration_noun",
     "word": "duration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dur/durat/duration__gb_3.mp3",
@@ -28545,6 +28900,7 @@
     ]
   },
   {
+    "id": "during_preposition",
     "word": "during",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dur/durin/during__gb_2.mp3",
@@ -28585,6 +28941,7 @@
     ]
   },
   {
+    "id": "dust_noun",
     "word": "dust",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dus/dust_/dust__gb_1.mp3",
@@ -28685,6 +29042,7 @@
     ]
   },
   {
+    "id": "duty_noun",
     "word": "duty",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dut/duty_/duty__gb_1.mp3",
@@ -28864,6 +29222,7 @@
     ]
   },
   {
+    "id": "dvd_noun",
     "word": "DVD",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dvd/dvd_1/dvd_1_gb_2_abbr.mp3",
@@ -28895,6 +29254,7 @@
     ]
   },
   {
+    "id": "dynamic_adjective",
     "word": "dynamic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dyn/dynam/dynamic__gb_1.mp3",
@@ -28943,6 +29303,7 @@
     ]
   },
   {
+    "id": "dynamic_noun",
     "word": "dynamic",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/d/dyn/dynam/dynamic__gb_1.mp3",

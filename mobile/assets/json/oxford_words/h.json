@@ -1,5 +1,6 @@
 [
   {
+    "id": "habit_noun",
     "word": "habit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hab/habit/habit__gb_2.mp3",
@@ -98,6 +99,7 @@
     ]
   },
   {
+    "id": "habitat_noun",
     "word": "habitat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hab/habit/habitat__gb_4.mp3",
@@ -125,6 +127,7 @@
     ]
   },
   {
+    "id": "hail_verb",
     "word": "hail",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hai/hail_/hail__gb_4.mp3",
@@ -187,6 +190,7 @@
     ]
   },
   {
+    "id": "hair_noun",
     "word": "hair",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hai/hair_/hair__gb_1.mp3",
@@ -370,6 +374,7 @@
     ]
   },
   {
+    "id": "half_adverb",
     "word": "half",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hal/half_/half__gb_3.mp3",
@@ -496,6 +501,7 @@
     ]
   },
   {
+    "id": "half_determiner_pronoun",
     "word": "half",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hal/half_/half__gb_3.mp3",
@@ -566,6 +572,7 @@
     ]
   },
   {
+    "id": "half_noun",
     "word": "half",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hal/half_/half__gb_3.mp3",
@@ -742,6 +749,7 @@
     ]
   },
   {
+    "id": "half_determiner_pronoun_2",
     "word": "half",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hal/half_/half__gb_3.mp3",
@@ -812,6 +820,7 @@
     ]
   },
   {
+    "id": "halfway_adverb",
     "word": "halfway",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hal/halfw/halfway__gb_2.mp3",
@@ -866,6 +875,7 @@
     ]
   },
   {
+    "id": "hall_noun",
     "word": "hall",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hal/hall_/hall__gb_2.mp3",
@@ -957,6 +967,7 @@
     ]
   },
   {
+    "id": "halt_noun",
     "word": "halt",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hal/halt_/halt__gb_3.mp3",
@@ -1018,6 +1029,7 @@
     ]
   },
   {
+    "id": "halt_verb",
     "word": "halt",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hal/halt_/halt__gb_3.mp3",
@@ -1066,6 +1078,7 @@
     ]
   },
   {
+    "id": "hand_noun",
     "word": "hand",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/han/hand_/hand__gb_2.mp3",
@@ -2087,6 +2100,7 @@
     ]
   },
   {
+    "id": "hand_verb",
     "word": "hand",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/han/hand_/hand__gb_2.mp3",
@@ -2141,6 +2155,7 @@
     ]
   },
   {
+    "id": "handful_noun",
     "word": "handful",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/han/handf/handful__gb_1.mp3",
@@ -2186,6 +2201,7 @@
     ]
   },
   {
+    "id": "handle_noun",
     "word": "handle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/han/handl/handle__gb_1.mp3",
@@ -2275,6 +2291,7 @@
     ]
   },
   {
+    "id": "handle_verb",
     "word": "handle",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/han/handl/handle__gb_1.mp3",
@@ -2378,6 +2395,7 @@
     ]
   },
   {
+    "id": "handling_noun",
     "word": "handling",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/han/handl/handling__gb_1.mp3",
@@ -2457,6 +2475,7 @@
     ]
   },
   {
+    "id": "handy_adjective",
     "word": "handy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/han/handy/handy__gb_1.mp3",
@@ -2535,6 +2554,7 @@
     ]
   },
   {
+    "id": "hang_verb",
     "word": "hang",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/han/hang_/hang__gb_1.mp3",
@@ -2825,6 +2845,7 @@
     ]
   },
   {
+    "id": "happen_verb",
     "word": "happen",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hap/happe/happen__gb_2.mp3",
@@ -3012,6 +3033,7 @@
     ]
   },
   {
+    "id": "happily_adverb",
     "word": "happily",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hap/happi/happily__gb_1.mp3",
@@ -3074,6 +3096,7 @@
     ]
   },
   {
+    "id": "happiness_noun",
     "word": "happiness",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hap/happi/happiness__gb_1.mp3",
@@ -3118,6 +3141,7 @@
     ]
   },
   {
+    "id": "happy_adjective",
     "word": "happy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hap/happy/happy__gb_1.mp3",
@@ -3308,6 +3332,7 @@
     ]
   },
   {
+    "id": "harassment_noun",
     "word": "harassment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/haras/harassment__gb_3.mp3",
@@ -3340,6 +3365,7 @@
     ]
   },
   {
+    "id": "harbour_noun",
     "word": "harbour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/harbo/harbour__gb_1.mp3",
@@ -3371,6 +3397,7 @@
     ]
   },
   {
+    "id": "hard_adjective",
     "word": "hard",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/hard_/hard__gb_1.mp3",
@@ -3794,6 +3821,7 @@
     ]
   },
   {
+    "id": "hard_adverb",
     "word": "hard",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/hard_/hard__gb_1.mp3",
@@ -3963,6 +3991,7 @@
     ]
   },
   {
+    "id": "hardly_adverb",
     "word": "hardly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/hardl/hardly__gb_1.mp3",
@@ -4073,6 +4102,7 @@
     ]
   },
   {
+    "id": "hardware_noun",
     "word": "hardware",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/hardw/hardware__gb_1.mp3",
@@ -4110,6 +4140,7 @@
     ]
   },
   {
+    "id": "harm_noun",
     "word": "harm",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/harm_/harm__gb_1.mp3",
@@ -4213,6 +4244,7 @@
     ]
   },
   {
+    "id": "harm_verb",
     "word": "harm",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/harm_/harm__gb_1.mp3",
@@ -4260,6 +4292,7 @@
     ]
   },
   {
+    "id": "harmful_adjective",
     "word": "harmful",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/harmf/harmful__gb_3.mp3",
@@ -4299,6 +4332,7 @@
     ]
   },
   {
+    "id": "harmony_noun",
     "word": "harmony",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/harmo/harmony__gb_1.mp3",
@@ -4356,6 +4390,7 @@
     ]
   },
   {
+    "id": "harsh_adjective",
     "word": "harsh",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/harsh/harsh__gb_1.mp3",
@@ -4451,6 +4486,7 @@
     ]
   },
   {
+    "id": "harvest_noun",
     "word": "harvest",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/harve/harvest__gb_1.mp3",
@@ -4499,6 +4535,7 @@
     ]
   },
   {
+    "id": "harvest_verb",
     "word": "harvest",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/har/harve/harvest__gb_1.mp3",
@@ -4527,6 +4564,7 @@
     ]
   },
   {
+    "id": "hat_noun",
     "word": "hat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hat/hat__/hat__gb_2.mp3",
@@ -4652,6 +4690,7 @@
     ]
   },
   {
+    "id": "hate_noun",
     "word": "hate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hat/hate_/hate__gb_3.mp3",
@@ -4696,6 +4735,7 @@
     ]
   },
   {
+    "id": "hate_verb",
     "word": "hate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hat/hate_/hate__gb_3.mp3",
@@ -4828,6 +4868,7 @@
     ]
   },
   {
+    "id": "hatred_noun",
     "word": "hatred",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hat/hatre/hatred__gb_1.mp3",
@@ -4871,6 +4912,7 @@
     ]
   },
   {
+    "id": "haunt_verb",
     "word": "haunt",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hau/haunt/haunt__gb_1.mp3",
@@ -4920,6 +4962,7 @@
     ]
   },
   {
+    "id": "have_verb",
     "word": "have",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hav/have_/have__gb_1.mp3",
@@ -5471,6 +5514,7 @@
     ]
   },
   {
+    "id": "have_auxiliary_verb",
     "word": "have",
     "pos": "auxiliary verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hav/have_/have__gb_1.mp3",
@@ -5514,6 +5558,7 @@
     ]
   },
   {
+    "id": "hazard_noun",
     "word": "hazard",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/haz/hazar/hazard__gb_1.mp3",
@@ -5545,6 +5590,7 @@
     ]
   },
   {
+    "id": "he_pronoun",
     "word": "he",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/he_/he__g/he__gb_1.mp3",
@@ -5585,6 +5631,7 @@
     ]
   },
   {
+    "id": "head_noun",
     "word": "head",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/head_/head__gb_1.mp3",
@@ -6386,6 +6433,7 @@
     ]
   },
   {
+    "id": "head_verb",
     "word": "head",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/head_/head__gb_1.mp3",
@@ -6509,6 +6557,7 @@
     ]
   },
   {
+    "id": "headache_noun",
     "word": "headache",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/heada/headache__gb_1.mp3",
@@ -6561,6 +6610,7 @@
     ]
   },
   {
+    "id": "headline_noun",
     "word": "headline",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/headl/headline__gb_1.mp3",
@@ -6614,6 +6664,7 @@
     ]
   },
   {
+    "id": "headquarters_noun",
     "word": "headquarters",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/headq/headquarters__gb_1.mp3",
@@ -6649,6 +6700,7 @@
     ]
   },
   {
+    "id": "heal_verb",
     "word": "heal",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/heal_/heal__gb_1.mp3",
@@ -6706,6 +6758,7 @@
     ]
   },
   {
+    "id": "health_noun",
     "word": "health",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/healt/health__gb_2.mp3",
@@ -6870,6 +6923,7 @@
     ]
   },
   {
+    "id": "healthcare_noun",
     "word": "healthcare",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/healt/health_care_1_gb_2.mp3",
@@ -6897,6 +6951,7 @@
     ]
   },
   {
+    "id": "healthy_adjective",
     "word": "healthy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/healt/healthy__gb_2.mp3",
@@ -7009,6 +7064,7 @@
     ]
   },
   {
+    "id": "hear_verb",
     "word": "hear",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/hear_/hear__gb_1.mp3",
@@ -7292,6 +7348,7 @@
     ]
   },
   {
+    "id": "hearing_noun",
     "word": "hearing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/heari/hearing__gb_1.mp3",
@@ -7383,6 +7440,7 @@
     ]
   },
   {
+    "id": "heart_noun",
     "word": "heart",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/heart/heart__gb_1.mp3",
@@ -8027,6 +8085,7 @@
     ]
   },
   {
+    "id": "heat_noun",
     "word": "heat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/heat_/heat__gb_1.mp3",
@@ -8235,6 +8294,7 @@
     ]
   },
   {
+    "id": "heat_verb",
     "word": "heat",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/heat_/heat__gb_1.mp3",
@@ -8266,6 +8326,7 @@
     ]
   },
   {
+    "id": "heating_noun",
     "word": "heating",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/heati/heating__gb_1.mp3",
@@ -8309,6 +8370,7 @@
     ]
   },
   {
+    "id": "heaven_noun",
     "word": "heaven",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/heave/heaven__gb_1.mp3",
@@ -8519,6 +8581,7 @@
     ]
   },
   {
+    "id": "heavily_adverb",
     "word": "heavily",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/heavi/heavily__gb_1.mp3",
@@ -8651,6 +8714,7 @@
     ]
   },
   {
+    "id": "heavy_adjective",
     "word": "heavy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hea/heavy/heavy__gb_1.mp3",
@@ -9022,6 +9086,7 @@
     ]
   },
   {
+    "id": "heel_noun",
     "word": "heel",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hee/heel_/heel__gb_1.mp3",
@@ -9220,6 +9285,7 @@
     ]
   },
   {
+    "id": "height_noun",
     "word": "height",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hei/heigh/height__gb_1.mp3",
@@ -9407,6 +9473,7 @@
     ]
   },
   {
+    "id": "heighten_verb",
     "word": "heighten",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hei/heigh/heighten__gb_1.mp3",
@@ -9442,6 +9509,7 @@
     ]
   },
   {
+    "id": "helicopter_noun",
     "word": "helicopter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hel/helic/helicopter__gb_2.mp3",
@@ -9477,6 +9545,7 @@
     ]
   },
   {
+    "id": "hell_noun",
     "word": "hell",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hel/hell_/hell__gb_1.mp3",
@@ -9821,6 +9890,7 @@
     ]
   },
   {
+    "id": "hello_exclamation_noun",
     "word": "hello",
     "pos": "exclamation, noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hel/hello/hello__gb_1.mp3",
@@ -9874,6 +9944,7 @@
     ]
   },
   {
+    "id": "hello_exclamation_noun_2",
     "word": "hello",
     "pos": "exclamation, noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hel/hello/hello__gb_1.mp3",
@@ -9927,6 +9998,7 @@
     ]
   },
   {
+    "id": "helmet_noun",
     "word": "helmet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hel/helme/helmet__gb_1.mp3",
@@ -9954,6 +10026,7 @@
     ]
   },
   {
+    "id": "help_noun",
     "word": "help",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hel/help_/help__gb_1.mp3",
@@ -10140,6 +10213,7 @@
     ]
   },
   {
+    "id": "help_verb",
     "word": "help",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hel/help_/help__gb_1.mp3",
@@ -10325,6 +10399,7 @@
     ]
   },
   {
+    "id": "helpful_adjective",
     "word": "helpful",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hel/helpf/helpful__gb_1.mp3",
@@ -10397,6 +10472,7 @@
     ]
   },
   {
+    "id": "hence_adverb",
     "word": "hence",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hen/hence/hence__gb_2.mp3",
@@ -10425,6 +10501,7 @@
     ]
   },
   {
+    "id": "her_determiner",
     "word": "her",
     "pos": "determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/her/her__/her__gb_1.mp3",
@@ -10448,6 +10525,7 @@
     ]
   },
   {
+    "id": "her_pronoun",
     "word": "her",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/her/her__/her__gb_1.mp3",
@@ -10479,6 +10557,7 @@
     ]
   },
   {
+    "id": "herb_noun",
     "word": "herb",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/her/herb_/herb__gb_1.mp3",
@@ -10506,6 +10585,7 @@
     ]
   },
   {
+    "id": "here_adverb",
     "word": "here",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/her/here_/here__gb_1.mp3",
@@ -10694,6 +10774,7 @@
     ]
   },
   {
+    "id": "heritage_noun",
     "word": "heritage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/her/herit/heritage__gb_1.mp3",
@@ -10751,6 +10832,7 @@
     ]
   },
   {
+    "id": "hero_noun",
     "word": "hero",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/her/hero_/hero__gb_1.mp3",
@@ -10824,6 +10906,7 @@
     ]
   },
   {
+    "id": "hers_pronoun",
     "word": "hers",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/her/hers_/hers__gb_1.mp3",
@@ -10851,6 +10934,7 @@
     ]
   },
   {
+    "id": "herself_pronoun",
     "word": "herself",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/her/herse/herself__gb_1.mp3",
@@ -10932,6 +11016,7 @@
     ]
   },
   {
+    "id": "hesitate_verb",
     "word": "hesitate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hes/hesit/hesitate__gb_1.mp3",
@@ -10992,6 +11077,7 @@
     ]
   },
   {
+    "id": "hey_exclamation",
     "word": "hey",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hey/hey__/hey__gb_1.mp3",
@@ -11055,6 +11141,7 @@
     ]
   },
   {
+    "id": "hi_exclamation",
     "word": "hi",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hi_/hi__g/hi__gb_1.mp3",
@@ -11082,6 +11169,7 @@
     ]
   },
   {
+    "id": "hidden_adjective",
     "word": "hidden",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hid/hidde/hidden__gb_1.mp3",
@@ -11118,6 +11206,7 @@
     ]
   },
   {
+    "id": "hide_verb",
     "word": "hide",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hid/hide_/hide__gb_1.mp3",
@@ -11237,6 +11326,7 @@
     ]
   },
   {
+    "id": "hierarchy_noun",
     "word": "hierarchy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hie/hiera/hierarchy__gb_2.mp3",
@@ -11282,6 +11372,7 @@
     ]
   },
   {
+    "id": "high_adjective",
     "word": "high",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hig/high_/high__gb_1.mp3",
@@ -11673,6 +11764,7 @@
     ]
   },
   {
+    "id": "high_adverb",
     "word": "high",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hig/high_/high__gb_1.mp3",
@@ -11796,6 +11888,7 @@
     ]
   },
   {
+    "id": "high_noun",
     "word": "high",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hig/high_/high__gb_1.mp3",
@@ -11899,6 +11992,7 @@
     ]
   },
   {
+    "id": "highlight_noun",
     "word": "highlight",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hig/highl/highlight__gb_2.mp3",
@@ -11943,6 +12037,7 @@
     ]
   },
   {
+    "id": "highlight_verb",
     "word": "highlight",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hig/highl/highlight__gb_2.mp3",
@@ -12000,6 +12095,7 @@
     ]
   },
   {
+    "id": "highly_adverb",
     "word": "highly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hig/highl/highly__gb_1.mp3",
@@ -12081,6 +12177,7 @@
     ]
   },
   {
+    "id": "highway_noun",
     "word": "highway",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hig/highw/highway__gb_1.mp3",
@@ -12121,6 +12218,7 @@
     ]
   },
   {
+    "id": "hilarious_adjective",
     "word": "hilarious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hil/hilar/hilarious__gb_1.mp3",
@@ -12148,6 +12246,7 @@
     ]
   },
   {
+    "id": "hill_noun",
     "word": "hill",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hil/hill_/hill__gb_1.mp3",
@@ -12237,6 +12336,7 @@
     ]
   },
   {
+    "id": "him_pronoun",
     "word": "him",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/him/him__/him__gb_1.mp3",
@@ -12272,6 +12372,7 @@
     ]
   },
   {
+    "id": "himself_pronoun",
     "word": "himself",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/him/himse/himself__gb_1.mp3",
@@ -12353,6 +12454,7 @@
     ]
   },
   {
+    "id": "hint_noun",
     "word": "hint",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hin/hint_/hint__gb_1.mp3",
@@ -12444,6 +12546,7 @@
     ]
   },
   {
+    "id": "hint_verb",
     "word": "hint",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hin/hint_/hint__gb_1.mp3",
@@ -12471,6 +12574,7 @@
     ]
   },
   {
+    "id": "hip_noun",
     "word": "hip",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hip/hip__/hip__gb_1.mp3",
@@ -12527,6 +12631,7 @@
     ]
   },
   {
+    "id": "hire_noun",
     "word": "hire",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hir/hire_/hire__gb_1.mp3",
@@ -12584,6 +12689,7 @@
     ]
   },
   {
+    "id": "hire_verb",
     "word": "hire",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hir/hire_/hire__gb_1.mp3",
@@ -12649,6 +12755,7 @@
     ]
   },
   {
+    "id": "his_determiner",
     "word": "his",
     "pos": "determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/his/his__/his__gb_1.mp3",
@@ -12680,6 +12787,7 @@
     ]
   },
   {
+    "id": "his_pronoun",
     "word": "his",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/his/his__/his__gb_1.mp3",
@@ -12707,6 +12815,7 @@
     ]
   },
   {
+    "id": "historian_noun",
     "word": "historian",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/his/histo/historian__gb_1.mp3",
@@ -12754,6 +12863,7 @@
     ]
   },
   {
+    "id": "historic_adjective",
     "word": "historic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/his/histo/historic__gb_2.mp3",
@@ -12827,6 +12937,7 @@
     ]
   },
   {
+    "id": "historical_adjective",
     "word": "historical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/his/histo/historical__gb_1.mp3",
@@ -12888,6 +12999,7 @@
     ]
   },
   {
+    "id": "history_noun",
     "word": "history",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/his/histo/history__gb_3.mp3",
@@ -13115,6 +13227,7 @@
     ]
   },
   {
+    "id": "hit_noun",
     "word": "hit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hit/hit__/hit__gb_1.mp3",
@@ -13266,6 +13379,7 @@
     ]
   },
   {
+    "id": "hit_verb",
     "word": "hit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hit/hit__/hit__gb_1.mp3",
@@ -13743,6 +13857,7 @@
     ]
   },
   {
+    "id": "hobby_noun",
     "word": "hobby",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hob/hobby/hobby__gb_1.mp3",
@@ -13778,6 +13893,7 @@
     ]
   },
   {
+    "id": "hockey_noun",
     "word": "hockey",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hoc/hocke/hockey__gb_1.mp3",
@@ -13818,6 +13934,7 @@
     ]
   },
   {
+    "id": "hold_noun",
     "word": "hold",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hol/hold_/hold__gb_1.mp3",
@@ -14015,6 +14132,7 @@
     ]
   },
   {
+    "id": "hold_verb",
     "word": "hold",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hol/hold_/hold__gb_1.mp3",
@@ -14491,6 +14609,7 @@
     ]
   },
   {
+    "id": "hole_noun",
     "word": "hole",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hol/hole_/hole__gb_1.mp3",
@@ -14680,6 +14799,7 @@
     ]
   },
   {
+    "id": "holiday_noun",
     "word": "holiday",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hol/holid/holiday__gb_1.mp3",
@@ -14794,6 +14914,7 @@
     ]
   },
   {
+    "id": "hollow_adjective",
     "word": "hollow",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hol/hollo/hollow__gb_1.mp3",
@@ -14903,6 +15024,7 @@
     ]
   },
   {
+    "id": "holy_adjective",
     "word": "holy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hol/holy_/holy__gb_1.mp3",
@@ -14964,6 +15086,7 @@
     ]
   },
   {
+    "id": "home_adjective",
     "word": "home",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hom/home_/home__gb_1.mp3",
@@ -15038,6 +15161,7 @@
     ]
   },
   {
+    "id": "home_adverb",
     "word": "home",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hom/home_/home__gb_1.mp3",
@@ -15221,6 +15345,7 @@
     ]
   },
   {
+    "id": "home_noun",
     "word": "home",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hom/home_/home__gb_1.mp3",
@@ -15594,6 +15719,7 @@
     ]
   },
   {
+    "id": "homeland_noun",
     "word": "homeland",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hom/homel/homeland__gb_1.mp3",
@@ -15622,6 +15748,7 @@
     ]
   },
   {
+    "id": "homeless_adjective",
     "word": "homeless",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hom/homel/homeless__gb_1.mp3",
@@ -15658,6 +15785,7 @@
     ]
   },
   {
+    "id": "homework_noun",
     "word": "homework",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hom/homew/homework__gb_1.mp3",
@@ -15706,6 +15834,7 @@
     ]
   },
   {
+    "id": "honest_adjective",
     "word": "honest",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hon/hones/honest__gb_2.mp3",
@@ -15838,6 +15967,7 @@
     ]
   },
   {
+    "id": "honesty_noun",
     "word": "honesty",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hon/hones/honesty__gb_1.mp3",
@@ -15878,6 +16008,7 @@
     ]
   },
   {
+    "id": "honour_noun",
     "word": "honour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hon/honou/honour__gb_1.mp3",
@@ -16140,6 +16271,7 @@
     ]
   },
   {
+    "id": "honour_verb",
     "word": "honour",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hon/honou/honour__gb_1.mp3",
@@ -16234,6 +16366,7 @@
     ]
   },
   {
+    "id": "hook_noun",
     "word": "hook",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hoo/hook_/hook__gb_1.mp3",
@@ -16351,6 +16484,7 @@
     ]
   },
   {
+    "id": "hook_verb",
     "word": "hook",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hoo/hook_/hook__gb_1.mp3",
@@ -16441,6 +16575,7 @@
     ]
   },
   {
+    "id": "hope_noun",
     "word": "hope",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hop/hope_/hope__gb_1.mp3",
@@ -16622,6 +16757,7 @@
     ]
   },
   {
+    "id": "hope_verb",
     "word": "hope",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hop/hope_/hope__gb_1.mp3",
@@ -16750,6 +16886,7 @@
     ]
   },
   {
+    "id": "hopeful_adjective",
     "word": "hopeful",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hop/hopef/hopeful__gb_1.mp3",
@@ -16799,6 +16936,7 @@
     ]
   },
   {
+    "id": "hopefully_adverb",
     "word": "hopefully",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hop/hopef/hopefully__gb_1.mp3",
@@ -16827,6 +16965,7 @@
     ]
   },
   {
+    "id": "horizon_noun",
     "word": "horizon",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hor/horiz/horizon__gb_1.mp3",
@@ -16872,6 +17011,7 @@
     ]
   },
   {
+    "id": "horn_noun",
     "word": "horn",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hor/horn_/horn__gb_1.mp3",
@@ -16979,6 +17119,7 @@
     ]
   },
   {
+    "id": "horrible_adjective",
     "word": "horrible",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hor/horri/horrible__gb_1.mp3",
@@ -17064,6 +17205,7 @@
     ]
   },
   {
+    "id": "horror_noun",
     "word": "horror",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hor/horro/horror__gb_2.mp3",
@@ -17206,6 +17348,7 @@
     ]
   },
   {
+    "id": "horse_noun",
     "word": "horse",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hor/horse/horse__gb_1.mp3",
@@ -17353,6 +17496,7 @@
     ]
   },
   {
+    "id": "hospital_noun",
     "word": "hospital",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hos/hospi/hospital__gb_2.mp3",
@@ -17472,6 +17616,7 @@
     ]
   },
   {
+    "id": "host_noun",
     "word": "host",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hos/host_/host__gb_1.mp3",
@@ -17572,6 +17717,7 @@
     ]
   },
   {
+    "id": "host_verb",
     "word": "host",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hos/host_/host__gb_1.mp3",
@@ -17638,6 +17784,7 @@
     ]
   },
   {
+    "id": "hostage_noun",
     "word": "hostage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hos/hosta/hostage__gb_1.mp3",
@@ -17681,6 +17828,7 @@
     ]
   },
   {
+    "id": "hostile_adjective",
     "word": "hostile",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hos/hosti/hostile__gb_1.mp3",
@@ -17748,6 +17896,7 @@
     ]
   },
   {
+    "id": "hostility_noun",
     "word": "hostility",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hos/hosti/hostility__gb_1.mp3",
@@ -17801,6 +17950,7 @@
     ]
   },
   {
+    "id": "hot_adjective",
     "word": "hot",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hot/hot__/hot__gb_4.mp3",
@@ -18173,6 +18323,7 @@
     ]
   },
   {
+    "id": "hotel_noun",
     "word": "hotel",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hot/hotel/hotel__gb_4.mp3",
@@ -18220,6 +18371,7 @@
     ]
   },
   {
+    "id": "hour_noun",
     "word": "hour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hou/hour_/hour__gb_1.mp3",
@@ -18520,6 +18672,7 @@
     ]
   },
   {
+    "id": "house_noun",
     "word": "house",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hou/house/house__gb_3.mp3",
@@ -18804,6 +18957,7 @@
     ]
   },
   {
+    "id": "house_verb",
     "word": "house",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hou/house/house__gb_2.mp3",
@@ -18860,6 +19014,7 @@
     ]
   },
   {
+    "id": "household_noun",
     "word": "household",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hou/house/household__gb_1.mp3",
@@ -18907,6 +19062,7 @@
     ]
   },
   {
+    "id": "housing_noun",
     "word": "housing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hou/housi/housing__gb_1.mp3",
@@ -18980,6 +19136,7 @@
     ]
   },
   {
+    "id": "how_adverb",
     "word": "how",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/how/how__/how__gb_1.mp3",
@@ -19178,6 +19335,7 @@
     ]
   },
   {
+    "id": "however_adverb",
     "word": "however",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/how/howev/however__gb_2.mp3",
@@ -19231,6 +19389,7 @@
     ]
   },
   {
+    "id": "huge_adjective",
     "word": "huge",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hug/huge_/huge__gb_1.mp3",
@@ -19287,6 +19446,7 @@
     ]
   },
   {
+    "id": "human_adjective",
     "word": "human",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hum/human/human__gb_1.mp3",
@@ -19394,6 +19554,7 @@
     ]
   },
   {
+    "id": "human_noun",
     "word": "human",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hum/human/human__gb_1.mp3",
@@ -19421,6 +19582,7 @@
     ]
   },
   {
+    "id": "humanitarian_adjective",
     "word": "humanitarian",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hum/human/humanitarian__gb_1.mp3",
@@ -19469,6 +19631,7 @@
     ]
   },
   {
+    "id": "humanity_noun",
     "word": "humanity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hum/human/humanity__gb_1.mp3",
@@ -19527,6 +19690,7 @@
     ]
   },
   {
+    "id": "humble_adjective",
     "word": "humble",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hum/humbl/humble__gb_1.mp3",
@@ -19601,6 +19765,7 @@
     ]
   },
   {
+    "id": "humorous_adjective",
     "word": "humorous",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hum/humor/humorous__gb_1.mp3",
@@ -19632,6 +19797,7 @@
     ]
   },
   {
+    "id": "humour_noun",
     "word": "humour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hum/humou/humour__gb_1.mp3",
@@ -19704,6 +19870,7 @@
     ]
   },
   {
+    "id": "hundred_number",
     "word": "hundred",
     "pos": "number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hun/hundr/hundred__gb_1.mp3",
@@ -19830,6 +19997,7 @@
     ]
   },
   {
+    "id": "hunger_noun",
     "word": "hunger",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hun/hunge/hunger__gb_1.mp3",
@@ -19879,6 +20047,7 @@
     ]
   },
   {
+    "id": "hungry_adjective",
     "word": "hungry",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hun/hungr/hungry__gb_2.mp3",
@@ -19973,6 +20142,7 @@
     ]
   },
   {
+    "id": "hunt_noun",
     "word": "hunt",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hun/hunt_/hunt__gb_1.mp3",
@@ -20060,6 +20230,7 @@
     ]
   },
   {
+    "id": "hunt_verb",
     "word": "hunt",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hun/hunt_/hunt__gb_1.mp3",
@@ -20138,6 +20309,7 @@
     ]
   },
   {
+    "id": "hunting_noun",
     "word": "hunting",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hun/hunti/hunting__gb_1.mp3",
@@ -20186,6 +20358,7 @@
     ]
   },
   {
+    "id": "hurricane_noun",
     "word": "hurricane",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hur/hurri/hurricane__gb_3.mp3",
@@ -20225,6 +20398,7 @@
     ]
   },
   {
+    "id": "hurry_noun",
     "word": "hurry",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hur/hurry/hurry__gb_1.mp3",
@@ -20330,6 +20504,7 @@
     ]
   },
   {
+    "id": "hurry_verb",
     "word": "hurry",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hur/hurry/hurry__gb_1.mp3",
@@ -20413,6 +20588,7 @@
     ]
   },
   {
+    "id": "hurt_adjective",
     "word": "hurt",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hur/hurt_/hurt__gb_1.mp3",
@@ -20461,6 +20637,7 @@
     ]
   },
   {
+    "id": "hurt_noun",
     "word": "hurt",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hur/hurt_/hurt__gb_1.mp3",
@@ -20492,6 +20669,7 @@
     ]
   },
   {
+    "id": "hurt_verb",
     "word": "hurt",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hur/hurt_/hurt__gb_1.mp3",
@@ -20641,6 +20819,7 @@
     ]
   },
   {
+    "id": "husband_noun",
     "word": "husband",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hus/husba/husband__gb_1.mp3",
@@ -20697,6 +20876,7 @@
     ]
   },
   {
+    "id": "hydrogen_noun",
     "word": "hydrogen",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hyd/hydro/hydrogen__gb_1.mp3",
@@ -20711,6 +20891,7 @@
     ]
   },
   {
+    "id": "hypothesis_noun",
     "word": "hypothesis",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/h/hyp/hypot/hypothesis__gb_5.mp3",

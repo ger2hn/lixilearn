@@ -1,5 +1,6 @@
 [
   {
+    "id": "line_up_noun",
     "word": "line-up",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/l/lin/line_/line_up_1_gb_1.mp3",
@@ -49,6 +50,7 @@
     ]
   },
   {
+    "id": "make_up_noun",
     "word": "make-up",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/m/mak/make_/make_up_1_gb_1.mp3",
@@ -130,6 +132,7 @@
     ]
   },
   {
+    "id": "set_up_noun",
     "word": "set-up",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/s/set/set_u/set_up_1_gb_1.mp3",
@@ -162,6 +165,7 @@
     ]
   },
   {
+    "id": "ugly_adjective",
     "word": "ugly",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/ugl/ugly_/ugly__gb_2.mp3",
@@ -226,6 +230,7 @@
     ]
   },
   {
+    "id": "ultimate_adjective",
     "word": "ultimate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/ult/ultim/ultimate__gb_1.mp3",
@@ -283,6 +288,7 @@
     ]
   },
   {
+    "id": "ultimately_adverb",
     "word": "ultimately",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/ult/ultim/ultimately__gb_2.mp3",
@@ -335,6 +341,7 @@
     ]
   },
   {
+    "id": "umbrella_noun",
     "word": "umbrella",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/umb/umbre/umbrella__gb_2.mp3",
@@ -400,6 +407,7 @@
     ]
   },
   {
+    "id": "unable_adjective",
     "word": "unable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/una/unabl/unable__gb_1.mp3",
@@ -475,6 +483,7 @@
     ]
   },
   {
+    "id": "unacceptable_adjective",
     "word": "unacceptable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/una/unacc/unacceptable__gb_1.mp3",
@@ -498,6 +507,7 @@
     ]
   },
   {
+    "id": "uncertainty_noun",
     "word": "uncertainty",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unc/uncer/uncertainty__gb_1.mp3",
@@ -534,6 +544,7 @@
     ]
   },
   {
+    "id": "uncle_noun",
     "word": "uncle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unc/uncle/uncle__gb_2.mp3",
@@ -599,6 +610,7 @@
     ]
   },
   {
+    "id": "uncomfortable_adjective",
     "word": "uncomfortable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unc/uncom/uncomfortable__gb_1.mp3",
@@ -709,6 +721,7 @@
     ]
   },
   {
+    "id": "unconscious_adjective",
     "word": "unconscious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unc/uncon/unconscious__gb_1.mp3",
@@ -782,6 +795,7 @@
     ]
   },
   {
+    "id": "under_adverb",
     "word": "under",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/under__gb_1.mp3",
@@ -836,6 +850,7 @@
     ]
   },
   {
+    "id": "under_preposition",
     "word": "under",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/under__gb_1.mp3",
@@ -983,6 +998,7 @@
     ]
   },
   {
+    "id": "undergo_verb",
     "word": "undergo",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/undergo__gb_2.mp3",
@@ -1014,6 +1030,7 @@
     ]
   },
   {
+    "id": "undergraduate_noun",
     "word": "undergraduate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/undergraduate__gb_2.mp3",
@@ -1049,6 +1066,7 @@
     ]
   },
   {
+    "id": "underground_adjective",
     "word": "underground",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/underground__gb_1.mp3",
@@ -1105,6 +1123,7 @@
     ]
   },
   {
+    "id": "underground_adverb",
     "word": "underground",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/underground__gb_1.mp3",
@@ -1153,6 +1172,7 @@
     ]
   },
   {
+    "id": "underlying_adjective",
     "word": "underlying",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/underlying__gb_3.mp3",
@@ -1185,6 +1205,7 @@
     ]
   },
   {
+    "id": "undermine_verb",
     "word": "undermine",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/undermine__gb_2.mp3",
@@ -1224,6 +1245,7 @@
     ]
   },
   {
+    "id": "understand_verb",
     "word": "understand",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/understand__gb_1.mp3",
@@ -1414,6 +1436,7 @@
     ]
   },
   {
+    "id": "understanding_noun",
     "word": "understanding",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/understanding__gb_1.mp3",
@@ -1545,6 +1568,7 @@
     ]
   },
   {
+    "id": "undertake_verb",
     "word": "undertake",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/undertake__gb_2.mp3",
@@ -1581,6 +1605,7 @@
     ]
   },
   {
+    "id": "underwear_noun",
     "word": "underwear",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/under/underwear__gb_1.mp3",
@@ -1616,6 +1641,7 @@
     ]
   },
   {
+    "id": "undoubtedly_adverb",
     "word": "undoubtedly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/und/undou/undoubtedly__gb_3.mp3",
@@ -1635,6 +1661,7 @@
     ]
   },
   {
+    "id": "unemployed_adjective",
     "word": "unemployed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/une/unemp/unemployed__gb_1.mp3",
@@ -1678,6 +1705,7 @@
     ]
   },
   {
+    "id": "unemployment_noun",
     "word": "unemployment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/une/unemp/unemployment__gb_1.mp3",
@@ -1767,6 +1795,7 @@
     ]
   },
   {
+    "id": "unexpected_adjective",
     "word": "unexpected",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/une/unexp/unexpected__gb_1.mp3",
@@ -1814,6 +1843,7 @@
     ]
   },
   {
+    "id": "unfair_adjective",
     "word": "unfair",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unf/unfai/unfair__gb_1.mp3",
@@ -1877,6 +1907,7 @@
     ]
   },
   {
+    "id": "unfold_verb",
     "word": "unfold",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unf/unfol/unfold__gb_1.mp3",
@@ -1917,6 +1948,7 @@
     ]
   },
   {
+    "id": "unfortunate_adjective",
     "word": "unfortunate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unf/unfor/unfortunate__gb_1.mp3",
@@ -1970,6 +2002,7 @@
     ]
   },
   {
+    "id": "unfortunately_adverb",
     "word": "unfortunately",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unf/unfor/unfortunately__gb_2.mp3",
@@ -2005,6 +2038,7 @@
     ]
   },
   {
+    "id": "unhappy_adjective",
     "word": "unhappy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unh/unhap/unhappy__gb_1.mp3",
@@ -2090,6 +2124,7 @@
     ]
   },
   {
+    "id": "uniform_noun",
     "word": "uniform",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/unifo/uniform__gb_2.mp3",
@@ -2175,6 +2210,7 @@
     ]
   },
   {
+    "id": "unify_verb",
     "word": "unify",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/unify/unify__gb_1.mp3",
@@ -2202,6 +2238,7 @@
     ]
   },
   {
+    "id": "union_noun",
     "word": "union",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/union/union__gb_1.mp3",
@@ -2334,6 +2371,7 @@
     ]
   },
   {
+    "id": "unique_adjective",
     "word": "unique",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/uniqu/unique__gb_2.mp3",
@@ -2427,6 +2465,7 @@
     ]
   },
   {
+    "id": "unit_noun",
     "word": "unit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/unit_/unit__gb_2.mp3",
@@ -2651,6 +2690,7 @@
     ]
   },
   {
+    "id": "unite_verb",
     "word": "unite",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/unite/unite__gb_1.mp3",
@@ -2707,6 +2747,7 @@
     ]
   },
   {
+    "id": "united_adjective",
     "word": "united",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/unite/united__gb_1.mp3",
@@ -2785,6 +2826,7 @@
     ]
   },
   {
+    "id": "unity_noun",
     "word": "unity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/unity/unity__gb_1.mp3",
@@ -2847,6 +2889,7 @@
     ]
   },
   {
+    "id": "universal_adjective",
     "word": "universal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/unive/universal__gb_1.mp3",
@@ -2883,6 +2926,7 @@
     ]
   },
   {
+    "id": "universe_noun",
     "word": "universe",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/unive/universe__gb_1.mp3",
@@ -2936,6 +2980,7 @@
     ]
   },
   {
+    "id": "university_noun",
     "word": "university",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uni/unive/university__gb_3.mp3",
@@ -3000,6 +3045,7 @@
     ]
   },
   {
+    "id": "unknown_adjective",
     "word": "unknown",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unk/unkno/unknown__gb_1.mp3",
@@ -3094,6 +3140,7 @@
     ]
   },
   {
+    "id": "unless_conjunction",
     "word": "unless",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unl/unles/unless__gb_1.mp3",
@@ -3142,6 +3189,7 @@
     ]
   },
   {
+    "id": "unlike_preposition",
     "word": "unlike",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unl/unlik/unlike__gb_3.mp3",
@@ -3183,6 +3231,7 @@
     ]
   },
   {
+    "id": "unlikely_adjective",
     "word": "unlikely",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unl/unlik/unlikely__gb_1.mp3",
@@ -3252,6 +3301,7 @@
     ]
   },
   {
+    "id": "unnecessary_adjective",
     "word": "unnecessary",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unn/unnec/unnecessary__gb_2.mp3",
@@ -3312,6 +3362,7 @@
     ]
   },
   {
+    "id": "unpleasant_adjective",
     "word": "unpleasant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unp/unple/unpleasant__gb_1.mp3",
@@ -3380,6 +3431,7 @@
     ]
   },
   {
+    "id": "unprecedented_adjective",
     "word": "unprecedented",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unp/unpre/unprecedented__gb_1.mp3",
@@ -3403,6 +3455,7 @@
     ]
   },
   {
+    "id": "until_conjunction_preposition",
     "word": "until",
     "pos": "conjunction, preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unt/until/until__gb_1.mp3",
@@ -3450,6 +3503,7 @@
     ]
   },
   {
+    "id": "until_conjunction_preposition_2",
     "word": "until",
     "pos": "conjunction, preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unt/until/until__gb_1.mp3",
@@ -3497,6 +3551,7 @@
     ]
   },
   {
+    "id": "unusual_adjective",
     "word": "unusual",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unu/unusu/unusual__gb_1.mp3",
@@ -3570,6 +3625,7 @@
     ]
   },
   {
+    "id": "unveil_verb",
     "word": "unveil",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/unv/unvei/unveil__gb_1.mp3",
@@ -3602,6 +3658,7 @@
     ]
   },
   {
+    "id": "up_adverb",
     "word": "up",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/up_/up__g/up__gb_1.mp3",
@@ -4046,6 +4103,7 @@
     ]
   },
   {
+    "id": "up_preposition",
     "word": "up",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/up_/up__g/up__gb_1.mp3",
@@ -4100,6 +4158,7 @@
     ]
   },
   {
+    "id": "upcoming_adjective",
     "word": "upcoming",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/upc/upcom/upcoming__gb_1.mp3",
@@ -4123,6 +4182,7 @@
     ]
   },
   {
+    "id": "update_noun",
     "word": "update",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/upd/updat/update__gb_2.mp3",
@@ -4195,6 +4255,7 @@
     ]
   },
   {
+    "id": "update_verb",
     "word": "update",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/upd/updat/update__gb_1.mp3",
@@ -4247,6 +4308,7 @@
     ]
   },
   {
+    "id": "upgrade_noun",
     "word": "upgrade",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/upg/upgra/upgrade__gb_2.mp3",
@@ -4284,6 +4346,7 @@
     ]
   },
   {
+    "id": "upgrade_verb",
     "word": "upgrade",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/upg/upgra/upgrade__gb_1.mp3",
@@ -4337,6 +4400,7 @@
     ]
   },
   {
+    "id": "uphold_verb",
     "word": "uphold",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uph/uphol/uphold__gb_1.mp3",
@@ -4373,6 +4437,7 @@
     ]
   },
   {
+    "id": "upon_preposition",
     "word": "upon",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/upo/upon_/upon__gb_1.mp3",
@@ -4414,6 +4479,7 @@
     ]
   },
   {
+    "id": "upper_adjective",
     "word": "upper",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/upp/upper/upper__gb_1.mp3",
@@ -4504,6 +4570,7 @@
     ]
   },
   {
+    "id": "upset_adjective",
     "word": "upset",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/ups/upset/upset__gb_2.mp3",
@@ -4552,6 +4619,7 @@
     ]
   },
   {
+    "id": "upset_verb",
     "word": "upset",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/ups/upset/upset__gb_1.mp3",
@@ -4617,6 +4685,7 @@
     ]
   },
   {
+    "id": "upstairs_adjective",
     "word": "upstairs",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/ups/upsta/upstairs__gb_3.mp3",
@@ -4648,6 +4717,7 @@
     ]
   },
   {
+    "id": "upstairs_adverb",
     "word": "upstairs",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/ups/upsta/upstairs__gb_3.mp3",
@@ -4683,6 +4753,7 @@
     ]
   },
   {
+    "id": "upwards_adverb",
     "word": "upwards",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/upw/upwar/upwards__gb_1.mp3",
@@ -4740,6 +4811,7 @@
     ]
   },
   {
+    "id": "urban_adjective",
     "word": "urban",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/urb/urban/urban__gb_2.mp3",
@@ -4816,6 +4888,7 @@
     ]
   },
   {
+    "id": "urge_verb",
     "word": "urge",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/urg/urge_/urge__gb_1.mp3",
@@ -4901,6 +4974,7 @@
     ]
   },
   {
+    "id": "urgent_adjective",
     "word": "urgent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/urg/urgen/urgent__gb_1.mp3",
@@ -4957,6 +5031,7 @@
     ]
   },
   {
+    "id": "us_pronoun",
     "word": "us",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/us_/us__g/us__gb_2.mp3",
@@ -4993,6 +5068,7 @@
     ]
   },
   {
+    "id": "usage_noun",
     "word": "usage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/usa/usage/usage__gb_1.mp3",
@@ -5029,6 +5105,7 @@
     ]
   },
   {
+    "id": "use_noun",
     "word": "use",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/use/use__/use__gb_4.mp3",
@@ -5237,6 +5314,7 @@
     ]
   },
   {
+    "id": "use_verb",
     "word": "use",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/use/use__/use__gb_3.mp3",
@@ -5410,6 +5488,7 @@
     ]
   },
   {
+    "id": "used_adjective",
     "word": "used",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/use/used_/used__gb_2.mp3",
@@ -5453,6 +5532,7 @@
     ]
   },
   {
+    "id": "useful_adjective",
     "word": "useful",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/use/usefu/useful__gb_3.mp3",
@@ -5541,6 +5621,7 @@
     ]
   },
   {
+    "id": "useless_adjective",
     "word": "useless",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/use/usele/useless__gb_1.mp3",
@@ -5601,6 +5682,7 @@
     ]
   },
   {
+    "id": "user_noun",
     "word": "user",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/use/user_/user__gb_1.mp3",
@@ -5680,6 +5762,7 @@
     ]
   },
   {
+    "id": "usual_adjective",
     "word": "usual",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/usu/usual/usual__gb_1.mp3",
@@ -5795,6 +5878,7 @@
     ]
   },
   {
+    "id": "usually_adverb",
     "word": "usually",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/usu/usual/usually__gb_1.mp3",
@@ -5858,6 +5942,7 @@
     ]
   },
   {
+    "id": "utility_noun",
     "word": "utility",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uti/utili/utility__gb_1.mp3",
@@ -5898,6 +5983,7 @@
     ]
   },
   {
+    "id": "utilize_verb",
     "word": "utilize",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/uti/utili/utilize__gb_3.mp3",
@@ -5925,6 +6011,7 @@
     ]
   },
   {
+    "id": "utterly_adverb",
     "word": "utterly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/u/utt/utter/utterly__gb_1.mp3",

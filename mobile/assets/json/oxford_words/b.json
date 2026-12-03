@@ -1,5 +1,6 @@
 [
   {
+    "id": "baby_noun",
     "word": "baby",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bab/baby_/baby__gb_2.mp3",
@@ -124,6 +125,7 @@
     ]
   },
   {
+    "id": "back_adjective",
     "word": "back",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bac/back_/back__gb_2.mp3",
@@ -210,6 +212,7 @@
     ]
   },
   {
+    "id": "back_adverb",
     "word": "back",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bac/back_/back__gb_2.mp3",
@@ -429,6 +432,7 @@
     ]
   },
   {
+    "id": "back_noun",
     "word": "back",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bac/back_/back__gb_2.mp3",
@@ -930,6 +934,7 @@
     ]
   },
   {
+    "id": "back_verb",
     "word": "back",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bac/back_/back__gb_2.mp3",
@@ -1035,6 +1040,7 @@
     ]
   },
   {
+    "id": "backdrop_noun",
     "word": "backdrop",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bac/backd/backdrop__gb_1.mp3",
@@ -1076,6 +1082,7 @@
     ]
   },
   {
+    "id": "background_noun",
     "word": "background",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bac/backg/background__gb_1.mp3",
@@ -1224,6 +1231,7 @@
     ]
   },
   {
+    "id": "backing_noun",
     "word": "backing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bac/backi/backing__gb_1.mp3",
@@ -1273,6 +1281,7 @@
     ]
   },
   {
+    "id": "backup_noun",
     "word": "backup",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bac/backu/backup__gb_1.mp3",
@@ -1313,6 +1322,7 @@
     ]
   },
   {
+    "id": "backwards_adverb",
     "word": "backwards",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bac/backw/backwards__gb_1.mp3",
@@ -1405,6 +1415,7 @@
     ]
   },
   {
+    "id": "bacteria_noun",
     "word": "bacteria",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bac/bacte/bacteria__gb_1.mp3",
@@ -1448,6 +1459,7 @@
     ]
   },
   {
+    "id": "bad_adjective",
     "word": "bad",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bad/bad__/bad__gb_2.mp3",
@@ -1737,6 +1749,7 @@
     ]
   },
   {
+    "id": "badge_noun",
     "word": "badge",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bad/badge/badge__gb_2.mp3",
@@ -1798,6 +1811,7 @@
     ]
   },
   {
+    "id": "badly_adverb",
     "word": "badly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bad/badly/badly__gb_2.mp3",
@@ -1911,6 +1925,7 @@
     ]
   },
   {
+    "id": "bag_noun",
     "word": "bag",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bag/bag__/bag__gb_2.mp3",
@@ -2090,6 +2105,7 @@
     ]
   },
   {
+    "id": "bail_noun",
     "word": "bail",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bai/bail_/bail__gb_2.mp3",
@@ -2138,6 +2154,7 @@
     ]
   },
   {
+    "id": "bake_verb",
     "word": "bake",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bak/bake_/bake__gb_4.mp3",
@@ -2203,6 +2220,7 @@
     ]
   },
   {
+    "id": "balance_noun",
     "word": "balance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bal/balan/balance__gb_4.mp3",
@@ -2390,6 +2408,7 @@
     ]
   },
   {
+    "id": "balance_verb",
     "word": "balance",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bal/balan/balance__gb_4.mp3",
@@ -2486,6 +2505,7 @@
     ]
   },
   {
+    "id": "balanced_adjective",
     "word": "balanced",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bal/balan/balanced__gb_3.mp3",
@@ -2513,6 +2533,7 @@
     ]
   },
   {
+    "id": "ball_noun",
     "word": "ball",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bal/ball_/ball__gb_3.mp3",
@@ -2728,6 +2749,7 @@
     ]
   },
   {
+    "id": "ballet_noun",
     "word": "ballet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bal/balle/ballet__gb_2.mp3",
@@ -2773,6 +2795,7 @@
     ]
   },
   {
+    "id": "balloon_noun",
     "word": "balloon",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bal/ballo/balloon__gb_2.mp3",
@@ -2839,6 +2862,7 @@
     ]
   },
   {
+    "id": "ballot_noun",
     "word": "ballot",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bal/ballo/ballot__gb_2.mp3",
@@ -2892,6 +2916,7 @@
     ]
   },
   {
+    "id": "ban_noun",
     "word": "ban",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ban/ban__/ban__gb_4.mp3",
@@ -2944,6 +2969,7 @@
     ]
   },
   {
+    "id": "ban_verb",
     "word": "ban",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ban/ban__/ban__gb_4.mp3",
@@ -3000,6 +3026,7 @@
     ]
   },
   {
+    "id": "banana_noun",
     "word": "banana",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ban/banan/banana__gb_2.mp3",
@@ -3044,6 +3071,7 @@
     ]
   },
   {
+    "id": "band_noun",
     "word": "band",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ban/band_/band__gb_3.mp3",
@@ -3169,6 +3197,7 @@
     ]
   },
   {
+    "id": "bank_noun",
     "word": "bank",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ban/bank_/bank__gb_2.mp3",
@@ -3336,6 +3365,7 @@
     ]
   },
   {
+    "id": "banner_noun",
     "word": "banner",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ban/banne/banner__gb_1.mp3",
@@ -3390,6 +3420,7 @@
     ]
   },
   {
+    "id": "bar_noun",
     "word": "bar",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bar/bar__/bar__gb_1.mp3",
@@ -3628,6 +3659,7 @@
     ]
   },
   {
+    "id": "bar_verb",
     "word": "bar",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bar/bar__/bar__gb_1.mp3",
@@ -3694,6 +3726,7 @@
     ]
   },
   {
+    "id": "bare_adjective",
     "word": "bare",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bar/bare_/bare__gb_1.mp3",
@@ -3849,6 +3882,7 @@
     ]
   },
   {
+    "id": "barely_adverb",
     "word": "barely",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bar/barel/barely__gb_3.mp3",
@@ -3919,6 +3953,7 @@
     ]
   },
   {
+    "id": "bargain_noun",
     "word": "bargain",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bar/barga/bargain__gb_3.mp3",
@@ -4001,6 +4036,7 @@
     ]
   },
   {
+    "id": "barrel_noun",
     "word": "barrel",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bar/barre/barrel__gb_1.mp3",
@@ -4102,6 +4138,7 @@
     ]
   },
   {
+    "id": "barrier_noun",
     "word": "barrier",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bar/barri/barrier__gb_2.mp3",
@@ -4201,6 +4238,7 @@
     ]
   },
   {
+    "id": "base_noun",
     "word": "base",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/base_/base__gb_2.mp3",
@@ -4384,6 +4422,7 @@
     ]
   },
   {
+    "id": "base_verb",
     "word": "base",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/base_/base__gb_2.mp3",
@@ -4415,6 +4454,7 @@
     ]
   },
   {
+    "id": "baseball_noun",
     "word": "baseball",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/baseb/baseball__gb_3.mp3",
@@ -4472,6 +4512,7 @@
     ]
   },
   {
+    "id": "based_adjective",
     "word": "based",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/based/based__gb_3.mp3",
@@ -4529,6 +4570,7 @@
     ]
   },
   {
+    "id": "basement_noun",
     "word": "basement",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/basem/basement__gb_2.mp3",
@@ -4556,6 +4598,7 @@
     ]
   },
   {
+    "id": "basic_adjective",
     "word": "basic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/basic/basic__gb_3.mp3",
@@ -4650,6 +4693,7 @@
     ]
   },
   {
+    "id": "basically_adverb",
     "word": "basically",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/basic/basically__gb_2.mp3",
@@ -4706,6 +4750,7 @@
     ]
   },
   {
+    "id": "basis_noun",
     "word": "basis",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/basis/basis__gb_2.mp3",
@@ -4795,6 +4840,7 @@
     ]
   },
   {
+    "id": "basket_noun",
     "word": "basket",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/baske/basket__gb_6.mp3",
@@ -4879,6 +4925,7 @@
     ]
   },
   {
+    "id": "basketball_noun",
     "word": "basketball",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/baske/basketball__gb_2.mp3",
@@ -4915,6 +4962,7 @@
     ]
   },
   {
+    "id": "bass_noun",
     "word": "bass",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bas/bass_/bass__gb_6.mp3",
@@ -4972,6 +5020,7 @@
     ]
   },
   {
+    "id": "bat_noun",
     "word": "bat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bat/bat__/bat__gb_4.mp3",
@@ -5044,6 +5093,7 @@
     ]
   },
   {
+    "id": "bat_verb",
     "word": "bat",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bat/bat__/bat__gb_4.mp3",
@@ -5107,6 +5157,7 @@
     ]
   },
   {
+    "id": "bath_noun",
     "word": "bath",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bat/bath_/bath__gb_5.mp3",
@@ -5202,6 +5253,7 @@
     ]
   },
   {
+    "id": "bathroom_noun",
     "word": "bathroom",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bat/bathr/bathroom__gb_1.mp3",
@@ -5254,6 +5306,7 @@
     ]
   },
   {
+    "id": "battery_noun",
     "word": "battery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bat/batte/battery__gb_1.mp3",
@@ -5361,6 +5414,7 @@
     ]
   },
   {
+    "id": "battle_noun",
     "word": "battle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bat/battl/battle__gb_2.mp3",
@@ -5531,6 +5585,7 @@
     ]
   },
   {
+    "id": "battle_verb",
     "word": "battle",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bat/battl/battle__gb_2.mp3",
@@ -5586,6 +5641,7 @@
     ]
   },
   {
+    "id": "battlefield_noun",
     "word": "battlefield",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bat/battl/battlefield__gb_2.mp3",
@@ -5622,6 +5678,7 @@
     ]
   },
   {
+    "id": "bay_noun",
     "word": "bay",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bay/bay__/bay__gb_3.mp3",
@@ -5708,6 +5765,7 @@
     ]
   },
   {
+    "id": "be_verb",
     "word": "be",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/be_/be__g/be__gb_7.mp3",
@@ -6060,6 +6118,7 @@
     ]
   },
   {
+    "id": "be_auxiliary_verb",
     "word": "be",
     "pos": "auxiliary verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/be_/be__g/be__gb_7.mp3",
@@ -6207,6 +6266,7 @@
     ]
   },
   {
+    "id": "beach_noun",
     "word": "beach",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bea/beach/beach__gb_2.mp3",
@@ -6250,6 +6310,7 @@
     ]
   },
   {
+    "id": "beam_noun",
     "word": "beam",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bea/beam_/beam__gb_2.mp3",
@@ -6317,6 +6378,7 @@
     ]
   },
   {
+    "id": "bean_noun",
     "word": "bean",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bea/bean_/bean__gb_4.mp3",
@@ -6395,6 +6457,7 @@
     ]
   },
   {
+    "id": "bear_noun",
     "word": "bear",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bea/bear_/bear__gb_2.mp3",
@@ -6431,6 +6494,7 @@
     ]
   },
   {
+    "id": "bear_verb",
     "word": "bear",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bea/bear_/bear__gb_2.mp3",
@@ -6733,6 +6797,7 @@
     ]
   },
   {
+    "id": "beast_noun",
     "word": "beast",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bea/beast/beast__gb_3.mp3",
@@ -6783,6 +6848,7 @@
     ]
   },
   {
+    "id": "beat_noun",
     "word": "beat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bea/beat_/beat__gb_3.mp3",
@@ -6880,6 +6946,7 @@
     ]
   },
   {
+    "id": "beat_verb",
     "word": "beat",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bea/beat_/beat__gb_3.mp3",
@@ -7245,6 +7312,7 @@
     ]
   },
   {
+    "id": "beautiful_adjective",
     "word": "beautiful",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bea/beaut/beautiful__gb_2.mp3",
@@ -7301,6 +7369,7 @@
     ]
   },
   {
+    "id": "beauty_noun",
     "word": "beauty",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bea/beaut/beauty__gb_2.mp3",
@@ -7395,6 +7464,7 @@
     ]
   },
   {
+    "id": "because_conjunction",
     "word": "because",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bec/becau/because__gb_4.mp3",
@@ -7422,6 +7492,7 @@
     ]
   },
   {
+    "id": "become_verb",
     "word": "become",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bec/becom/become__gb_2.mp3",
@@ -7512,6 +7583,7 @@
     ]
   },
   {
+    "id": "bed_noun",
     "word": "bed",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bed/bed__/bed__gb_3.mp3",
@@ -7685,6 +7757,7 @@
     ]
   },
   {
+    "id": "bedroom_noun",
     "word": "bedroom",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bed/bedro/bedroom__gb_1.mp3",
@@ -7737,6 +7810,7 @@
     ]
   },
   {
+    "id": "bee_noun",
     "word": "bee",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bee/bee__/bee__gb_2.mp3",
@@ -7799,6 +7873,7 @@
     ]
   },
   {
+    "id": "beef_noun",
     "word": "beef",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bee/beef_/beef__gb_2.mp3",
@@ -7843,6 +7918,7 @@
     ]
   },
   {
+    "id": "beer_noun",
     "word": "beer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bee/beer_/beer__gb_1.mp3",
@@ -7895,6 +7971,7 @@
     ]
   },
   {
+    "id": "before_adverb",
     "word": "before",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bef/befor/before__gb_1.mp3",
@@ -7926,6 +8003,7 @@
     ]
   },
   {
+    "id": "before_conjunction",
     "word": "before",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bef/befor/before__gb_1.mp3",
@@ -7984,6 +8062,7 @@
     ]
   },
   {
+    "id": "before_preposition",
     "word": "before",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bef/befor/before__gb_1.mp3",
@@ -8104,6 +8183,7 @@
     ]
   },
   {
+    "id": "beg_verb",
     "word": "beg",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/beg/beg__/beg__gb_2.mp3",
@@ -8293,6 +8373,7 @@
     ]
   },
   {
+    "id": "begin_verb",
     "word": "begin",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/beg/begin/begin__gb_3.mp3",
@@ -8496,6 +8577,7 @@
     ]
   },
   {
+    "id": "beginning_noun",
     "word": "beginning",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/beg/begin/beginning__gb_2.mp3",
@@ -8573,6 +8655,7 @@
     ]
   },
   {
+    "id": "behalf_noun",
     "word": "behalf",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/beh/behal/behalf__gb_2.mp3",
@@ -8623,6 +8706,7 @@
     ]
   },
   {
+    "id": "behave_verb",
     "word": "behave",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/beh/behav/behave__gb_2.mp3",
@@ -8718,6 +8802,7 @@
     ]
   },
   {
+    "id": "behaviour_noun",
     "word": "behaviour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/beh/behav/behaviour__gb_2.mp3",
@@ -8814,6 +8899,7 @@
     ]
   },
   {
+    "id": "behind_adverb",
     "word": "behind",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/beh/behin/behind__gb_2.mp3",
@@ -8871,6 +8957,7 @@
     ]
   },
   {
+    "id": "behind_preposition",
     "word": "behind",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/beh/behin/behind__gb_2.mp3",
@@ -8958,6 +9045,7 @@
     ]
   },
   {
+    "id": "being_noun",
     "word": "being",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bei/being/being__gb_3.mp3",
@@ -9007,6 +9095,7 @@
     ]
   },
   {
+    "id": "belief_noun",
     "word": "belief",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bel/belie/belief__gb_2.mp3",
@@ -9119,6 +9208,7 @@
     ]
   },
   {
+    "id": "believe_verb",
     "word": "believe",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bel/belie/believe__gb_2.mp3",
@@ -9363,6 +9453,7 @@
     ]
   },
   {
+    "id": "bell_noun",
     "word": "bell",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bel/bell_/bell__gb_2.mp3",
@@ -9486,6 +9577,7 @@
     ]
   },
   {
+    "id": "belong_verb",
     "word": "belong",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bel/belon/belong__gb_2.mp3",
@@ -9526,6 +9618,7 @@
     ]
   },
   {
+    "id": "beloved_adjective",
     "word": "beloved",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bel/belov/beloved__gb_4.mp3",
@@ -9566,6 +9659,7 @@
     ]
   },
   {
+    "id": "below_adverb",
     "word": "below",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bel/below/below__gb_2.mp3",
@@ -9615,6 +9709,7 @@
     ]
   },
   {
+    "id": "below_preposition",
     "word": "below",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bel/below/below__gb_2.mp3",
@@ -9664,6 +9759,7 @@
     ]
   },
   {
+    "id": "belt_noun",
     "word": "belt",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bel/belt_/belt__gb_2.mp3",
@@ -9773,6 +9869,7 @@
     ]
   },
   {
+    "id": "bench_noun",
     "word": "bench",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ben/bench/bench__gb_5.mp3",
@@ -9840,6 +9937,7 @@
     ]
   },
   {
+    "id": "benchmark_noun",
     "word": "benchmark",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ben/bench/benchmark__gb_2.mp3",
@@ -9859,6 +9957,7 @@
     ]
   },
   {
+    "id": "bend_noun",
     "word": "bend",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ben/bend_/bend__gb_2.mp3",
@@ -9907,6 +10006,7 @@
     ]
   },
   {
+    "id": "bend_verb",
     "word": "bend",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ben/bend_/bend__gb_2.mp3",
@@ -10058,6 +10158,7 @@
     ]
   },
   {
+    "id": "beneath_preposition",
     "word": "beneath",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ben/benea/beneath__gb_2.mp3",
@@ -10094,6 +10195,7 @@
     ]
   },
   {
+    "id": "beneficial_adjective",
     "word": "beneficial",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ben/benef/beneficial__gb_2.mp3",
@@ -10117,6 +10219,7 @@
     ]
   },
   {
+    "id": "beneficiary_noun",
     "word": "beneficiary",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ben/benef/beneficiary__gb_1.mp3",
@@ -10145,6 +10248,7 @@
     ]
   },
   {
+    "id": "benefit_noun",
     "word": "benefit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ben/benef/benefit__gb_2.mp3",
@@ -10290,6 +10394,7 @@
     ]
   },
   {
+    "id": "benefit_verb",
     "word": "benefit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ben/benef/benefit__gb_2.mp3",
@@ -10334,6 +10439,7 @@
     ]
   },
   {
+    "id": "bent_adjective",
     "word": "bent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ben/bent_/bent__gb_3.mp3",
@@ -10408,6 +10514,7 @@
     ]
   },
   {
+    "id": "beside_preposition",
     "word": "beside",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bes/besid/beside__gb_2.mp3",
@@ -10466,6 +10573,7 @@
     ]
   },
   {
+    "id": "besides_adverb",
     "word": "besides",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bes/besid/besides__gb_2.mp3",
@@ -10494,6 +10602,7 @@
     ]
   },
   {
+    "id": "besides_preposition",
     "word": "besides",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bes/besid/besides__gb_2.mp3",
@@ -10525,6 +10634,7 @@
     ]
   },
   {
+    "id": "best_adjective",
     "word": "best",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bes/best_/best__gb_4.mp3",
@@ -10606,6 +10716,7 @@
     ]
   },
   {
+    "id": "best_adverb",
     "word": "best",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bes/best_/best__gb_4.mp3",
@@ -10685,6 +10796,7 @@
     ]
   },
   {
+    "id": "best_noun",
     "word": "best",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bes/best_/best__gb_4.mp3",
@@ -10889,6 +11001,7 @@
     ]
   },
   {
+    "id": "bet_noun",
     "word": "bet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bet/bet__/bet__gb_2.mp3",
@@ -10989,6 +11102,7 @@
     ]
   },
   {
+    "id": "bet_verb",
     "word": "bet",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bet/bet__/bet__gb_2.mp3",
@@ -11115,6 +11229,7 @@
     ]
   },
   {
+    "id": "betray_verb",
     "word": "betray",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bet/betra/betray__gb_1.mp3",
@@ -11177,6 +11292,7 @@
     ]
   },
   {
+    "id": "better_adjective",
     "word": "better",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bet/bette/better__gb_2.mp3",
@@ -11342,6 +11458,7 @@
     ]
   },
   {
+    "id": "better_adverb",
     "word": "better",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bet/bette/better__gb_2.mp3",
@@ -11471,6 +11588,7 @@
     ]
   },
   {
+    "id": "better_noun",
     "word": "better",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bet/bette/better__gb_2.mp3",
@@ -11562,6 +11680,7 @@
     ]
   },
   {
+    "id": "between_adverb",
     "word": "between",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bet/betwe/between__gb_3.mp3",
@@ -11594,6 +11713,7 @@
     ]
   },
   {
+    "id": "between_preposition",
     "word": "between",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bet/betwe/between__gb_3.mp3",
@@ -11737,6 +11857,7 @@
     ]
   },
   {
+    "id": "beyond_adverb",
     "word": "beyond",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bey/beyon/beyond__gb_2.mp3",
@@ -11799,6 +11920,7 @@
     ]
   },
   {
+    "id": "beyond_preposition",
     "word": "beyond",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bey/beyon/beyond__gb_2.mp3",
@@ -11879,6 +12001,7 @@
     ]
   },
   {
+    "id": "bias_noun",
     "word": "bias",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bia/bias_/bias__gb_2.mp3",
@@ -11949,6 +12072,7 @@
     ]
   },
   {
+    "id": "bicycle_noun",
     "word": "bicycle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bic/bicyc/bicycle__gb_2.mp3",
@@ -11980,6 +12104,7 @@
     ]
   },
   {
+    "id": "bid_noun",
     "word": "bid",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bid/bid__/bid__gb_3.mp3",
@@ -12037,6 +12162,7 @@
     ]
   },
   {
+    "id": "bid_verb",
     "word": "bid",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bid/bid__/bid__gb_3.mp3",
@@ -12108,6 +12234,7 @@
     ]
   },
   {
+    "id": "big_adjective",
     "word": "big",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/big/big__/big__gb_2.mp3",
@@ -12424,6 +12551,7 @@
     ]
   },
   {
+    "id": "bike_noun",
     "word": "bike",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bik/bike_/bike__gb_4.mp3",
@@ -12475,6 +12603,7 @@
     ]
   },
   {
+    "id": "bill_noun",
     "word": "bill",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bil/bill_/bill__gb_3.mp3",
@@ -12635,6 +12764,7 @@
     ]
   },
   {
+    "id": "bill_verb",
     "word": "bill",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bil/bill_/bill__gb_3.mp3",
@@ -12692,6 +12822,7 @@
     ]
   },
   {
+    "id": "billion_number",
     "word": "billion",
     "pos": "number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bil/billi/billion__gb_3.mp3",
@@ -12732,6 +12863,7 @@
     ]
   },
   {
+    "id": "bin_noun",
     "word": "bin",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bin/bin__/bin__gb_2.mp3",
@@ -12772,6 +12904,7 @@
     ]
   },
   {
+    "id": "bind_verb",
     "word": "bind",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bin/bind_/bind__gb_2.mp3",
@@ -12873,6 +13006,7 @@
     ]
   },
   {
+    "id": "biography_noun",
     "word": "biography",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bio/biogr/biography__gb_1.mp3",
@@ -12900,6 +13034,7 @@
     ]
   },
   {
+    "id": "biological_adjective",
     "word": "biological",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bio/biolo/biological__gb_2.mp3",
@@ -12950,6 +13085,7 @@
     ]
   },
   {
+    "id": "biology_noun",
     "word": "biology",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bio/biolo/biology__gb_2.mp3",
@@ -12994,6 +13130,7 @@
     ]
   },
   {
+    "id": "bird_noun",
     "word": "bird",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bir/bird_/bird__gb_2.mp3",
@@ -13103,6 +13240,7 @@
     ]
   },
   {
+    "id": "birth_noun",
     "word": "birth",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bir/birth/birth__gb_3.mp3",
@@ -13205,6 +13343,7 @@
     ]
   },
   {
+    "id": "birthday_noun",
     "word": "birthday",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bir/birth/birthday__gb_3.mp3",
@@ -13248,6 +13387,7 @@
     ]
   },
   {
+    "id": "biscuit_noun",
     "word": "biscuit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bis/biscu/biscuit__gb_2.mp3",
@@ -13296,6 +13436,7 @@
     ]
   },
   {
+    "id": "bishop_noun",
     "word": "bishop",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bis/bisho/bishop__gb_3.mp3",
@@ -13331,6 +13472,7 @@
     ]
   },
   {
+    "id": "bit_noun",
     "word": "bit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bit/bit__/bit__gb_6.mp3",
@@ -13703,6 +13845,7 @@
     ]
   },
   {
+    "id": "bite_noun",
     "word": "bite",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bit/bite_/bite__gb_2.mp3",
@@ -13839,6 +13982,7 @@
     ]
   },
   {
+    "id": "bite_verb",
     "word": "bite",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bit/bite_/bite__gb_2.mp3",
@@ -13973,6 +14117,7 @@
     ]
   },
   {
+    "id": "bitter_adjective",
     "word": "bitter",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bit/bitte/bitter__gb_1.mp3",
@@ -14082,6 +14227,7 @@
     ]
   },
   {
+    "id": "bizarre_adjective",
     "word": "bizarre",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/biz/bizar/bizarre__gb_1.mp3",
@@ -14105,6 +14251,7 @@
     ]
   },
   {
+    "id": "black_adjective",
     "word": "black",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/black/black__gb_2.mp3",
@@ -14236,6 +14383,7 @@
     ]
   },
   {
+    "id": "black_noun",
     "word": "black",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/black/black__gb_2.mp3",
@@ -14307,6 +14455,7 @@
     ]
   },
   {
+    "id": "blade_noun",
     "word": "blade",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/blade/blade__gb_2.mp3",
@@ -14356,6 +14505,7 @@
     ]
   },
   {
+    "id": "blame_noun",
     "word": "blame",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/blame/blame__gb_2.mp3",
@@ -14404,6 +14554,7 @@
     ]
   },
   {
+    "id": "blame_verb",
     "word": "blame",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/blame/blame__gb_2.mp3",
@@ -14491,6 +14642,7 @@
     ]
   },
   {
+    "id": "blank_adjective",
     "word": "blank",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/blank/blank__gb_8.mp3",
@@ -14582,6 +14734,7 @@
     ]
   },
   {
+    "id": "blank_noun",
     "word": "blank",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/blank/blank__gb_8.mp3",
@@ -14632,6 +14785,7 @@
     ]
   },
   {
+    "id": "blanket_noun",
     "word": "blanket",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/blank/blanket__gb_2.mp3",
@@ -14668,6 +14822,7 @@
     ]
   },
   {
+    "id": "blast_noun",
     "word": "blast",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/blast/blast__gb_5.mp3",
@@ -14769,6 +14924,7 @@
     ]
   },
   {
+    "id": "blast_verb",
     "word": "blast",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bla/blast/blast__gb_5.mp3",
@@ -14857,6 +15013,7 @@
     ]
   },
   {
+    "id": "bleed_verb",
     "word": "bleed",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ble/bleed/bleed__gb_2.mp3",
@@ -14932,6 +15089,7 @@
     ]
   },
   {
+    "id": "blend_noun",
     "word": "blend",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ble/blend/blend__gb_2.mp3",
@@ -14960,6 +15118,7 @@
     ]
   },
   {
+    "id": "blend_verb",
     "word": "blend",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ble/blend/blend__gb_2.mp3",
@@ -15022,6 +15181,7 @@
     ]
   },
   {
+    "id": "bless_verb",
     "word": "bless",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ble/bless/bless__gb_2.mp3",
@@ -15111,6 +15271,7 @@
     ]
   },
   {
+    "id": "blessing_noun",
     "word": "blessing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/ble/bless/blessing__gb_3.mp3",
@@ -15177,6 +15338,7 @@
     ]
   },
   {
+    "id": "blind_adjective",
     "word": "blind",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bli/blind/blind__gb_11.mp3",
@@ -15341,6 +15503,7 @@
     ]
   },
   {
+    "id": "block_noun",
     "word": "block",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/blo/block/block__gb_2.mp3",
@@ -15507,6 +15670,7 @@
     ]
   },
   {
+    "id": "block_verb",
     "word": "block",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/blo/block/block__gb_2.mp3",
@@ -15603,6 +15767,7 @@
     ]
   },
   {
+    "id": "blog_noun",
     "word": "blog",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/blo/blog_/blog__gb_2.mp3",
@@ -15634,6 +15799,7 @@
     ]
   },
   {
+    "id": "blonde_adjective",
     "word": "blonde",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/blo/blond/blonde__gb_2.mp3",
@@ -15670,6 +15836,7 @@
     ]
   },
   {
+    "id": "blood_noun",
     "word": "blood",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/blo/blood/blood__gb_2.mp3",
@@ -15921,6 +16088,7 @@
     ]
   },
   {
+    "id": "blow_noun",
     "word": "blow",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/blo/blow_/blow__gb_2.mp3",
@@ -16067,6 +16235,7 @@
     ]
   },
   {
+    "id": "blow_verb",
     "word": "blow",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/blo/blow_/blow__gb_2.mp3",
@@ -16436,6 +16605,7 @@
     ]
   },
   {
+    "id": "blue_adjective",
     "word": "blue",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/blu/blue_/blue__gb_2.mp3",
@@ -16557,6 +16727,7 @@
     ]
   },
   {
+    "id": "blue_noun",
     "word": "blue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/blu/blue_/blue__gb_2.mp3",
@@ -16639,6 +16810,7 @@
     ]
   },
   {
+    "id": "board_noun",
     "word": "board",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boa/board/board__gb_2.mp3",
@@ -16858,6 +17030,7 @@
     ]
   },
   {
+    "id": "board_verb",
     "word": "board",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boa/board/board__gb_2.mp3",
@@ -16919,6 +17092,7 @@
     ]
   },
   {
+    "id": "boast_verb",
     "word": "boast",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boa/boast/boast__gb_2.mp3",
@@ -16975,6 +17149,7 @@
     ]
   },
   {
+    "id": "boat_noun",
     "word": "boat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boa/boat_/boat_1_gb_1_abbr.mp3",
@@ -17071,6 +17246,7 @@
     ]
   },
   {
+    "id": "body_noun",
     "word": "body",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bod/body_/body__gb_2.mp3",
@@ -17294,6 +17470,7 @@
     ]
   },
   {
+    "id": "boil_verb",
     "word": "boil",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boi/boil_/boil__gb_2.mp3",
@@ -17394,6 +17571,7 @@
     ]
   },
   {
+    "id": "bold_adjective",
     "word": "bold",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bol/bold_/bold__gb_2.mp3",
@@ -17465,6 +17643,7 @@
     ]
   },
   {
+    "id": "bomb_noun",
     "word": "bomb",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bom/bomb_/bomb__gb_2.mp3",
@@ -17582,6 +17761,7 @@
     ]
   },
   {
+    "id": "bomb_verb",
     "word": "bomb",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bom/bomb_/bomb__gb_2.mp3",
@@ -17636,6 +17816,7 @@
     ]
   },
   {
+    "id": "bombing_noun",
     "word": "bombing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bom/bombi/bombing__gb_3.mp3",
@@ -17659,6 +17840,7 @@
     ]
   },
   {
+    "id": "bond_noun",
     "word": "bond",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bon/bond_/bond__gb_2.mp3",
@@ -17772,6 +17954,7 @@
     ]
   },
   {
+    "id": "bone_noun",
     "word": "bone",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bon/bone_/bone__gb_2.mp3",
@@ -17958,6 +18141,7 @@
     ]
   },
   {
+    "id": "bonus_noun",
     "word": "bonus",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bon/bonus/bonus__gb_2.mp3",
@@ -18006,6 +18190,7 @@
     ]
   },
   {
+    "id": "book_noun",
     "word": "book",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boo/book_/book__gb_2.mp3",
@@ -18260,6 +18445,7 @@
     ]
   },
   {
+    "id": "book_verb",
     "word": "book",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boo/book_/book__gb_2.mp3",
@@ -18346,6 +18532,7 @@
     ]
   },
   {
+    "id": "booking_noun",
     "word": "booking",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boo/booki/booking__gb_3.mp3",
@@ -18389,6 +18576,7 @@
     ]
   },
   {
+    "id": "boom_noun",
     "word": "boom",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boo/boom_/boom__gb_2.mp3",
@@ -18463,6 +18651,7 @@
     ]
   },
   {
+    "id": "boost_noun",
     "word": "boost",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boo/boost/boost__gb_2.mp3",
@@ -18516,6 +18705,7 @@
     ]
   },
   {
+    "id": "boost_verb",
     "word": "boost",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boo/boost/boost__gb_2.mp3",
@@ -18555,6 +18745,7 @@
     ]
   },
   {
+    "id": "boot_noun",
     "word": "boot",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boo/boot_/boot__gb_2.mp3",
@@ -18684,6 +18875,7 @@
     ]
   },
   {
+    "id": "border_noun",
     "word": "border",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bor/borde/border__gb_1.mp3",
@@ -18789,6 +18981,7 @@
     ]
   },
   {
+    "id": "border_verb",
     "word": "border",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bor/borde/border__gb_1.mp3",
@@ -18833,6 +19026,7 @@
     ]
   },
   {
+    "id": "bored_adjective",
     "word": "bored",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bor/bored/bored__gb_3.mp3",
@@ -18889,6 +19083,7 @@
     ]
   },
   {
+    "id": "boring_adjective",
     "word": "boring",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bor/borin/boring__gb_1.mp3",
@@ -18920,6 +19115,7 @@
     ]
   },
   {
+    "id": "born_verb",
     "word": "born",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bor/born_/born__gb_4.mp3",
@@ -19092,6 +19288,7 @@
     ]
   },
   {
+    "id": "borrow_verb",
     "word": "borrow",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bor/borro/borrow__gb_2.mp3",
@@ -19187,6 +19384,7 @@
     ]
   },
   {
+    "id": "boss_noun",
     "word": "boss",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bos/boss_/boss__gb_2.mp3",
@@ -19247,6 +19445,7 @@
     ]
   },
   {
+    "id": "both_determiner_pronoun",
     "word": "both",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bot/both_/both__gb_2.mp3",
@@ -19315,6 +19514,7 @@
     ]
   },
   {
+    "id": "both_determiner_pronoun_2",
     "word": "both",
     "pos": "determiner, pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bot/both_/both__gb_2.mp3",
@@ -19383,6 +19583,7 @@
     ]
   },
   {
+    "id": "bother_verb",
     "word": "bother",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bot/bothe/bother__gb_1.mp3",
@@ -19530,6 +19731,7 @@
     ]
   },
   {
+    "id": "bottle_noun",
     "word": "bottle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bot/bottl/bottle__gb_3.mp3",
@@ -19618,6 +19820,7 @@
     ]
   },
   {
+    "id": "bottom_adjective",
     "word": "bottom",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bot/botto/bottom__gb_2.mp3",
@@ -19703,6 +19906,7 @@
     ]
   },
   {
+    "id": "bottom_noun",
     "word": "bottom",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bot/botto/bottom__gb_2.mp3",
@@ -19977,6 +20181,7 @@
     ]
   },
   {
+    "id": "bounce_verb",
     "word": "bounce",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bou/bounc/bounce__gb_2.mp3",
@@ -20114,6 +20319,7 @@
     ]
   },
   {
+    "id": "bound_adjective",
     "word": "bound",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bou/bound/bound__gb_3.mp3",
@@ -20274,6 +20480,7 @@
     ]
   },
   {
+    "id": "boundary_noun",
     "word": "boundary",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bou/bound/boundary__gb_1.mp3",
@@ -20343,6 +20550,7 @@
     ]
   },
   {
+    "id": "bow_noun",
     "word": "bow",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bow/bow__/bow__gb_3.mp3",
@@ -20408,6 +20616,7 @@
     ]
   },
   {
+    "id": "bow_verb",
     "word": "bow",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bow/bow__/bow__gb_3.mp3",
@@ -20466,6 +20675,7 @@
     ]
   },
   {
+    "id": "bowl_noun",
     "word": "bowl",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bow/bowl_/bowl__gb_4.mp3",
@@ -20553,6 +20763,7 @@
     ]
   },
   {
+    "id": "box_noun",
     "word": "box",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/box/box__/box__gb_2.mp3",
@@ -20741,6 +20952,7 @@
     ]
   },
   {
+    "id": "boy_noun",
     "word": "boy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boy/boy__/boy__gb_2.mp3",
@@ -20866,6 +21078,7 @@
     ]
   },
   {
+    "id": "boyfriend_noun",
     "word": "boyfriend",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/boy/boyfr/boyfriend__gb_1.mp3",
@@ -20889,6 +21102,7 @@
     ]
   },
   {
+    "id": "brain_noun",
     "word": "brain",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bra/brain/brain__gb_1.mp3",
@@ -21050,6 +21264,7 @@
     ]
   },
   {
+    "id": "branch_noun",
     "word": "branch",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bra/branc/branch__gb_1.mp3",
@@ -21159,6 +21374,7 @@
     ]
   },
   {
+    "id": "brand_noun",
     "word": "brand",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bra/brand/brand__gb_2.mp3",
@@ -21236,6 +21452,7 @@
     ]
   },
   {
+    "id": "brand_verb",
     "word": "brand",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bra/brand/brand__gb_2.mp3",
@@ -21288,6 +21505,7 @@
     ]
   },
   {
+    "id": "brave_adjective",
     "word": "brave",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bra/brave/brave__gb_2.mp3",
@@ -21375,6 +21593,7 @@
     ]
   },
   {
+    "id": "breach_noun",
     "word": "breach",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/breac/breach__gb_1.mp3",
@@ -21449,6 +21668,7 @@
     ]
   },
   {
+    "id": "breach_verb",
     "word": "breach",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/breac/breach__gb_1.mp3",
@@ -21489,6 +21709,7 @@
     ]
   },
   {
+    "id": "bread_noun",
     "word": "bread",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/bread/bread__gb_2.mp3",
@@ -21549,6 +21770,7 @@
     ]
   },
   {
+    "id": "break_noun",
     "word": "break",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/break/break__gb_1.mp3",
@@ -21805,6 +22027,7 @@
     ]
   },
   {
+    "id": "break_verb",
     "word": "break",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/break/break__gb_1.mp3",
@@ -22138,6 +22361,7 @@
     ]
   },
   {
+    "id": "breakdown_noun",
     "word": "breakdown",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/break/breakdown__gb_1.mp3",
@@ -22225,6 +22449,7 @@
     ]
   },
   {
+    "id": "breakfast_noun",
     "word": "breakfast",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/break/breakfast__gb_1.mp3",
@@ -22281,6 +22506,7 @@
     ]
   },
   {
+    "id": "breakthrough_noun",
     "word": "breakthrough",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/break/breakthrough__gb_1.mp3",
@@ -22308,6 +22534,7 @@
     ]
   },
   {
+    "id": "breast_noun",
     "word": "breast",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/breas/breast__gb_1.mp3",
@@ -22434,6 +22661,7 @@
     ]
   },
   {
+    "id": "breath_noun",
     "word": "breath",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/breat/breath__gb_1.mp3",
@@ -22701,6 +22929,7 @@
     ]
   },
   {
+    "id": "breathe_verb",
     "word": "breathe",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/breat/breathe__gb_1.mp3",
@@ -22841,6 +23070,7 @@
     ]
   },
   {
+    "id": "breathing_noun",
     "word": "breathing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/breat/breathing__gb_1.mp3",
@@ -22880,6 +23110,7 @@
     ]
   },
   {
+    "id": "breed_noun",
     "word": "breed",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/breed/breed__gb_1.mp3",
@@ -22916,6 +23147,7 @@
     ]
   },
   {
+    "id": "breed_verb",
     "word": "breed",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bre/breed/breed__gb_1.mp3",
@@ -22995,6 +23227,7 @@
     ]
   },
   {
+    "id": "brick_noun",
     "word": "brick",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bri/brick/brick__gb_2.mp3",
@@ -23087,6 +23320,7 @@
     ]
   },
   {
+    "id": "bride_noun",
     "word": "bride",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bri/bride/bride__gb_1.mp3",
@@ -23114,6 +23348,7 @@
     ]
   },
   {
+    "id": "bridge_noun",
     "word": "bridge",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bri/bridg/bridge__gb_3.mp3",
@@ -23218,6 +23453,7 @@
     ]
   },
   {
+    "id": "brief_adjective",
     "word": "brief",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bri/brief/brief__gb_2.mp3",
@@ -23304,6 +23540,7 @@
     ]
   },
   {
+    "id": "briefly_adverb",
     "word": "briefly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bri/brief/briefly__gb_1.mp3",
@@ -23340,6 +23577,7 @@
     ]
   },
   {
+    "id": "bright_adjective",
     "word": "bright",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bri/brigh/bright_1_gb_1.mp3",
@@ -23500,6 +23738,7 @@
     ]
   },
   {
+    "id": "brilliant_adjective",
     "word": "brilliant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bri/brill/brilliant__gb_1.mp3",
@@ -23595,6 +23834,7 @@
     ]
   },
   {
+    "id": "bring_verb",
     "word": "bring",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bri/bring/bring__gb_1.mp3",
@@ -23775,6 +24015,7 @@
     ]
   },
   {
+    "id": "broad_adjective",
     "word": "broad",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/broad/broad__gb_1.mp3",
@@ -23942,6 +24183,7 @@
     ]
   },
   {
+    "id": "broadband_noun",
     "word": "broadband",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/broad/broadband__gb_1.mp3",
@@ -23965,6 +24207,7 @@
     ]
   },
   {
+    "id": "broadcast_noun",
     "word": "broadcast",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/broad/broadcast__gb_1.mp3",
@@ -24004,6 +24247,7 @@
     ]
   },
   {
+    "id": "broadcast_verb",
     "word": "broadcast",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/broad/broadcast__gb_1.mp3",
@@ -24052,6 +24296,7 @@
     ]
   },
   {
+    "id": "broadcaster_noun",
     "word": "broadcaster",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/broad/broadcaster__gb_1.mp3",
@@ -24080,6 +24325,7 @@
     ]
   },
   {
+    "id": "broadly_adverb",
     "word": "broadly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/broad/broadly__gb_1.mp3",
@@ -24107,6 +24353,7 @@
     ]
   },
   {
+    "id": "broken_adjective",
     "word": "broken",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/broke/broken__gb_1.mp3",
@@ -24213,6 +24460,7 @@
     ]
   },
   {
+    "id": "brother_noun",
     "word": "brother",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/broth/brother__gb_2.mp3",
@@ -24306,6 +24554,7 @@
     ]
   },
   {
+    "id": "brown_adjective",
     "word": "brown",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/brown/brown_1_gb_1.mp3",
@@ -24370,6 +24619,7 @@
     ]
   },
   {
+    "id": "brown_noun",
     "word": "brown",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/brown/brown_1_gb_1.mp3",
@@ -24405,6 +24655,7 @@
     ]
   },
   {
+    "id": "browser_noun",
     "word": "browser",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bro/brows/browser__gb_1.mp3",
@@ -24433,6 +24684,7 @@
     ]
   },
   {
+    "id": "brush_noun",
     "word": "brush",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bru/brush/brush__gb_1.mp3",
@@ -24532,6 +24784,7 @@
     ]
   },
   {
+    "id": "brush_verb",
     "word": "brush",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bru/brush/brush__gb_1.mp3",
@@ -24618,6 +24871,7 @@
     ]
   },
   {
+    "id": "brutal_adjective",
     "word": "brutal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bru/bruta/brutal__gb_1.mp3",
@@ -24650,6 +24904,7 @@
     ]
   },
   {
+    "id": "bubble_noun",
     "word": "bubble",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bub/bubbl/bubble__gb_3.mp3",
@@ -24743,6 +24998,7 @@
     ]
   },
   {
+    "id": "buck_noun",
     "word": "buck",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/buc/buck_/buck__gb_2.mp3",
@@ -24818,6 +25074,7 @@
     ]
   },
   {
+    "id": "buddy_noun",
     "word": "buddy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bud/buddy/buddy__gb_2.mp3",
@@ -24871,6 +25128,7 @@
     ]
   },
   {
+    "id": "budget_noun",
     "word": "budget",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bud/budge/budget__gb_2.mp3",
@@ -24963,6 +25221,7 @@
     ]
   },
   {
+    "id": "buffer_noun",
     "word": "buffer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/buf/buffe/buffer__gb_1.mp3",
@@ -25023,6 +25282,7 @@
     ]
   },
   {
+    "id": "bug_noun",
     "word": "bug",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bug/bug__/bug__gb_3.mp3",
@@ -25098,6 +25358,7 @@
     ]
   },
   {
+    "id": "build_verb",
     "word": "build",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bui/build/build__gb_2.mp3",
@@ -25200,6 +25461,7 @@
     ]
   },
   {
+    "id": "building_noun",
     "word": "building",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bui/build/building__gb_3.mp3",
@@ -25281,6 +25543,7 @@
     ]
   },
   {
+    "id": "bulk_noun",
     "word": "bulk",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bul/bulk_/bulk__gb_2.mp3",
@@ -25338,6 +25601,7 @@
     ]
   },
   {
+    "id": "bullet_noun",
     "word": "bullet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bul/bulle/bullet__gb_2.mp3",
@@ -25395,6 +25659,7 @@
     ]
   },
   {
+    "id": "bunch_noun",
     "word": "bunch",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bun/bunch/bunch__gb_2.mp3",
@@ -25469,6 +25734,7 @@
     ]
   },
   {
+    "id": "burden_noun",
     "word": "burden",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bur/burde/burden__gb_5.mp3",
@@ -25504,6 +25770,7 @@
     ]
   },
   {
+    "id": "bureaucracy_noun",
     "word": "bureaucracy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bur/burea/bureaucracy__gb_1.mp3",
@@ -25540,6 +25807,7 @@
     ]
   },
   {
+    "id": "burial_noun",
     "word": "burial",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bur/buria/burial__gb_1.mp3",
@@ -25571,6 +25839,7 @@
     ]
   },
   {
+    "id": "burn_noun",
     "word": "burn",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bur/burn_/burn__gb_2.mp3",
@@ -25639,6 +25908,7 @@
     ]
   },
   {
+    "id": "burn_verb",
     "word": "burn",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bur/burn_/burn__gb_2.mp3",
@@ -25962,6 +26232,7 @@
     ]
   },
   {
+    "id": "burst_verb",
     "word": "burst",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bur/burst/burst__gb_2.mp3",
@@ -26116,6 +26387,7 @@
     ]
   },
   {
+    "id": "bury_verb",
     "word": "bury",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bur/bury_/bury__gb_1.mp3",
@@ -26251,6 +26523,7 @@
     ]
   },
   {
+    "id": "bus_noun",
     "word": "bus",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bus/bus__/bus__gb_3.mp3",
@@ -26315,6 +26588,7 @@
     ]
   },
   {
+    "id": "bush_noun",
     "word": "bush",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bus/bush_/bush_1_gb_1.mp3",
@@ -26372,6 +26646,7 @@
     ]
   },
   {
+    "id": "business_noun",
     "word": "business",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bus/busin/business__gb_2.mp3",
@@ -26755,6 +27030,7 @@
     ]
   },
   {
+    "id": "businessman_noun",
     "word": "businessman",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bus/busin/businessman__gb_5.mp3",
@@ -26795,6 +27071,7 @@
     ]
   },
   {
+    "id": "busy_adjective",
     "word": "busy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bus/busy_/busy__gb_2.mp3",
@@ -26948,6 +27225,7 @@
     ]
   },
   {
+    "id": "but_conjunction",
     "word": "but",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/but/but__/but__gb_6.mp3",
@@ -27082,6 +27360,7 @@
     ]
   },
   {
+    "id": "but_preposition",
     "word": "but",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/but/but__/but__gb_6.mp3",
@@ -27121,6 +27400,7 @@
     ]
   },
   {
+    "id": "butter_noun",
     "word": "butter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/but/butte/butter__gb_2.mp3",
@@ -27164,6 +27444,7 @@
     ]
   },
   {
+    "id": "button_noun",
     "word": "button",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/but/butto/button__gb_4.mp3",
@@ -27302,6 +27583,7 @@
     ]
   },
   {
+    "id": "buy_verb",
     "word": "buy",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/buy/buy__/buy__gb_2.mp3",
@@ -27462,6 +27744,7 @@
     ]
   },
   {
+    "id": "by_adverb",
     "word": "by",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/by_/by__g/by__gb_2.mp3",
@@ -27529,6 +27812,7 @@
     ]
   },
   {
+    "id": "by_preposition",
     "word": "by",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/by_/by__g/by__gb_2.mp3",
@@ -27807,6 +28091,7 @@
     ]
   },
   {
+    "id": "bye_exclamation",
     "word": "bye",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/b/bye/bye__/bye__gb_2.mp3",
@@ -27834,6 +28119,7 @@
     ]
   },
   {
+    "id": "well_being_noun",
     "word": "well-being",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/w/wel/well_/well_being_1_gb_1.mp3",

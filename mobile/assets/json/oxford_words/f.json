@@ -1,5 +1,6 @@
 [
   {
+    "id": "fabric_noun",
     "word": "fabric",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fab/fabri/fabric__gb_1.mp3",
@@ -41,6 +42,7 @@
     ]
   },
   {
+    "id": "fabulous_adjective",
     "word": "fabulous",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fab/fabul/fabulous__gb_1.mp3",
@@ -90,6 +92,7 @@
     ]
   },
   {
+    "id": "face_noun",
     "word": "face",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fac/face_/face__gb_3.mp3",
@@ -674,6 +677,7 @@
     ]
   },
   {
+    "id": "face_verb",
     "word": "face",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fac/face_/face__gb_3.mp3",
@@ -847,6 +851,7 @@
     ]
   },
   {
+    "id": "facilitate_verb",
     "word": "facilitate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fac/facil/facilitate__gb_1.mp3",
@@ -870,6 +875,7 @@
     ]
   },
   {
+    "id": "facility_noun",
     "word": "facility",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fac/facil/facility__gb_3.mp3",
@@ -968,6 +974,7 @@
     ]
   },
   {
+    "id": "fact_noun",
     "word": "fact",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fac/fact_/fact__gb_2.mp3",
@@ -1199,6 +1206,7 @@
     ]
   },
   {
+    "id": "faction_noun",
     "word": "faction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fac/facti/faction__gb_2.mp3",
@@ -1231,6 +1239,7 @@
     ]
   },
   {
+    "id": "factor_noun",
     "word": "factor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fac/facto/factor__gb_2.mp3",
@@ -1319,6 +1328,7 @@
     ]
   },
   {
+    "id": "factory_noun",
     "word": "factory",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fac/facto/factory__gb_3.mp3",
@@ -1363,6 +1373,7 @@
     ]
   },
   {
+    "id": "faculty_noun",
     "word": "faculty",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fac/facul/faculty__gb_2.mp3",
@@ -1462,6 +1473,7 @@
     ]
   },
   {
+    "id": "fade_verb",
     "word": "fade",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fad/fade_/fade__gb_1.mp3",
@@ -1548,6 +1560,7 @@
     ]
   },
   {
+    "id": "fail_verb",
     "word": "fail",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fai/fail_/fail__gb_1.mp3",
@@ -1748,6 +1761,7 @@
     ]
   },
   {
+    "id": "failed_adjective",
     "word": "failed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fai/faile/failed__gb_1.mp3",
@@ -1771,6 +1785,7 @@
     ]
   },
   {
+    "id": "failure_noun",
     "word": "failure",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fai/failu/failure__gb_2.mp3",
@@ -1919,6 +1934,7 @@
     ]
   },
   {
+    "id": "fair_adjective",
     "word": "fair",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fai/fair_/fair__gb_1.mp3",
@@ -2256,6 +2272,7 @@
     ]
   },
   {
+    "id": "fairly_adverb",
     "word": "fairly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fai/fairl/fairly__gb_1.mp3",
@@ -2345,6 +2362,7 @@
     ]
   },
   {
+    "id": "fairness_noun",
     "word": "fairness",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fai/fairn/fairness__gb_1.mp3",
@@ -2394,6 +2412,7 @@
     ]
   },
   {
+    "id": "faith_noun",
     "word": "faith",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fai/faith/faith__gb_1.mp3",
@@ -2537,6 +2556,7 @@
     ]
   },
   {
+    "id": "fake_adjective",
     "word": "fake",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fak/fake_/fake__gb_2.mp3",
@@ -2577,6 +2597,7 @@
     ]
   },
   {
+    "id": "fall_noun",
     "word": "fall",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fal/fall_/fall__gb_2.mp3",
@@ -2749,6 +2770,7 @@
     ]
   },
   {
+    "id": "fall_verb",
     "word": "fall",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fal/fall_/fall__gb_2.mp3",
@@ -2995,6 +3017,7 @@
     ]
   },
   {
+    "id": "false_adjective",
     "word": "false",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fal/false/false__gb_3.mp3",
@@ -3145,6 +3168,7 @@
     ]
   },
   {
+    "id": "fame_noun",
     "word": "fame",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fam/fame_/fame__gb_1.mp3",
@@ -3198,6 +3222,7 @@
     ]
   },
   {
+    "id": "familiar_adjective",
     "word": "familiar",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fam/famil/familiar__gb_1.mp3",
@@ -3287,6 +3312,7 @@
     ]
   },
   {
+    "id": "family_adjective",
     "word": "family",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fam/famil/family__gb_1.mp3",
@@ -3372,6 +3398,7 @@
     ]
   },
   {
+    "id": "family_noun",
     "word": "family",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fam/famil/family__gb_1.mp3",
@@ -3589,6 +3616,7 @@
     ]
   },
   {
+    "id": "famous_adjective",
     "word": "famous",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fam/famou/famous__gb_1.mp3",
@@ -3662,6 +3690,7 @@
     ]
   },
   {
+    "id": "fan_noun",
     "word": "fan",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fan/fan__/fan__gb_2.mp3",
@@ -3735,6 +3764,7 @@
     ]
   },
   {
+    "id": "fancy_adjective",
     "word": "fancy",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fan/fancy/fancy__gb_2.mp3",
@@ -3792,6 +3822,7 @@
     ]
   },
   {
+    "id": "fancy_verb",
     "word": "fancy",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fan/fancy/fancy__gb_2.mp3",
@@ -3893,6 +3924,7 @@
     ]
   },
   {
+    "id": "fantastic_adjective",
     "word": "fantastic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fan/fanta/fantastic__gb_1.mp3",
@@ -3975,6 +4007,7 @@
     ]
   },
   {
+    "id": "fantasy_noun",
     "word": "fantasy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fan/fanta/fantasy__gb_2.mp3",
@@ -4038,6 +4071,7 @@
     ]
   },
   {
+    "id": "far_adjective",
     "word": "far",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/far/far__/far__gb_1.mp3",
@@ -4112,6 +4146,7 @@
     ]
   },
   {
+    "id": "far_adverb",
     "word": "far",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/far/far__/far__gb_1.mp3",
@@ -4578,6 +4613,7 @@
     ]
   },
   {
+    "id": "fare_noun",
     "word": "fare",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/far/fare_/fare__gb_1.mp3",
@@ -4636,6 +4672,7 @@
     ]
   },
   {
+    "id": "farm_noun",
     "word": "farm",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/far/farm_/farm__gb_1.mp3",
@@ -4747,6 +4784,7 @@
     ]
   },
   {
+    "id": "farm_verb",
     "word": "farm",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/far/farm_/farm__gb_1.mp3",
@@ -4795,6 +4833,7 @@
     ]
   },
   {
+    "id": "farmer_noun",
     "word": "farmer",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/far/farme/farmer__gb_1.mp3",
@@ -4830,6 +4869,7 @@
     ]
   },
   {
+    "id": "farming_noun",
     "word": "farming",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/far/farmi/farming__gb_1.mp3",
@@ -4869,6 +4909,7 @@
     ]
   },
   {
+    "id": "fascinating_adjective",
     "word": "fascinating",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fas/fasci/fascinating__gb_1.mp3",
@@ -4928,6 +4969,7 @@
     ]
   },
   {
+    "id": "fashion_noun",
     "word": "fashion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fas/fashi/fashion__gb_1.mp3",
@@ -5069,6 +5111,7 @@
     ]
   },
   {
+    "id": "fashionable_adjective",
     "word": "fashionable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fas/fashi/fashionable__gb_1.mp3",
@@ -5121,6 +5164,7 @@
     ]
   },
   {
+    "id": "fast_adjective",
     "word": "fast",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fas/fast_/fast__gb_1.mp3",
@@ -5299,6 +5343,7 @@
     ]
   },
   {
+    "id": "fast_adverb",
     "word": "fast",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fas/fast_/fast__gb_1.mp3",
@@ -5435,6 +5480,7 @@
     ]
   },
   {
+    "id": "fasten_verb",
     "word": "fasten",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fas/faste/fasten__gb_1.mp3",
@@ -5551,6 +5597,7 @@
     ]
   },
   {
+    "id": "fat_adjective",
     "word": "fat",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fat/fat__/fat__gb_1.mp3",
@@ -5643,6 +5690,7 @@
     ]
   },
   {
+    "id": "fat_noun",
     "word": "fat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fat/fat__/fat__gb_1.mp3",
@@ -5717,6 +5765,7 @@
     ]
   },
   {
+    "id": "fatal_adjective",
     "word": "fatal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fat/fatal/fatal__gb_1.mp3",
@@ -5765,6 +5814,7 @@
     ]
   },
   {
+    "id": "fate_noun",
     "word": "fate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fat/fate_/fate__gb_1.mp3",
@@ -5843,6 +5893,7 @@
     ]
   },
   {
+    "id": "father_noun",
     "word": "father",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fat/fathe/father__gb_2.mp3",
@@ -5942,6 +5993,7 @@
     ]
   },
   {
+    "id": "fault_noun",
     "word": "fault",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fau/fault/fault__gb_1.mp3",
@@ -6091,6 +6143,7 @@
     ]
   },
   {
+    "id": "favour_noun",
     "word": "favour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fav/favou/favour__gb_1.mp3",
@@ -6313,6 +6366,7 @@
     ]
   },
   {
+    "id": "favour_verb",
     "word": "favour",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fav/favou/favour__gb_1.mp3",
@@ -6400,6 +6454,7 @@
     ]
   },
   {
+    "id": "favourable_adjective",
     "word": "favourable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fav/favou/favourable__gb_1.mp3",
@@ -6500,6 +6555,7 @@
     ]
   },
   {
+    "id": "favourite_adjective",
     "word": "favourite",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fav/favou/favourite__gb_1.mp3",
@@ -6539,6 +6595,7 @@
     ]
   },
   {
+    "id": "favourite_noun",
     "word": "favourite",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fav/favou/favourite__gb_1.mp3",
@@ -6646,6 +6703,7 @@
     ]
   },
   {
+    "id": "fear_noun",
     "word": "fear",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fea/fear_/fear__gb_1.mp3",
@@ -6782,6 +6840,7 @@
     ]
   },
   {
+    "id": "fear_verb",
     "word": "fear",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fea/fear_/fear__gb_1.mp3",
@@ -6903,6 +6962,7 @@
     ]
   },
   {
+    "id": "feat_noun",
     "word": "feat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fea/feat_/feat__gb_1.mp3",
@@ -6930,6 +6990,7 @@
     ]
   },
   {
+    "id": "feather_noun",
     "word": "feather",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fea/feath/feather__gb_1.mp3",
@@ -6982,6 +7043,7 @@
     ]
   },
   {
+    "id": "feature_noun",
     "word": "feature",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fea/featu/feature__gb_2.mp3",
@@ -7071,6 +7133,7 @@
     ]
   },
   {
+    "id": "feature_verb",
     "word": "feature",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fea/featu/feature__gb_2.mp3",
@@ -7123,6 +7186,7 @@
     ]
   },
   {
+    "id": "february_noun",
     "word": "February",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/feb/febru/february__gb_1.mp3",
@@ -7166,6 +7230,7 @@
     ]
   },
   {
+    "id": "federal_adjective",
     "word": "federal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fed/feder/federal__gb_4.mp3",
@@ -7198,6 +7263,7 @@
     ]
   },
   {
+    "id": "fee_noun",
     "word": "fee",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fee/fee__/fee__gb_2.mp3",
@@ -7266,6 +7332,7 @@
     ]
   },
   {
+    "id": "feed_noun",
     "word": "feed",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fee/feed_/feed__gb_1.mp3",
@@ -7350,6 +7417,7 @@
     ]
   },
   {
+    "id": "feed_verb",
     "word": "feed",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fee/feed_/feed__gb_1.mp3",
@@ -7508,6 +7576,7 @@
     ]
   },
   {
+    "id": "feedback_noun",
     "word": "feedback",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fee/feedb/feedback__gb_2.mp3",
@@ -7555,6 +7624,7 @@
     ]
   },
   {
+    "id": "feeding_noun",
     "word": "feeding",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fee/feedi/feeding__gb_1.mp3",
@@ -7578,6 +7648,7 @@
     ]
   },
   {
+    "id": "feel_noun",
     "word": "feel",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fee/feel_/feel__gb_1.mp3",
@@ -7658,6 +7729,7 @@
     ]
   },
   {
+    "id": "feel_verb",
     "word": "feel",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fee/feel_/feel__gb_1.mp3",
@@ -8228,6 +8300,7 @@
     ]
   },
   {
+    "id": "feeling_noun",
     "word": "feeling",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fee/feeli/feeling__gb_1.mp3",
@@ -8495,6 +8568,7 @@
     ]
   },
   {
+    "id": "fellow_adjective",
     "word": "fellow",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fel/fello/fellow__gb_1.mp3",
@@ -8530,6 +8604,7 @@
     ]
   },
   {
+    "id": "female_adjective",
     "word": "female",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fem/femal/female__gb_1.mp3",
@@ -8608,6 +8683,7 @@
     ]
   },
   {
+    "id": "female_noun",
     "word": "female",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fem/femal/female__gb_1.mp3",
@@ -8648,6 +8724,7 @@
     ]
   },
   {
+    "id": "feminist_adjective",
     "word": "feminist",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fem/femin/feminist__gb_1.mp3",
@@ -8671,6 +8748,7 @@
     ]
   },
   {
+    "id": "feminist_noun",
     "word": "feminist",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fem/femin/feminist__gb_1.mp3",
@@ -8690,6 +8768,7 @@
     ]
   },
   {
+    "id": "fence_noun",
     "word": "fence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fen/fence/fence__gb_1.mp3",
@@ -8768,6 +8847,7 @@
     ]
   },
   {
+    "id": "festival_noun",
     "word": "festival",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fes/festi/festival__gb_2.mp3",
@@ -8824,6 +8904,7 @@
     ]
   },
   {
+    "id": "fever_noun",
     "word": "fever",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fev/fever/fever__gb_1.mp3",
@@ -8882,6 +8963,7 @@
     ]
   },
   {
+    "id": "few_determiner_adjective",
     "word": "few",
     "pos": "determiner, adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/few/few__/few__gb_1.mp3",
@@ -8938,6 +9020,7 @@
     ]
   },
   {
+    "id": "few_determiner_adjective_2",
     "word": "few",
     "pos": "determiner, adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/few/few__/few__gb_1.mp3",
@@ -8994,6 +9077,7 @@
     ]
   },
   {
+    "id": "few_pronoun",
     "word": "few",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/few/few__/few__gb_1.mp3",
@@ -9077,6 +9161,7 @@
     ]
   },
   {
+    "id": "fibre_noun",
     "word": "fibre",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fib/fibre/fibre__gb_1.mp3",
@@ -9138,6 +9223,7 @@
     ]
   },
   {
+    "id": "fiction_noun",
     "word": "fiction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fic/ficti/fiction__gb_1.mp3",
@@ -9186,6 +9272,7 @@
     ]
   },
   {
+    "id": "field_noun",
     "word": "field",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fie/field/field__gb_3.mp3",
@@ -9433,6 +9520,7 @@
     ]
   },
   {
+    "id": "fierce_adjective",
     "word": "fierce",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fie/fierc/fierce__gb_1.mp3",
@@ -9515,6 +9603,7 @@
     ]
   },
   {
+    "id": "fifteen_number",
     "word": "fifteen",
     "pos": "number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fif/fifte/fifteen__gb_1.mp3",
@@ -9538,6 +9627,7 @@
     ]
   },
   {
+    "id": "fifth_ordinal_number",
     "word": "fifth",
     "pos": "ordinal number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fif/fifth/fifth__gb_1.mp3",
@@ -9589,6 +9679,7 @@
     ]
   },
   {
+    "id": "fifty_number",
     "word": "fifty",
     "pos": "number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fif/fifty/fifty__gb_2.mp3",
@@ -9621,6 +9712,7 @@
     ]
   },
   {
+    "id": "fight_noun",
     "word": "fight",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fig/fight/fight__gb_1.mp3",
@@ -9801,6 +9893,7 @@
     ]
   },
   {
+    "id": "fight_verb",
     "word": "fight",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fig/fight/fight__gb_1.mp3",
@@ -10150,6 +10243,7 @@
     ]
   },
   {
+    "id": "fighting_noun",
     "word": "fighting",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fig/fight/fighting__gb_1.mp3",
@@ -10247,6 +10341,7 @@
     ]
   },
   {
+    "id": "figure_noun",
     "word": "figure",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fig/figur/figure__gb_3.mp3",
@@ -10503,6 +10598,7 @@
     ]
   },
   {
+    "id": "figure_verb",
     "word": "figure",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fig/figur/figure__gb_3.mp3",
@@ -10611,6 +10707,7 @@
     ]
   },
   {
+    "id": "file_noun",
     "word": "file",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fil/file_/file__gb_1.mp3",
@@ -10732,6 +10829,7 @@
     ]
   },
   {
+    "id": "file_verb",
     "word": "file",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fil/file_/file__gb_1.mp3",
@@ -10811,6 +10909,7 @@
     ]
   },
   {
+    "id": "fill_verb",
     "word": "fill",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fil/fill_/fill__gb_1.mp3",
@@ -11062,6 +11161,7 @@
     ]
   },
   {
+    "id": "film_noun",
     "word": "film",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fil/film_/film__gb_1.mp3",
@@ -11209,6 +11309,7 @@
     ]
   },
   {
+    "id": "film_verb",
     "word": "film",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fil/film_/film__gb_1.mp3",
@@ -11244,6 +11345,7 @@
     ]
   },
   {
+    "id": "filter_noun",
     "word": "filter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fil/filte/filter__gb_1.mp3",
@@ -11311,6 +11413,7 @@
     ]
   },
   {
+    "id": "filter_verb",
     "word": "filter",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fil/filte/filter__gb_1.mp3",
@@ -11382,6 +11485,7 @@
     ]
   },
   {
+    "id": "final_adjective",
     "word": "final",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/final/final__gb_1.mp3",
@@ -11501,6 +11605,7 @@
     ]
   },
   {
+    "id": "final_noun",
     "word": "final",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/final/final__gb_1.mp3",
@@ -11570,6 +11675,7 @@
     ]
   },
   {
+    "id": "finally_adverb",
     "word": "finally",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/final/finally__gb_4.mp3",
@@ -11643,6 +11749,7 @@
     ]
   },
   {
+    "id": "finance_noun",
     "word": "finance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/finan/finance__gb_4.mp3",
@@ -11724,6 +11831,7 @@
     ]
   },
   {
+    "id": "finance_verb",
     "word": "finance",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/finan/finance__gb_4.mp3",
@@ -11755,6 +11863,7 @@
     ]
   },
   {
+    "id": "financial_adjective",
     "word": "financial",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/finan/financial__gb_3.mp3",
@@ -11806,6 +11915,7 @@
     ]
   },
   {
+    "id": "find_verb",
     "word": "find",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/find_/find__gb_1.mp3",
@@ -12198,6 +12308,7 @@
     ]
   },
   {
+    "id": "finding_noun",
     "word": "finding",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/findi/finding__gb_3.mp3",
@@ -12250,6 +12361,7 @@
     ]
   },
   {
+    "id": "fine_adjective",
     "word": "fine",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/fine_/fine__gb_1.mp3",
@@ -12585,6 +12697,7 @@
     ]
   },
   {
+    "id": "fine_noun",
     "word": "fine",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/fine_/fine__gb_1.mp3",
@@ -12616,6 +12729,7 @@
     ]
   },
   {
+    "id": "fine_verb",
     "word": "fine",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/fine_/fine__gb_1.mp3",
@@ -12651,6 +12765,7 @@
     ]
   },
   {
+    "id": "finger_noun",
     "word": "finger",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/finge/finger__gb_1.mp3",
@@ -12897,6 +13012,7 @@
     ]
   },
   {
+    "id": "finish_noun",
     "word": "finish",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/finis/finish__gb_1.mp3",
@@ -12992,6 +13108,7 @@
     ]
   },
   {
+    "id": "finish_verb",
     "word": "finish",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fin/finis/finish__gb_1.mp3",
@@ -13115,6 +13232,7 @@
     ]
   },
   {
+    "id": "fire_noun",
     "word": "fire",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/fire_/fire__gb_2.mp3",
@@ -13401,6 +13519,7 @@
     ]
   },
   {
+    "id": "fire_verb",
     "word": "fire",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/fire_/fire__gb_2.mp3",
@@ -13534,6 +13653,7 @@
     ]
   },
   {
+    "id": "firearm_noun",
     "word": "firearm",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/firea/firearm__gb_1.mp3",
@@ -13553,6 +13673,7 @@
     ]
   },
   {
+    "id": "firefighter_noun",
     "word": "firefighter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/firef/firefighter__gb_2.mp3",
@@ -13576,6 +13697,7 @@
     ]
   },
   {
+    "id": "firework_noun",
     "word": "firework",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/firew/firework__gb_1.mp3",
@@ -13633,6 +13755,7 @@
     ]
   },
   {
+    "id": "firm_adjective",
     "word": "firm",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/firm_/firm__gb_2.mp3",
@@ -13800,6 +13923,7 @@
     ]
   },
   {
+    "id": "firm_noun",
     "word": "firm",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/firm_/firm__gb_2.mp3",
@@ -13835,6 +13959,7 @@
     ]
   },
   {
+    "id": "firmly_adverb",
     "word": "firmly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/firml/firmly__gb_1.mp3",
@@ -13870,6 +13995,7 @@
     ]
   },
   {
+    "id": "first_adverb",
     "word": "first",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/first/first__gb_1.mp3",
@@ -14095,6 +14221,7 @@
     ]
   },
   {
+    "id": "first_determiner_ordinal_number",
     "word": "first",
     "pos": "determiner, ordinal number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/first/first__gb_1.mp3",
@@ -14171,6 +14298,7 @@
     ]
   },
   {
+    "id": "first_noun",
     "word": "first",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/first/first__gb_1.mp3",
@@ -14286,6 +14414,7 @@
     ]
   },
   {
+    "id": "first_determiner_ordinal_number_2",
     "word": "first",
     "pos": "determiner, ordinal number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/first/first__gb_1.mp3",
@@ -14362,6 +14491,7 @@
     ]
   },
   {
+    "id": "firstly_adverb",
     "word": "firstly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fir/first/firstly__gb_2.mp3",
@@ -14389,6 +14519,7 @@
     ]
   },
   {
+    "id": "fish_noun",
     "word": "fish",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fis/fish_/fish__gb_3.mp3",
@@ -14524,6 +14655,7 @@
     ]
   },
   {
+    "id": "fish_verb",
     "word": "fish",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fis/fish_/fish__gb_3.mp3",
@@ -14582,6 +14714,7 @@
     ]
   },
   {
+    "id": "fishing_noun",
     "word": "fishing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fis/fishi/fishing__gb_3.mp3",
@@ -14633,6 +14766,7 @@
     ]
   },
   {
+    "id": "fit_adjective",
     "word": "fit",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fit/fit__/fit__gb_1.mp3",
@@ -14792,6 +14926,7 @@
     ]
   },
   {
+    "id": "fit_noun",
     "word": "fit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fit/fit__/fit__gb_1.mp3",
@@ -14881,6 +15016,7 @@
     ]
   },
   {
+    "id": "fit_verb",
     "word": "fit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fit/fit__/fit__gb_1.mp3",
@@ -15094,6 +15230,7 @@
     ]
   },
   {
+    "id": "fitness_noun",
     "word": "fitness",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fit/fitne/fitness__gb_1.mp3",
@@ -15154,6 +15291,7 @@
     ]
   },
   {
+    "id": "five_number",
     "word": "five",
     "pos": "number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fiv/five_/five__gb_3.mp3",
@@ -15248,6 +15386,7 @@
     ]
   },
   {
+    "id": "fix_noun",
     "word": "fix",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fix/fix__/fix__gb_1.mp3",
@@ -15328,6 +15467,7 @@
     ]
   },
   {
+    "id": "fix_verb",
     "word": "fix",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fix/fix__/fix__gb_1.mp3",
@@ -15521,6 +15661,7 @@
     ]
   },
   {
+    "id": "fixed_adjective",
     "word": "fixed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fix/fixed/fixed__gb_1.mp3",
@@ -15591,6 +15732,7 @@
     ]
   },
   {
+    "id": "fixture_noun",
     "word": "fixture",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fix/fixtu/fixture__gb_1.mp3",
@@ -15631,6 +15773,7 @@
     ]
   },
   {
+    "id": "flag_noun",
     "word": "flag",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fla/flag_/flag__gb_1.mp3",
@@ -15737,6 +15880,7 @@
     ]
   },
   {
+    "id": "flame_noun",
     "word": "flame",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fla/flame/flame__gb_1.mp3",
@@ -15823,6 +15967,7 @@
     ]
   },
   {
+    "id": "flash_noun",
     "word": "flash",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fla/flash/flash__gb_1.mp3",
@@ -15973,6 +16118,7 @@
     ]
   },
   {
+    "id": "flash_verb",
     "word": "flash",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fla/flash/flash__gb_1.mp3",
@@ -16123,6 +16269,7 @@
     ]
   },
   {
+    "id": "flat_adjective",
     "word": "flat",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fla/flat_/flat__gb_1.mp3",
@@ -16369,6 +16516,7 @@
     ]
   },
   {
+    "id": "flat_noun",
     "word": "flat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fla/flat_/flat__gb_1.mp3",
@@ -16498,6 +16646,7 @@
     ]
   },
   {
+    "id": "flavour_noun",
     "word": "flavour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fla/flavo/flavour__gb_1.mp3",
@@ -16589,6 +16738,7 @@
     ]
   },
   {
+    "id": "flaw_noun",
     "word": "flaw",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fla/flaw_/flaw__gb_2.mp3",
@@ -16638,6 +16788,7 @@
     ]
   },
   {
+    "id": "flawed_adjective",
     "word": "flawed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fla/flawe/flawed__gb_1.mp3",
@@ -16673,6 +16824,7 @@
     ]
   },
   {
+    "id": "flee_verb",
     "word": "flee",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fle/flee_/flee__gb_1.mp3",
@@ -16708,6 +16860,7 @@
     ]
   },
   {
+    "id": "fleet_noun",
     "word": "fleet",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fle/fleet/fleet__gb_1.mp3",
@@ -16762,6 +16915,7 @@
     ]
   },
   {
+    "id": "flesh_noun",
     "word": "flesh",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fle/flesh/flesh__gb_1.mp3",
@@ -16906,6 +17060,7 @@
     ]
   },
   {
+    "id": "flexibility_noun",
     "word": "flexibility",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fle/flexi/flexibility__gb_1.mp3",
@@ -16938,6 +17093,7 @@
     ]
   },
   {
+    "id": "flexible_adjective",
     "word": "flexible",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fle/flexi/flexible__gb_3.mp3",
@@ -16986,6 +17142,7 @@
     ]
   },
   {
+    "id": "flight_noun",
     "word": "flight",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fli/fligh/flight__gb_1.mp3",
@@ -17195,6 +17352,7 @@
     ]
   },
   {
+    "id": "float_verb",
     "word": "float",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flo/float/float__gb_1.mp3",
@@ -17330,6 +17488,7 @@
     ]
   },
   {
+    "id": "flood_noun",
     "word": "flood",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flo/flood/flood__gb_2.mp3",
@@ -17407,6 +17566,7 @@
     ]
   },
   {
+    "id": "flood_verb",
     "word": "flood",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flo/flood/flood__gb_2.mp3",
@@ -17524,6 +17684,7 @@
     ]
   },
   {
+    "id": "floor_noun",
     "word": "floor",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flo/floor/floor__gb_3.mp3",
@@ -17683,6 +17844,7 @@
     ]
   },
   {
+    "id": "flour_noun",
     "word": "flour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flo/flour/flour__gb_2.mp3",
@@ -17719,6 +17881,7 @@
     ]
   },
   {
+    "id": "flourish_verb",
     "word": "flourish",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flo/flour/flourish__gb_1.mp3",
@@ -17772,6 +17935,7 @@
     ]
   },
   {
+    "id": "flow_noun",
     "word": "flow",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flo/flow_/flow__gb_1.mp3",
@@ -17912,6 +18076,7 @@
     ]
   },
   {
+    "id": "flow_verb",
     "word": "flow",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flo/flow_/flow__gb_1.mp3",
@@ -18045,6 +18210,7 @@
     ]
   },
   {
+    "id": "flower_noun",
     "word": "flower",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flo/flowe/flower__gb_1.mp3",
@@ -18127,6 +18293,7 @@
     ]
   },
   {
+    "id": "flu_noun",
     "word": "flu",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flu/flu__/flu__gb_1.mp3",
@@ -18174,6 +18341,7 @@
     ]
   },
   {
+    "id": "fluid_noun",
     "word": "fluid",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/flu/fluid/fluid__gb_1.mp3",
@@ -18201,6 +18369,7 @@
     ]
   },
   {
+    "id": "fly_noun",
     "word": "fly",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fly/fly__/fly__gb_1.mp3",
@@ -18309,6 +18478,7 @@
     ]
   },
   {
+    "id": "fly_verb",
     "word": "fly",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fly/fly__/fly__gb_1.mp3",
@@ -18693,6 +18863,7 @@
     ]
   },
   {
+    "id": "flying_adjective",
     "word": "flying",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fly/flyin/flying__gb_1.mp3",
@@ -18734,6 +18905,7 @@
     ]
   },
   {
+    "id": "flying_noun",
     "word": "flying",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fly/flyin/flying__gb_1.mp3",
@@ -18766,6 +18938,7 @@
     ]
   },
   {
+    "id": "focus_noun",
     "word": "focus",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/foc/focus/focus__gb_4.mp3",
@@ -18850,6 +19023,7 @@
     ]
   },
   {
+    "id": "focus_verb",
     "word": "focus",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/foc/focus/focus__gb_4.mp3",
@@ -18960,6 +19134,7 @@
     ]
   },
   {
+    "id": "fold_noun",
     "word": "fold",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fol/fold_/fold__gb_1.mp3",
@@ -19035,6 +19210,7 @@
     ]
   },
   {
+    "id": "fold_verb",
     "word": "fold",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fol/fold_/fold__gb_1.mp3",
@@ -19167,6 +19343,7 @@
     ]
   },
   {
+    "id": "folding_adjective",
     "word": "folding",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fol/foldi/folding__gb_1.mp3",
@@ -19186,6 +19363,7 @@
     ]
   },
   {
+    "id": "folk_adjective",
     "word": "folk",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fol/folk_/folk__gb_1.mp3",
@@ -19222,6 +19400,7 @@
     ]
   },
   {
+    "id": "folk_noun",
     "word": "folk",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fol/folk_/folk__gb_1.mp3",
@@ -19309,6 +19488,7 @@
     ]
   },
   {
+    "id": "follow_verb",
     "word": "follow",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fol/follo/follow__gb_1.mp3",
@@ -19674,6 +19854,7 @@
     ]
   },
   {
+    "id": "following_adjective",
     "word": "following",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fol/follo/following__gb_3.mp3",
@@ -19727,6 +19908,7 @@
     ]
   },
   {
+    "id": "following_noun",
     "word": "following",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fol/follo/following__gb_3.mp3",
@@ -19771,6 +19953,7 @@
     ]
   },
   {
+    "id": "following_preposition",
     "word": "following",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fol/follo/following__gb_3.mp3",
@@ -19790,6 +19973,7 @@
     ]
   },
   {
+    "id": "fond_adjective",
     "word": "fond",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fon/fond_/fond__gb_1.mp3",
@@ -19865,6 +20049,7 @@
     ]
   },
   {
+    "id": "food_noun",
     "word": "food",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/foo/food_/food__gb_1.mp3",
@@ -19950,6 +20135,7 @@
     ]
   },
   {
+    "id": "fool_noun",
     "word": "fool",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/foo/fool_/fool__gb_2.mp3",
@@ -20090,6 +20276,7 @@
     ]
   },
   {
+    "id": "foot_noun",
     "word": "foot",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/foo/foot_/foot__gb_2.mp3",
@@ -20647,6 +20834,7 @@
     ]
   },
   {
+    "id": "footage_noun",
     "word": "footage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/foo/foota/footage__gb_1.mp3",
@@ -20679,6 +20867,7 @@
     ]
   },
   {
+    "id": "football_noun",
     "word": "football",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/foo/footb/football__gb_2.mp3",
@@ -20769,6 +20958,7 @@
     ]
   },
   {
+    "id": "for_preposition",
     "word": "for",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/for__/for__gb_1.mp3",
@@ -21135,6 +21325,7 @@
     ]
   },
   {
+    "id": "forbid_verb",
     "word": "forbid",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forbi/forbid__gb_1.mp3",
@@ -21196,6 +21387,7 @@
     ]
   },
   {
+    "id": "force_noun",
     "word": "force",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/force/force__gb_1.mp3",
@@ -21551,6 +21743,7 @@
     ]
   },
   {
+    "id": "force_verb",
     "word": "force",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/force/force__gb_1.mp3",
@@ -21709,6 +21902,7 @@
     ]
   },
   {
+    "id": "forecast_noun",
     "word": "forecast",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forec/forecast__gb_3.mp3",
@@ -21740,6 +21934,7 @@
     ]
   },
   {
+    "id": "forecast_verb",
     "word": "forecast",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forec/forecast__gb_3.mp3",
@@ -21779,6 +21974,7 @@
     ]
   },
   {
+    "id": "foreign_adjective",
     "word": "foreign",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forei/foreign__gb_2.mp3",
@@ -21869,6 +22065,7 @@
     ]
   },
   {
+    "id": "foreigner_noun",
     "word": "foreigner",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forei/foreigner__gb_1.mp3",
@@ -21897,6 +22094,7 @@
     ]
   },
   {
+    "id": "forest_noun",
     "word": "forest",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/fores/forest__gb_2.mp3",
@@ -21941,6 +22139,7 @@
     ]
   },
   {
+    "id": "forever_adverb",
     "word": "forever",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forev/forever__gb_1.mp3",
@@ -21998,6 +22197,7 @@
     ]
   },
   {
+    "id": "forge_verb",
     "word": "forge",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forge/forge__gb_1.mp3",
@@ -22068,6 +22268,7 @@
     ]
   },
   {
+    "id": "forget_verb",
     "word": "forget",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forge/forget__gb_1.mp3",
@@ -22294,6 +22495,7 @@
     ]
   },
   {
+    "id": "forgive_verb",
     "word": "forgive",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forgi/forgive__gb_1.mp3",
@@ -22389,6 +22591,7 @@
     ]
   },
   {
+    "id": "fork_noun",
     "word": "fork",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/fork_/fork__gb_2.mp3",
@@ -22450,6 +22653,7 @@
     ]
   },
   {
+    "id": "form_noun",
     "word": "form",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/form_/form__gb_1.mp3",
@@ -22730,6 +22934,7 @@
     ]
   },
   {
+    "id": "form_verb",
     "word": "form",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/form_/form__gb_1.mp3",
@@ -22935,6 +23140,7 @@
     ]
   },
   {
+    "id": "formal_adjective",
     "word": "formal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forma/formal__gb_1.mp3",
@@ -23042,6 +23248,7 @@
     ]
   },
   {
+    "id": "format_noun",
     "word": "format",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forma/format__gb_2.mp3",
@@ -23087,6 +23294,7 @@
     ]
   },
   {
+    "id": "formation_noun",
     "word": "formation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forma/formation__gb_2.mp3",
@@ -23136,6 +23344,7 @@
     ]
   },
   {
+    "id": "former_adjective",
     "word": "former",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forme/former__gb_2.mp3",
@@ -23218,6 +23427,7 @@
     ]
   },
   {
+    "id": "formerly_adverb",
     "word": "formerly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forme/formerly__gb_1.mp3",
@@ -23245,6 +23455,7 @@
     ]
   },
   {
+    "id": "formula_noun",
     "word": "formula",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/formu/formula__gb_3.mp3",
@@ -23329,6 +23540,7 @@
     ]
   },
   {
+    "id": "formulate_verb",
     "word": "formulate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/formu/formulate__gb_1.mp3",
@@ -23369,6 +23581,7 @@
     ]
   },
   {
+    "id": "forth_adverb",
     "word": "forth",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forth/forth__gb_1.mp3",
@@ -23428,6 +23641,7 @@
     ]
   },
   {
+    "id": "forthcoming_adjective",
     "word": "forthcoming",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forth/forthcoming__gb_2.mp3",
@@ -23477,6 +23691,7 @@
     ]
   },
   {
+    "id": "fortunate_adjective",
     "word": "fortunate",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/fortu/fortunate__gb_1.mp3",
@@ -23508,6 +23723,7 @@
     ]
   },
   {
+    "id": "fortunately_adverb",
     "word": "fortunately",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/fortu/fortunately__gb_1.mp3",
@@ -23539,6 +23755,7 @@
     ]
   },
   {
+    "id": "fortune_noun",
     "word": "fortune",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/fortu/fortune__gb_1.mp3",
@@ -23646,6 +23863,7 @@
     ]
   },
   {
+    "id": "forty_number",
     "word": "forty",
     "pos": "number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forty/forty__gb_2.mp3",
@@ -23668,6 +23886,7 @@
     ]
   },
   {
+    "id": "forum_noun",
     "word": "forum",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forum/forum__gb_1.mp3",
@@ -23708,6 +23927,7 @@
     ]
   },
   {
+    "id": "forward_adjective",
     "word": "forward",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forwa/forward__gb_1.mp3",
@@ -23770,6 +23990,7 @@
     ]
   },
   {
+    "id": "forward_adverb",
     "word": "forward",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/for/forwa/forward__gb_1.mp3",
@@ -23916,6 +24137,7 @@
     ]
   },
   {
+    "id": "fossil_noun",
     "word": "fossil",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fos/fossi/fossil__gb_1.mp3",
@@ -23939,6 +24161,7 @@
     ]
   },
   {
+    "id": "foster_verb",
     "word": "foster",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fos/foste/foster__gb_1.mp3",
@@ -23971,6 +24194,7 @@
     ]
   },
   {
+    "id": "found_verb",
     "word": "found",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fou/found/found__gb_3.mp3",
@@ -24032,6 +24256,7 @@
     ]
   },
   {
+    "id": "foundation_noun",
     "word": "foundation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fou/found/foundation__gb_1.mp3",
@@ -24119,6 +24344,7 @@
     ]
   },
   {
+    "id": "founder_noun",
     "word": "founder",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fou/found/founder__gb_1.mp3",
@@ -24142,6 +24368,7 @@
     ]
   },
   {
+    "id": "four_number",
     "word": "four",
     "pos": "number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fou/four_/four__gb_2.mp3",
@@ -24244,6 +24471,7 @@
     ]
   },
   {
+    "id": "fourteen_number",
     "word": "fourteen",
     "pos": "number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fou/fourt/fourteen__gb_3.mp3",
@@ -24258,6 +24486,7 @@
     ]
   },
   {
+    "id": "fourth_ordinal_number",
     "word": "fourth",
     "pos": "ordinal number",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fou/fourt/fourth__gb_1.mp3",
@@ -24309,6 +24538,7 @@
     ]
   },
   {
+    "id": "fraction_noun",
     "word": "fraction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fra/fract/fraction__gb_2.mp3",
@@ -24354,6 +24584,7 @@
     ]
   },
   {
+    "id": "fragile_adjective",
     "word": "fragile",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fra/fragi/fragile__gb_1.mp3",
@@ -24424,6 +24655,7 @@
     ]
   },
   {
+    "id": "fragment_noun",
     "word": "fragment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fra/fragm/fragment__gb_1.mp3",
@@ -24460,6 +24692,7 @@
     ]
   },
   {
+    "id": "frame_noun",
     "word": "frame",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fra/frame/frame__gb_1.mp3",
@@ -24590,6 +24823,7 @@
     ]
   },
   {
+    "id": "frame_verb",
     "word": "frame",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fra/frame/frame__gb_1.mp3",
@@ -24661,6 +24895,7 @@
     ]
   },
   {
+    "id": "framework_noun",
     "word": "framework",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fra/frame/framework__gb_2.mp3",
@@ -24718,6 +24953,7 @@
     ]
   },
   {
+    "id": "franchise_noun",
     "word": "franchise",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fra/franc/franchise__gb_1.mp3",
@@ -24788,6 +25024,7 @@
     ]
   },
   {
+    "id": "frankly_adverb",
     "word": "frankly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fra/frank/frankly__gb_1.mp3",
@@ -24824,6 +25061,7 @@
     ]
   },
   {
+    "id": "fraud_noun",
     "word": "fraud",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fra/fraud/fraud__gb_1.mp3",
@@ -24868,6 +25106,7 @@
     ]
   },
   {
+    "id": "free_adjective",
     "word": "free",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fre/free_/free__gb_1.mp3",
@@ -25225,6 +25464,7 @@
     ]
   },
   {
+    "id": "free_adverb",
     "word": "free",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fre/free_/free__gb_1.mp3",
@@ -25283,6 +25523,7 @@
     ]
   },
   {
+    "id": "free_verb",
     "word": "free",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fre/free_/free__gb_1.mp3",
@@ -25378,6 +25619,7 @@
     ]
   },
   {
+    "id": "freedom_noun",
     "word": "freedom",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fre/freed/freedom__gb_1.mp3",
@@ -25511,6 +25753,7 @@
     ]
   },
   {
+    "id": "freely_adverb",
     "word": "freely",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fre/freel/freely__gb_1.mp3",
@@ -25606,6 +25849,7 @@
     ]
   },
   {
+    "id": "freeze_verb",
     "word": "freeze",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fre/freez/freeze__gb_1.mp3",
@@ -25808,6 +26052,7 @@
     ]
   },
   {
+    "id": "frequency_noun",
     "word": "frequency",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fre/frequ/frequency__gb_1.mp3",
@@ -25894,6 +26139,7 @@
     ]
   },
   {
+    "id": "frequent_adjective",
     "word": "frequent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fre/frequ/frequent__gb_3.mp3",
@@ -25925,6 +26171,7 @@
     ]
   },
   {
+    "id": "frequently_adverb",
     "word": "frequently",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fre/frequ/frequently__gb_1.mp3",
@@ -25956,6 +26203,7 @@
     ]
   },
   {
+    "id": "fresh_adjective",
     "word": "fresh",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fre/fresh/fresh__gb_2.mp3",
@@ -26196,6 +26444,7 @@
     ]
   },
   {
+    "id": "friday_noun",
     "word": "Friday",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fri/frida/friday_1_gb_1.mp3",
@@ -26283,6 +26532,7 @@
     ]
   },
   {
+    "id": "fridge_noun",
     "word": "fridge",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fri/fridg/fridge__gb_2.mp3",
@@ -26306,6 +26556,7 @@
     ]
   },
   {
+    "id": "friend_noun",
     "word": "friend",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fri/frien/friend__gb_1.mp3",
@@ -26489,6 +26740,7 @@
     ]
   },
   {
+    "id": "friendly_adjective",
     "word": "friendly",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fri/frien/friendly__gb_1.mp3",
@@ -26614,6 +26866,7 @@
     ]
   },
   {
+    "id": "friendship_noun",
     "word": "friendship",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fri/frien/friendship__gb_1.mp3",
@@ -26666,6 +26919,7 @@
     ]
   },
   {
+    "id": "frighten_verb",
     "word": "frighten",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fri/frigh/frighten__gb_1.mp3",
@@ -26727,6 +26981,7 @@
     ]
   },
   {
+    "id": "frightened_adjective",
     "word": "frightened",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fri/frigh/frightened__gb_3.mp3",
@@ -26803,6 +27058,7 @@
     ]
   },
   {
+    "id": "frightening_adjective",
     "word": "frightening",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fri/frigh/frightening__gb_1.mp3",
@@ -26842,6 +27098,7 @@
     ]
   },
   {
+    "id": "frog_noun",
     "word": "frog",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fro/frog_/frog__gb_2.mp3",
@@ -26877,6 +27134,7 @@
     ]
   },
   {
+    "id": "from_preposition",
     "word": "from",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fro/from_/from__gb_1.mp3",
@@ -27082,6 +27340,7 @@
     ]
   },
   {
+    "id": "front_adjective",
     "word": "front",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fro/front/front__gb_1.mp3",
@@ -27160,6 +27419,7 @@
     ]
   },
   {
+    "id": "front_noun",
     "word": "front",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fro/front/front__gb_1.mp3",
@@ -27521,6 +27781,7 @@
     ]
   },
   {
+    "id": "frozen_adjective",
     "word": "frozen",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fro/froze/frozen__gb_2.mp3",
@@ -27612,6 +27873,7 @@
     ]
   },
   {
+    "id": "fruit_noun",
     "word": "fruit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fru/fruit/fruit__gb_1.mp3",
@@ -27702,6 +27964,7 @@
     ]
   },
   {
+    "id": "frustrated_adjective",
     "word": "frustrated",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fru/frust/frustrated__gb_1.mp3",
@@ -27755,6 +28018,7 @@
     ]
   },
   {
+    "id": "frustrating_adjective",
     "word": "frustrating",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fru/frust/frustrating__gb_1.mp3",
@@ -27778,6 +28042,7 @@
     ]
   },
   {
+    "id": "frustration_noun",
     "word": "frustration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fru/frust/frustration__gb_1.mp3",
@@ -27831,6 +28096,7 @@
     ]
   },
   {
+    "id": "fry_verb",
     "word": "fry",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fry/fry__/fry__gb_1.mp3",
@@ -27875,6 +28141,7 @@
     ]
   },
   {
+    "id": "fuel_noun",
     "word": "fuel",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fue/fuel_/fuel__gb_2.mp3",
@@ -27947,6 +28214,7 @@
     ]
   },
   {
+    "id": "fuel_verb",
     "word": "fuel",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fue/fuel_/fuel__gb_2.mp3",
@@ -28000,6 +28268,7 @@
     ]
   },
   {
+    "id": "fulfil_verb",
     "word": "fulfil",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/ful/fulfi/fulfil__gb_2.mp3",
@@ -28087,6 +28356,7 @@
     ]
   },
   {
+    "id": "full_adjective",
     "word": "full",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/ful/full_/full__gb_2.mp3",
@@ -28348,6 +28618,7 @@
     ]
   },
   {
+    "id": "fully_adverb",
     "word": "fully",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/ful/fully/fully__gb_2.mp3",
@@ -28396,6 +28667,7 @@
     ]
   },
   {
+    "id": "fun_adjective",
     "word": "fun",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/fun__/fun__gb_2.mp3",
@@ -28440,6 +28712,7 @@
     ]
   },
   {
+    "id": "fun_noun",
     "word": "fun",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/fun__/fun__gb_2.mp3",
@@ -28567,6 +28840,7 @@
     ]
   },
   {
+    "id": "function_noun",
     "word": "function",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/funct/function__gb_2.mp3",
@@ -28632,6 +28906,7 @@
     ]
   },
   {
+    "id": "function_verb",
     "word": "function",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/funct/function__gb_2.mp3",
@@ -28663,6 +28938,7 @@
     ]
   },
   {
+    "id": "functional_adjective",
     "word": "functional",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/funct/functional__gb_3.mp3",
@@ -28716,6 +28992,7 @@
     ]
   },
   {
+    "id": "fund_noun",
     "word": "fund",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/fund_/fund__gb_2.mp3",
@@ -28798,6 +29075,7 @@
     ]
   },
   {
+    "id": "fund_verb",
     "word": "fund",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/fund_/fund__gb_2.mp3",
@@ -28845,6 +29123,7 @@
     ]
   },
   {
+    "id": "fundamental_adjective",
     "word": "fundamental",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/funda/fundamental__gb_2.mp3",
@@ -28910,6 +29189,7 @@
     ]
   },
   {
+    "id": "fundamentally_adverb",
     "word": "fundamentally",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/funda/fundamentally__gb_2.mp3",
@@ -28955,6 +29235,7 @@
     ]
   },
   {
+    "id": "funding_noun",
     "word": "funding",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/fundi/funding__gb_3.mp3",
@@ -28994,6 +29275,7 @@
     ]
   },
   {
+    "id": "fundraising_noun",
     "word": "fundraising",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/fund_/fund_raising_1_gb_1.mp3",
@@ -29013,6 +29295,7 @@
     ]
   },
   {
+    "id": "funeral_noun",
     "word": "funeral",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/funer/funeral__gb_1.mp3",
@@ -29044,6 +29327,7 @@
     ]
   },
   {
+    "id": "funny_adjective",
     "word": "funny",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fun/funny/funny__gb_2.mp3",
@@ -29185,6 +29469,7 @@
     ]
   },
   {
+    "id": "fur_noun",
     "word": "fur",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fur/fur__/fur__gb_1.mp3",
@@ -29262,6 +29547,7 @@
     ]
   },
   {
+    "id": "furious_adjective",
     "word": "furious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fur/furio/furious__gb_1.mp3",
@@ -29314,6 +29600,7 @@
     ]
   },
   {
+    "id": "furniture_noun",
     "word": "furniture",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fur/furni/furniture__gb_1.mp3",
@@ -29354,6 +29641,7 @@
     ]
   },
   {
+    "id": "further_adjective",
     "word": "further",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fur/furth/further__gb_2.mp3",
@@ -29401,6 +29689,7 @@
     ]
   },
   {
+    "id": "further_adverb",
     "word": "further",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fur/furth/further__gb_2.mp3",
@@ -29552,6 +29841,7 @@
     ]
   },
   {
+    "id": "furthermore_adverb",
     "word": "furthermore",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fur/furth/furthermore__gb_1.mp3",
@@ -29571,6 +29861,7 @@
     ]
   },
   {
+    "id": "future_adjective",
     "word": "future",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fut/futur/future__gb_1.mp3",
@@ -29618,6 +29909,7 @@
     ]
   },
   {
+    "id": "future_noun",
     "word": "future",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/f/fut/futur/future__gb_1.mp3",
@@ -29771,6 +30063,7 @@
     ]
   },
   {
+    "id": "old_fashioned_adjective",
     "word": "old-fashioned",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/o/old/old_f/old_fashioned_1_gb_2.mp3",

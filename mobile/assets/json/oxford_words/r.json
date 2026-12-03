@@ -1,5 +1,6 @@
 [
   {
+    "id": "all_right_adjective_adverb",
     "word": "all right",
     "pos": "adjective, adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/a/all/all_r/all_right_1_gb_2.mp3",
@@ -92,6 +93,7 @@
     ]
   },
   {
+    "id": "all_right_adjective_adverb_2",
     "word": "all right",
     "pos": "adjective, adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/a/all/all_r/all_right_1_gb_2.mp3",
@@ -184,6 +186,7 @@
     ]
   },
   {
+    "id": "all_right_exclamation",
     "word": "all right",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/a/all/all_r/all_right_1_gb_2.mp3",
@@ -239,6 +242,7 @@
     ]
   },
   {
+    "id": "race_noun",
     "word": "race",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rac/race_/race__gb_2.mp3",
@@ -415,6 +419,7 @@
     ]
   },
   {
+    "id": "race_verb",
     "word": "race",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rac/race_/race__gb_2.mp3",
@@ -518,6 +523,7 @@
     ]
   },
   {
+    "id": "racial_adjective",
     "word": "racial",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rac/racia/racial__gb_1.mp3",
@@ -566,6 +572,7 @@
     ]
   },
   {
+    "id": "racing_noun",
     "word": "racing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rac/racin/racing__gb_1.mp3",
@@ -618,6 +625,7 @@
     ]
   },
   {
+    "id": "racism_noun",
     "word": "racism",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rac/racis/racism__gb_1.mp3",
@@ -670,6 +678,7 @@
     ]
   },
   {
+    "id": "racist_adjective",
     "word": "racist",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rac/racis/racist__gb_1.mp3",
@@ -697,6 +706,7 @@
     ]
   },
   {
+    "id": "racist_noun",
     "word": "racist",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rac/racis/racist__gb_1.mp3",
@@ -720,6 +730,7 @@
     ]
   },
   {
+    "id": "radar_noun",
     "word": "radar",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rad/radar/radar__gb_1.mp3",
@@ -769,6 +780,7 @@
     ]
   },
   {
+    "id": "radiation_noun",
     "word": "radiation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rad/radia/radiation__gb_1.mp3",
@@ -825,6 +837,7 @@
     ]
   },
   {
+    "id": "radical_adjective",
     "word": "radical",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rad/radic/radical__gb_1.mp3",
@@ -894,6 +907,7 @@
     ]
   },
   {
+    "id": "radio_noun",
     "word": "radio",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rad/radio/radio__gb_2.mp3",
@@ -1020,6 +1034,7 @@
     ]
   },
   {
+    "id": "rage_noun",
     "word": "rage",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rag/rage_/rage__gb_1.mp3",
@@ -1069,6 +1084,7 @@
     ]
   },
   {
+    "id": "raid_noun",
     "word": "raid",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rai/raid_/raid__gb_1.mp3",
@@ -1122,6 +1138,7 @@
     ]
   },
   {
+    "id": "raid_verb",
     "word": "raid",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rai/raid_/raid__gb_1.mp3",
@@ -1171,6 +1188,7 @@
     ]
   },
   {
+    "id": "rail_noun",
     "word": "rail",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rai/rail_/rail__gb_1.mp3",
@@ -1260,6 +1278,7 @@
     ]
   },
   {
+    "id": "railway_noun",
     "word": "railway",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rai/railw/railway__gb_1.mp3",
@@ -1320,6 +1339,7 @@
     ]
   },
   {
+    "id": "rain_noun",
     "word": "rain",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rai/rain_/rain__gb_2.mp3",
@@ -1438,6 +1458,7 @@
     ]
   },
   {
+    "id": "rain_verb",
     "word": "rain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rai/rain_/rain__gb_2.mp3",
@@ -1522,6 +1543,7 @@
     ]
   },
   {
+    "id": "raise_verb",
     "word": "raise",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rai/raise/raise__gb_2.mp3",
@@ -1902,6 +1924,7 @@
     ]
   },
   {
+    "id": "rally_noun",
     "word": "rally",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ral/rally/rally__gb_1.mp3",
@@ -1968,6 +1991,7 @@
     ]
   },
   {
+    "id": "rally_verb",
     "word": "rally",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ral/rally/rally__gb_1.mp3",
@@ -2029,6 +2053,7 @@
     ]
   },
   {
+    "id": "random_adjective",
     "word": "random",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ran/rando/random__gb_2.mp3",
@@ -2094,6 +2119,7 @@
     ]
   },
   {
+    "id": "range_noun",
     "word": "range",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ran/range/range__gb_2.mp3",
@@ -2317,6 +2343,7 @@
     ]
   },
   {
+    "id": "range_verb",
     "word": "range",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ran/range/range__gb_2.mp3",
@@ -2391,6 +2418,7 @@
     ]
   },
   {
+    "id": "rank_noun",
     "word": "rank",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ran/rank_/rank__gb_2.mp3",
@@ -2575,6 +2603,7 @@
     ]
   },
   {
+    "id": "rank_verb",
     "word": "rank",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ran/rank_/rank__gb_2.mp3",
@@ -2654,6 +2683,7 @@
     ]
   },
   {
+    "id": "ranking_noun",
     "word": "ranking",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ran/ranki/ranking__gb_1.mp3",
@@ -2686,6 +2716,7 @@
     ]
   },
   {
+    "id": "rape_noun",
     "word": "rape",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rap/rape_/rape__gb_1.mp3",
@@ -2734,6 +2765,7 @@
     ]
   },
   {
+    "id": "rape_verb",
     "word": "rape",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rap/rape_/rape__gb_1.mp3",
@@ -2753,6 +2785,7 @@
     ]
   },
   {
+    "id": "rapid_adjective",
     "word": "rapid",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rap/rapid/rapid__gb_2.mp3",
@@ -2804,6 +2837,7 @@
     ]
   },
   {
+    "id": "rapidly_adverb",
     "word": "rapidly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rap/rapid/rapidly__gb_1.mp3",
@@ -2843,6 +2877,7 @@
     ]
   },
   {
+    "id": "rare_adjective",
     "word": "rare",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rar/rare_/rare__gb_1.mp3",
@@ -2936,6 +2971,7 @@
     ]
   },
   {
+    "id": "rarely_adverb",
     "word": "rarely",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rar/rarel/rarely__gb_1.mp3",
@@ -2983,6 +3019,7 @@
     ]
   },
   {
+    "id": "rat_noun",
     "word": "rat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rat/rat__/rat__gb_1.mp3",
@@ -3023,6 +3060,7 @@
     ]
   },
   {
+    "id": "rate_noun",
     "word": "rate",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rat/rate_/rate__gb_2.mp3",
@@ -3190,6 +3228,7 @@
     ]
   },
   {
+    "id": "rate_verb",
     "word": "rate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rat/rate_/rate__gb_2.mp3",
@@ -3289,6 +3328,7 @@
     ]
   },
   {
+    "id": "rather_adverb",
     "word": "rather",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rat/rathe/rather__gb_1.mp3",
@@ -3450,6 +3490,7 @@
     ]
   },
   {
+    "id": "rating_noun",
     "word": "rating",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rat/ratin/rating__gb_1.mp3",
@@ -3531,6 +3572,7 @@
     ]
   },
   {
+    "id": "ratio_noun",
     "word": "ratio",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rat/ratio/ratio__gb_1.mp3",
@@ -3558,6 +3600,7 @@
     ]
   },
   {
+    "id": "rational_adjective",
     "word": "rational",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rat/ratio/rational__gb_1.mp3",
@@ -3606,6 +3649,7 @@
     ]
   },
   {
+    "id": "raw_adjective",
     "word": "raw",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/raw/raw__/raw__gb_1.mp3",
@@ -3745,6 +3789,7 @@
     ]
   },
   {
+    "id": "ray_noun",
     "word": "ray",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ray/ray__/ray__gb_1.mp3",
@@ -3806,6 +3851,7 @@
     ]
   },
   {
+    "id": "reach_noun",
     "word": "reach",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reach/reach__gb_1.mp3",
@@ -3934,6 +3980,7 @@
     ]
   },
   {
+    "id": "reach_verb",
     "word": "reach",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reach/reach__gb_1.mp3",
@@ -4180,6 +4227,7 @@
     ]
   },
   {
+    "id": "react_verb",
     "word": "react",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/react/react__gb_1.mp3",
@@ -4261,6 +4309,7 @@
     ]
   },
   {
+    "id": "reaction_noun",
     "word": "reaction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/react/reaction__gb_3.mp3",
@@ -4402,6 +4451,7 @@
     ]
   },
   {
+    "id": "read_verb",
     "word": "read",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/read_/read__gb_1.mp3",
@@ -4680,6 +4730,7 @@
     ]
   },
   {
+    "id": "reader_noun",
     "word": "reader",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reade/reader__gb_1.mp3",
@@ -4782,6 +4833,7 @@
     ]
   },
   {
+    "id": "readily_adverb",
     "word": "readily",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/readi/readily__gb_1.mp3",
@@ -4810,6 +4862,7 @@
     ]
   },
   {
+    "id": "reading_noun",
     "word": "reading",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/readi/reading__gb_1.mp3",
@@ -4972,6 +5025,7 @@
     ]
   },
   {
+    "id": "ready_adjective",
     "word": "ready",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/ready/ready__gb_1.mp3",
@@ -5148,6 +5202,7 @@
     ]
   },
   {
+    "id": "real_adjective",
     "word": "real",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/real_/real__gb_2.mp3",
@@ -5392,6 +5447,7 @@
     ]
   },
   {
+    "id": "realistic_adjective",
     "word": "realistic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reali/realistic__gb_3.mp3",
@@ -5473,6 +5529,7 @@
     ]
   },
   {
+    "id": "reality_noun",
     "word": "reality",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reali/reality__gb_1.mp3",
@@ -5571,6 +5628,7 @@
     ]
   },
   {
+    "id": "realization_noun",
     "word": "realization",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reali/realization__gb_1.mp3",
@@ -5619,6 +5677,7 @@
     ]
   },
   {
+    "id": "realize_verb",
     "word": "realize",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reali/realize__gb_1.mp3",
@@ -5738,6 +5797,7 @@
     ]
   },
   {
+    "id": "really_adverb",
     "word": "really",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reall/really__gb_1.mp3",
@@ -5935,6 +5995,7 @@
     ]
   },
   {
+    "id": "realm_noun",
     "word": "realm",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/realm/realm__gb_1.mp3",
@@ -5980,6 +6041,7 @@
     ]
   },
   {
+    "id": "rear_adjective",
     "word": "rear",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/rear_/rear__gb_1.mp3",
@@ -6003,6 +6065,7 @@
     ]
   },
   {
+    "id": "rear_noun",
     "word": "rear",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/rear_/rear__gb_1.mp3",
@@ -6052,6 +6115,7 @@
     ]
   },
   {
+    "id": "reason_noun",
     "word": "reason",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reaso/reason__gb_2.mp3",
@@ -6264,6 +6328,7 @@
     ]
   },
   {
+    "id": "reasonable_adjective",
     "word": "reasonable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reaso/reasonable__gb_1.mp3",
@@ -6394,6 +6459,7 @@
     ]
   },
   {
+    "id": "reasonably_adverb",
     "word": "reasonably",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reaso/reasonably__gb_1.mp3",
@@ -6439,6 +6505,7 @@
     ]
   },
   {
+    "id": "reasoning_noun",
     "word": "reasoning",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reaso/reasoning__gb_1.mp3",
@@ -6462,6 +6529,7 @@
     ]
   },
   {
+    "id": "reassure_verb",
     "word": "reassure",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rea/reass/reassure__gb_1.mp3",
@@ -6489,6 +6557,7 @@
     ]
   },
   {
+    "id": "rebel_noun",
     "word": "rebel",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reb/rebel/rebel__gb_1.mp3",
@@ -6542,6 +6611,7 @@
     ]
   },
   {
+    "id": "rebellion_noun",
     "word": "rebellion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reb/rebel/rebellion__gb_1.mp3",
@@ -6595,6 +6665,7 @@
     ]
   },
   {
+    "id": "rebuild_verb",
     "word": "rebuild",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reb/rebui/rebuild__gb_1.mp3",
@@ -6639,6 +6710,7 @@
     ]
   },
   {
+    "id": "recall_verb",
     "word": "recall",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recal/recall__gb_2.mp3",
@@ -6745,6 +6817,7 @@
     ]
   },
   {
+    "id": "receipt_noun",
     "word": "receipt",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recei/receipt__gb_2.mp3",
@@ -6814,6 +6887,7 @@
     ]
   },
   {
+    "id": "receive_verb",
     "word": "receive",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recei/receive__gb_2.mp3",
@@ -6999,6 +7073,7 @@
     ]
   },
   {
+    "id": "receiver_noun",
     "word": "receiver",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recei/receiver__gb_1.mp3",
@@ -7069,6 +7144,7 @@
     ]
   },
   {
+    "id": "recent_adjective",
     "word": "recent",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recen/recent__gb_2.mp3",
@@ -7112,6 +7188,7 @@
     ]
   },
   {
+    "id": "recently_adverb",
     "word": "recently",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recen/recently__gb_2.mp3",
@@ -7175,6 +7252,7 @@
     ]
   },
   {
+    "id": "reception_noun",
     "word": "reception",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recep/reception__gb_1.mp3",
@@ -7312,6 +7390,7 @@
     ]
   },
   {
+    "id": "recession_noun",
     "word": "recession",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/reces/recession__gb_1.mp3",
@@ -7352,6 +7431,7 @@
     ]
   },
   {
+    "id": "recipe_noun",
     "word": "recipe",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recip/recipe__gb_1.mp3",
@@ -7424,6 +7504,7 @@
     ]
   },
   {
+    "id": "recipient_noun",
     "word": "recipient",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recip/recipient__gb_1.mp3",
@@ -7443,6 +7524,7 @@
     ]
   },
   {
+    "id": "reckon_verb",
     "word": "reckon",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recko/reckon__gb_1.mp3",
@@ -7560,6 +7642,7 @@
     ]
   },
   {
+    "id": "recognition_noun",
     "word": "recognition",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recog/recognition__gb_1.mp3",
@@ -7630,6 +7713,7 @@
     ]
   },
   {
+    "id": "recognize_verb",
     "word": "recognize",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recog/recognize__gb_2.mp3",
@@ -7773,6 +7857,7 @@
     ]
   },
   {
+    "id": "recommend_verb",
     "word": "recommend",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recom/recommend__gb_1.mp3",
@@ -7874,6 +7959,7 @@
     ]
   },
   {
+    "id": "recommendation_noun",
     "word": "recommendation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recom/recommendation__gb_1.mp3",
@@ -7963,6 +8049,7 @@
     ]
   },
   {
+    "id": "reconstruction_noun",
     "word": "reconstruction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recon/reconstruction__gb_1.mp3",
@@ -8025,6 +8112,7 @@
     ]
   },
   {
+    "id": "record_noun",
     "word": "record",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recor/record__gb_3.mp3",
@@ -8240,6 +8328,7 @@
     ]
   },
   {
+    "id": "record_verb",
     "word": "record",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recor/record__gb_4.mp3",
@@ -8348,6 +8437,7 @@
     ]
   },
   {
+    "id": "recording_noun",
     "word": "recording",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recor/recording__gb_1.mp3",
@@ -8429,6 +8519,7 @@
     ]
   },
   {
+    "id": "recount_verb",
     "word": "recount",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recou/recount__gb_1.mp3",
@@ -8456,6 +8547,7 @@
     ]
   },
   {
+    "id": "recover_verb",
     "word": "recover",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recov/recover__gb_2.mp3",
@@ -8552,6 +8644,7 @@
     ]
   },
   {
+    "id": "recovery_noun",
     "word": "recovery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recov/recovery__gb_1.mp3",
@@ -8618,6 +8711,7 @@
     ]
   },
   {
+    "id": "recruit_noun",
     "word": "recruit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recru/recruit__gb_1.mp3",
@@ -8650,6 +8744,7 @@
     ]
   },
   {
+    "id": "recruit_verb",
     "word": "recruit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recru/recruit__gb_1.mp3",
@@ -8699,6 +8794,7 @@
     ]
   },
   {
+    "id": "recruitment_noun",
     "word": "recruitment",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recru/recruitment__gb_1.mp3",
@@ -8726,6 +8822,7 @@
     ]
   },
   {
+    "id": "recycle_verb",
     "word": "recycle",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rec/recyc/recycle__gb_2.mp3",
@@ -8782,6 +8879,7 @@
     ]
   },
   {
+    "id": "red_adjective",
     "word": "red",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/red/red__/red__gb_1.mp3",
@@ -8931,6 +9029,7 @@
     ]
   },
   {
+    "id": "red_noun",
     "word": "red",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/red/red__/red__gb_1.mp3",
@@ -9009,6 +9108,7 @@
     ]
   },
   {
+    "id": "reduce_verb",
     "word": "reduce",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/red/reduc/reduce__gb_2.mp3",
@@ -9085,6 +9185,7 @@
     ]
   },
   {
+    "id": "reduction_noun",
     "word": "reduction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/red/reduc/reduction__gb_1.mp3",
@@ -9178,6 +9279,7 @@
     ]
   },
   {
+    "id": "refer_verb",
     "word": "refer",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refer/refer__gb_1.mp3",
@@ -9221,6 +9323,7 @@
     ]
   },
   {
+    "id": "referee_noun",
     "word": "referee",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refer/referee__gb_1.mp3",
@@ -9271,6 +9374,7 @@
     ]
   },
   {
+    "id": "reference_noun",
     "word": "reference",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refer/reference__gb_2.mp3",
@@ -9441,6 +9545,7 @@
     ]
   },
   {
+    "id": "referendum_noun",
     "word": "referendum",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refer/referendum__gb_1.mp3",
@@ -9464,6 +9569,7 @@
     ]
   },
   {
+    "id": "reflect_verb",
     "word": "reflect",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refle/reflect__gb_1.mp3",
@@ -9579,6 +9685,7 @@
     ]
   },
   {
+    "id": "reflection_noun",
     "word": "reflection",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refle/reflection__gb_1.mp3",
@@ -9659,6 +9766,7 @@
     ]
   },
   {
+    "id": "reform_noun",
     "word": "reform",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refor/reform__gb_1.mp3",
@@ -9694,6 +9802,7 @@
     ]
   },
   {
+    "id": "reform_verb",
     "word": "reform",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refor/reform__gb_1.mp3",
@@ -9734,6 +9843,7 @@
     ]
   },
   {
+    "id": "refuge_noun",
     "word": "refuge",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refug/refuge__gb_1.mp3",
@@ -9795,6 +9905,7 @@
     ]
   },
   {
+    "id": "refugee_noun",
     "word": "refugee",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refug/refugee__gb_1.mp3",
@@ -9826,6 +9937,7 @@
     ]
   },
   {
+    "id": "refusal_noun",
     "word": "refusal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refus/refusal__gb_1.mp3",
@@ -9853,6 +9965,7 @@
     ]
   },
   {
+    "id": "refuse_verb",
     "word": "refuse",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ref/refus/refuse__gb_1.mp3",
@@ -9975,6 +10088,7 @@
     ]
   },
   {
+    "id": "regain_verb",
     "word": "regain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regai/regain__gb_1.mp3",
@@ -10019,6 +10133,7 @@
     ]
   },
   {
+    "id": "regard_noun",
     "word": "regard",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regar/regard__gb_1.mp3",
@@ -10123,6 +10238,7 @@
     ]
   },
   {
+    "id": "regard_verb",
     "word": "regard",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regar/regard__gb_1.mp3",
@@ -10180,6 +10296,7 @@
     ]
   },
   {
+    "id": "regardless_adverb",
     "word": "regardless",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regar/regardless__gb_1.mp3",
@@ -10199,6 +10316,7 @@
     ]
   },
   {
+    "id": "regime_noun",
     "word": "regime",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regim/regime__gb_2.mp3",
@@ -10240,6 +10358,7 @@
     ]
   },
   {
+    "id": "region_noun",
     "word": "region",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regio/region__gb_2.mp3",
@@ -10323,6 +10442,7 @@
     ]
   },
   {
+    "id": "regional_adjective",
     "word": "regional",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regio/regional__gb_1.mp3",
@@ -10362,6 +10482,7 @@
     ]
   },
   {
+    "id": "register_noun",
     "word": "register",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regis/register__gb_2.mp3",
@@ -10439,6 +10560,7 @@
     ]
   },
   {
+    "id": "register_verb",
     "word": "register",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regis/register__gb_2.mp3",
@@ -10607,6 +10729,7 @@
     ]
   },
   {
+    "id": "registration_noun",
     "word": "registration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regis/registration__gb_1.mp3",
@@ -10668,6 +10791,7 @@
     ]
   },
   {
+    "id": "regret_noun",
     "word": "regret",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regre/regret__gb_1.mp3",
@@ -10727,6 +10851,7 @@
     ]
   },
   {
+    "id": "regret_verb",
     "word": "regret",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regre/regret__gb_1.mp3",
@@ -10815,6 +10940,7 @@
     ]
   },
   {
+    "id": "regular_adjective",
     "word": "regular",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regul/regular__gb_1.mp3",
@@ -11033,6 +11159,7 @@
     ]
   },
   {
+    "id": "regularly_adverb",
     "word": "regularly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regul/regularly__gb_2.mp3",
@@ -11094,6 +11221,7 @@
     ]
   },
   {
+    "id": "regulate_verb",
     "word": "regulate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regul/regulate__gb_1.mp3",
@@ -11134,6 +11262,7 @@
     ]
   },
   {
+    "id": "regulation_noun",
     "word": "regulation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regul/regulation__gb_3.mp3",
@@ -11182,6 +11311,7 @@
     ]
   },
   {
+    "id": "regulator_noun",
     "word": "regulator",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regul/regulator__gb_1.mp3",
@@ -11214,6 +11344,7 @@
     ]
   },
   {
+    "id": "regulatory_adjective",
     "word": "regulatory",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reg/regul/regulatory__gb_1.mp3",
@@ -11237,6 +11368,7 @@
     ]
   },
   {
+    "id": "rehabilitation_noun",
     "word": "rehabilitation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/reh/rehab/rehabilitation__gb_1.mp3",
@@ -11278,6 +11410,7 @@
     ]
   },
   {
+    "id": "reign_noun",
     "word": "reign",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rei/reign/reign__gb_1.mp3",
@@ -11314,6 +11447,7 @@
     ]
   },
   {
+    "id": "reign_verb",
     "word": "reign",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rei/reign/reign__gb_1.mp3",
@@ -11367,6 +11501,7 @@
     ]
   },
   {
+    "id": "reinforce_verb",
     "word": "reinforce",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rei/reinf/reinforce__gb_2.mp3",
@@ -11424,6 +11559,7 @@
     ]
   },
   {
+    "id": "reject_verb",
     "word": "reject",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rej/rejec/reject__gb_3.mp3",
@@ -11527,6 +11663,7 @@
     ]
   },
   {
+    "id": "rejection_noun",
     "word": "rejection",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rej/rejec/rejection__gb_1.mp3",
@@ -11586,6 +11723,7 @@
     ]
   },
   {
+    "id": "relate_verb",
     "word": "relate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relat/relate__gb_1.mp3",
@@ -11638,6 +11776,7 @@
     ]
   },
   {
+    "id": "related_adjective",
     "word": "related",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relat/related__gb_1.mp3",
@@ -11747,6 +11886,7 @@
     ]
   },
   {
+    "id": "relation_noun",
     "word": "relation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relat/relation__gb_1.mp3",
@@ -11844,6 +11984,7 @@
     ]
   },
   {
+    "id": "relationship_noun",
     "word": "relationship",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relat/relationship__gb_2.mp3",
@@ -11990,6 +12131,7 @@
     ]
   },
   {
+    "id": "relative_adjective",
     "word": "relative",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relat/relative__gb_1.mp3",
@@ -12073,6 +12215,7 @@
     ]
   },
   {
+    "id": "relative_noun",
     "word": "relative",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relat/relative__gb_1.mp3",
@@ -12113,6 +12256,7 @@
     ]
   },
   {
+    "id": "relatively_adverb",
     "word": "relatively",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relat/relatively__gb_2.mp3",
@@ -12181,6 +12325,7 @@
     ]
   },
   {
+    "id": "relax_verb",
     "word": "relax",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relax/relax__gb_1.mp3",
@@ -12308,6 +12453,7 @@
     ]
   },
   {
+    "id": "relaxed_adjective",
     "word": "relaxed",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relax/relaxed__gb_1.mp3",
@@ -12365,6 +12511,7 @@
     ]
   },
   {
+    "id": "relaxing_adjective",
     "word": "relaxing",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relax/relaxing__gb_1.mp3",
@@ -12396,6 +12543,7 @@
     ]
   },
   {
+    "id": "release_noun",
     "word": "release",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relea/release__gb_1.mp3",
@@ -12564,6 +12712,7 @@
     ]
   },
   {
+    "id": "release_verb",
     "word": "release",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relea/release__gb_1.mp3",
@@ -12751,6 +12900,7 @@
     ]
   },
   {
+    "id": "relevance_noun",
     "word": "relevance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relev/relevance__gb_1.mp3",
@@ -12783,6 +12933,7 @@
     ]
   },
   {
+    "id": "relevant_adjective",
     "word": "relevant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relev/relevant__gb_3.mp3",
@@ -12843,6 +12994,7 @@
     ]
   },
   {
+    "id": "reliability_noun",
     "word": "reliability",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relia/reliability__gb_1.mp3",
@@ -12884,6 +13036,7 @@
     ]
   },
   {
+    "id": "reliable_adjective",
     "word": "reliable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relia/reliable__gb_2.mp3",
@@ -12945,6 +13098,7 @@
     ]
   },
   {
+    "id": "relief_noun",
     "word": "relief",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relie/relief__gb_2.mp3",
@@ -13157,6 +13311,7 @@
     ]
   },
   {
+    "id": "relieve_verb",
     "word": "relieve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relie/relieve__gb_1.mp3",
@@ -13240,6 +13395,7 @@
     ]
   },
   {
+    "id": "relieved_adjective",
     "word": "relieved",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relie/relieved__gb_1.mp3",
@@ -13275,6 +13431,7 @@
     ]
   },
   {
+    "id": "religion_noun",
     "word": "religion",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relig/religion__gb_1.mp3",
@@ -13337,6 +13494,7 @@
     ]
   },
   {
+    "id": "religious_adjective",
     "word": "religious",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/relig/religious__gb_2.mp3",
@@ -13429,6 +13587,7 @@
     ]
   },
   {
+    "id": "reluctant_adjective",
     "word": "reluctant",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/reluc/reluctant__gb_2.mp3",
@@ -13460,6 +13619,7 @@
     ]
   },
   {
+    "id": "rely_verb",
     "word": "rely",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rel/rely_/rely__gb_1.mp3",
@@ -13469,6 +13629,7 @@
     "senses": []
   },
   {
+    "id": "remain_verb",
     "word": "remain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remai/remain__gb_1.mp3",
@@ -13677,6 +13838,7 @@
     ]
   },
   {
+    "id": "remainder_noun",
     "word": "remainder",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remai/remainder__gb_1.mp3",
@@ -13709,6 +13871,7 @@
     ]
   },
   {
+    "id": "remains_noun",
     "word": "remains",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remai/remains__gb_1.mp3",
@@ -13750,6 +13913,7 @@
     ]
   },
   {
+    "id": "remark_noun",
     "word": "remark",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remar/remark__gb_1.mp3",
@@ -13798,6 +13962,7 @@
     ]
   },
   {
+    "id": "remark_verb",
     "word": "remark",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remar/remark__gb_1.mp3",
@@ -13845,6 +14010,7 @@
     ]
   },
   {
+    "id": "remarkable_adjective",
     "word": "remarkable",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remar/remarkable__gb_1.mp3",
@@ -13880,6 +14046,7 @@
     ]
   },
   {
+    "id": "remarkably_adverb",
     "word": "remarkably",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remar/remarkably__gb_1.mp3",
@@ -13907,6 +14074,7 @@
     ]
   },
   {
+    "id": "remedy_noun",
     "word": "remedy",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remed/remedy__gb_1.mp3",
@@ -13960,6 +14128,7 @@
     ]
   },
   {
+    "id": "remember_verb",
     "word": "remember",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remem/remember__gb_1.mp3",
@@ -14177,6 +14346,7 @@
     ]
   },
   {
+    "id": "remind_verb",
     "word": "remind",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remin/remind__gb_1.mp3",
@@ -14252,6 +14422,7 @@
     ]
   },
   {
+    "id": "reminder_noun",
     "word": "reminder",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remin/reminder__gb_1.mp3",
@@ -14288,6 +14459,7 @@
     ]
   },
   {
+    "id": "remote_adjective",
     "word": "remote",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remot/remote__gb_3.mp3",
@@ -14434,6 +14606,7 @@
     ]
   },
   {
+    "id": "removal_noun",
     "word": "removal",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remov/removal__gb_1.mp3",
@@ -14504,6 +14677,7 @@
     ]
   },
   {
+    "id": "remove_verb",
     "word": "remove",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rem/remov/remove__gb_2.mp3",
@@ -14616,6 +14790,7 @@
     ]
   },
   {
+    "id": "render_verb",
     "word": "render",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ren/rende/render__gb_1.mp3",
@@ -14703,6 +14878,7 @@
     ]
   },
   {
+    "id": "renew_verb",
     "word": "renew",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ren/renew/renew__gb_1.mp3",
@@ -14781,6 +14957,7 @@
     ]
   },
   {
+    "id": "renowned_adjective",
     "word": "renowned",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ren/renow/renowned__gb_1.mp3",
@@ -14812,6 +14989,7 @@
     ]
   },
   {
+    "id": "rent_noun",
     "word": "rent",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ren/rent_/rent__gb_2.mp3",
@@ -14883,6 +15061,7 @@
     ]
   },
   {
+    "id": "rent_verb",
     "word": "rent",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ren/rent_/rent__gb_2.mp3",
@@ -14985,6 +15164,7 @@
     ]
   },
   {
+    "id": "rental_noun",
     "word": "rental",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ren/renta/rental__gb_1.mp3",
@@ -15030,6 +15210,7 @@
     ]
   },
   {
+    "id": "repair_noun",
     "word": "repair",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repai/repair__gb_1.mp3",
@@ -15106,6 +15287,7 @@
     ]
   },
   {
+    "id": "repair_verb",
     "word": "repair",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repai/repair__gb_1.mp3",
@@ -15186,6 +15368,7 @@
     ]
   },
   {
+    "id": "repeat_noun",
     "word": "repeat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repea/repeat__gb_2.mp3",
@@ -15242,6 +15425,7 @@
     ]
   },
   {
+    "id": "repeat_verb",
     "word": "repeat",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repea/repeat__gb_2.mp3",
@@ -15427,6 +15611,7 @@
     ]
   },
   {
+    "id": "repeated_adjective",
     "word": "repeated",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repea/repeated__gb_1.mp3",
@@ -15462,6 +15647,7 @@
     ]
   },
   {
+    "id": "replace_verb",
     "word": "replace",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repla/replace__gb_3.mp3",
@@ -15576,6 +15762,7 @@
     ]
   },
   {
+    "id": "replacement_noun",
     "word": "replacement",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repla/replacement__gb_1.mp3",
@@ -15621,6 +15808,7 @@
     ]
   },
   {
+    "id": "reply_noun",
     "word": "reply",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/reply/reply__gb_1.mp3",
@@ -15660,6 +15848,7 @@
     ]
   },
   {
+    "id": "reply_verb",
     "word": "reply",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/reply/reply__gb_1.mp3",
@@ -15724,6 +15913,7 @@
     ]
   },
   {
+    "id": "report_noun",
     "word": "report",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repor/report__gb_2.mp3",
@@ -15861,6 +16051,7 @@
     ]
   },
   {
+    "id": "report_verb",
     "word": "report",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repor/report__gb_2.mp3",
@@ -16048,6 +16239,7 @@
     ]
   },
   {
+    "id": "reportedly_adverb",
     "word": "reportedly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repor/reportedly__gb_1.mp3",
@@ -16071,6 +16263,7 @@
     ]
   },
   {
+    "id": "reporter_noun",
     "word": "reporter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repor/reporter__gb_1.mp3",
@@ -16102,6 +16295,7 @@
     ]
   },
   {
+    "id": "reporting_noun",
     "word": "reporting",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repor/reporting__gb_1.mp3",
@@ -16125,6 +16319,7 @@
     ]
   },
   {
+    "id": "represent_verb",
     "word": "represent",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repre/represent__gb_1.mp3",
@@ -16321,6 +16516,7 @@
     ]
   },
   {
+    "id": "representation_noun",
     "word": "representation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repre/representation__gb_1.mp3",
@@ -16366,6 +16562,7 @@
     ]
   },
   {
+    "id": "representative_adjective",
     "word": "representative",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repre/representative__gb_3.mp3",
@@ -16423,6 +16620,7 @@
     ]
   },
   {
+    "id": "representative_noun",
     "word": "representative",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repre/representative__gb_3.mp3",
@@ -16488,6 +16686,7 @@
     ]
   },
   {
+    "id": "reproduce_verb",
     "word": "reproduce",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repro/reproduce__gb_1.mp3",
@@ -16549,6 +16748,7 @@
     ]
   },
   {
+    "id": "reproduction_noun",
     "word": "reproduction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repro/reproduction__gb_1.mp3",
@@ -16603,6 +16803,7 @@
     ]
   },
   {
+    "id": "republic_noun",
     "word": "republic",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/repub/republic__gb_1.mp3",
@@ -16626,6 +16827,7 @@
     ]
   },
   {
+    "id": "reputation_noun",
     "word": "reputation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rep/reput/reputation__gb_1.mp3",
@@ -16681,6 +16883,7 @@
     ]
   },
   {
+    "id": "request_noun",
     "word": "request",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/req/reque/request__gb_1.mp3",
@@ -16758,6 +16961,7 @@
     ]
   },
   {
+    "id": "request_verb",
     "word": "request",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/req/reque/request__gb_1.mp3",
@@ -16809,6 +17013,7 @@
     ]
   },
   {
+    "id": "require_verb",
     "word": "require",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/req/requi/require__gb_2.mp3",
@@ -16901,6 +17106,7 @@
     ]
   },
   {
+    "id": "requirement_noun",
     "word": "requirement",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/req/requi/requirement__gb_2.mp3",
@@ -16953,6 +17159,7 @@
     ]
   },
   {
+    "id": "rescue_noun",
     "word": "rescue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/rescu/rescue__gb_1.mp3",
@@ -17005,6 +17212,7 @@
     ]
   },
   {
+    "id": "rescue_verb",
     "word": "rescue",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/rescu/rescue__gb_1.mp3",
@@ -17052,6 +17260,7 @@
     ]
   },
   {
+    "id": "research_noun",
     "word": "research",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resea/research__gb_6.mp3",
@@ -17119,6 +17328,7 @@
     ]
   },
   {
+    "id": "research_verb",
     "word": "research",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resea/research__gb_6.mp3",
@@ -17158,6 +17368,7 @@
     ]
   },
   {
+    "id": "researcher_noun",
     "word": "researcher",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resea/researcher__gb_4.mp3",
@@ -17193,6 +17404,7 @@
     ]
   },
   {
+    "id": "resemble_verb",
     "word": "resemble",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resem/resemble__gb_2.mp3",
@@ -17220,6 +17432,7 @@
     ]
   },
   {
+    "id": "reservation_noun",
     "word": "reservation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/reser/reservation__gb_2.mp3",
@@ -17268,6 +17481,7 @@
     ]
   },
   {
+    "id": "reserve_noun",
     "word": "reserve",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/reser/reserve__gb_1.mp3",
@@ -17389,6 +17603,7 @@
     ]
   },
   {
+    "id": "reserve_verb",
     "word": "reserve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/reser/reserve__gb_1.mp3",
@@ -17455,6 +17670,7 @@
     ]
   },
   {
+    "id": "reside_verb",
     "word": "reside",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resid/reside__gb_1.mp3",
@@ -17478,6 +17694,7 @@
     ]
   },
   {
+    "id": "residence_noun",
     "word": "residence",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resid/residence__gb_1.mp3",
@@ -17540,6 +17757,7 @@
     ]
   },
   {
+    "id": "resident_adjective",
     "word": "resident",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resid/resident__gb_2.mp3",
@@ -17567,6 +17785,7 @@
     ]
   },
   {
+    "id": "resident_noun",
     "word": "resident",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resid/resident__gb_2.mp3",
@@ -17603,6 +17822,7 @@
     ]
   },
   {
+    "id": "residential_adjective",
     "word": "residential",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resid/residential__gb_2.mp3",
@@ -17639,6 +17859,7 @@
     ]
   },
   {
+    "id": "residue_noun",
     "word": "residue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resid/residue__gb_1.mp3",
@@ -17667,6 +17888,7 @@
     ]
   },
   {
+    "id": "resign_verb",
     "word": "resign",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resig/resign__gb_1.mp3",
@@ -17702,6 +17924,7 @@
     ]
   },
   {
+    "id": "resignation_noun",
     "word": "resignation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resig/resignation__gb_1.mp3",
@@ -17755,6 +17978,7 @@
     ]
   },
   {
+    "id": "resist_verb",
     "word": "resist",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resis/resist__gb_1.mp3",
@@ -17837,6 +18061,7 @@
     ]
   },
   {
+    "id": "resistance_noun",
     "word": "resistance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resis/resistance__gb_1.mp3",
@@ -17920,6 +18145,7 @@
     ]
   },
   {
+    "id": "resolution_noun",
     "word": "resolution",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resol/resolution__gb_1.mp3",
@@ -18007,6 +18233,7 @@
     ]
   },
   {
+    "id": "resolve_verb",
     "word": "resolve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resol/resolve__gb_2.mp3",
@@ -18096,6 +18323,7 @@
     ]
   },
   {
+    "id": "resort_noun",
     "word": "resort",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resor/resort__gb_1.mp3",
@@ -18157,6 +18385,7 @@
     ]
   },
   {
+    "id": "resource_noun",
     "word": "resource",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resou/resource__gb_1.mp3",
@@ -18246,6 +18475,7 @@
     ]
   },
   {
+    "id": "respect_noun",
     "word": "respect",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/respe/respect__gb_1.mp3",
@@ -18376,6 +18606,7 @@
     ]
   },
   {
+    "id": "respect_verb",
     "word": "respect",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/respe/respect__gb_1.mp3",
@@ -18437,6 +18668,7 @@
     ]
   },
   {
+    "id": "respective_adjective",
     "word": "respective",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/respe/respective__gb_1.mp3",
@@ -18460,6 +18692,7 @@
     ]
   },
   {
+    "id": "respectively_adverb",
     "word": "respectively",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/respe/respectively__gb_2.mp3",
@@ -18479,6 +18712,7 @@
     ]
   },
   {
+    "id": "respond_verb",
     "word": "respond",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/respo/respond__gb_2.mp3",
@@ -18577,6 +18811,7 @@
     ]
   },
   {
+    "id": "response_noun",
     "word": "response",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/respo/response__gb_2.mp3",
@@ -18658,6 +18893,7 @@
     ]
   },
   {
+    "id": "responsibility_noun",
     "word": "responsibility",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/respo/responsibility__gb_1.mp3",
@@ -18759,6 +18995,7 @@
     ]
   },
   {
+    "id": "responsible_adjective",
     "word": "responsible",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/respo/responsible__gb_2.mp3",
@@ -18879,6 +19116,7 @@
     ]
   },
   {
+    "id": "rest_noun",
     "word": "rest",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/rest_/rest__gb_1.mp3",
@@ -19066,6 +19304,7 @@
     ]
   },
   {
+    "id": "rest_verb",
     "word": "rest",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/rest_/rest__gb_1.mp3",
@@ -19200,6 +19439,7 @@
     ]
   },
   {
+    "id": "restaurant_noun",
     "word": "restaurant",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resta/restaurant__gb_3.mp3",
@@ -19235,6 +19475,7 @@
     ]
   },
   {
+    "id": "restoration_noun",
     "word": "restoration",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resto/restoration__gb_1.mp3",
@@ -19289,6 +19530,7 @@
     ]
   },
   {
+    "id": "restore_verb",
     "word": "restore",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resto/restore__gb_2.mp3",
@@ -19376,6 +19618,7 @@
     ]
   },
   {
+    "id": "restraint_noun",
     "word": "restraint",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/restr/restraint__gb_1.mp3",
@@ -19443,6 +19686,7 @@
     ]
   },
   {
+    "id": "restrict_verb",
     "word": "restrict",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/restr/restrict__gb_2.mp3",
@@ -19509,6 +19753,7 @@
     ]
   },
   {
+    "id": "restriction_noun",
     "word": "restriction",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/restr/restriction__gb_1.mp3",
@@ -19562,6 +19807,7 @@
     ]
   },
   {
+    "id": "result_noun",
     "word": "result",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resul/result__gb_3.mp3",
@@ -19740,6 +19986,7 @@
     ]
   },
   {
+    "id": "result_verb",
     "word": "result",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resul/result__gb_3.mp3",
@@ -19800,6 +20047,7 @@
     ]
   },
   {
+    "id": "resume_verb",
     "word": "resume",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/res/resum/resume__gb_2.mp3",
@@ -19844,6 +20092,7 @@
     ]
   },
   {
+    "id": "retail_noun",
     "word": "retail",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ret/retai/retail__gb_1.mp3",
@@ -19871,6 +20120,7 @@
     ]
   },
   {
+    "id": "retain_verb",
     "word": "retain",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ret/retai/retain__gb_2.mp3",
@@ -19932,6 +20182,7 @@
     ]
   },
   {
+    "id": "retire_verb",
     "word": "retire",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ret/retir/retire__gb_1.mp3",
@@ -20031,6 +20282,7 @@
     ]
   },
   {
+    "id": "retired_adjective",
     "word": "retired",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ret/retir/retired__gb_1.mp3",
@@ -20058,6 +20310,7 @@
     ]
   },
   {
+    "id": "retirement_noun",
     "word": "retirement",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ret/retir/retirement__gb_1.mp3",
@@ -20123,6 +20376,7 @@
     ]
   },
   {
+    "id": "retreat_noun",
     "word": "retreat",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ret/retre/retreat__gb_1.mp3",
@@ -20203,6 +20457,7 @@
     ]
   },
   {
+    "id": "retreat_verb",
     "word": "retreat",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ret/retre/retreat__gb_1.mp3",
@@ -20282,6 +20537,7 @@
     ]
   },
   {
+    "id": "retrieve_verb",
     "word": "retrieve",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ret/retri/retrieve__gb_1.mp3",
@@ -20335,6 +20591,7 @@
     ]
   },
   {
+    "id": "return_noun",
     "word": "return",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ret/retur/return__gb_1.mp3",
@@ -20612,6 +20869,7 @@
     ]
   },
   {
+    "id": "return_verb",
     "word": "return",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ret/retur/return__gb_1.mp3",
@@ -20824,6 +21082,7 @@
     ]
   },
   {
+    "id": "reveal_verb",
     "word": "reveal",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/revea/reveal__gb_1.mp3",
@@ -20908,6 +21167,7 @@
     ]
   },
   {
+    "id": "revelation_noun",
     "word": "revelation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/revel/revelation__gb_1.mp3",
@@ -20962,6 +21222,7 @@
     ]
   },
   {
+    "id": "revenge_noun",
     "word": "revenge",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/reven/revenge__gb_1.mp3",
@@ -21010,6 +21271,7 @@
     ]
   },
   {
+    "id": "revenue_noun",
     "word": "revenue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/reven/revenue__gb_2.mp3",
@@ -21041,6 +21303,7 @@
     ]
   },
   {
+    "id": "reverse_adjective",
     "word": "reverse",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/rever/reverse__gb_2.mp3",
@@ -21085,6 +21348,7 @@
     ]
   },
   {
+    "id": "reverse_noun",
     "word": "reverse",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/rever/reverse__gb_2.mp3",
@@ -21185,6 +21449,7 @@
     ]
   },
   {
+    "id": "reverse_verb",
     "word": "reverse",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/rever/reverse__gb_2.mp3",
@@ -21302,6 +21567,7 @@
     ]
   },
   {
+    "id": "review_noun",
     "word": "review",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/revie/review__gb_2.mp3",
@@ -21424,6 +21690,7 @@
     ]
   },
   {
+    "id": "review_verb",
     "word": "review",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/revie/review__gb_2.mp3",
@@ -21553,6 +21820,7 @@
     ]
   },
   {
+    "id": "revise_verb",
     "word": "revise",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/revis/revise__gb_2.mp3",
@@ -21630,6 +21898,7 @@
     ]
   },
   {
+    "id": "revision_noun",
     "word": "revision",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/revis/revision__gb_1.mp3",
@@ -21679,6 +21948,7 @@
     ]
   },
   {
+    "id": "revival_noun",
     "word": "revival",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/reviv/revival__gb_1.mp3",
@@ -21732,6 +22002,7 @@
     ]
   },
   {
+    "id": "revive_verb",
     "word": "revive",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/reviv/revive__gb_1.mp3",
@@ -21793,6 +22064,7 @@
     ]
   },
   {
+    "id": "revolution_noun",
     "word": "revolution",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/revol/revolution__gb_2.mp3",
@@ -21862,6 +22134,7 @@
     ]
   },
   {
+    "id": "revolutionary_adjective",
     "word": "revolutionary",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rev/revol/revolutionary__gb_1.mp3",
@@ -21910,6 +22183,7 @@
     ]
   },
   {
+    "id": "reward_noun",
     "word": "reward",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rew/rewar/reward__gb_1.mp3",
@@ -21974,6 +22248,7 @@
     ]
   },
   {
+    "id": "reward_verb",
     "word": "reward",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rew/rewar/reward__gb_1.mp3",
@@ -22013,6 +22288,7 @@
     ]
   },
   {
+    "id": "rhetoric_noun",
     "word": "rhetoric",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rhe/rheto/rhetoric__gb_1.mp3",
@@ -22044,6 +22320,7 @@
     ]
   },
   {
+    "id": "rhythm_noun",
     "word": "rhythm",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rhy/rhyth/rhythm__gb_1.mp3",
@@ -22112,6 +22389,7 @@
     ]
   },
   {
+    "id": "rice_noun",
     "word": "rice",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ric/rice_/rice__gb_2.mp3",
@@ -22167,6 +22445,7 @@
     ]
   },
   {
+    "id": "rich_adjective",
     "word": "rich",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ric/rich_/rich__gb_2.mp3",
@@ -22363,6 +22642,7 @@
     ]
   },
   {
+    "id": "rid_verb",
     "word": "rid",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rid/rid__/rid__gb_1.mp3",
@@ -22420,6 +22700,7 @@
     ]
   },
   {
+    "id": "ride_noun",
     "word": "ride",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rid/ride_/ride__gb_2.mp3",
@@ -22553,6 +22834,7 @@
     ]
   },
   {
+    "id": "ride_verb",
     "word": "ride",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rid/ride_/ride__gb_2.mp3",
@@ -22747,6 +23029,7 @@
     ]
   },
   {
+    "id": "ridiculous_adjective",
     "word": "ridiculous",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rid/ridic/ridiculous__gb_1.mp3",
@@ -22782,6 +23065,7 @@
     ]
   },
   {
+    "id": "rifle_noun",
     "word": "rifle",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rif/rifle/rifle__gb_1.mp3",
@@ -22805,6 +23089,7 @@
     ]
   },
   {
+    "id": "right_adjective",
     "word": "right",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rig/right/right__gb_4.mp3",
@@ -23179,6 +23464,7 @@
     ]
   },
   {
+    "id": "right_adverb",
     "word": "right",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rig/right/right__gb_4.mp3",
@@ -23409,6 +23695,7 @@
     ]
   },
   {
+    "id": "right_noun",
     "word": "right",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rig/right/right__gb_4.mp3",
@@ -23682,6 +23969,7 @@
     ]
   },
   {
+    "id": "ring_noun",
     "word": "ring",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rin/ring_/ring__gb_1.mp3",
@@ -23816,6 +24104,7 @@
     ]
   },
   {
+    "id": "ring_verb",
     "word": "ring",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rin/ring_/ring__gb_1.mp3",
@@ -23856,6 +24145,7 @@
     ]
   },
   {
+    "id": "riot_noun",
     "word": "riot",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rio/riot_/riot__gb_1.mp3",
@@ -23943,6 +24233,7 @@
     ]
   },
   {
+    "id": "rip_verb",
     "word": "rip",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rip/rip__/rip__gb_2.mp3",
@@ -24064,6 +24355,7 @@
     ]
   },
   {
+    "id": "rise_noun",
     "word": "rise",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ris/rise_/rise__gb_2.mp3",
@@ -24212,6 +24504,7 @@
     ]
   },
   {
+    "id": "rise_verb",
     "word": "rise",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ris/rise_/rise__gb_2.mp3",
@@ -24499,6 +24792,7 @@
     ]
   },
   {
+    "id": "risk_noun",
     "word": "risk",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ris/risk_/risk__gb_2.mp3",
@@ -24694,6 +24988,7 @@
     ]
   },
   {
+    "id": "risk_verb",
     "word": "risk",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ris/risk_/risk__gb_2.mp3",
@@ -24776,6 +25071,7 @@
     ]
   },
   {
+    "id": "risky_adjective",
     "word": "risky",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ris/risky/risky__gb_1.mp3",
@@ -24803,6 +25099,7 @@
     ]
   },
   {
+    "id": "ritual_noun",
     "word": "ritual",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rit/ritua/ritual__gb_1.mp3",
@@ -24835,6 +25132,7 @@
     ]
   },
   {
+    "id": "rival_adjective",
     "word": "rival",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/riv/rival/rival__gb_1.mp3",
@@ -24862,6 +25160,7 @@
     ]
   },
   {
+    "id": "rival_noun",
     "word": "rival",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/riv/rival/rival__gb_1.mp3",
@@ -24905,6 +25204,7 @@
     ]
   },
   {
+    "id": "river_noun",
     "word": "river",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/riv/river/river__gb_1.mp3",
@@ -24981,6 +25281,7 @@
     ]
   },
   {
+    "id": "road_noun",
     "word": "road",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/roa/road_/road__gb_1.mp3",
@@ -25216,6 +25517,7 @@
     ]
   },
   {
+    "id": "rob_verb",
     "word": "rob",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rob/rob__/rob__gb_1.mp3",
@@ -25260,6 +25562,7 @@
     ]
   },
   {
+    "id": "robbery_noun",
     "word": "robbery",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rob/robbe/robbery__gb_1.mp3",
@@ -25291,6 +25594,7 @@
     ]
   },
   {
+    "id": "robot_noun",
     "word": "robot",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rob/robot/robot__gb_2.mp3",
@@ -25336,6 +25640,7 @@
     ]
   },
   {
+    "id": "robust_adjective",
     "word": "robust",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rob/robus/robust__gb_3.mp3",
@@ -25386,6 +25691,7 @@
     ]
   },
   {
+    "id": "rock_noun",
     "word": "rock",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/roc/rock_/rock__gb_1.mp3",
@@ -25546,6 +25852,7 @@
     ]
   },
   {
+    "id": "rock_verb",
     "word": "rock",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/roc/rock_/rock__gb_1.mp3",
@@ -25668,6 +25975,7 @@
     ]
   },
   {
+    "id": "rocket_noun",
     "word": "rocket",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/roc/rocke/rocket__gb_1.mp3",
@@ -25720,6 +26028,7 @@
     ]
   },
   {
+    "id": "rod_noun",
     "word": "rod",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rod/rod__/rod__gb_1.mp3",
@@ -25777,6 +26086,7 @@
     ]
   },
   {
+    "id": "role_noun",
     "word": "role",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rol/role_/role__gb_2.mp3",
@@ -25870,6 +26180,7 @@
     ]
   },
   {
+    "id": "roll_noun",
     "word": "roll",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rol/role_/role__gb_2.mp3",
@@ -26018,6 +26329,7 @@
     ]
   },
   {
+    "id": "roll_verb",
     "word": "roll",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rol/role_/role__gb_2.mp3",
@@ -26389,6 +26701,7 @@
     ]
   },
   {
+    "id": "romance_noun",
     "word": "romance",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rom/roman/romance__gb_3.mp3",
@@ -26452,6 +26765,7 @@
     ]
   },
   {
+    "id": "romantic_adjective",
     "word": "romantic",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rom/roman/romantic__gb_1.mp3",
@@ -26559,6 +26873,7 @@
     ]
   },
   {
+    "id": "roof_noun",
     "word": "roof",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/roo/roof_/roof__gb_3.mp3",
@@ -26702,6 +27017,7 @@
     ]
   },
   {
+    "id": "room_noun",
     "word": "room",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/roo/room_/room__gb_3.mp3",
@@ -26881,6 +27197,7 @@
     ]
   },
   {
+    "id": "root_noun",
     "word": "root",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rou/route/route__gb_3.mp3",
@@ -27049,6 +27366,7 @@
     ]
   },
   {
+    "id": "rope_noun",
     "word": "rope",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rop/rope_/rope__gb_1.mp3",
@@ -27140,6 +27458,7 @@
     ]
   },
   {
+    "id": "rose_noun",
     "word": "rose",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/ros/rose_/rose__gb_3.mp3",
@@ -27214,6 +27533,7 @@
     ]
   },
   {
+    "id": "rotate_verb",
     "word": "rotate",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rot/rotat/rotate__gb_1.mp3",
@@ -27258,6 +27578,7 @@
     ]
   },
   {
+    "id": "rotation_noun",
     "word": "rotation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rot/rotat/rotation__gb_1.mp3",
@@ -27311,6 +27632,7 @@
     ]
   },
   {
+    "id": "rough_adjective",
     "word": "rough",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rou/rough/rough__gb_1.mp3",
@@ -27541,6 +27863,7 @@
     ]
   },
   {
+    "id": "roughly_adverb",
     "word": "roughly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rou/rough/roughly__gb_1.mp3",
@@ -27594,6 +27917,7 @@
     ]
   },
   {
+    "id": "round_adjective",
     "word": "round",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rou/round/round__gb_1.mp3",
@@ -27691,6 +28015,7 @@
     ]
   },
   {
+    "id": "round_adverb",
     "word": "round",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rou/round/round__gb_1.mp3",
@@ -27864,6 +28189,7 @@
     ]
   },
   {
+    "id": "round_noun",
     "word": "round",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rou/round/round__gb_1.mp3",
@@ -28079,6 +28405,7 @@
     ]
   },
   {
+    "id": "round_preposition",
     "word": "round",
     "pos": "preposition",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rou/round/round__gb_1.mp3",
@@ -28176,6 +28503,7 @@
     ]
   },
   {
+    "id": "route_noun",
     "word": "route",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rou/route/route__gb_4.mp3",
@@ -28294,6 +28622,7 @@
     ]
   },
   {
+    "id": "routine_adjective",
     "word": "routine",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rou/routi/routine__gb_1.mp3",
@@ -28359,6 +28688,7 @@
     ]
   },
   {
+    "id": "routine_noun",
     "word": "routine",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rou/routi/routine__gb_1.mp3",
@@ -28436,6 +28766,7 @@
     ]
   },
   {
+    "id": "row_noun",
     "word": "row",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/row/row__/row__gb_1.mp3",
@@ -28562,6 +28893,7 @@
     ]
   },
   {
+    "id": "royal_adjective",
     "word": "royal",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/roy/royal/royal__gb_1.mp3",
@@ -28627,6 +28959,7 @@
     ]
   },
   {
+    "id": "rub_verb",
     "word": "rub",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rub/rub__/rub__gb_1.mp3",
@@ -28779,6 +29112,7 @@
     ]
   },
   {
+    "id": "rubber_adjective",
     "word": "rubber",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rub/rubbe/rubber__gb_2.mp3",
@@ -28806,6 +29140,7 @@
     ]
   },
   {
+    "id": "rubber_noun",
     "word": "rubber",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rub/rubbe/rubber__gb_2.mp3",
@@ -28866,6 +29201,7 @@
     ]
   },
   {
+    "id": "rubbish_noun",
     "word": "rubbish",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rub/rubbi/rubbish__gb_1.mp3",
@@ -28951,6 +29287,7 @@
     ]
   },
   {
+    "id": "rude_adjective",
     "word": "rude",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rud/rude_/rude__gb_1.mp3",
@@ -29061,6 +29398,7 @@
     ]
   },
   {
+    "id": "rugby_noun",
     "word": "rugby",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rug/rugby/rugby__gb_1.mp3",
@@ -29092,6 +29430,7 @@
     ]
   },
   {
+    "id": "ruin_noun",
     "word": "ruin",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rui/ruin_/ruin__gb_1.mp3",
@@ -29196,6 +29535,7 @@
     ]
   },
   {
+    "id": "ruin_verb",
     "word": "ruin",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rui/ruin_/ruin__gb_1.mp3",
@@ -29240,6 +29580,7 @@
     ]
   },
   {
+    "id": "rule_noun",
     "word": "rule",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rul/rule_/rule__gb_1.mp3",
@@ -29449,6 +29790,7 @@
     ]
   },
   {
+    "id": "rule_verb",
     "word": "rule",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rul/rule_/rule__gb_1.mp3",
@@ -29586,6 +29928,7 @@
     ]
   },
   {
+    "id": "ruling_noun",
     "word": "ruling",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rul/rulin/ruling__gb_1.mp3",
@@ -29609,6 +29952,7 @@
     ]
   },
   {
+    "id": "rumour_noun",
     "word": "rumour",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rum/rumou/rumour__gb_1.mp3",
@@ -29652,6 +29996,7 @@
     ]
   },
   {
+    "id": "run_noun",
     "word": "run",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/run/run__/run__gb_1.mp3",
@@ -29907,6 +30252,7 @@
     ]
   },
   {
+    "id": "run_verb",
     "word": "run",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/run/run__/run__gb_1.mp3",
@@ -30525,6 +30871,7 @@
     ]
   },
   {
+    "id": "runner_noun",
     "word": "runner",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/run/runne/runner__gb_1.mp3",
@@ -30594,6 +30941,7 @@
     ]
   },
   {
+    "id": "running_noun",
     "word": "running",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/run/runni/running__gb_3.mp3",
@@ -30663,6 +31011,7 @@
     ]
   },
   {
+    "id": "rural_adjective",
     "word": "rural",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rur/rural/rural__gb_4.mp3",
@@ -30710,6 +31059,7 @@
     ]
   },
   {
+    "id": "rush_noun",
     "word": "rush",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rus/rush_/rush__gb_1.mp3",
@@ -30895,6 +31245,7 @@
     ]
   },
   {
+    "id": "rush_verb",
     "word": "rush",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/r/rus/rush_/rush__gb_1.mp3",

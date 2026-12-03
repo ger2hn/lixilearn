@@ -1,5 +1,6 @@
 [
   {
+    "id": "qualification_noun",
     "word": "qualification",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qua/quali/qualification__gb_1.mp3",
@@ -82,6 +83,7 @@
     ]
   },
   {
+    "id": "qualified_adjective",
     "word": "qualified",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qua/quali/qualified__gb_1.mp3",
@@ -163,6 +165,7 @@
     ]
   },
   {
+    "id": "qualify_verb",
     "word": "qualify",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qua/quali/qualify__gb_1.mp3",
@@ -276,6 +279,7 @@
     ]
   },
   {
+    "id": "quality_noun",
     "word": "quality",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qua/quali/quality__gb_3.mp3",
@@ -390,6 +394,7 @@
     ]
   },
   {
+    "id": "quantity_noun",
     "word": "quantity",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qua/quant/quantity__gb_3.mp3",
@@ -471,6 +476,7 @@
     ]
   },
   {
+    "id": "quarter_noun",
     "word": "quarter",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qua/quart/quarter__gb_1.mp3",
@@ -643,6 +649,7 @@
     ]
   },
   {
+    "id": "queen_noun",
     "word": "queen",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/que/queen/queen_1_gb_1.mp3",
@@ -750,6 +757,7 @@
     ]
   },
   {
+    "id": "query_noun",
     "word": "query",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/que/query/query__gb_1.mp3",
@@ -782,6 +790,7 @@
     ]
   },
   {
+    "id": "quest_noun",
     "word": "quest",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/que/quest/quest__gb_1.mp3",
@@ -809,6 +818,7 @@
     ]
   },
   {
+    "id": "question_noun",
     "word": "question",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/que/quest/question__gb_2.mp3",
@@ -1105,6 +1115,7 @@
     ]
   },
   {
+    "id": "question_verb",
     "word": "question",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/que/quest/question__gb_2.mp3",
@@ -1169,6 +1180,7 @@
     ]
   },
   {
+    "id": "questionnaire_noun",
     "word": "questionnaire",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/que/quest/questionnaire__gb_2.mp3",
@@ -1196,6 +1208,7 @@
     ]
   },
   {
+    "id": "queue_noun",
     "word": "queue",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/que/queue/queue__gb_1.mp3",
@@ -1263,6 +1276,7 @@
     ]
   },
   {
+    "id": "queue_verb",
     "word": "queue",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/que/queue/queue__gb_1.mp3",
@@ -1307,6 +1321,7 @@
     ]
   },
   {
+    "id": "quick_adjective",
     "word": "quick",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qui/quick/quick__gb_1.mp3",
@@ -1493,6 +1508,7 @@
     ]
   },
   {
+    "id": "quickly_adverb",
     "word": "quickly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qui/quick/quickly__gb_1.mp3",
@@ -1585,6 +1601,7 @@
     ]
   },
   {
+    "id": "quiet_adjective",
     "word": "quiet",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qui/quiet/quiet__gb_2.mp3",
@@ -1717,6 +1734,7 @@
     ]
   },
   {
+    "id": "quietly_adverb",
     "word": "quietly",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qui/quiet/quietly__gb_1.mp3",
@@ -1779,6 +1797,7 @@
     ]
   },
   {
+    "id": "quit_verb",
     "word": "quit",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qui/quit_/quit__gb_1.mp3",
@@ -1873,6 +1892,7 @@
     ]
   },
   {
+    "id": "quite_adverb",
     "word": "quite",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/qui/quite/quite__gb_1.mp3",
@@ -2084,6 +2104,7 @@
     ]
   },
   {
+    "id": "quota_noun",
     "word": "quota",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/quo/quota/quota__gb_1.mp3",
@@ -2125,6 +2146,7 @@
     ]
   },
   {
+    "id": "quotation_noun",
     "word": "quotation",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/quo/quota/quotation__gb_2.mp3",
@@ -2191,6 +2213,7 @@
     ]
   },
   {
+    "id": "quote_noun",
     "word": "quote",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/quo/quote/quote__gb_2.mp3",
@@ -2236,6 +2259,7 @@
     ]
   },
   {
+    "id": "quote_verb",
     "word": "quote",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/q/quo/quote/quote__gb_2.mp3",

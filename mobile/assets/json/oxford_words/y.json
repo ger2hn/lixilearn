@@ -1,5 +1,6 @@
 [
   {
+    "id": "yard_noun",
     "word": "yard",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yar/yard_/yard__gb_1.mp3",
@@ -79,6 +80,7 @@
     ]
   },
   {
+    "id": "yeah_exclamation",
     "word": "yeah",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yea/yeah_/yeah__gb_1.mp3",
@@ -115,6 +117,7 @@
     ]
   },
   {
+    "id": "year_noun",
     "word": "year",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yea/year_/year__gb_1.mp3",
@@ -467,6 +470,7 @@
     ]
   },
   {
+    "id": "yell_verb",
     "word": "yell",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yel/yell_/yell__gb_1.mp3",
@@ -514,6 +518,7 @@
     ]
   },
   {
+    "id": "yellow_adjective",
     "word": "yellow",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yel/yello/yellow__gb_2.mp3",
@@ -557,6 +562,7 @@
     ]
   },
   {
+    "id": "yellow_noun",
     "word": "yellow",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yel/yello/yellow__gb_2.mp3",
@@ -584,6 +590,7 @@
     ]
   },
   {
+    "id": "yes_exclamation",
     "word": "yes",
     "pos": "exclamation",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yes/yes__/yes__gb_2.mp3",
@@ -736,6 +743,7 @@
     ]
   },
   {
+    "id": "yesterday_adverb",
     "word": "yesterday",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yes/yeste/yesterday__gb_1.mp3",
@@ -792,6 +800,7 @@
     ]
   },
   {
+    "id": "yesterday_noun",
     "word": "yesterday",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yes/yeste/yesterday__gb_1.mp3",
@@ -840,6 +849,7 @@
     ]
   },
   {
+    "id": "yet_adverb",
     "word": "yet",
     "pos": "adverb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yet/yet__/yet__gb_1.mp3",
@@ -992,6 +1002,7 @@
     ]
   },
   {
+    "id": "yet_conjunction",
     "word": "yet",
     "pos": "conjunction",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yet/yet__/yet__gb_1.mp3",
@@ -1015,6 +1026,7 @@
     ]
   },
   {
+    "id": "yield_noun",
     "word": "yield",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yie/yield/yield__gb_2.mp3",
@@ -1042,6 +1054,7 @@
     ]
   },
   {
+    "id": "yield_verb",
     "word": "yield",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/yie/yield/yield__gb_2.mp3",
@@ -1129,6 +1142,7 @@
     ]
   },
   {
+    "id": "you_pronoun",
     "word": "you",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/you/you__/you__gb_1.mp3",
@@ -1199,6 +1213,7 @@
     ]
   },
   {
+    "id": "young_adjective",
     "word": "young",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/you/young/young_1_gb_1.mp3",
@@ -1394,6 +1409,7 @@
     ]
   },
   {
+    "id": "young_noun",
     "word": "young",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/you/young/young_1_gb_1.mp3",
@@ -1430,6 +1446,7 @@
     ]
   },
   {
+    "id": "youngster_noun",
     "word": "youngster",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/you/young/youngster__gb_1.mp3",
@@ -1449,6 +1466,7 @@
     ]
   },
   {
+    "id": "your_determiner",
     "word": "your",
     "pos": "determiner",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/you/your_/your__gb_1.mp3",
@@ -1515,6 +1533,7 @@
     ]
   },
   {
+    "id": "yours_pronoun",
     "word": "yours",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/you/yours/yours__gb_1.mp3",
@@ -1577,6 +1596,7 @@
     ]
   },
   {
+    "id": "yourself_pronoun",
     "word": "yourself",
     "pos": "pronoun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/you/yours/yourself__gb_1.mp3",
@@ -1670,6 +1690,7 @@
     ]
   },
   {
+    "id": "youth_noun",
     "word": "youth",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/y/you/youth/youth__gb_1.mp3",

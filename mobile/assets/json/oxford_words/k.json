@@ -1,5 +1,6 @@
 [
   {
+    "id": "keen_adjective",
     "word": "keen",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kee/keen_/keen__gb_1.mp3",
@@ -159,6 +160,7 @@
     ]
   },
   {
+    "id": "keep_verb",
     "word": "keep",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kee/keep_/keep__gb_1.mp3",
@@ -459,6 +461,7 @@
     ]
   },
   {
+    "id": "key_adjective",
     "word": "key",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/key/key__/key__gb_3.mp3",
@@ -510,6 +513,7 @@
     ]
   },
   {
+    "id": "key_noun",
     "word": "key",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/key/key__/key__gb_3.mp3",
@@ -660,6 +664,7 @@
     ]
   },
   {
+    "id": "key_verb",
     "word": "key",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/key/key__/key__gb_3.mp3",
@@ -691,6 +696,7 @@
     ]
   },
   {
+    "id": "keyboard_noun",
     "word": "keyboard",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/key/keybo/keyboard__gb_2.mp3",
@@ -744,6 +750,7 @@
     ]
   },
   {
+    "id": "kick_noun",
     "word": "kick",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kic/kick_/kick__gb_3.mp3",
@@ -827,6 +834,7 @@
     ]
   },
   {
+    "id": "kick_verb",
     "word": "kick",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kic/kick_/kick__gb_3.mp3",
@@ -1017,6 +1025,7 @@
     ]
   },
   {
+    "id": "kid_noun",
     "word": "kid",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kid/kid__/kid__gb_2.mp3",
@@ -1124,6 +1133,7 @@
     ]
   },
   {
+    "id": "kidnap_verb",
     "word": "kidnap",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kid/kidna/kidnap__gb_2.mp3",
@@ -1147,6 +1157,7 @@
     ]
   },
   {
+    "id": "kidney_noun",
     "word": "kidney",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kid/kidne/kidney__gb_2.mp3",
@@ -1175,6 +1186,7 @@
     ]
   },
   {
+    "id": "kill_verb",
     "word": "kill",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kil/kill_/kill__gb_2.mp3",
@@ -1358,6 +1370,7 @@
     ]
   },
   {
+    "id": "killing_noun",
     "word": "killing",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kil/killi/killing__gb_3.mp3",
@@ -1402,6 +1415,7 @@
     ]
   },
   {
+    "id": "kilometre_noun",
     "word": "kilometre",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kil/kilom/kilometre__gb_2.mp3",
@@ -1429,6 +1443,7 @@
     ]
   },
   {
+    "id": "kind_adjective",
     "word": "kind",
     "pos": "adjective",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kin/kind_/kind__gb_2.mp3",
@@ -1517,6 +1532,7 @@
     ]
   },
   {
+    "id": "kind_noun",
     "word": "kind",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kin/kind_/kind__gb_2.mp3",
@@ -1677,6 +1693,7 @@
     ]
   },
   {
+    "id": "king_noun",
     "word": "king",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kin/king_/king__gb_2.mp3",
@@ -1746,6 +1763,7 @@
     ]
   },
   {
+    "id": "kingdom_noun",
     "word": "kingdom",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kin/kingd/kingdom__gb_2.mp3",
@@ -1804,6 +1822,7 @@
     ]
   },
   {
+    "id": "kiss_noun",
     "word": "kiss",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kis/kiss_/kiss__gb_3.mp3",
@@ -1856,6 +1875,7 @@
     ]
   },
   {
+    "id": "kiss_verb",
     "word": "kiss",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kis/kiss_/kiss__gb_3.mp3",
@@ -1930,6 +1950,7 @@
     ]
   },
   {
+    "id": "kit_noun",
     "word": "kit",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kit/kit__/kit__gb_2.mp3",
@@ -1988,6 +2009,7 @@
     ]
   },
   {
+    "id": "kitchen_noun",
     "word": "kitchen",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kit/kitch/kitchen__gb_2.mp3",
@@ -2036,6 +2058,7 @@
     ]
   },
   {
+    "id": "knee_noun",
     "word": "knee",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kne/knee_/knee__gb_3.mp3",
@@ -2179,6 +2202,7 @@
     ]
   },
   {
+    "id": "knife_noun",
     "word": "knife",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kni/knife/knife__gb_2.mp3",
@@ -2261,6 +2285,7 @@
     ]
   },
   {
+    "id": "knock_noun",
     "word": "knock",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kno/knock/knock__gb_2.mp3",
@@ -2310,6 +2335,7 @@
     ]
   },
   {
+    "id": "knock_verb",
     "word": "knock",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kno/knock/knock__gb_2.mp3",
@@ -2592,6 +2618,7 @@
     ]
   },
   {
+    "id": "know_verb",
     "word": "know",
     "pos": "verb",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kno/know_/know__gb_2.mp3",
@@ -3395,6 +3422,7 @@
     ]
   },
   {
+    "id": "knowledge_noun",
     "word": "knowledge",
     "pos": "noun",
     "phonetic": "https://www.oxfordlearnersdictionaries.com/media/english/uk_pron/k/kno/knowl/knowledge__gb_3.mp3",

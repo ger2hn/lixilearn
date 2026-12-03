@@ -84,12 +84,11 @@ const getAllVocabularyData = () => {
 
   const allWords: VocabularyWord[] = [];
 
-  Object.entries(letterJsonMap).forEach(([letter, jsonData]) => {
+  Object.values(letterJsonMap).forEach((jsonData) => {
     if (jsonData && Array.isArray(jsonData)) {
-      jsonData.forEach((word, index) => {
+      jsonData.forEach((word) => {
         const wordWithId: VocabularyWord = {
           ...word,
-          id: `${letter.toLowerCase()}_${word.word}_${index}`,
           status: "Unknown",
           starred: false,
         };
