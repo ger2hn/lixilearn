@@ -15,7 +15,7 @@ import { Ionicons, MaterialIcons, Feather } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";
 import { LinearGradient } from "expo-linear-gradient";
 import { tenses } from "@/data/tenses";
-import { router } from "expo-router";
+import { Href, router } from "expo-router";
 
 export default function Tenses() {
   const [animatedValue] = useState(new Animated.Value(0));
@@ -64,9 +64,7 @@ export default function Tenses() {
 
         {tenses.map((tense, index) => (
           <TouchableOpacity
-            onPress={() => router.push(tense.link.toString
-              ()
-            )}
+            onPress={() => router.push(tense.link as Href)}
             key={index}
             style={styles.boxItem}
           >
