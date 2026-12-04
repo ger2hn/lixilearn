@@ -1,6 +1,7 @@
 import { Tabs } from "expo-router";
 import React from "react";
 import { Platform, Image } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { HapticTab } from "@/components/HapticTab";
 import { Colors } from "@/constants/Colors";
 
@@ -25,6 +26,15 @@ export default function TabLayout() {
         options={{
           title: "Từ vựng",
           tabBarIcon: () => <Image source={require('@/assets/images/tabbar/vocab.png')} style={{ width: 28, height: 28 }} />,
+        }}
+      />
+      <Tabs.Screen
+        name="review"
+        options={{
+          title: "Ôn tập",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="albums-outline" size={28} color={color} />
+          ),
         }}
       />
       <Tabs.Screen

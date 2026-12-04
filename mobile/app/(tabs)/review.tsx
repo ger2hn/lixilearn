@@ -1,0 +1,205 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  SafeAreaView,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { useIsFocused } from "@react-navigation/native";
+import { Ionicons } from "@expo/vector-icons";
+import Header from "@/components/ui/Header";
+import FlashcardCard from "@/components/review/FlashcardCard";
+import ReviewRatingButtons from "@/components/review/ReviewRatingButtons";
+import { reviewStyles as styles } from "@/components/review/reviewStyles";
+import { getAllVocabularyData } from "@/data/vocabulary";
+import { theme } from "@/constants/theme";
+import { api, type SubmitReviewInput, type WordProgress } from "@/services/api";
+import type { VocabularyWord } from "@/types/vocabulary";
+
+interface ReviewItem {
+  progress: WordProgress;
+  word: VocabularyWord;
+}
+
+const REVIEW_LIMIT = 20;
+
+export default function ReviewScreen() {
+  const [reviewItems, setReviewItems] = useState<ReviewItem[]>([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const startedAt = useRef(Date.now());
+  const isFocused = useIsFocused();
+
+  const loadDueReviews = useCallback(async () => {
+    setIsLoading(true);
+    setLoadError(null);
+    setSubmitError(null);
+    try {
+      const dueProgress = await api.getReviewDue(REVIEW_LIMIT);
+      const wordsById = new Map(
+        getAllVocabularyData().allWords.map((word) => [word.id, word]),
+      );
+      const unknownWordIds = dueProgress
+        .filter((progress) => !wordsById.has(progress.wordId))
+        .map((progress) => progress.wordId);
+      if (unknownWordIds.length > 0) {
+        throw new Error(
+          `Không tìm thấy ${unknownWordIds.length} từ trong dữ liệu Oxford cục bộ.`,
+        );
+      }
+
+      setReviewItems(
+        dueProgress.map((progress) => {
+          const word = wordsById.get(progress.wordId);
+          if (!word) {
+            throw new Error(
+              `Không tìm thấy từ ${progress.wordId} trong dữ liệu Oxford cục bộ.`,
+            );
+          }
+          return { progress, word };
+        }),
+      );
+      setCurrentIndex(0);
+      setIsFlipped(false);
+      startedAt.current = Date.now();
+    } catch (error) {
+      setLoadError(
+        error instanceof Error ? error.message : "Không thể tải thẻ ôn tập.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isFocused) {
+      void loadDueReviews();
+    }
+  }, [isFocused, loadDueReviews]);
+
+  const currentItem = reviewItems[currentIndex];
+  useEffect(() => {
+    if (currentItem) {
+      startedAt.current = Date.now();
+      setIsFlipped(false);
+      setSubmitError(null);
+    }
+  }, [currentItem?.word.id]);
+
+  const handleRate = async (quality: SubmitReviewInput["quality"]) => {
+    if (!currentItem || isSubmitting) {
+      return;
+    }
+    setIsSubmitting(true);
+    setSubmitError(null);
+    try {
+      await api.submitReview({
+        wordId: currentItem.progress.wordId,
+        quality,
+        responseTimeMs: Math.max(0, Date.now() - startedAt.current),
+        tzOffsetMinutes: new Date().getTimezoneOffset(),
+      });
+      setCurrentIndex((index) => index + 1);
+      setIsFlipped(false);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error ? error.message : "Không thể lưu kết quả ôn tập.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const completed = reviewItems.length > 0 && currentIndex >= reviewItems.length;
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <Header title="Ôn tập" showBackButton={false} />
+      {isLoading ? (
+        <View style={styles.centered}>
+          <ActivityIndicator size="large" color={theme.colors.primary} />
+          <Text style={styles.message}>Đang tải từ đến hạn...</Text>
+        </View>
+      ) : loadError ? (
+        <View style={styles.centered}>
+          <Text accessibilityRole="alert" style={styles.error}>
+            {loadError}
+          </Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            style={styles.actionButton}
+            onPress={() => void loadDueReviews()}
+          >
+            <Text style={styles.actionButtonText}>Thử lại</Text>
+          </TouchableOpacity>
+        </View>
+      ) : reviewItems.length === 0 ? (
+        <View style={styles.centered}>
+          <Ionicons
+            name="checkmark-circle-outline"
+            size={48}
+            color={theme.colors.success}
+          />
+          <Text style={styles.message}>Hiện không có từ nào đến hạn ôn.</Text>
+        </View>
+      ) : completed ? (
+        <View style={styles.centered}>
+          <Ionicons
+            name="checkmark-circle-outline"
+            size={56}
+            color={theme.colors.success}
+          />
+          <Text style={styles.message}>
+            Hoàn thành! Bạn đã ôn {reviewItems.length} từ đến hạn.
+          </Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            style={styles.actionButton}
+            onPress={() => void loadDueReviews()}
+          >
+            <Text style={styles.actionButtonText}>Cập nhật danh sách</Text>
+          </TouchableOpacity>
+        </View>
+      ) : currentItem ? (
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
+          <Text style={styles.progressLabel}>
+            Thẻ {currentIndex + 1} / {reviewItems.length}
+          </Text>
+          <FlashcardCard
+            word={currentItem.word}
+            isFlipped={isFlipped}
+            onFlip={() => setIsFlipped((flipped) => !flipped)}
+          />
+          {isFlipped ? (
+            <>
+              {submitError ? (
+                <Text accessibilityRole="alert" style={styles.error}>
+                  {submitError}
+                </Text>
+              ) : null}
+              <ReviewRatingButtons
+                disabled={isSubmitting}
+                onRate={handleRate}
+              />
+              {isSubmitting ? (
+                <ActivityIndicator
+                  style={styles.message}
+                  color={theme.colors.primary}
+                />
+              ) : null}
+            </>
+          ) : null}
+        </ScrollView>
+      ) : null}
+    </SafeAreaView>
+  );
+}
