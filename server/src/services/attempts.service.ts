@@ -9,6 +9,7 @@ import {
   type PreviousAttempt,
   type PreviousSrsState,
 } from "./attempt-features";
+import { HttpError } from "../errors/http-error";
 import { db } from "../firebase";
 
 export interface ReviewSubmission {
@@ -21,10 +22,13 @@ export interface ReviewSubmission {
 export interface AttemptSubmission {
   skill: string;
   gameType: string;
+  itemType: "question" | "word";
   itemId: string;
   correct: boolean;
   responseTimeMs: number;
   tzOffsetMinutes: number;
+  topic?: string;
+  level?: string | number;
 }
 
 export interface AttemptResult {
@@ -118,7 +122,6 @@ function readQuestionMetadata(
   gameType: string;
   topic: string | null;
   level: string | number | null;
-  wordId: string | null;
 } {
   const skill = data.skill;
   const gameType = data.gameType;
@@ -131,14 +134,12 @@ function readQuestionMetadata(
 
   const topic = data.topic;
   const level = data.level;
-  const wordId = data.wordId;
   if (
     (topic !== undefined && topic !== null && typeof topic !== "string") ||
     (level !== undefined &&
       level !== null &&
       typeof level !== "string" &&
-      typeof level !== "number") ||
-    (wordId !== undefined && wordId !== null && typeof wordId !== "string")
+      typeof level !== "number")
   ) {
     throw new Error("Question has invalid attempt metadata");
   }
@@ -148,7 +149,6 @@ function readQuestionMetadata(
     gameType,
     topic: typeof topic === "string" ? topic : null,
     level: typeof level === "string" || typeof level === "number" ? level : null,
-    wordId: typeof wordId === "string" ? wordId : null,
   };
 }
 
@@ -242,25 +242,32 @@ export async function submitAttempt(
   await db.runTransaction(async (transaction) => {
     const [historySnapshot, questionSnapshot] = await Promise.all([
       transaction.get(attemptsRef),
-      transaction.get(questionRef),
+      submission.itemType === "question"
+        ? transaction.get(questionRef)
+        : Promise.resolve(null),
     ]);
-    const questionData = questionSnapshot.data();
-    const metadata = questionSnapshot.exists
-      ? readQuestionMetadata(questionData!, submission)
-      : {
-          skill: submission.skill,
-          gameType: submission.gameType,
-          topic: null,
-          level: null,
-          wordId: submission.itemId,
-        };
-    if (metadata.gameType === "flashcard") {
+    if (submission.itemType === "question" && !questionSnapshot?.exists) {
+      throw new HttpError(404, "Question not found");
+    }
+
+    const storedMetadata =
+      questionSnapshot?.exists
+        ? readQuestionMetadata(questionSnapshot.data()!, submission)
+        : null;
+    const metadata = {
+      skill: storedMetadata?.skill ?? submission.skill,
+      gameType: storedMetadata?.gameType ?? submission.gameType,
+      topic: submission.topic ?? storedMetadata?.topic ?? null,
+      level: submission.level ?? storedMetadata?.level ?? null,
+    };
+    if (submission.gameType === "flashcard") {
       throw new Error("Flashcard attempts must use POST /api/review/submit");
     }
 
-    const progressRef = metadata.wordId
-      ? userRef.collection("progress").doc(metadata.wordId)
-      : null;
+    const progressRef =
+      submission.itemType === "word"
+        ? userRef.collection("progress").doc(submission.itemId)
+        : null;
     const progressSnapshot = progressRef
       ? await transaction.get(progressRef)
       : null;
@@ -315,7 +322,7 @@ export async function submitAttempt(
       skill: metadata.skill,
       gameType: metadata.gameType,
       itemId: submission.itemId,
-      itemType: questionSnapshot.exists ? "question" : "word",
+      itemType: submission.itemType,
       topic: metadata.topic,
       level: metadata.level,
       correct: submission.correct,

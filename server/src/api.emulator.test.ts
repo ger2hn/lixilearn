@@ -172,6 +172,7 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
       .send({
         skill: "vocabulary",
         gameType: "multiple_choice",
+        itemType: "word",
         itemId: "game_word",
         correct: false,
         responseTimeMs: 900,
@@ -246,7 +247,7 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
   }, 15_000);
 
   it("records exactly one word attempt and updates its progress", async () => {
-    const wordId = `word-${randomUUID()}`;
+    const wordId = `word_${randomUUID().replace(/-/g, "").toLowerCase()}`;
     const response = await request(app)
       .post("/api/attempts")
       .set("Authorization", `Bearer ${user.idToken}`)
@@ -258,6 +259,8 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
         correct: true,
         responseTimeMs: 800,
         tzOffsetMinutes: 0,
+        topic: "custom_topic",
+        level: 2,
       });
 
     expect(response.status).toBe(201);
@@ -270,7 +273,14 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
       .get();
     expect(attempts.size).toBe(1);
     expect(attempts.docs[0].id).toBe(response.body.attemptId);
-    expect(attempts.docs[0].data().itemType).toBe("word");
+    expect(attempts.docs[0].data()).toMatchObject({
+      itemType: "word",
+      topic: "custom_topic",
+      level: 2,
+      quality: 4,
+      isFirstSeen: true,
+      deltaSeconds: null,
+    });
 
     const progress = await db
       .collection("users")
@@ -284,6 +294,132 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
       repetitions: 1,
       intervalDays: 1,
     });
+  }, 15_000);
+
+  it("applies wrong-then-correct SRS progression to a word", async () => {
+    const wordId = `word_${randomUUID().replace(/-/g, "").toLowerCase()}`;
+    const authorization = `Bearer ${user.idToken}`;
+    const submit = (correct: boolean) =>
+      request(app)
+        .post("/api/attempts")
+        .set("Authorization", authorization)
+        .send({
+          skill: "vocabulary",
+          gameType: "fill_blank",
+          itemType: "word",
+          itemId: wordId,
+          correct,
+          responseTimeMs: 1000,
+          tzOffsetMinutes: 0,
+        });
+
+    const first = await submit(false);
+    const second = await submit(true);
+    expect(first.status).toBe(201);
+    expect(second.status).toBe(201);
+
+    const attempts = await db
+      .collection("users")
+      .doc(user.uid)
+      .collection("attempts")
+      .where("itemId", "==", wordId)
+      .get();
+    expect(attempts.size).toBe(2);
+    const secondAttempt = attempts.docs.find(
+      (attempt) => attempt.id === second.body.attemptId,
+    );
+    expect(secondAttempt?.data()).toMatchObject({
+      itemType: "word",
+      correct: true,
+      quality: 4,
+      isFirstSeen: false,
+      itemSeenBefore: 1,
+      itemCorrectBefore: 0,
+      srsEaseBefore: 1.96,
+      srsIntervalBefore: 1,
+    });
+
+    const progress = await db
+      .collection("users")
+      .doc(user.uid)
+      .collection("progress")
+      .doc(wordId)
+      .get();
+    expect(progress.data()).toMatchObject({
+      seenCount: 2,
+      correctCount: 1,
+      repetitions: 1,
+      intervalDays: 1,
+      ease: 1.96,
+    });
+  }, 15_000);
+
+  it("rejects malformed word IDs, unknown item types, and missing questions", async () => {
+    const authorization = `Bearer ${user.idToken}`;
+    const post = (body: Record<string, unknown>) =>
+      request(app).post("/api/attempts").set("Authorization", authorization).send({
+        skill: "vocabulary",
+        gameType: "multiple_choice",
+        correct: true,
+        responseTimeMs: 500,
+        tzOffsetMinutes: 0,
+        ...body,
+      });
+
+    expect(
+      (await post({ itemType: "word", itemId: "Bad-Word" })).status,
+    ).toBe(400);
+    expect(
+      (await post({ itemType: "other", itemId: "word_id" })).status,
+    ).toBe(400);
+    expect(
+      (
+        await post({
+          skill: "grammar",
+          itemType: "question",
+          itemId: `missing_question_${randomUUID().replace(/-/g, "")}`,
+        })
+      ).status,
+    ).toBe(404);
+  }, 15_000);
+
+  it("records a grammar question without changing vocabulary progress", async () => {
+    const response = await request(app)
+      .post("/api/attempts")
+      .set("Authorization", `Bearer ${user.idToken}`)
+      .send({
+        skill: "grammar",
+        gameType: "multiple_choice",
+        itemType: "question",
+        itemId: testQuestionId,
+        correct: true,
+        responseTimeMs: 700,
+        tzOffsetMinutes: 0,
+        topic: "client_topic",
+        level: 3,
+      });
+
+    expect(response.status).toBe(201);
+    const attempt = await db
+      .collection("users")
+      .doc(user.uid)
+      .collection("attempts")
+      .doc(response.body.attemptId)
+      .get();
+    expect(attempt.data()).toMatchObject({
+      itemType: "question",
+      itemId: testQuestionId,
+      topic: "client_topic",
+      level: 3,
+    });
+
+    const progress = await db
+      .collection("users")
+      .doc(user.uid)
+      .collection("progress")
+      .doc(testQuestionId)
+      .get();
+    expect(progress.exists).toBe(false);
   }, 15_000);
 
   it("allows clients to read only their own data and denies client writes", async () => {

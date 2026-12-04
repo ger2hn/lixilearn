@@ -102,7 +102,7 @@ describe.skipIf(!emulatorTest)("attempt transactions (Firestore Emulator)", () =
     });
   });
 
-  it("uses question metadata and updates linked word progress in one transaction", async () => {
+  it("records question attempts without updating vocabulary progress", async () => {
     const uid = `test-${randomUUID()}`;
     const itemId = `question-${randomUUID()}`;
     testUserIds.push(uid);
@@ -121,6 +121,7 @@ describe.skipIf(!emulatorTest)("attempt transactions (Firestore Emulator)", () =
       {
         skill: "vocabulary",
         gameType: "multiple_choice",
+        itemType: "question",
         itemId,
         correct: false,
         responseTimeMs: 800,
@@ -150,11 +151,6 @@ describe.skipIf(!emulatorTest)("attempt transactions (Firestore Emulator)", () =
       quality: 1,
       correct: false,
     });
-    expect(progress.data()).toMatchObject({
-      repetitions: 0,
-      intervalDays: 1,
-      seenCount: 1,
-      correctCount: 0,
-    });
+    expect(progress.exists).toBe(false);
   });
 });
