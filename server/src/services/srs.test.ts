@@ -39,6 +39,18 @@ describe("calculateNextSrs", () => {
     });
   });
 
+  it("uses a six-day interval on the second successful review", () => {
+    const result = calculateNextSrs(
+      { ease: 2.5, intervalDays: 1, repetitions: 1 },
+      4,
+      reviewedAt,
+    );
+
+    expect(result.intervalDays).toBe(6);
+    expect(result.repetitions).toBe(2);
+    expect(result.dueAt).toEqual(new Date("2026-01-07T12:00:00.000Z"));
+  });
+
   it("resets repetitions and uses a one-day interval after a failed review", () => {
     const result = calculateNextSrs(
       { ease: 2.5, intervalDays: 15, repetitions: 5 },

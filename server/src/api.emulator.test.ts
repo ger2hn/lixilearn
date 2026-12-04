@@ -245,6 +245,47 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
     expect(forbiddenClientFields.status).toBe(400);
   }, 15_000);
 
+  it("records exactly one word attempt and updates its progress", async () => {
+    const wordId = `word-${randomUUID()}`;
+    const response = await request(app)
+      .post("/api/attempts")
+      .set("Authorization", `Bearer ${user.idToken}`)
+      .send({
+        skill: "vocabulary",
+        gameType: "multiple_choice",
+        itemType: "word",
+        itemId: wordId,
+        correct: true,
+        responseTimeMs: 800,
+        tzOffsetMinutes: 0,
+      });
+
+    expect(response.status).toBe(201);
+
+    const attempts = await db
+      .collection("users")
+      .doc(user.uid)
+      .collection("attempts")
+      .where("itemId", "==", wordId)
+      .get();
+    expect(attempts.size).toBe(1);
+    expect(attempts.docs[0].id).toBe(response.body.attemptId);
+    expect(attempts.docs[0].data().itemType).toBe("word");
+
+    const progress = await db
+      .collection("users")
+      .doc(user.uid)
+      .collection("progress")
+      .doc(wordId)
+      .get();
+    expect(progress.data()).toMatchObject({
+      seenCount: 1,
+      correctCount: 1,
+      repetitions: 1,
+      intervalDays: 1,
+    });
+  }, 15_000);
+
   it("allows clients to read only their own data and denies client writes", async () => {
     const authorization = { Authorization: `Bearer ${user.idToken}` };
     const ownRead = await fetch(documentUrl(`users/${user.uid}`), {
