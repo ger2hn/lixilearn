@@ -7,14 +7,10 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { api, type Question } from "@/services/api";
+import { api, type PlayableQuestion } from "@/services/api";
 import { theme } from "@/constants/theme";
 import { gameStyles as styles } from "@/components/game/gameStyles";
 import GameResults from "@/components/game/GameResults";
-
-type PlayableQuestion = Question & {
-  gameType: "multiple_choice" | "fill_blank";
-};
 
 interface GameEngineProps {
   questions: PlayableQuestion[];
@@ -68,10 +64,13 @@ export default function GameEngine({
       await api.submitAttempt({
         skill: question.skill,
         gameType: question.gameType,
-        itemId: question.id,
+        itemType: question.itemType,
+        itemId: question.itemId,
         correct: currentAnswer.correct,
         responseTimeMs: currentAnswer.responseTimeMs,
         tzOffsetMinutes: new Date().getTimezoneOffset(),
+        ...(question.topic ? { topic: question.topic } : {}),
+        ...(question.level !== undefined ? { level: question.level } : {}),
       });
       setWasCorrect(currentAnswer.correct);
       setIsAnswered(true);

@@ -12,32 +12,50 @@ import Header from "@/components/ui/Header";
 import GameEngine from "@/components/game/GameEngine";
 import { gameStyles as styles } from "@/components/game/gameStyles";
 import { getAllVocabularyData } from "@/data/vocabulary";
+import {
+  generateVocabularyQuestions,
+  LOCAL_VOCABULARY_LESSON_ID,
+} from "@/data/vocabularyQuestions";
 import { theme } from "@/constants/theme";
-import { api, type Lesson, type Question } from "@/services/api";
+import {
+  api,
+  type Lesson,
+  type PlayableQuestion,
+  type Question,
+  type Skill,
+} from "@/services/api";
 
-type PlayableQuestion = Question & {
-  gameType: "multiple_choice" | "fill_blank";
+const vocabularyWords = getAllVocabularyData().allWords;
+const localVocabularyLesson: Lesson = {
+  id: LOCAL_VOCABULARY_LESSON_ID,
+  skill: "vocabulary",
+  topic: "Oxford",
+  level: 1,
+  title: "Luyện từ vựng",
 };
-
-const vocabularyWordsById = new Map(
-  getAllVocabularyData().allWords.map((word) => [word.id, word]),
-);
 
 const isPlayableQuestion = (
   question: Question,
-): question is PlayableQuestion =>
+  skill: Skill,
+): question is Question & {
+  gameType: "multiple_choice" | "fill_blank";
+} =>
   (question.gameType === "multiple_choice" ||
     question.gameType === "fill_blank") &&
-  question.skill === "vocabulary" &&
+  question.skill === skill &&
   (question.gameType !== "multiple_choice" ||
     (Array.isArray(question.options) && question.options.length > 0));
 
 export default function GameScreen() {
-  const { letter: letterParam } = useLocalSearchParams<{ letter?: string }>();
+  const {
+    letter: letterParam,
+    skill: skillParam,
+  } = useLocalSearchParams<{ letter?: string; skill?: string }>();
   const letter = useMemo(() => {
     const value = typeof letterParam === "string" ? letterParam.toUpperCase() : "";
     return /^[A-Z]$/.test(value) ? value : null;
   }, [letterParam]);
+  const skill: Skill = skillParam === "grammar" ? "grammar" : "vocabulary";
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [questions, setQuestions] = useState<PlayableQuestion[]>([]);
@@ -50,7 +68,11 @@ export default function GameScreen() {
     setIsLoadingLessons(true);
     setLessonsError(null);
     try {
-      setLessons(await api.getLessons({ skill: "vocabulary" }));
+      setLessons(
+        skill === "vocabulary"
+          ? [localVocabularyLesson]
+          : await api.getLessons({ skill: "grammar" }),
+      );
     } catch (error) {
       setLessonsError(
         error instanceof Error ? error.message : "Không thể tải bài học.",
@@ -58,7 +80,7 @@ export default function GameScreen() {
     } finally {
       setIsLoadingLessons(false);
     }
-  }, []);
+  }, [skill]);
 
   useEffect(() => {
     void loadLessons();
@@ -70,22 +92,20 @@ export default function GameScreen() {
     setQuestionsError(null);
     setIsLoadingQuestions(true);
     try {
-      const lessonQuestions = await api.getQuestions(lesson.id);
-      const playableQuestions = lessonQuestions
-        .filter(isPlayableQuestion)
-        .filter((question) => {
-          if (!letter) {
-            return true;
-          }
-          const word = question.wordId
-            ? vocabularyWordsById.get(question.wordId)
-            : undefined;
-          return word?.word.toUpperCase().startsWith(letter) ?? false;
-        });
+      const playableQuestions =
+        skill === "vocabulary"
+          ? generateVocabularyQuestions(vocabularyWords, letter ?? undefined)
+          : (await api.getQuestions(lesson.id))
+              .filter((question) => isPlayableQuestion(question, "grammar"))
+              .map((question) => ({
+                ...question,
+                itemType: "question" as const,
+                itemId: question.id,
+              }));
 
       if (playableQuestions.length === 0) {
         setQuestionsError(
-          letter
+          skill === "vocabulary" && letter
             ? `Chưa có câu hỏi phù hợp với chữ ${letter} trong bài học này. Hãy chọn chủ đề khác.`
             : "Bài học này chưa có câu hỏi trắc nghiệm hoặc điền từ.",
         );
@@ -133,7 +153,9 @@ export default function GameScreen() {
         <View style={styles.result}>
           <Text style={styles.resultTitle}>Chưa có chủ đề học</Text>
           <Text style={styles.resultText}>
-            Hiện chưa có bài học từ vựng để luyện tập.
+            {skill === "grammar"
+              ? "Hiện chưa có bài ngữ pháp để luyện tập."
+              : "Hiện chưa có từ vựng để luyện tập."}
           </Text>
         </View>
       ) : isLoadingQuestions ? (
@@ -171,9 +193,11 @@ export default function GameScreen() {
       ) : (
         <ScrollView contentContainerStyle={styles.content}>
           <Text style={styles.resultText}>
-            {letter
+            {skill === "vocabulary" && letter
               ? `Chọn chủ đề để luyện từ bắt đầu bằng chữ ${letter}.`
-              : "Chọn chủ đề bạn muốn luyện tập."}
+              : skill === "grammar"
+                ? "Chọn bài ngữ pháp để luyện tập."
+                : "Chọn chủ đề bạn muốn luyện tập."}
           </Text>
           {lessons.map((lesson) => (
             <TouchableOpacity
@@ -182,7 +206,9 @@ export default function GameScreen() {
               style={styles.lessonCard}
               onPress={() => void loadLessonQuestions(lesson)}
             >
-              <Text style={styles.lessonTitle}>{lesson.topic}</Text>
+              <Text style={styles.lessonTitle}>
+                {lesson.title ?? lesson.topic}
+              </Text>
               <Text style={styles.resultText}>Cấp độ {lesson.level}</Text>
             </TouchableOpacity>
           ))}

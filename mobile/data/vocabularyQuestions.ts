@@ -1,0 +1,175 @@
+import type { VocabularyWord } from "@/types/vocabulary";
+import type { PlayableQuestion } from "@/services/api";
+
+export const LOCAL_VOCABULARY_LESSON_ID = "local_oxford_vocabulary";
+
+const MAX_QUESTIONS = 20;
+
+function primaryDefinition(word: VocabularyWord): string | undefined {
+  return word.senses
+    .map((sense) => sense.definition.trim())
+    .find((definition) => definition.length > 0);
+}
+
+function stableHash(value: string): number {
+  return [...value].reduce((hash, character) => hash + character.charCodeAt(0), 0);
+}
+
+function wholeWordPattern(word: string): RegExp {
+  const escapedWord = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(
+    `(^|[^A-Za-z0-9])(${escapedWord})(?=$|[^A-Za-z0-9])`,
+    "i",
+  );
+}
+
+function findExample(word: VocabularyWord): string | undefined {
+  const wholeWord = wholeWordPattern(word.word);
+  return word.senses
+    .flatMap((sense) => sense.examples.map((example) => example.x.trim()))
+    .find((example) => example.length > 0 && wholeWord.test(example));
+}
+
+function makeFillBlankQuestion(
+  word: VocabularyWord,
+  definition: string,
+  example: string,
+): PlayableQuestion {
+  return {
+    id: `local_${word.id}_fill_blank`,
+    lessonId: LOCAL_VOCABULARY_LESSON_ID,
+    skill: "vocabulary",
+    gameType: "fill_blank",
+    itemType: "word",
+    itemId: word.id,
+    topic: "Oxford",
+    level: 1,
+    prompt: example.replace(
+      wholeWordPattern(word.word),
+      (_match, prefix: string) => `${prefix}_____`,
+    ),
+    answer: word.word,
+    explanation: definition,
+    wordId: word.id,
+    reviewed: true,
+  };
+}
+
+function makeDistractors(
+  word: VocabularyWord,
+  definition: string,
+  wordsWithSamePartOfSpeech: VocabularyWord[],
+): string[] {
+  const wordIndex = wordsWithSamePartOfSpeech.findIndex(
+    (candidate) => candidate.id === word.id,
+  );
+  const distractors: string[] = [];
+  const seen = new Set([definition.toLowerCase()]);
+
+  for (let offset = 1; offset < wordsWithSamePartOfSpeech.length; offset += 1) {
+    const candidate =
+      wordsWithSamePartOfSpeech[
+        (wordIndex + offset) % wordsWithSamePartOfSpeech.length
+      ];
+    const candidateDefinition = primaryDefinition(candidate);
+    if (
+      candidate.id !== word.id &&
+      candidateDefinition &&
+      !seen.has(candidateDefinition.toLowerCase())
+    ) {
+      seen.add(candidateDefinition.toLowerCase());
+      distractors.push(candidateDefinition);
+    }
+    if (distractors.length === 3) {
+      break;
+    }
+  }
+  return distractors;
+}
+
+function makeQuestion(
+  word: VocabularyWord,
+  definition: string,
+  distractors: string[],
+  example: string | undefined,
+): PlayableQuestion | undefined {
+  const useFillBlank = Boolean(example) && stableHash(word.id) % 2 === 1;
+  if (useFillBlank && example) {
+    return makeFillBlankQuestion(word, definition, example);
+  }
+
+  if (distractors.length === 3) {
+    const choices = [definition, ...distractors];
+    const answerIndex = stableHash(word.id) % choices.length;
+    const options = [
+      ...choices.slice(answerIndex),
+      ...choices.slice(0, answerIndex),
+    ];
+    return {
+      id: `local_${word.id}_multiple_choice`,
+      lessonId: LOCAL_VOCABULARY_LESSON_ID,
+      skill: "vocabulary",
+      gameType: "multiple_choice",
+      itemType: "word",
+      itemId: word.id,
+      topic: "Oxford",
+      level: 1,
+      prompt: `What does "${word.word}" mean?`,
+      options,
+      answer: definition,
+      explanation: definition,
+      wordId: word.id,
+      reviewed: true,
+    };
+  }
+
+  if (example) {
+    return makeFillBlankQuestion(word, definition, example);
+  }
+  return undefined;
+}
+
+export function generateVocabularyQuestions(
+  words: readonly VocabularyWord[],
+  letter?: string,
+): PlayableQuestion[] {
+  const wordsByPartOfSpeech = new Map<string, VocabularyWord[]>();
+  const wordsWithDefinitions = words
+    .filter((word) => primaryDefinition(word) !== undefined)
+    .slice()
+    .sort((left, right) => left.id.localeCompare(right.id));
+  const eligibleWords = wordsWithDefinitions.filter(
+    (word) => !letter || word.word.toUpperCase().startsWith(letter),
+  );
+
+  for (const word of wordsWithDefinitions) {
+    const samePartOfSpeech = wordsByPartOfSpeech.get(word.pos) ?? [];
+    samePartOfSpeech.push(word);
+    wordsByPartOfSpeech.set(word.pos, samePartOfSpeech);
+  }
+
+  const questions: PlayableQuestion[] = [];
+  for (const word of eligibleWords) {
+    const definition = primaryDefinition(word);
+    if (!definition) {
+      continue;
+    }
+    const question = makeQuestion(
+      word,
+      definition,
+      makeDistractors(
+        word,
+        definition,
+        wordsByPartOfSpeech.get(word.pos) ?? [],
+      ),
+      findExample(word),
+    );
+    if (question) {
+      questions.push(question);
+    }
+    if (questions.length === MAX_QUESTIONS) {
+      break;
+    }
+  }
+  return questions;
+}

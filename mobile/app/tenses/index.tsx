@@ -155,7 +155,12 @@ export default function Tenses() {
                 Complete today's tense exercises to improve your skills
               </Text>
 
-              <TouchableOpacity style={styles.practiceButton}>
+              <TouchableOpacity
+                style={styles.practiceButton}
+                onPress={() =>
+                  router.push({ pathname: "/game", params: { skill: "grammar" } })
+                }
+              >
                 <Text style={styles.practiceButtonText}>Start Practice</Text>
                 <Feather
                   name="play"

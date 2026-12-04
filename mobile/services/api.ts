@@ -32,21 +32,29 @@ export interface Lesson {
   id: string;
   skill: Skill;
   topic: string;
-  level: number;
+  level: string | number;
+  title?: string;
 }
 
 export interface Question {
   id: string;
+  lessonId: string;
   skill: Skill;
   gameType: GameType;
   topic: string;
-  level: number;
+  level: string | number;
   prompt: string;
   options?: string[];
   answer: string;
   explanation: string;
   wordId?: string;
   reviewed: boolean;
+}
+
+export interface PlayableQuestion extends Question {
+  gameType: "multiple_choice" | "fill_blank";
+  itemType: "word" | "question";
+  itemId: string;
 }
 
 export interface SubmitReviewInput {
@@ -59,10 +67,13 @@ export interface SubmitReviewInput {
 export interface SubmitAttemptInput {
   skill: Skill;
   gameType: Exclude<GameType, "flashcard">;
+  itemType: "word" | "question";
   itemId: string;
   correct: boolean;
   responseTimeMs: number;
   tzOffsetMinutes: number;
+  topic?: string;
+  level?: string | number;
 }
 
 interface ApiRequestOptions {
@@ -101,25 +112,32 @@ const mockProgress: WordProgress[] = [
 ];
 
 const mockLessons: Lesson[] = [
-  { id: "mock-vocabulary", skill: "vocabulary", topic: "Oxford", level: 1 },
+  {
+    id: "mock-grammar-present-simple",
+    skill: "grammar",
+    topic: "tenses",
+    level: 1,
+    title: "Present simple",
+  },
 ];
 
 const mockQuestions: Question[] = [
   {
-    id: "mock-abandon-multiple-choice",
-    skill: "vocabulary",
+    id: "mock-grammar-present-simple-question",
+    lessonId: "mock-grammar-present-simple",
+    skill: "grammar",
     gameType: "multiple_choice",
-    topic: "Oxford",
+    topic: "tenses",
     level: 1,
-    prompt: "What does “abandon” mean?",
+    prompt: "She ___ English every day.",
     options: [
-      "to leave somebody or something",
-      "to repair something",
-      "to choose something",
+      "study",
+      "studies",
+      "is study",
+      "studying",
     ],
-    answer: "to leave somebody or something",
-    explanation: "“Abandon” means to leave somebody or something.",
-    wordId: "abandon_verb",
+    answer: "studies",
+    explanation: "Use the third-person singular form in the present simple.",
     reviewed: true,
   },
 ];
@@ -134,6 +152,53 @@ const getMockDueReviews = (limit: number): WordProgress[] =>
     )
     .slice(0, limit)
     .map((progress) => ({ ...progress }));
+
+const updateMockProgress = (wordId: string, quality: number): void => {
+  let progress = mockProgress.find((item) => item.wordId === wordId);
+  if (!progress) {
+    progress = {
+      wordId,
+      ease: 2.5,
+      intervalDays: 0,
+      repetitions: 0,
+      dueAt: null,
+      lastReviewedAt: null,
+      seenCount: 0,
+      correctCount: 0,
+      bookmarked: false,
+      status: "learning",
+    };
+    mockProgress.push(progress);
+  }
+
+  const previousEase = progress.ease;
+  const previousInterval = progress.intervalDays;
+  const previousRepetitions = progress.repetitions;
+  const qualityDistance = 5 - quality;
+  progress.ease = Math.max(
+    1.3,
+    previousEase +
+      (0.1 - qualityDistance * (0.08 + qualityDistance * 0.02)),
+  );
+  if (quality < 3) {
+    progress.repetitions = 0;
+    progress.intervalDays = 1;
+  } else {
+    progress.repetitions += 1;
+    progress.intervalDays =
+      previousRepetitions === 0
+        ? 1
+        : previousRepetitions === 1
+          ? 6
+          : Math.round(previousInterval * previousEase);
+  }
+  progress.seenCount += 1;
+  progress.correctCount += quality >= 3 ? 1 : 0;
+  progress.dueAt = new Date(
+    Date.now() + progress.intervalDays * 24 * 60 * 60 * 1000,
+  ).toISOString();
+  progress.lastReviewedAt = new Date().toISOString();
+};
 
 const getErrorMessage = (body: unknown, status: number): string => {
   if (
@@ -218,19 +283,7 @@ export const api = {
 
   submitReview: async (input: SubmitReviewInput): Promise<void> => {
     if (isMockMode) {
-      const progress = mockProgress.find(
-        (item) => item.wordId === input.wordId,
-      );
-      if (progress) {
-        progress.seenCount += 1;
-        progress.correctCount += input.quality >= 3 ? 1 : 0;
-        progress.repetitions = input.quality < 3 ? 0 : progress.repetitions + 1;
-        progress.intervalDays = input.quality < 3 ? 1 : progress.intervalDays + 1;
-        progress.dueAt = new Date(
-          Date.now() + progress.intervalDays * 24 * 60 * 60 * 1000,
-        ).toISOString();
-        progress.lastReviewedAt = new Date().toISOString();
-      }
+      updateMockProgress(input.wordId, input.quality);
       return;
     }
     await request<unknown>("/review/submit", {
@@ -277,7 +330,7 @@ export const api = {
   getLessons: async (filters: {
     skill?: Skill;
     topic?: string;
-    level?: number;
+    level?: string | number;
   } = {}): Promise<Lesson[]> => {
     if (isMockMode) {
       return mockLessons.filter(
@@ -296,20 +349,20 @@ export const api = {
     return request<Lesson[]>(`/lessons${suffix}`);
   },
 
-  getQuestions: async (lessonId?: string): Promise<Question[]> => {
+  getQuestions: async (lessonId: string): Promise<Question[]> => {
     if (isMockMode) {
-      return mockQuestions.filter(
-        (question) => !lessonId || lessonId === "mock-vocabulary",
-      );
+      return mockQuestions.filter((question) => question.lessonId === lessonId);
     }
-    const query = lessonId
-      ? `?lessonId=${encodeURIComponent(lessonId)}`
-      : "";
-    return request<Question[]>(`/questions${query}`);
+    return request<Question[]>(
+      `/questions?lessonId=${encodeURIComponent(lessonId)}`,
+    );
   },
 
   submitAttempt: async (input: SubmitAttemptInput): Promise<void> => {
     if (isMockMode) {
+      if (input.itemType === "word") {
+        updateMockProgress(input.itemId, input.correct ? 4 : 1);
+      }
       return;
     }
     await request<unknown>("/attempts", { method: "POST", body: input });

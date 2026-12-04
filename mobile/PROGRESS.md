@@ -3,7 +3,7 @@
 Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Commit mới nhất: Game Engine (cùng commit với cập nhật này)
 
 ## Trạng thái
-`npx tsc --noEmit` pass sau khi nối Lixi AI; đang tiếp tục đối chiếu Game Engine với hợp đồng attempt mới.
+`npx tsc --noEmit` pass sau khi hoàn tất kết nối Lixi AI và đối chiếu Game Engine với hợp đồng attempt mới.
 
 ## Đã xong
 - [x] Giai đoạn 0 và đồng bộ Expo SDK 53 (các commit được ghi lại trong lịch sử bên dưới).
@@ -11,14 +11,14 @@ Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Comm
 - [x] Bước 2: đăng nhập/đăng ký email, consent bắt buộc, route guard, sửa tên hồ sơ và đăng xuất; mock bỏ qua Auth. `npx tsc --noEmit` pass (commit `8ec0bf9`).
 - [x] Bước 3: đọc progress/bookmark từ API, ghi bookmark qua API, chuyển bookmark cũ ở AsyncStorage một lần; giữ streak cục bộ. Tách màn từ vựng thành component nhỏ hơn, giữ nguyên UI. `npx tsc --noEmit` pass (commit `bb87479`).
 - [x] Bước 4: thêm tab Ôn tập và flashcard từ dữ liệu Oxford, chấm Again/Hard/Good/Easy và gửi `/review/submit` với thời gian + timezone. Bố cục đã được duyệt trước khi code. `npx tsc --noEmit` pass.
-- [x] Bước 5: thêm Game Engine dùng chung cho multiple-choice/fill-blank, chọn bài học từ API, lọc câu theo chữ cái Oxford khi mở từ Từ vựng, hiện giải thích/kết quả và gửi `/attempts`; thêm điểm vào từ tab Từ vựng và Ôn tập. `npx tsc --noEmit` pass.
+- [x] Bước 5: Game Engine dùng chung cho multiple-choice/fill-blank; từ vựng sinh câu hỏi cục bộ từ Oxford (không gọi `/questions`), ngữ pháp lấy lessons và questions theo `lessonId`; gửi `/attempts` với đúng `itemType`, `itemId`, metadata. Flashcard chỉ gửi `/review/submit`. `npx tsc --noEmit` pass.
 - [x] Bước 6: tab Lixi AI gọi `api.sendChat` (Bearer token qua `services/api.ts`, mock giữ nguyên), hiển thị loading, lỗi gửi và thông báo tiếng Việt khi server báo thiếu Gemini key. Tách styles để component gọn; `npx tsc --noEmit` pass.
 
 ## Đang làm (dở dang)
-- Đối chiếu Game Engine với hợp đồng mới: local vocabulary generation, grammar questions theo `lessonId`, và attempt itemType/metadata.
+- Không có.
 
 ## Chưa làm
-- Hoàn tất đối chiếu Game Engine và chạy `npx tsc --noEmit`.
+- Không còn việc nào trong phạm vi lần nhận việc này.
 
 ## Vướng mắc / cần chủ dự án quyết định
 - Repo ban đầu đang ở `feat/server`, chưa có nhánh `feat/mobile`; đã tạo nhánh `feat/mobile` từ HEAD hiện tại theo xác nhận của chủ dự án.
@@ -31,7 +31,8 @@ Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Comm
 - Chỉ kết nối Auth Emulator khi `__DEV__` và mock không bật. Android Emulator mặc định dùng `10.0.2.2`; có thể đặt `EXPO_PUBLIC_FIREBASE_AUTH_EMULATOR_URL` cho thiết bị thật.
 - Mock chỉ bật khi `__DEV__` và `EXPO_PUBLIC_USE_MOCK=true`; API thật lấy ID token từ Firebase Auth.
 - Bookmark/status hiện lấy từ `/words/progress`; cập nhật bookmark qua `PUT /words/:wordId/bookmark`. Bookmark cũ với định dạng `letter_word_index` được đổi sang wordId ổn định và xóa khỏi AsyncStorage chỉ sau khi API lưu thành công.
-- Game Engine lấy bài học từ `/lessons?skill=vocabulary`, câu từ `/questions?lessonId=`, chỉ hiển thị multiple-choice/fill-blank và lọc theo từ Oxford cục bộ khi được mở từ tab Từ vựng.
+- Câu từ vựng được sinh deterministic trên máy từ Oxford data; distractor multiple-choice cùng loại từ, fill-blank chỉ dùng ví dụ có từ đích nguyên dạng. Câu ngữ pháp lấy từ `/questions?lessonId=`.
+- `/attempts` gửi `itemType: "word"` cùng `wordId` cố định cho từ vựng và `itemType: "question"` cùng ID câu hỏi cho ngữ pháp; metadata `topic`/`level` được gửi khi có. Flashcard chỉ dùng `/review/submit`.
 
 ## Cách chạy và kiểm tra nhanh
 - `cd mobile && yarn install`
@@ -48,5 +49,4 @@ Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Comm
 - Trước phiên này: `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` và `npx expo start --port 8081` đã xanh theo ghi nhận cũ.
 
 ## Bước tiếp theo
-1. Hoàn tất đối chiếu Game Engine với hợp đồng `itemType` và nguồn câu hỏi.
-2. Chạy `npx tsc --noEmit` và rà diff trước khi kết thúc.
+1. Khi backend/emulator sẵn sàng, chạy thử luồng luyện ngữ pháp và từ vựng end-to-end.
