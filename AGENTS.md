@@ -10,8 +10,9 @@ KHÔNG làm: báo cáo, sơ đồ, Gamification (XP, bảng xếp hạng), chấ
 - P1: Ngữ pháp, AI Mentor, Assessment/thống kê.
 - P2: Placement test, Roadmap, Listening, Reading, Admin.
 Chỉ làm P1/P2 khi tôi yêu cầu.
-Giai đoạn hiện tại: hoàn thiện ứng dụng đến RF Baseline (E1). KHÔNG làm RF Feature Engineering (E2),
-Hyperparameter Tuning (E3), so sánh Logistic Regression/XGBoost trừ khi tôi giao rõ.
+Giai đoạn hiện tại: hoàn thiện ứng dụng và pipeline ML gồm RF Baseline (E1, đã xong), RF Feature
+Engineering (E2), RF Hyperparameter Tuning (E3) và so sánh với Logistic Regression/XGBoost. Làm lần lượt
+từng bước, mỗi bước dừng để tôi duyệt. FastAPI /predict chỉ làm khi tôi giao riêng.
 
 ## Cấu trúc monorepo
 - /mobile      Expo 53 + Expo Router + TypeScript (code app hiện có)
@@ -63,11 +64,9 @@ HANDOFF.md chỉ chủ dự án hoặc agent Tích hợp được sửa.
 
 ## Kiến trúc dữ liệu
 - Từ vựng Oxford nằm trong mobile/assets/json/oxford_words (theo chữ cái); server chỉ lưu `wordId`.
-- **wordId phải cố định.** Hiện id tạo bằng `chữ_từ_chỉ số mảng` nên đổi thứ tự JSON là hỏng
-  dữ liệu, và có khoảng 39 cặp (từ, loại từ) trùng nhau. Giai đoạn 0 gán trường `id` cố định
-  vào từng từ trong JSON bằng script: slug(từ)_slug(loại từ), trùng thì thêm hậu tố _2, _3 theo
-  thứ tự xuất hiện. Chỉ gồm chữ thường, số, dấu gạch dưới (không có "/" vì dùng làm id Firestore).
-  Script phải kiểm tra không trùng id. Sau đó app dùng `id` trong JSON, không tạo theo chỉ số mảng.
+- **wordId phải cố định.** Giai đoạn 0 đã gán trường `id` cố định vào từng từ trong JSON bằng script:
+  slug(từ)_slug(loại từ), trùng thì thêm hậu tố _2, _3 theo thứ tự xuất hiện. Chỉ gồm chữ thường, số,
+  dấu gạch dưới (không có "/" vì dùng làm id Firestore). App dùng `id` trong JSON, không tạo theo chỉ số mảng.
 - Đăng nhập: Firebase Auth ở mobile (JS SDK). Mobile gửi ID token qua header
   `Authorization: Bearer <token>`; server xác thực bằng Admin SDK.
 - Mọi dữ liệu học tập đi qua server; mobile KHÔNG ghi Firestore trực tiếp (chỉ dùng Auth).
@@ -77,7 +76,8 @@ HANDOFF.md chỉ chủ dự án hoặc agent Tích hợp được sửa.
 - users/{uid}/progress/{wordId}: ease, intervalDays, repetitions, dueAt, lastReviewedAt,
   seenCount, correctCount, bookmarked, status
 - users/{uid}/attempts/{autoId} (nguồn dữ liệu cho ML):
-  - Client gửi: skill, gameType, itemId, quality hoặc correct, responseTimeMs, tzOffsetMinutes.
+  - Client gửi: skill, gameType, itemId, itemType ("word"|"question"), quality hoặc correct,
+    responseTimeMs, tzOffsetMinutes, topic và level (tùy chọn).
   - **Server tự tính và ghi** (client KHÔNG được gửi các trường "trước lượt"):
     skill, gameType, itemId, itemType ("word"|"question"), topic, level, correct (bool), score,
     quality, responseTimeMs, hourOfDay và dayOfWeek (theo giờ địa phương của người dùng, từ
@@ -87,10 +87,11 @@ HANDOFF.md chỉ chủ dự án hoặc agent Tích hợp được sửa.
     userAttemptsBefore, userAccuracyBefore (của cả user, trước lượt này),
     srsEaseBefore, srsIntervalBefore, overdueSeconds (trễ so với lịch SRS, null nếu chưa có lịch).
 - users/{uid}/predictions/{autoId}: itemId, probability, modelVersion, at (khi làm /recommend thật)
-- topics, lessons, questions: nội dung học, server quản lý, nạp bằng script seed.
-  question: id, skill, gameType (multiple_choice | fill_blank | flashcard | arrange_sentence),
-  topic, level, prompt, options, answer, explanation, wordId (nếu là câu từ vựng), reviewed (bool).
+- topics, lessons, questions: nội dung ngữ pháp, server quản lý, nạp bằng script seed.
+  question: id, skill, gameType (multiple_choice | fill_blank | arrange_sentence),
+  topic, level, prompt, options, answer, explanation, reviewed (bool).
   id câu hỏi tất định (hash từ nội dung) để seed chạy lại không nhân đôi.
+  Câu hỏi từ vựng KHÔNG nằm trong Firestore (do mobile tự sinh, xem "Nguồn nội dung học").
 Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
 
 ## API (server cung cấp, mobile gọi), tiền tố /api, JSON
@@ -99,12 +100,16 @@ Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
 - GET  /review/due?limit=20
 - POST /review/submit {wordId, quality, responseTimeMs, tzOffsetMinutes}
       -> cập nhật progress (SRS) + ghi attempt. Dùng cho FLASHCARD (gameType "flashcard").
-- POST /attempts {skill, gameType, itemId, correct, responseTimeMs, tzOffsetMinutes}
-      -> ghi attempt cho các game khác. Nếu câu hỏi có wordId thì server cập nhật progress (SRS)
-         trong cùng transaction. KHÔNG ghi attempt hai lần cho một lượt.
+- POST /attempts {skill, gameType, itemId, itemType, correct, responseTimeMs, tzOffsetMinutes, topic?, level?}
+      -> ghi attempt cho các game khác.
+         itemType "word": itemId = wordId (chỉ kiểm tra định dạng [a-z0-9_]+); server cập nhật progress SM-2
+         trong cùng transaction (đúng = quality 4, sai = quality 1).
+         itemType "question": itemId = id câu hỏi ngữ pháp (phải tồn tại, không có thì 404); chỉ ghi attempt,
+         không đụng progress từ vựng.
+         KHÔNG ghi attempt hai lần cho một lượt.
 - GET  /words/progress
 - PUT  /words/:wordId/bookmark {bookmarked}
-- GET  /lessons?skill=&topic=&level=   GET /questions?lessonId=
+- GET  /lessons?skill=&topic=&level=   GET /questions?lessonId=   (chỉ ngữ pháp)
 - GET  /recommend                       -> gợi ý nội dung (gọi ml-service /predict; ban đầu trả danh sách
                                            theo lịch SRS, probability null; nếu ml-service lỗi thì dùng lại cách này)
 - POST /chat {message}                  -> proxy Gemini (key chỉ ở server)
@@ -118,27 +123,23 @@ Là hàm thuần (server/src/services/srs.ts), có unit test.
 - Game (trắc nghiệm, điền từ) trên từ vựng: đúng = quality 4, sai = quality 1, dùng chung SM-2.
 
 ## Nguồn nội dung học
-- Từ vựng: lấy từ kho Oxford trong mobile/assets (server chỉ ĐỌC để sinh câu hỏi, không copy
-  nguyên kho sang Firestore).
-- Câu hỏi game từ vựng: sinh tự động bằng server/scripts/generate-questions.ts, KHÔNG gọi AI hay
-  internet: multiple_choice (hỏi nghĩa, 3 đáp án nhiễu cùng loại từ, không trùng), fill_blank
-  (che từ đích trong câu ví dụ; bỏ câu mà từ đích không xuất hiện nguyên dạng, khớp theo ranh giới
-  từ, không phân biệt hoa thường, ví dụ ví dụ chứa "went" mà từ đích là "go" thì bỏ), flashcard
-  (dùng dữ liệu từ). Cố định seed ngẫu nhiên để chạy lại ra cùng kết quả.
-- Ngữ pháp: nội dung 12 thì nằm trong mobile/data/tenses.ts (danh sách `tenses` và hàm `getTense`
-  trả markdown cho từng thì). Thư mục mobile/assets/md/grammar chỉ có 5 file markdown cũ (có vẻ không
-  dùng); không coi đó là nguồn chính. Script server đọc nội dung bằng cách import trực tiếp từ
-  mobile/data/tenses.ts (chạy bằng tsx), KHÔNG sao chép tay. Chỉ làm các thì đã có, KHÔNG tự thêm
-  thì mới. Nếu một thì có nội dung lỗi (ví dụ dán nhầm, mục bị bỏ trống) thì báo tôi, không tự bịa lại.
-  Bài tập (multiple_choice, fill_blank, arrange_sentence, 8-10 câu/bài, có explanation) lưu ở
-  server/content/grammar/*.json, mỗi câu có `reviewed: false` để tôi duyệt tay. Chỉ dùng kiến thức
-  ngữ pháp chuẩn, không sao chép nguyên văn từ nguồn có bản quyền.
-- Nội dung sinh ra lưu thành file JSON trong server/content/ và được commit; script
-  server/scripts/seed.ts đọc các file này nạp vào topics/lessons/questions, idempotent (chạy lại
+- Từ vựng Oxford: nằm ở mobile/assets, kế thừa từ project gốc, giấy phép tái phân phối CHƯA xác minh,
+  repo giữ private. Server KHÔNG đọc, sinh, lưu hay commit nội dung Oxford. Câu hỏi từ vựng
+  (multiple_choice, fill_blank) do MOBILE tự sinh trên máy từ dữ liệu có sẵn trong app, tất định theo
+  wordId + gameType (seed cố định). fill_blank bỏ câu mà từ đích không xuất hiện nguyên dạng (khớp theo
+  ranh giới từ, không phân biệt hoa thường). Server chỉ nhận attempt itemType "word" (xem API).
+- Ngữ pháp: nội dung 13 thì (12 thì chuẩn + near_future) nằm trong mobile/data/tenses.ts (danh sách
+  `tenses` và hàm `getTense` trả markdown cho từng thì). Thư mục mobile/assets/md/grammar chỉ có
+  vài file markdown cũ, không coi là nguồn chính. Chỉ làm các thì đã có, KHÔNG tự thêm thì mới.
+  Nội dung past_continuous đã được viết lại ở Giai đoạn 0, đang chờ tôi duyệt; thì nào khác có nội dung
+  lỗi thì báo tôi, không tự bịa lại.
+  Bài tập (multiple_choice, fill_blank, arrange_sentence, 8-10 câu/thì, có explanation) do agent TỰ VIẾT
+  bằng kiến thức ngữ pháp chuẩn, lưu ở server/content/grammar/*.json và được commit, mỗi câu có
+  `reviewed: false` để tôi duyệt tay. Không sao chép nguyên văn từ nguồn có bản quyền.
+- server/scripts/seed.ts đọc file JSON ngữ pháp nạp vào topics/lessons/questions, idempotent (chạy lại
   không nhân đôi), không gọi AI. server/scripts/validate-content.ts kiểm tra schema, mỗi câu có đúng
   1 đáp án đúng, không trùng đáp án, không thiếu explanation, không câu trùng lặp.
-- Số lượng nạp vào Firestore giữ ở mức vài trăm đến khoảng 1000 câu (giới hạn ghi của gói miễn phí);
-  phần còn lại giữ ở file JSON.
+- Số lượng nạp vào Firestore giữ ở mức vài trăm đến khoảng 1000 câu (giới hạn ghi của gói miễn phí).
 - KHÔNG scrape website, KHÔNG tự bịa nội dung ngoài các nguồn trên. Nguồn ngoài (nếu dùng) phải
   kiểm tra giấy phép và ghi nguồn trong server/content/SOURCES.md.
 
@@ -146,18 +147,19 @@ Là hàm thuần (server/src/services/srs.ts), có unit test.
 - Agent tự thiết kế giao diện màn hình mới (không có Figma). Màn hình ĐÃ CÓ (từ vựng, ngữ pháp,
   hẹn giờ, chat) giữ nguyên giao diện, chỉ sửa logic. Nếu /design có ảnh thì làm theo ảnh.
 - Streak/nhắc giờ ở tab Hẹn giờ giữ nguyên (lưu cục bộ), không nâng cấp thành Gamification.
-- Mọi màu, cỡ chữ, bo góc, khoảng cách lấy từ mobile/constants/theme.ts (gom từ Colors.ts và các
-  màn hình hiện có). Không viết giá trị cứng trong component.
+- Mọi màu, cỡ chữ, bo góc, khoảng cách lấy từ mobile/constants/theme.ts. Không viết giá trị cứng
+  trong component.
 - Tái sử dụng component có sẵn trước khi tạo mới; component dùng chung đặt trong components/ui.
 - Mỗi màn hình có đủ trạng thái: đang tải, rỗng, lỗi, thành công. Dễ dùng một tay, nút đủ lớn,
   chữ dễ đọc, hỗ trợ màn hình nhỏ.
 - Trước khi code màn hình mới, mô tả ngắn bố cục để tôi duyệt. Hỏi tôi nếu muốn đổi tab điều hướng.
-- File component không quá ~250 dòng; tách nhỏ khi đụng tới các file dài (index.tsx, TimerScreen.tsx).
+- File component không quá ~250 dòng; tách nhỏ khi đụng tới các file dài.
   Chạy `npx tsc --noEmit` trước khi báo xong.
 - Gọi server qua services/api.ts; có chế độ mock (EXPO_PUBLIC_USE_MOCK=true) bỏ qua đăng nhập
   và trả dữ liệu giả để app chạy độc lập.
 - Game Engine: MỘT component chạy bài tập dùng chung (nhận danh sách câu hỏi, hiển thị theo
-  gameType, chấm, phản hồi, gửi attempt). Không làm riêng từng module.
+  gameType, chấm, phản hồi, gửi attempt). Câu từ vựng sinh cục bộ, câu ngữ pháp lấy từ GET /questions.
+  Flashcard dùng /review/submit và không gửi thêm /attempts cho cùng một lượt.
 
 ## /server
 - Mọi endpoint (trừ /health) yêu cầu xác thực token. Validate input.
@@ -169,11 +171,22 @@ Là hàm thuần (server/src/services/srs.ts), có unit test.
 - Test: vitest (+ supertest cho endpoint). `tsc` không lỗi.
 
 ## /ml-service
-Giai đoạn này CHỈ làm: pipeline RF Baseline (E1), export_snapshot.py, generate_mock_logs.py,
-tracking.py. KHÔNG làm E2, E3, FastAPI trừ khi được giao.
-- 3 phiên bản RF (làm dần): baseline (tham số mặc định, chỉ đặt random_state=42, n_jobs=-1)
-  -> +Feature Engineering -> +Hyperparameter Tuning. Cả ba dùng CÙNG snapshot dữ liệu và CÙNG cách
-  chia theo user_id.
+Phạm vi: làm lần lượt, mỗi bước dừng để chủ dự án duyệt.
+- E1 RF Baseline: ĐÃ XONG, không làm lại, không đổi split, nhãn hay results/baseline/.
+  E1 gồm delta, history_seen, history_correct, isFirstSeen, learning_language, ui_language.
+- E2 Feature Engineering: chỉ thêm đặc trưng dẫn xuất từ thông tin biết TRƯỚC lượt trả lời: log(delta),
+  tỉ lệ đúng = history_correct/history_seen (xử lý history_seen = 0), số lần sai = history_seen - history_correct,
+  tương tác delta x tỉ lệ đúng. KHÔNG thêm lại cột ngôn ngữ (E1 đã có). Giữ build_features cũ nguyên cho E1.
+- E3 Hyperparameter Tuning: RandomizedSearchCV rồi GridSearchCV thu hẹp, GroupKFold theo user_id TRONG tập
+  train. KHÔNG dùng tập test để chọn tham số. Ưu tiên max_depth, min_samples_leaf, max_features, class_weight.
+- So sánh: Logistic Regression (có chuẩn hóa), XGBoost, cùng split, cùng metric.
+- Báo thêm PR-AUC và F1 lớp âm bên cạnh ROC-AUC (lớp lệch, khoảng 85% dương).
+- FastAPI /predict chỉ làm khi được giao riêng, dùng mô hình đã chọn.
+Cả các phiên bản dùng CÙNG snapshot/mẫu dữ liệu và CÙNG cách chia theo user_id. Mỗi phiên bản lưu riêng
+models/<version>/ và results/<version>/, thêm dòng vào experiments.csv, không ghi đè. Kết quả không đẹp vẫn
+giữ nguyên và giải thích.
+
+Quy tắc chung của ML:
 - Nhãn: Duolingo `recalled = 1` nếu p_recall >= RECALL_THRESHOLD (để trong config, mặc định 0.8;
   xem phân bố p_recall và đề xuất ngưỡng, ghi lý do). App: nhãn = `correct`.
 - Đặc trưng baseline (thô, dùng chung được cho cả hai nguồn), ánh xạ:
@@ -194,9 +207,8 @@ tracking.py. KHÔNG làm E2, E3, FastAPI trừ khi được giao.
   config.json ghi tham số, seed, ngưỡng nhãn, snapshot, số dòng, số user, phiên bản thư viện, git commit.
 - Nguồn dữ liệu: snapshot attempts (data/snapshots/<ngày>/reviews.parquet + manifest.json gồm ngày,
   số dòng, số user, hash; ẩn danh userId bằng hash) + Duolingo HLR
-  (settles.acl16.learning_traces.13m.csv.gz, lấy mẫu ~500.000 dòng, cố định seed). Nếu không tải được
-  tự động thì dừng và hướng dẫn tôi đặt file vào data/raw/. Cột `source` = "app" | "duolingo";
-  báo cáo riêng cho "app".
+  (settles.acl16.learning_traces.13m.csv.gz đã có ở data/raw/, KHÔNG tải lại, không sửa file gốc;
+  lấy mẫu ~500.000 dòng, cố định seed). Cột `source` = "app" | "duolingo"; báo cáo riêng cho "app".
 - Dữ liệu giả (generate_mock_logs.py, đúng schema attempts) chỉ để chạy thử pipeline, ghi rõ trong
   code và trong config.json (mock=true), KHÔNG dùng báo cáo kết quả.
 - Test (pytest): tạo nhãn, chia theo user không trùng user giữa train/test, không có đặc trưng bị cấm.
