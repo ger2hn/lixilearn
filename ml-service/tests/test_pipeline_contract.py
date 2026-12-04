@@ -5,6 +5,7 @@ import pytest
 from data import create_labels, split_by_user
 from evaluate import calculate_metrics
 from features import FORBIDDEN_COLUMNS, build_features, build_features_v2
+from train_tuned import _fold_indices, build_refined_grid, select_feature_version
 
 
 def test_duolingo_labels_use_configured_recall_threshold():
@@ -144,3 +145,36 @@ def test_metrics_include_pr_auc_and_negative_class_f1():
 
     assert metrics["pr_auc"] is not None
     assert metrics["f1_negative"] == pytest.approx(2 / 3)
+
+
+def test_e3_feature_selection_uses_cv_scores_and_prefers_e1_on_tie():
+    assert select_feature_version({"E1": 0.81, "E2": 0.83}) == "E2"
+    assert select_feature_version({"E1": 0.83, "E2": 0.81}) == "E1"
+    assert select_feature_version({"E1": 0.83, "E2": 0.83}) == "E1"
+
+
+def test_e3_refined_grid_stays_near_random_search_best_params():
+    best = {
+        "classifier__max_depth": 20,
+        "classifier__min_samples_leaf": 2,
+        "classifier__max_features": "sqrt",
+        "classifier__class_weight": "balanced",
+    }
+
+    grid = build_refined_grid(best)
+
+    assert len(grid) == 5
+    assert grid[0] == {key: [value] for key, value in best.items()}
+    assert all(set(candidate) == set(best) for candidate in grid)
+    assert all(len(values) == 1 for candidate in grid for values in candidate.values())
+
+
+def test_e3_group_kfold_keeps_users_disjoint():
+    groups = pd.Series(["a", "a", "b", "c", "c", "d", "e", "f"])
+
+    folds = _fold_indices(groups)
+
+    for train_indices, validation_indices in folds:
+        assert set(groups.iloc[train_indices]).isdisjoint(
+            set(groups.iloc[validation_indices])
+        )
