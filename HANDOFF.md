@@ -13,7 +13,8 @@ Cập nhật lần cuối: 03/12/2026 (tuần 9/18)
 | Giai đoạn 0: dọn dẹp repo | - | main | [ ] chưa làm | Chạy trước tiên, tuần tự |
 | /mobile | - | feat/mobile | [ ] chưa làm | Xem mobile/PROGRESS.md |
 | /server | - | feat/server | [ ] chưa làm | Xem server/PROGRESS.md |
-| /ml-service (E1-E3 + so sánh mô hình) | Copilot | feat/ml | [x] xong | Xem ml-service/PROGRESS.md |
+| /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Xem ml-service/PROGRESS.md |
+| ml-service FastAPI /predict | Copilot | feat/ml | [~] đang làm | Dùng rf_tuned_app; xem ml-service/PROGRESS.md |
 | Tích hợp 3 nhánh | - | main | [ ] chưa làm | |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
@@ -25,6 +26,7 @@ Ký hiệu: [ ] chưa làm, [~] đang làm, [x] xong.
 - Phạm vi: FE, BE, DB, ML. Bỏ Gamification (XP, bảng xếp hạng) và chấm phát âm. Streak/nhắc giờ giữ nguyên ở tab Hẹn giờ.
 - Ưu tiên P0: Auth, Từ vựng + SRS + Flashcard, Game Engine + ghi log, RF. P1: Ngữ pháp, AI Mentor, thống kê. P2: còn lại.
 - Pipeline ML đã mở rộng từ RF Baseline (E1) sang Feature Engineering (E2), Hyperparameter Tuning (E3) và so sánh Logistic Regression/XGBoost trên cùng mẫu và split.
+- Mô hình dùng cho `/predict` là `rf_tuned_app` (RF tuned, bỏ hai cột ngôn ngữ vì app không có); chỉ dùng để xếp hạng, không dùng như xác suất tuyệt đối.
 - Cấu trúc thư mục phẳng: /mobile /server /ml-service /design. Luật chung ở AGENTS.md.
 - Backend Node.js + TypeScript (Express). **Chờ chủ dự án xác nhận** (đề cương ghi Node.js; kế hoạch gốc từng ghi Spring Boot).
 - Mobile chỉ dùng Firebase cho đăng nhập; mọi dữ liệu học tập đi qua server để log `attempts` sạch.
@@ -60,11 +62,13 @@ Ký hiệu: [ ] chưa làm, [~] đang làm, [x] xong.
 
 - Ít người dùng thử thì dữ liệu app nghèo: đã có Duolingo bổ sung, đánh giá GroupKFold, báo cáo riêng `source = app`.
 - (04/12/2026) Kết quả ML dùng nhãn proxy `p_recall >= 0.8`, không phải đúng/sai quan sát trực tiếp; lớp dương lệch khoảng 85%. Nền chỉ có 3 đặc trưng thô (`delta`, `history_seen`, `history_correct`) cùng các biến dẫn xuất; E3 tìm kiếm trên mẫu train con 10.000 dòng theo average precision. Mỗi mô hình chỉ có một seed. F1 lớp âm thấp, nhất là E3/Logistic Regression/XGBoost tại ngưỡng 0.5; so sánh paired bootstrap chưa phân biệt E3 và XGBoost ổn định.
+- Mô hình được huấn luyện từ người dùng Duolingo; xác suất chưa hiệu chỉnh cho người dùng app. ROC-AUC khoảng 0.61 và F1 lớp âm rất thấp, nên chỉ dùng xác suất để xếp hạng nội dung.
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|
+| 04/12/2026 | Copilot | Cập nhật trạng thái và quyết định triển khai FastAPI `/predict` dùng `rf_tuned_app` | Triển khai API, test, cập nhật README và requirements |
 | 04/12/2026 | Copilot | Hoàn tất ML E1-E3, so sánh 5 mô hình và báo cáo paired bootstrap; chọn RF E3 làm mục tiêu `/predict` theo đề tài, không tuyên bố vượt trội XGBoost | `/predict` chỉ triển khai khi được giao riêng |
 | 03/12/2026 | Claude (lập kế hoạch) | Viết AGENTS.md, PROMPTS.md, HANDOFF.md | Chạy Giai đoạn 0 |
 

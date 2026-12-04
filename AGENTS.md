@@ -27,7 +27,7 @@ Agent tự ghi PROGRESS.md trong thư mục của mình (theo mẫu PROGRESS.tem
 vướng mắc, bước tiếp theo. Cập nhật PROGRESS.md sau mỗi bước lớn và trước khi kết thúc phiên làm việc.
 ĐẦU MỖI PHIÊN: đọc HANDOFF.md (gốc repo, toàn cảnh và quyết định đã chốt) và PROGRESS.md của thư mục
 mình, rồi đối chiếu với `git log`. Nếu ghi chép khác code thực tế thì tin code và báo chỗ lệch.
-HANDOFF.md chỉ chủ dự án hoặc agent Tích hợp được sửa.
+Agent vừa hoàn thành một giai đoạn được cập nhật HANDOFF.md ở bảng trạng thái (mục 1), rủi ro (mục 5) và nhật ký (mục 6); các mục khác chỉ chủ dự án sửa.
 
 ## Quy ước chung
 - yarn (mobile), npm (server), pip + requirements.txt (ml-service).
@@ -181,7 +181,10 @@ Phạm vi: làm lần lượt, mỗi bước dừng để chủ dự án duyệt
   train. KHÔNG dùng tập test để chọn tham số. Ưu tiên max_depth, min_samples_leaf, max_features, class_weight.
 - So sánh: Logistic Regression (có chuẩn hóa), XGBoost, cùng split, cùng metric.
 - Báo thêm PR-AUC và F1 lớp âm bên cạnh ROC-AUC (lớp lệch, khoảng 85% dương).
-- FastAPI /predict chỉ làm khi được giao riêng, dùng mô hình đã chọn.
+- E3b (rf_tuned_app): bản E3 không dùng đặc trưng chỉ có ở Duolingo, dùng cho /predict.
+- FastAPI /predict (ĐÃ ĐƯỢC GIAO): dùng mô hình rf_tuned_app (bản không có learning_language/ui_language),
+  nạp từ models/rf_tuned_app, dùng CHUNG features.py với huấn luyện, không viết lại đặc trưng. Chỉ xuất xác
+  suất để XẾP HẠNG nội dung, không huấn luyện lại trong API. Code API đặt trong ml-service/app/.
 Cả các phiên bản dùng CÙNG snapshot/mẫu dữ liệu và CÙNG cách chia theo user_id. Mỗi phiên bản lưu riêng
 models/<version>/ và results/<version>/, thêm dòng vào experiments.csv, không ghi đè. Kết quả không đẹp vẫn
 giữ nguyên và giải thích.
