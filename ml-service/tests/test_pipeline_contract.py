@@ -1,10 +1,21 @@
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from xgboost import XGBClassifier
 
 from data import create_labels, split_by_user
-from evaluate import calculate_metrics
+from evaluate import _feature_importance_frame, calculate_metrics
 from features import FORBIDDEN_COLUMNS, build_features, build_features_v2
+from train_classical_models import (
+    _build_estimator,
+    _latest_valid_run,
+    _validate_provenance,
+)
 from train_tuned import _fold_indices, build_refined_grid, select_feature_version
 
 
@@ -145,6 +156,123 @@ def test_metrics_include_pr_auc_and_negative_class_f1():
 
     assert metrics["pr_auc"] is not None
     assert metrics["f1_negative"] == pytest.approx(2 / 3)
+
+
+@pytest.mark.parametrize(
+    ("classifier", "expected"),
+    [
+        (type("Forest", (), {"feature_importances_": np.array([0.2, 0.8])})(), [0.2, 0.8]),
+        (type("Linear", (), {"coef_": np.array([[-2.0, 3.0]])})(), [2.0, 3.0]),
+    ],
+)
+def test_feature_importance_supports_tree_and_linear_models(classifier, expected):
+    class Preprocessor:
+        def get_feature_names_out(self):
+            return np.array(["feature_a", "feature_b"])
+
+    model = type(
+        "Model",
+        (),
+        {"named_steps": {"classifier": classifier, "preprocessor": Preprocessor()}},
+    )()
+
+    importance = _feature_importance_frame(model)
+
+    assert importance["feature"].tolist() == ["feature_b", "feature_a"]
+    assert importance["importance"].tolist() == sorted(expected, reverse=True)
+
+
+def test_additional_estimators_use_e2_preprocessing_and_single_worker():
+    features = pd.DataFrame(
+        {
+            "delta": [0.0, 1.0],
+            "historical_accuracy": [0.0, 1.0],
+            "learning_language": ["en", "fr"],
+            "ui_language": ["en", "en"],
+        }
+    )
+
+    logistic = _build_estimator("logistic_regression", features)
+    xgboost = _build_estimator("xgboost", features)
+
+    assert isinstance(logistic, Pipeline)
+    assert isinstance(
+        {
+            name: transformer
+            for name, transformer, _ in logistic.named_steps[
+                "preprocessor"
+            ].transformers
+        }["numeric"],
+        StandardScaler,
+    )
+    assert isinstance(
+        {
+            name: transformer
+            for name, transformer, _ in logistic.named_steps[
+                "preprocessor"
+            ].transformers
+        }["categorical"],
+        OneHotEncoder,
+    )
+    assert isinstance(logistic.named_steps["classifier"], LogisticRegression)
+    assert isinstance(xgboost.named_steps["classifier"], XGBClassifier)
+    assert xgboost.named_steps["classifier"].n_jobs == 1
+
+
+def test_latest_valid_run_ignores_mock_and_other_sources(tmp_path):
+    runs_dir = tmp_path / "baseline" / "runs"
+    candidates = [
+        ("20260101T000000Z_duolingo", "duolingo", False),
+        ("20260102T000000Z_duolingo", "duolingo", False),
+        ("20260103T000000Z_duolingo", "duolingo", True),
+        ("20260104T000000Z_app", "app", False),
+    ]
+    for run_id, source, mock in candidates:
+        run_dir = runs_dir / run_id
+        run_dir.mkdir(parents=True)
+        (run_dir / "config.json").write_text(
+            json.dumps(
+                {
+                    "run_id": run_id,
+                    "source": source,
+                    "mock": mock,
+                    "started_at": run_id[:16],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (run_dir / "metrics.json").write_text("{}", encoding="utf-8")
+
+    config, run_dir = _latest_valid_run(tmp_path, "baseline")
+
+    assert config["run_id"] == "20260102T000000Z_duolingo"
+    assert run_dir.name == config["run_id"]
+
+
+def test_provenance_accepts_windows_and_posix_split_paths(tmp_path):
+    configs = {
+        version: {
+            "source": "duolingo",
+            "mock": False,
+            "rows": 500_000,
+            "users": 75_521,
+            "seed": 42,
+            "recall_threshold": 0.8,
+            "train_rows": 400_000,
+            "test_rows": 100_000,
+            "train_users": 60_000,
+            "test_users": 15_521,
+            "snapshot": str(tmp_path / "reviews.csv.gz"),
+            "split_file": split_file,
+        }
+        for version, split_file in (
+            ("baseline", "splits\\duolingo.json"),
+            ("rf_feature_engineering", "splits/duolingo.json"),
+            ("rf_tuned", "splits/duolingo.json"),
+        )
+    }
+
+    _validate_provenance(configs)
 
 
 def test_e3_feature_selection_uses_cv_scores_and_prefers_e1_on_tie():

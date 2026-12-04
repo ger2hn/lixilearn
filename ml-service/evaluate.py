@@ -127,19 +127,36 @@ def _save_roc_curve(
     plt.close(figure)
 
 
-def _save_feature_importance(model: Any, figures_dir: Path) -> pd.DataFrame:
-    """Lấy importance từ RF sau bước mã hóa categorical."""
-    forest = model.named_steps["classifier"]
+def _feature_importance_frame(model: Any) -> pd.DataFrame:
+    """Lấy độ quan trọng từ cây hoặc trị tuyệt đối hệ số tuyến tính."""
+    classifier = model.named_steps["classifier"]
     preprocessor = model.named_steps["preprocessor"]
     names = preprocessor.get_feature_names_out()
-    importance = pd.DataFrame(
-        {"feature": names, "importance": forest.feature_importances_}
+    if hasattr(classifier, "feature_importances_"):
+        values = np.asarray(classifier.feature_importances_, dtype="float64")
+    elif hasattr(classifier, "coef_"):
+        values = np.abs(np.asarray(classifier.coef_, dtype="float64"))
+        if values.ndim == 2:
+            values = values.mean(axis=0)
+    else:
+        raise TypeError(
+            f"{type(classifier).__name__} không cung cấp feature importance hoặc coef_."
+        )
+    if len(names) != len(values):
+        raise ValueError("Số feature sau tiền xử lý không khớp trọng số mô hình.")
+    return pd.DataFrame(
+        {"feature": names, "importance": values}
     ).sort_values("importance", ascending=False, ignore_index=True)
+
+
+def _save_feature_importance(model: Any, figures_dir: Path) -> pd.DataFrame:
+    """Tạo bảng và biểu đồ độ quan trọng sau bước tiền xử lý."""
+    importance = _feature_importance_frame(model)
 
     figure, axis = plt.subplots(figsize=(8, max(4, min(8, len(importance) * 0.35))))
     top = importance.head(20).sort_values("importance")
     axis.barh(top["feature"], top["importance"])
-    axis.set(title="Random Forest feature importance", xlabel="Importance")
+    axis.set(title="Feature importance", xlabel="Importance / |coefficient|")
     figure.tight_layout()
     figure.savefig(figures_dir / "feature_importance.png", dpi=150)
     plt.close(figure)
