@@ -3,7 +3,7 @@
 Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Commit mới nhất: Game Engine (cùng commit với cập nhật này)
 
 ## Trạng thái
-xanh: `npx tsc --noEmit` trong `mobile/`, đã chạy lại sau mỗi bước đến Game Engine.
+`npx tsc --noEmit` pass sau khi nối Lixi AI; đang tiếp tục đối chiếu Game Engine với hợp đồng attempt mới.
 
 ## Đã xong
 - [x] Giai đoạn 0 và đồng bộ Expo SDK 53 (các commit được ghi lại trong lịch sử bên dưới).
@@ -12,12 +12,13 @@ xanh: `npx tsc --noEmit` trong `mobile/`, đã chạy lại sau mỗi bước đ
 - [x] Bước 3: đọc progress/bookmark từ API, ghi bookmark qua API, chuyển bookmark cũ ở AsyncStorage một lần; giữ streak cục bộ. Tách màn từ vựng thành component nhỏ hơn, giữ nguyên UI. `npx tsc --noEmit` pass (commit `bb87479`).
 - [x] Bước 4: thêm tab Ôn tập và flashcard từ dữ liệu Oxford, chấm Again/Hard/Good/Easy và gửi `/review/submit` với thời gian + timezone. Bố cục đã được duyệt trước khi code. `npx tsc --noEmit` pass.
 - [x] Bước 5: thêm Game Engine dùng chung cho multiple-choice/fill-blank, chọn bài học từ API, lọc câu theo chữ cái Oxford khi mở từ Từ vựng, hiện giải thích/kết quả và gửi `/attempts`; thêm điểm vào từ tab Từ vựng và Ôn tập. `npx tsc --noEmit` pass.
+- [x] Bước 6: tab Lixi AI gọi `api.sendChat` (Bearer token qua `services/api.ts`, mock giữ nguyên), hiển thị loading, lỗi gửi và thông báo tiếng Việt khi server báo thiếu Gemini key. Tách styles để component gọn; `npx tsc --noEmit` pass.
 
 ## Đang làm (dở dang)
-- Không có.
+- Đối chiếu Game Engine với hợp đồng mới: local vocabulary generation, grammar questions theo `lessonId`, và attempt itemType/metadata.
 
 ## Chưa làm
-- [ ] Bước 6: kết nối tab Lixi AI tới `/chat`.
+- Hoàn tất đối chiếu Game Engine và chạy `npx tsc --noEmit`.
 
 ## Vướng mắc / cần chủ dự án quyết định
 - Repo ban đầu đang ở `feat/server`, chưa có nhánh `feat/mobile`; đã tạo nhánh `feat/mobile` từ HEAD hiện tại theo xác nhận của chủ dự án.
@@ -47,5 +48,5 @@ xanh: `npx tsc --noEmit` trong `mobile/`, đã chạy lại sau mỗi bước đ
 - Trước phiên này: `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` và `npx expo start --port 8081` đã xanh theo ghi nhận cũ.
 
 ## Bước tiếp theo
-1. Kết nối tab Lixi AI tới `/chat`.
+1. Hoàn tất đối chiếu Game Engine với hợp đồng `itemType` và nguồn câu hỏi.
 2. Chạy `npx tsc --noEmit` và rà diff trước khi kết thúc.
