@@ -12,7 +12,7 @@ Cập nhật lần cuối: 03/12/2026 (tuần 9/18)
 |---|---|---|---|---|
 | Giai đoạn 0: dọn dẹp repo | - | main | [ ] chưa làm | Chạy trước tiên, tuần tự |
 | /mobile | - | feat/mobile | [ ] chưa làm | Xem mobile/PROGRESS.md |
-| /server | - | feat/server | [ ] chưa làm | Xem server/PROGRESS.md |
+| /server | Copilot | feat/server | [x] xong | ML `/predict` đã tích hợp vào `/recommend`; kiểm tra Emulator hoàn tất. Xem server/PROGRESS.md |
 | /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Xem ml-service/PROGRESS.md |
 | ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng rf_tuned_app; xem ml-service/PROGRESS.md |
 | Tích hợp 3 nhánh | - | main | [ ] chưa làm | |
@@ -63,11 +63,13 @@ Ký hiệu: [ ] chưa làm, [~] đang làm, [x] xong.
 - Ít người dùng thử thì dữ liệu app nghèo: đã có Duolingo bổ sung, đánh giá GroupKFold, báo cáo riêng `source = app`.
 - (04/12/2026) Kết quả ML dùng nhãn proxy `p_recall >= 0.8`, không phải đúng/sai quan sát trực tiếp; lớp dương lệch khoảng 85%. Nền chỉ có 3 đặc trưng thô (`delta`, `history_seen`, `history_correct`) cùng các biến dẫn xuất; E3 tìm kiếm trên mẫu train con 10.000 dòng theo average precision. Mỗi mô hình chỉ có một seed. F1 lớp âm thấp, nhất là E3/Logistic Regression/XGBoost tại ngưỡng 0.5; so sánh paired bootstrap chưa phân biệt E3 và XGBoost ổn định.
 - Mô hình được huấn luyện từ người dùng Duolingo; xác suất chưa hiệu chỉnh cho người dùng app. ROC-AUC khoảng 0.61 và F1 lớp âm rất thấp, nên chỉ dùng xác suất để xếp hạng nội dung.
+- Tích hợp `/recommend` mới được xác minh bằng Firebase Emulator; chưa kiểm chứng với Firebase project hoặc dữ liệu người dùng thật.
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|
+| 04/12/2026 | Copilot | Tích hợp server `/recommend` với ML `/predict`; xác minh xác suất khớp direct predict, ghi prediction và SRS fallback trên Emulator; 49 test pass, không skip | Tích hợp/merge nhánh server và kiểm chứng lại khi có Firebase project thật |
 | 04/12/2026 | Copilot | Hoàn tất FastAPI `/health` và `/predict` dùng `rf_tuned_app`; thêm TestClient tests, README và dependencies | Tích hợp `/predict` vào luồng `/recommend` khi được giao |
 | 04/12/2026 | Copilot | Cập nhật trạng thái và quyết định triển khai FastAPI `/predict` dùng `rf_tuned_app` | Triển khai API, test, cập nhật README và requirements |
 | 04/12/2026 | Copilot | Hoàn tất ML E1-E3, so sánh 5 mô hình và báo cáo paired bootstrap; chọn RF E3 làm mục tiêu `/predict` theo đề tài, không tuyên bố vượt trội XGBoost | `/predict` chỉ triển khai khi được giao riêng |

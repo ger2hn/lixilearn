@@ -1,9 +1,9 @@
 # PROGRESS - server
 
-Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Commit trước lần sửa này: 4bbcc20
+Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Commit trước lần sửa này: 6642de8
 
 ## Trạng thái
-`typecheck` và build pass; 40/40 test pass khi Auth/Firestore Emulator bật, không có test bị skip.
+`typecheck` pass; 49/49 test pass khi Auth/Firestore Emulator bật, không có test bị skip.
 
 ## Đã xong
 - [x] Bước 1: khởi tạo Express + TypeScript, env, cấu hình Firebase Emulator, `/health`, Vitest và README hướng dẫn chạy (commit của bước này).
@@ -13,6 +13,7 @@ Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Comm
 - [x] Bước 5: sinh 13 lesson grammar nguyên bản, 104 câu (8/bài), validate, seed idempotent và GET `/api/lessons`, `/api/questions`; filter rỗng được hiểu là không lọc; Oxford content bỏ theo quyết định chủ dự án.
 - [x] Bước 6: `/api/chat` proxy Gemini có rate limit, `/api/recommend` SRS fallback (commit `c7990a9`).
 - [x] Bước 7: Firestore rules, Supertest và test tích hợp Auth/Firestore Emulator (commit `1cf629e`).
+- [x] Bước 8: tích hợp ML `/predict` vào `/api/recommend`; xếp hạng xác suất thấp trước, lưu predictions không chặn phản hồi và fallback SRS khi ML unavailable (commit `6642de8`; live emulator check hoàn tất).
 
 ## Đang làm (dở dang)
 - Chưa có bước nào dở dang.
@@ -27,8 +28,15 @@ Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Comm
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng Express, TypeScript strict, Vitest và Firebase Admin SDK; cấu hình Emulator theo project `demo-lixilearn`.
 - Các thay đổi và lệnh npm chỉ đặt trong `/server`.
-- Chưa gọi ML service vì chưa có hợp đồng request/response `/predict`; giữ kết quả SRS với `probability: null`.
+- ML client gọi `/predict` theo hợp đồng đã triển khai trong `ml-service`, tối đa 200 mục/lô và timeout 3 giây; lỗi hoặc URL không đặt thì giữ thứ tự SRS với `probability: null`.
+- Khi ML khả dụng, `/api/recommend` dùng xác suất chỉ để xếp hạng, ghi prediction bất đồng bộ; không thay đổi cấu trúc phản hồi cho mobile.
 - Tạo câu hỏi grammar nguyên bản, dùng `lessonId` trong question theo xác nhận của chủ dự án; mọi câu được tạo có `reviewed: false`.
+
+## Kiểm tra tích hợp ML (04/12/2026)
+- Tạo user và 3 tiến độ qua Emulator Auth + `POST /api/review/submit`; đặt `dueAt` cũ trên Firestore Emulator bằng Admin SDK để đưa chúng vào danh sách due.
+- `GET /api/recommend` trả 3 mục; xác suất khớp gọi trực tiếp `POST /predict` trong sai số `< 1e-9`, gồm mục có `deltaSeconds: null`. Xác nhận 3 prediction được ghi.
+- Dừng ML service rồi gọi lại `GET /api/recommend`: vẫn trả HTTP 200 và cả 3 `probability` là `null` (SRS fallback).
+- `npm test` với Auth/Firestore Emulator: 49 passed, 0 skipped; `npm run typecheck`: pass.
 
 ## Cách chạy và kiểm tra nhanh
 - `npm --prefix server run dev`
@@ -39,4 +47,4 @@ Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Comm
 
 ## Bước tiếp theo đề xuất
 1. Duyệt tay nội dung grammar có `reviewed: false`.
-2. Khi có hợp đồng ML `/predict`, nối `/recommend` và giữ fallback SRS.
+2. Tích hợp/merge nhánh server với các nhánh còn lại; kiểm tra lại cấu hình khi có Firebase project thật.
