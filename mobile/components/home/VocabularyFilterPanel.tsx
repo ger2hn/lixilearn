@@ -1,0 +1,195 @@
+import {
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import {
+  letterOptions,
+  posOptions,
+  type FilterState,
+} from "@/types/vocabulary";
+import { getPosColor } from "@/data/vocabulary";
+import { vocabularyStyles as styles } from "@/components/home/vocabularyStyles";
+
+interface VocabularyFilterPanelProps {
+  activeFilters: FilterState;
+  activeFiltersText: string;
+  searchText: string;
+  showSearch: boolean;
+  showingBookmarks: boolean;
+  onSearchTextChange: (value: string) => void;
+  onToggleSearch: () => void;
+  onToggleLetter: (letter: string) => void;
+  onTogglePos: (pos: string) => void;
+  onClearFilters: () => void;
+}
+
+const FilterButton = ({
+  title,
+  isActive,
+  onPress,
+}: {
+  title: string;
+  isActive: boolean;
+  onPress: () => void;
+}) => {
+  const posColor = posOptions.includes(title) ? getPosColor(title).main : null;
+  return (
+    <TouchableOpacity
+      style={[
+        styles.filterButton,
+        isActive
+          ? posColor
+            ? { backgroundColor: posColor, borderColor: posColor }
+            : styles.activeFilter
+          : null,
+      ]}
+      onPress={onPress}
+    >
+      {isActive ? (
+        <Ionicons
+          name="checkmark"
+          size={16}
+          color="white"
+          style={styles.checkIcon}
+        />
+      ) : null}
+      <Text style={[styles.filterText, isActive && styles.activeFilterText]}>
+        {title}
+      </Text>
+    </TouchableOpacity>
+  );
+};
+
+const ScrollableFilterRow = ({ children }: { children: React.ReactNode }) => (
+  <ScrollView
+    horizontal
+    showsHorizontalScrollIndicator={false}
+    style={styles.scrollableRow}
+  >
+    {children}
+  </ScrollView>
+);
+
+export default function VocabularyFilterPanel({
+  activeFilters,
+  activeFiltersText,
+  searchText,
+  showSearch,
+  showingBookmarks,
+  onSearchTextChange,
+  onToggleSearch,
+  onToggleLetter,
+  onTogglePos,
+  onClearFilters,
+}: VocabularyFilterPanelProps) {
+  return (
+    <>
+      {showSearch ? (
+        <View style={styles.searchContainer}>
+          <Ionicons
+            name="search"
+            size={20}
+            color="#777"
+            style={styles.searchIcon}
+          />
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search words"
+            value={searchText}
+            onChangeText={onSearchTextChange}
+            autoFocus
+          />
+          {searchText ? (
+            <TouchableOpacity onPress={() => onSearchTextChange("")}>
+              <Ionicons name="close-circle" size={20} color="#777" />
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity onPress={onToggleSearch}>
+              <Ionicons name="close" size={20} color="#777" />
+            </TouchableOpacity>
+          )}
+        </View>
+      ) : (
+        <View style={styles.searchPromptContainer}>
+          <TouchableOpacity
+            style={styles.searchPrompt}
+            onPress={onToggleSearch}
+          >
+            <Ionicons name="search" size={18} color="#777" />
+            <Text style={styles.searchPromptText}>Tìm kiếm từ vựng</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {!showingBookmarks ? (
+        <View style={styles.filterSection}>
+          <ScrollView showsVerticalScrollIndicator={false}>
+            <View style={styles.filterRow}>
+              <Text style={styles.filterLabel}>Loại từ:</Text>
+              <ScrollableFilterRow>
+                {posOptions.map((pos) => (
+                  <FilterButton
+                    key={pos}
+                    title={pos}
+                    isActive={activeFilters.pos.includes(pos)}
+                    onPress={() => onTogglePos(pos)}
+                  />
+                ))}
+              </ScrollableFilterRow>
+            </View>
+
+            <View style={styles.filterRow}>
+              <Text style={styles.filterLabel}>Từ:</Text>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                style={styles.letterGrid}
+              >
+                {letterOptions.map((letter) => (
+                  <TouchableOpacity
+                    key={letter}
+                    style={[
+                      styles.letterButton,
+                      activeFilters.letter === letter &&
+                        styles.activeLetterButton,
+                    ]}
+                    onPress={() => onToggleLetter(letter)}
+                  >
+                    <Text
+                      style={[
+                        styles.letterText,
+                        activeFilters.letter === letter &&
+                          styles.activeLetterText,
+                      ]}
+                    >
+                      {letter}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            </View>
+
+            <View style={styles.activeFiltersRow}>
+              <View style={styles.filterSummary}>
+                <Ionicons name="filter" size={16} color="#4B79E4" />
+                <Text style={styles.activeFiltersText}>
+                  {activeFiltersText}
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.clearFiltersButton}
+                onPress={onClearFilters}
+              >
+                <Text style={styles.clearFiltersText}>Xoá</Text>
+              </TouchableOpacity>
+            </View>
+          </ScrollView>
+        </View>
+      ) : null}
+    </>
+  );
+}

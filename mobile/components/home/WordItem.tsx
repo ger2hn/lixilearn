@@ -66,7 +66,7 @@ export const WordItem = ({ item, onToggleStar }: WordItemProps) => {
         </View>
 
         <View style={styles.posTagRow}>
-          {item.status === "Mastered" && (
+          {item.status?.toLowerCase() === "mastered" && (
             <View style={styles.masteredTag}>
               <Ionicons name="checkmark-circle" size={14} color="#34A853" />
               <Text style={styles.masteredTagText}>Mastered</Text>

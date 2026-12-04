@@ -1,6 +1,6 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Commit mới nhất: commit Auth (cùng commit với cập nhật này)
+Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Commit mới nhất: commit bookmark/progress (cùng commit với cập nhật này)
 
 ## Trạng thái
 xanh: `npx tsc --noEmit` trong `mobile/` đã chạy sau khi thêm Firebase, API client, mock và theme.
@@ -8,13 +8,13 @@ xanh: `npx tsc --noEmit` trong `mobile/` đã chạy sau khi thêm Firebase, API
 ## Đã xong
 - [x] Giai đoạn 0 và đồng bộ Expo SDK 53 (các commit được ghi lại trong lịch sử bên dưới).
 - [x] Bước 1: thêm Firebase JS SDK, Auth persistence bằng AsyncStorage, cấu hình Auth Emulator theo dev, API client gắn ID token, dữ liệu mock theo schema API và theme dùng chung. `npx tsc --noEmit` pass (commit `7772efd`).
-- [x] Bước 2: đăng nhập/đăng ký email, consent bắt buộc, route guard, sửa tên hồ sơ và đăng xuất; mock bỏ qua Auth. `npx tsc --noEmit` pass.
+- [x] Bước 2: đăng nhập/đăng ký email, consent bắt buộc, route guard, sửa tên hồ sơ và đăng xuất; mock bỏ qua Auth. `npx tsc --noEmit` pass (commit `8ec0bf9`).
+- [x] Bước 3: đọc progress/bookmark từ API, ghi bookmark qua API, chuyển bookmark cũ ở AsyncStorage một lần; giữ streak cục bộ. Tách màn từ vựng thành component nhỏ hơn, giữ nguyên UI. `npx tsc --noEmit` pass.
 
 ## Đang làm (dở dang)
 - Không có.
 
 ## Chưa làm
-- [ ] Bước 3: đọc/ghi bookmark và trạng thái từ API, giữ nguyên UI; giữ streak cục bộ.
 - [ ] Bước 4: màn Ôn tập Flashcard (chờ duyệt bố cục trước khi code).
 - [ ] Bước 5: Game Engine dùng chung, lấy câu hỏi và ghi attempt.
 - [ ] Bước 6: kết nối tab Lixi AI tới `/chat`.
@@ -29,6 +29,7 @@ xanh: `npx tsc --noEmit` trong `mobile/` đã chạy sau khi thêm Firebase, API
 - Khởi tạo Auth với `getReactNativePersistence(AsyncStorage)`; thêm khai báo type React Native do public type entry của Firebase không khai báo hàm này, dù runtime React Native có export.
 - Chỉ kết nối Auth Emulator khi `__DEV__` và mock không bật. Android Emulator mặc định dùng `10.0.2.2`; có thể đặt `EXPO_PUBLIC_FIREBASE_AUTH_EMULATOR_URL` cho thiết bị thật.
 - Mock chỉ bật khi `__DEV__` và `EXPO_PUBLIC_USE_MOCK=true`; API thật lấy ID token từ Firebase Auth.
+- Bookmark/status hiện lấy từ `/words/progress`; cập nhật bookmark qua `PUT /words/:wordId/bookmark`. Bookmark cũ với định dạng `letter_word_index` được đổi sang wordId ổn định và xóa khỏi AsyncStorage chỉ sau khi API lưu thành công.
 
 ## Cách chạy và kiểm tra nhanh
 - `cd mobile && yarn install`
@@ -45,6 +46,6 @@ xanh: `npx tsc --noEmit` trong `mobile/` đã chạy sau khi thêm Firebase, API
 - Trước phiên này: `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` và `npx expo start --port 8081` đã xanh theo ghi nhận cũ.
 
 ## Bước tiếp theo
-1. Chuyển bookmark/progress sang API mà không đổi giao diện hiện có.
-2. Giữ streak và nhắc giờ ở AsyncStorage.
-3. Trước khi code màn Flashcard, gửi bố cục để chủ dự án duyệt.
+1. Trước khi code màn Flashcard, gửi bố cục để chủ dự án duyệt.
+2. Làm Game Engine dùng chung, ghi attempt qua API.
+3. Kết nối tab Lixi AI tới `/chat`.

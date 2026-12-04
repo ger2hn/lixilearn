@@ -1,0 +1,169 @@
+import { useMemo, useState } from "react";
+import { SafeAreaView, Text, TouchableOpacity, View } from "react-native";
+import { Feather } from "@expo/vector-icons";
+import { router } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import Header from "@/components/ui/Header";
+import VocabularyFilterPanel from "@/components/home/VocabularyFilterPanel";
+import VocabularyResults from "@/components/home/VocabularyResults";
+import { vocabularyStyles as styles } from "@/components/home/vocabularyStyles";
+import { useVocabularyProgress } from "@/hooks/useVocabularyProgress";
+import {
+  type FilterState,
+} from "@/types/vocabulary";
+
+export default function VocabularyScreen() {
+  const [searchText, setSearchText] = useState("");
+  const [activeFilters, setActiveFilters] = useState<FilterState>({
+    letter: "A",
+    pos: [],
+    status: [],
+  });
+  const [showSearch, setShowSearch] = useState(false);
+  const [showingBookmarks, setShowingBookmarks] = useState(false);
+  const {
+    vocabularyData,
+    isLoading,
+    loadError,
+    actionError,
+    loadVocabularyData,
+    toggleBookmark,
+  } = useVocabularyProgress();
+
+  const filteredData = useMemo(() => {
+    let filtered = [...vocabularyData];
+
+    if (showingBookmarks) {
+      filtered = filtered.filter((word) => word.starred);
+    } else {
+      if (activeFilters.letter) {
+        filtered = filtered.filter(
+          (word) => word.word.charAt(0).toUpperCase() === activeFilters.letter,
+        );
+      }
+
+      if (activeFilters.pos.length > 0) {
+        filtered = filtered.filter((word) =>
+          activeFilters.pos.includes(word.pos),
+        );
+      }
+
+      if (activeFilters.status.length > 0) {
+        filtered = filtered.filter((word) => {
+          if (activeFilters.status.includes("Star") && word.starred) {
+            return true;
+          }
+          return activeFilters.status.includes(word.status || "Unknown");
+        });
+      }
+    }
+
+    if (searchText) {
+      filtered = filtered.filter((word) =>
+        word.word.toLowerCase().includes(searchText.toLowerCase()),
+      );
+    }
+
+    return filtered.slice(0, 100);
+  }, [activeFilters, searchText, showingBookmarks, vocabularyData]);
+
+  const activeFiltersText = showingBookmarks
+    ? "Showing bookmarked words only"
+    : [
+        activeFilters.letter && `letter: ${activeFilters.letter}`,
+        activeFilters.pos.length > 0 &&
+          `pos: ${activeFilters.pos.join(", ")}`,
+        activeFilters.status.length > 0 &&
+          `status: ${activeFilters.status.join(", ")}`,
+      ]
+        .filter(Boolean)
+        .join(" • ");
+
+  const toggleLetterFilter = (letter: string) => {
+    setActiveFilters((previous) => ({ ...previous, letter }));
+  };
+
+  const togglePosFilter = (pos: string) => {
+    setActiveFilters((previous) => ({
+      ...previous,
+      pos: previous.pos.includes(pos)
+        ? previous.pos.filter((item) => item !== pos)
+        : [...previous.pos, pos],
+    }));
+  };
+
+  const clearFilters = () => {
+    setActiveFilters({ letter: "A", pos: [], status: [] });
+    setSearchText("");
+    setShowingBookmarks(false);
+  };
+
+  const bookmarkedCount = vocabularyData.filter(
+    (word) => word.starred,
+  ).length;
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar style="dark" />
+      <Header
+        title={showingBookmarks ? "Từ vựng đã lưu" : "Từ vựng"}
+        showBackButton={false}
+        rightActions={
+          <>
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel="Hồ sơ"
+              style={styles.headerActionButton}
+              onPress={() => router.push("/profile")}
+            >
+              <Feather name="user" size={22} color="#333" />
+            </TouchableOpacity>
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel="Từ vựng đã lưu"
+              style={styles.headerActionButton}
+              onPress={() => setShowingBookmarks((value) => !value)}
+            >
+              <View style={styles.bookmarkIconContainer}>
+                <Feather
+                  name="bookmark"
+                  size={22}
+                  color={showingBookmarks ? "#4B79E4" : "#333"}
+                />
+                {bookmarkedCount > 0 ? (
+                  <View style={styles.bookmarkBadge}>
+                    <Text style={styles.bookmarkBadgeText}>
+                      {bookmarkedCount}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+            </TouchableOpacity>
+          </>
+        }
+      />
+      <VocabularyFilterPanel
+        activeFilters={activeFilters}
+        activeFiltersText={activeFiltersText}
+        searchText={searchText}
+        showSearch={showSearch}
+        showingBookmarks={showingBookmarks}
+        onSearchTextChange={setSearchText}
+        onToggleSearch={() => setShowSearch((value) => !value)}
+        onToggleLetter={toggleLetterFilter}
+        onTogglePos={togglePosFilter}
+        onClearFilters={clearFilters}
+      />
+      <VocabularyResults
+        words={filteredData}
+        isLoading={isLoading}
+        loadError={loadError}
+        actionError={actionError}
+        showingBookmarks={showingBookmarks}
+        onToggleBookmark={toggleBookmark}
+        onRetry={() => void loadVocabularyData()}
+        onClearFilters={clearFilters}
+      />
+    </SafeAreaView>
+  );
+}
