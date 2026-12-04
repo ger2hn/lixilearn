@@ -59,9 +59,12 @@ npm test
 subcollections; all client writes and all other direct Firestore access are denied.
 
 `POST /api/chat` uses `GEMINI_API_KEY` from the server environment and returns a friendly
-message when the key is not configured. `GET /api/recommend` currently returns due SRS items
-with `probability: null`; `ML_SERVICE_URL` is reserved for a future compatible `/predict`
-integration.
+message when the key is not configured. `GET /api/recommend` returns due SRS items and uses
+`ML_SERVICE_URL` to request predictions from the ML service. Set it to
+`http://localhost:8000` when the ML service is running locally. Predictions rank items with
+lower probabilities first; they are ranking scores, not calibrated absolute probabilities.
+If the URL is unset or the ML service is unavailable, the endpoint falls back to SRS order
+with `probability: null`.
 
 ## Learning content
 
