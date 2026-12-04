@@ -9,6 +9,13 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBClassifier
 
 from data import create_labels, split_by_user
+from compare import (
+    _experiment_for_run,
+    _latest_run,
+    _train_positive_rate,
+    bootstrap_user_auc_intervals,
+    calculate_threshold_metrics,
+)
 from evaluate import _feature_importance_frame, calculate_metrics
 from features import FORBIDDEN_COLUMNS, build_features, build_features_v2
 from train_classical_models import (
@@ -156,6 +163,107 @@ def test_metrics_include_pr_auc_and_negative_class_f1():
 
     assert metrics["pr_auc"] is not None
     assert metrics["f1_negative"] == pytest.approx(2 / 3)
+
+
+def test_comparison_metrics_recompute_predictions_at_each_threshold():
+    truth = np.array([0, 0, 1, 1])
+    probabilities = np.array([0.1, 0.7, 0.5, 0.9])
+
+    default = calculate_threshold_metrics(truth, probabilities, threshold=0.5)
+    train_rate = calculate_threshold_metrics(truth, probabilities, threshold=0.8)
+
+    assert default["accuracy"] == pytest.approx(0.75)
+    assert default["f1_positive"] == pytest.approx(0.8)
+    assert default["f1_negative"] == pytest.approx(2 / 3)
+    assert default["balanced_accuracy"] == pytest.approx(0.75)
+    assert default["roc_auc"] == pytest.approx(0.75)
+    assert train_rate["recall"] == pytest.approx(0.5)
+    assert train_rate["precision"] == pytest.approx(1.0)
+
+
+def test_train_positive_rate_uses_saved_class_distribution():
+    metrics = {"train": {"class_distribution": {"0": 65, "1": 35}}}
+
+    assert _train_positive_rate({}, metrics) == pytest.approx(0.35)
+    assert _train_positive_rate({"train_positive_rate": 0.42}, metrics) == pytest.approx(
+        0.42
+    )
+
+
+def test_comparison_run_selection_and_experiment_lookup_use_exact_run_id(tmp_path):
+    runs_dir = tmp_path / "baseline" / "runs"
+    records = [
+        ("20260101T000000Z_duolingo", "duolingo", False),
+        ("20260102T000000Z_duolingo", "duolingo", False),
+        ("20260103T000000Z_duolingo", "duolingo", True),
+        ("20260104T000000Z_app", "app", False),
+    ]
+    for run_id, source, mock in records:
+        run_dir = runs_dir / run_id
+        run_dir.mkdir(parents=True)
+        (run_dir / "config.json").write_text(
+            json.dumps(
+                {
+                    "run_id": run_id,
+                    "source": source,
+                    "mock": mock,
+                    "started_at": run_id[:16],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (run_dir / "metrics.json").write_text("{}", encoding="utf-8")
+        pd.DataFrame(
+            {
+                "user_id": ["u1"],
+                "source": ["duolingo"],
+                "y_true": [1],
+                "y_proba": [0.8],
+                "y_pred": [1],
+            }
+        ).to_csv(run_dir / "predictions_test.csv", index=False)
+
+    run_id, run_dir, config = _latest_run(tmp_path, "baseline")
+    experiment = _experiment_for_run(
+        [
+            {
+                "run_id": "20260101T000000Z_duolingo",
+                "version": "baseline",
+                "source": "duolingo",
+                "mock": "False",
+            },
+            {
+                "run_id": "20260102T000000Z_duolingo",
+                "version": "baseline",
+                "source": "duolingo",
+                "mock": "False",
+            },
+        ],
+        run_id,
+        "baseline",
+    )
+
+    assert run_id == "20260102T000000Z_duolingo"
+    assert run_dir.name == run_id
+    assert config["mock"] is False
+    assert experiment["run_id"] == run_id
+
+
+def test_user_bootstrap_auc_intervals_are_reproducible():
+    users = np.repeat(["a", "b", "c", "d"], 2)
+    truth = np.array([0, 0, 0, 1, 1, 1, 1, 0])
+    probabilities = np.array([0.1, 0.2, 0.4, 0.6, 0.8, 0.9, 0.3, 0.7])
+
+    first = bootstrap_user_auc_intervals(
+        users, truth, {"model": probabilities}, n_resamples=25, seed=42
+    )
+    second = bootstrap_user_auc_intervals(
+        users, truth, {"model": probabilities}, n_resamples=25, seed=42
+    )
+
+    assert first == second
+    assert 0.0 <= first["model"]["roc_auc"][0] <= first["model"]["roc_auc"][1] <= 1.0
+    assert 0.0 <= first["model"]["pr_auc"][0] <= first["model"]["pr_auc"][1] <= 1.0
 
 
 @pytest.mark.parametrize(

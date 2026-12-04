@@ -3,7 +3,7 @@
 Cập nhật lần cuối: 04/12/2026 bởi Copilot   Nhánh: feat/ml   Commit triển khai E1: 4f5af81
 
 ## Trạng thái
-Xanh: `.venv\Scripts\python.exe -m pytest -q` (16 passed); `compileall` thành công.
+Xanh: `.venv\Scripts\python.exe -m pytest -q` (20 passed); `compileall` thành công.
 
 ## Đã xong
 - [x] Pipeline RF Baseline E1, huấn luyện được từ Duolingo theo chunk, lấy mẫu seed 42 đủ 500.000 dòng.
@@ -20,20 +20,24 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (16 passed); `compileall` thành c
 - [x] Logistic Regression run `20261204T104951410581Z_duolingo`: train/test ROC-AUC 0.5959/0.5989, PR-AUC 0.8875/0.8902, F1 dương 0.9210/0.9219, F1 âm 0.0085/0.0083; fit 1.15 giây.
 - [x] XGBoost run `20261204T105003957018Z_duolingo`: train/test ROC-AUC 0.6247/0.6076, PR-AUC 0.9003/0.8945, F1 dương 0.9215/0.9220, F1 âm 0.0294/0.0301; fit 7.78 giây.
 - [x] Thêm XGBoost vào requirements; evaluate hỗ trợ tree importance và trị tuyệt đối hệ số tuyến tính. Prediction CSV ghi train positive rate để phục vụ ngưỡng cố định ở bước compare.
+- [x] Bước so sánh 2: thêm `compare.py`; chỉ đọc prediction test/run metrics/config/tracking hiện có, không huấn luyện lại.
+- [x] Chọn E1 mới nhất `20261204T091502494822Z_duolingo`; E2 `20261204T100207559876Z_duolingo`; E3 `20261204T102042527999Z_duolingo`; Logistic Regression `20261204T104951410581Z_duolingo`; XGBoost `20261204T105003957018Z_duolingo`.
+- [x] Tính lại test metrics ở ngưỡng 0.5 và train positive rate chung 0.8533343; 95% CI ROC-AUC/PR-AUC dùng bootstrap theo user 200 lần (seed 42). Tỉ lệ train lấy từ config hoặc `metrics.train.class_distribution`, không cần fallback sang raw sample.
+- [x] Sinh `results/comparison.csv`, ROC/PR chung và bar chart ROC-AUC/PR-AUC có CI; CSV có run_id, thời gian train, train/test metrics và train-test gaps tại ngưỡng 0.5.
 
 ## Đang làm (dở dang)
 - Không có.
 
 ## Chưa làm
 - Chưa chạy exporter với Firebase Emulator hoặc snapshot app thật; cần có attempts trong Firestore.
-- Bước 2 `compare.py` và Bước 3 `results/comparison.md` chưa làm.
+- Bước 3 `results/comparison.md` chưa làm.
 - FastAPI chưa làm; cần giao riêng.
 
 ## Vướng mắc / cần chủ dự án quyết định
 - Không có quyết định chặn việc hoàn thành E1. Đánh giá Duolingo có mất cân bằng nhãn và ROC-AUC test gần ngẫu nhiên; cần xem đây là hạn chế thực nghiệm, không diễn giải điểm F1 là hiệu năng tốt.
 - Artifacts E1 cũ không lưu PR-AUC/F1 lớp âm; không chạy lại hay chỉnh sửa E1 để bổ sung hai metric này.
 - E3 test có F1 lớp âm 0.0244 và accuracy gần tỉ lệ lớp dương; không xem F1 dương cao là hiệu năng tốt cho lớp thiểu số.
-- Bước compare yêu cầu chỉ đọc `predictions_test.csv` nhưng đồng thời cần thời gian huấn luyện và chênh lệch train-test; các trường này không có trong CSV E1 hiện hữu. Cần xác nhận có được đọc thêm `metrics.json`/`config.json` chỉ cho metadata này hay không.
+- `HANDOFF.md` vẫn ghi E1 là phạm vi hiện tại và E2/E3/so sánh còn về sau; code, git log và `ml-service/PROGRESS.md` đã ghi E1–E3 và so sánh mô hình. Không sửa `HANDOFF.md` vì file do chủ dự án sở hữu.
 
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng lấy mẫu random-key cố định seed khi đọc CSV theo chunk để không nạp toàn bộ dữ liệu.
@@ -45,6 +49,7 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (16 passed); `compileall` thành c
 - E3 chọn feature bằng average precision trên GroupKFold 3 folds, chỉ từ 10.000 dòng lấy ngẫu nhiên cố định trong train; RandomizedSearchCV 8 lượt, GridSearchCV 5 cấu hình quanh nghiệm tốt.
 - E3 dùng một worker cho search và final fit do giới hạn RAM; cấu hình tuned được lưu riêng, không dùng test để chọn feature hay tham số.
 - So sánh LR/XGBoost dùng StandardScaler cho numeric của LR, OneHotEncoder cho ngôn ngữ, XGBoost `n_jobs=1`; tham số cố định, không tuning.
+- Compare chọn run `source=duolingo`, `mock=false` mới nhất cho từng version; train/time lấy theo run_id khớp giữa metrics và experiments. Ngưỡng train lấy từ config hoặc class distribution đã lưu; nếu thiếu mới đọc lại mẫu cố định và split, không fit.
 
 ## Cách chạy và kiểm tra nhanh
 - `.\.venv\Scripts\python.exe -m pytest -q`
@@ -54,9 +59,10 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (16 passed); `compileall` thành c
 - `.\.venv\Scripts\python.exe train_feature_engineering.py`
 - `.\.venv\Scripts\python.exe train_tuned.py`
 - `.\.venv\Scripts\python.exe train_classical_models.py`
+- `.\.venv\Scripts\python.exe compare.py`
 - `.\.venv\Scripts\python.exe export_snapshot.py` (cần Firestore/Emulator đang chạy)
 
 ## Bước tiếp theo đề xuất
-1. Chỉ sau khi được duyệt, làm `compare.py`; giữ nguyên artifacts E1/E2/E3.
-2. Sau khi hoàn tất Bước 2 và được duyệt tiếp, viết `results/comparison.md`.
+1. Chờ chủ dự án duyệt Bước 3, viết `results/comparison.md` với caveats và CI chồng lấp.
+2. Giữ nguyên artifacts E1/E2/E3 và kết quả comparison.
 3. Giữ FastAPI riêng cho yêu cầu cụ thể.
