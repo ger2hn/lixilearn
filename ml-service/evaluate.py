@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.metrics import (
+    average_precision_score,
     accuracy_score,
     confusion_matrix,
     f1_score,
@@ -45,19 +46,31 @@ def calculate_metrics(
         if np.unique(truth).size == 2
         else None
     )
+    pr_auc = (
+        float(average_precision_score(truth, probabilities))
+        if np.unique(truth).size == 2
+        else None
+    )
     counts = pd.Series(truth).value_counts().sort_index()
     return {
         "accuracy": float(accuracy_score(truth, prediction)),
         "precision": float(precision_score(truth, prediction, zero_division=0)),
         "recall": float(recall_score(truth, prediction, zero_division=0)),
         "f1": float(f1_score(truth, prediction, zero_division=0)),
+        "f1_negative": float(
+            f1_score(truth, prediction, pos_label=0, zero_division=0)
+        ),
         "roc_auc": auc,
+        "pr_auc": pr_auc,
         "rows": int(len(truth)),
         "class_distribution": {
             str(label): int(count) for label, count in counts.items()
         },
         "roc_auc_note": (
             None if auc is not None else "ROC-AUC không xác định khi chỉ có một lớp."
+        ),
+        "pr_auc_note": (
+            None if pr_auc is not None else "PR-AUC không xác định khi chỉ có một lớp."
         ),
     }
 

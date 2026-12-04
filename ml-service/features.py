@@ -63,6 +63,30 @@ def build_features(frame: pd.DataFrame) -> pd.DataFrame:
     return features
 
 
+def build_features_v2(frame: pd.DataFrame) -> pd.DataFrame:
+    """Giữ đặc trưng E1 và thêm biến dẫn xuất chỉ từ lịch sử trước lượt."""
+    features = build_features(frame)
+    delta = features["delta"]
+    history_seen = features["history_seen"]
+    history_correct = features["history_correct"]
+    if (delta < 0).any():
+        raise ValueError("delta phải không âm để tính log1p(delta).")
+
+    # Log nén độ lệch thời gian lớn nhưng vẫn chỉ dùng khoảng cách đã biết trước.
+    features["log_delta"] = np.log1p(delta)
+    # Tỉ lệ dựa trên số lần đúng trước lượt; lần đầu được đặt về 0 để tránh chia 0.
+    features["historical_accuracy"] = history_correct.div(
+        history_seen.where(history_seen.ne(0), np.nan)
+    ).fillna(0.0)
+    # Số sai là chênh lệch hai bộ đếm lịch sử đã có trước câu trả lời hiện tại.
+    features["history_wrong"] = history_seen - history_correct
+    # Tương tác giữa độ trễ và độ chính xác lịch sử, không chứa outcome lượt hiện tại.
+    features["delta_x_historical_accuracy"] = (
+        delta * features["historical_accuracy"]
+    )
+    return features
+
+
 def categorical_feature_names(features: pd.DataFrame) -> list[str]:
     """Trả về các cột categorical cần mã hóa cho Random Forest."""
     return [
