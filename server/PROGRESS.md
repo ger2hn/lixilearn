@@ -1,6 +1,6 @@
 # PROGRESS - server
 
-Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Commit mới nhất: c7990a9
+Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Commit mới nhất: 1cf629e
 
 ## Trạng thái
 Xanh: `npm --prefix server run typecheck`, `npm --prefix server test`, và 4 API/Firestore Emulator integration tests đều pass.
@@ -11,7 +11,7 @@ Xanh: `npm --prefix server run typecheck`, `npm --prefix server test`, và 4 API
 - [x] Bước 3: SM-2 thuần, test trước khi viết service, quality 0–5, ease tối thiểu 1.3, reset và dueAt (commit `4a6bf48`).
 - [x] Bước 4: review, attempts, progress và bookmark; attempt/progress ghi cùng transaction, trường lịch sử được tính trước khi ghi (commit `459f6a7`).
 - [x] Bước 6: `/api/chat` proxy Gemini có rate limit, `/api/recommend` SRS fallback (commit `c7990a9`).
-- [x] Bước 7: Firestore rules, Supertest và test tích hợp Auth/Firestore Emulator (đang commit).
+- [x] Bước 7: Firestore rules, Supertest và test tích hợp Auth/Firestore Emulator (commit `1cf629e`).
 
 ## Đang làm (dở dang)
 - Chưa có bước nào dở dang.
