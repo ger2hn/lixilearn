@@ -1,0 +1,173 @@
+{
+  "topic": {
+    "id": "grammar_present_perfect",
+    "skill": "grammar",
+    "title": "Present Perfect"
+  },
+  "lesson": {
+    "id": "present_perfect",
+    "skill": "grammar",
+    "topic": "grammar_present_perfect",
+    "level": 1,
+    "title": "Present Perfect",
+    "content": "Practice the form and use of Present Perfect with original examples."
+  },
+  "questions": [
+    {
+      "id": "q_cb12b71186880b059285",
+      "lessonId": "present_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_perfect",
+      "level": 1,
+      "prompt": "Use Present Perfect to complete: I ___ on a project already.",
+      "options": [
+        "were working",
+        "have worked",
+        "working",
+        "work"
+      ],
+      "answer": "have worked",
+      "explanation": "The present perfect connects a past action with the present. The cue \"already\" gives the time context; use \"have worked\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_fd14921b8c3b744734da",
+      "lessonId": "present_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_perfect",
+      "level": 1,
+      "prompt": "Use Present Perfect to complete: Maya ___ the plants this week.",
+      "options": [
+        "waters",
+        "was watering",
+        "has watered",
+        "water"
+      ],
+      "answer": "has watered",
+      "explanation": "The present perfect connects a past action with the present. The cue \"this week\" gives the time context; use \"has watered\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_a6dab2907936a8455e66",
+      "lessonId": "present_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_perfect",
+      "level": 1,
+      "prompt": "Use Present Perfect to complete: Leo ___ the library so far.",
+      "options": [
+        "visits",
+        "am visiting",
+        "has visited",
+        "visit"
+      ],
+      "answer": "has visited",
+      "explanation": "The present perfect connects a past action with the present. The cue \"so far\" gives the time context; use \"has visited\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_a5f140988532f02104da",
+      "lessonId": "present_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_perfect",
+      "level": 1,
+      "prompt": "Use Present Perfect to complete: We ___ the kitchen recently.",
+      "options": [
+        "were cleaning",
+        "is cleaning",
+        "am cleaning",
+        "have cleaned"
+      ],
+      "answer": "have cleaned",
+      "explanation": "The present perfect connects a past action with the present. The cue \"recently\" gives the time context; use \"have cleaned\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_ff64d04d2dac23c62fba",
+      "lessonId": "present_perfect",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_present_perfect",
+      "level": 1,
+      "prompt": "Use Present Perfect to complete: The students ___ dinner in recent months.",
+      "options": [
+        "are preparing",
+        "prepared",
+        "were preparing",
+        "have prepared"
+      ],
+      "answer": "have prepared",
+      "explanation": "The present perfect connects a past action with the present. The cue \"in recent months\" gives the time context; use \"have prepared\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_7274e8a10ee9df50e84a",
+      "lessonId": "present_perfect",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_present_perfect",
+      "level": 1,
+      "prompt": "Use Present Perfect to complete: My parents ___ English just.",
+      "options": [
+        "am studying",
+        "will study",
+        "has studied",
+        "have studied"
+      ],
+      "answer": "have studied",
+      "explanation": "The present perfect connects a past action with the present. The cue \"just\" gives the time context; use \"have studied\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_6898257b950e03a7401c",
+      "lessonId": "present_perfect",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_present_perfect",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Present Perfect sentence.",
+      "options": [
+        "have",
+        "week",
+        "the",
+        "during",
+        "You",
+        "current",
+        "organized",
+        "files",
+        "the"
+      ],
+      "answer": "You have organized the files during the current week.",
+      "explanation": "The present perfect connects a past action with the present. The cue \"during the current week\" gives the time context; use \"have organized\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_6e2a262af3c50bc7ac35",
+      "lessonId": "present_perfect",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_present_perfect",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Present Perfect sentence.",
+      "options": [
+        "in",
+        "bicycle",
+        "the",
+        "repaired",
+        "The",
+        "days",
+        "has",
+        "the",
+        "past",
+        "manager",
+        "few"
+      ],
+      "answer": "The manager has repaired the bicycle in the past few days.",
+      "explanation": "The present perfect connects a past action with the present. The cue \"in the past few days\" gives the time context; use \"has repaired\" for this subject.",
+      "reviewed": false
+    }
+  ]
+}

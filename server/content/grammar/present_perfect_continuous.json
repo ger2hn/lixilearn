@@ -1,0 +1,171 @@
+{
+  "topic": {
+    "id": "grammar_present_perfect_continuous",
+    "skill": "grammar",
+    "title": "Present Perfect Continuous"
+  },
+  "lesson": {
+    "id": "present_perfect_continuous",
+    "skill": "grammar",
+    "topic": "grammar_present_perfect_continuous",
+    "level": 1,
+    "title": "Present Perfect Continuous",
+    "content": "Practice the form and use of Present Perfect Continuous with original examples."
+  },
+  "questions": [
+    {
+      "id": "q_ebdd65617e81d6309419",
+      "lessonId": "present_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Present Perfect Continuous to complete: I ___ on a project for two hours.",
+      "options": [
+        "have been working",
+        "working",
+        "was working",
+        "were working"
+      ],
+      "answer": "have been working",
+      "explanation": "The present perfect continuous emphasizes duration continuing to now. The cue \"for two hours\" gives the time context; use \"have been working\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_2771859e7f0f06b554d7",
+      "lessonId": "present_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Present Perfect Continuous to complete: Maya ___ the plants since 8 a.m..",
+      "options": [
+        "is watering",
+        "watered",
+        "has been watering",
+        "watering"
+      ],
+      "answer": "has been watering",
+      "explanation": "The present perfect continuous emphasizes duration continuing to now. The cue \"since 8 a.m.\" gives the time context; use \"has been watering\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_8b6d606abc5e4264c6ca",
+      "lessonId": "present_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Present Perfect Continuous to complete: Leo ___ the library all morning.",
+      "options": [
+        "have visited",
+        "were visiting",
+        "has been visiting",
+        "am visiting"
+      ],
+      "answer": "has been visiting",
+      "explanation": "The present perfect continuous emphasizes duration continuing to now. The cue \"all morning\" gives the time context; use \"has been visiting\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_23caf0091a6ff599ff4a",
+      "lessonId": "present_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Present Perfect Continuous to complete: We ___ the kitchen for several weeks.",
+      "options": [
+        "were cleaning",
+        "have been cleaning",
+        "is cleaning",
+        "cleaning"
+      ],
+      "answer": "have been cleaning",
+      "explanation": "The present perfect continuous emphasizes duration continuing to now. The cue \"for several weeks\" gives the time context; use \"have been cleaning\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_0f89388713201d9b28f0",
+      "lessonId": "present_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_present_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Present Perfect Continuous to complete: The students ___ dinner since Monday.",
+      "options": [
+        "prepared",
+        "am preparing",
+        "have been preparing",
+        "were preparing"
+      ],
+      "answer": "have been preparing",
+      "explanation": "The present perfect continuous emphasizes duration continuing to now. The cue \"since Monday\" gives the time context; use \"have been preparing\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_8b68999d592481c10803",
+      "lessonId": "present_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_present_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Present Perfect Continuous to complete: My parents ___ English for a while.",
+      "options": [
+        "is studying",
+        "had studied",
+        "study",
+        "have been studying"
+      ],
+      "answer": "have been studying",
+      "explanation": "The present perfect continuous emphasizes duration continuing to now. The cue \"for a while\" gives the time context; use \"have been studying\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_d6075a759d85703c665e",
+      "lessonId": "present_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_present_perfect_continuous",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Present Perfect Continuous sentence.",
+      "options": [
+        "lunchtime",
+        "files",
+        "since",
+        "organizing",
+        "been",
+        "the",
+        "You",
+        "have"
+      ],
+      "answer": "You have been organizing the files since lunchtime.",
+      "explanation": "The present perfect continuous emphasizes duration continuing to now. The cue \"since lunchtime\" gives the time context; use \"have been organizing\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_a7129f3140e8830d3ad7",
+      "lessonId": "present_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_present_perfect_continuous",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Present Perfect Continuous sentence.",
+      "options": [
+        "the",
+        "has",
+        "The",
+        "months",
+        "bicycle",
+        "repairing",
+        "manager",
+        "been",
+        "for",
+        "three"
+      ],
+      "answer": "The manager has been repairing the bicycle for three months.",
+      "explanation": "The present perfect continuous emphasizes duration continuing to now. The cue \"for three months\" gives the time context; use \"has been repairing\" for this subject.",
+      "reviewed": false
+    }
+  ]
+}

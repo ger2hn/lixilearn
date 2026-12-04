@@ -1,0 +1,172 @@
+{
+  "topic": {
+    "id": "grammar_past_perfect",
+    "skill": "grammar",
+    "title": "Past Perfect"
+  },
+  "lesson": {
+    "id": "past_perfect",
+    "skill": "grammar",
+    "topic": "grammar_past_perfect",
+    "level": 1,
+    "title": "Past Perfect",
+    "content": "Practice the form and use of Past Perfect with original examples."
+  },
+  "questions": [
+    {
+      "id": "q_a122a185a5ac44afcc98",
+      "lessonId": "past_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_past_perfect",
+      "level": 1,
+      "prompt": "Use Past Perfect to complete: I ___ on a project before the meeting began.",
+      "options": [
+        "had worked",
+        "works",
+        "were working",
+        "work"
+      ],
+      "answer": "had worked",
+      "explanation": "The past perfect marks an action completed before another past event. The cue \"before the meeting began\" gives the time context; use \"had worked\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_877fedbd430846d06c4b",
+      "lessonId": "past_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_past_perfect",
+      "level": 1,
+      "prompt": "Use Past Perfect to complete: Maya ___ the plants by the time the guests arrived.",
+      "options": [
+        "are watering",
+        "water",
+        "had watered",
+        "is watering"
+      ],
+      "answer": "had watered",
+      "explanation": "The past perfect marks an action completed before another past event. The cue \"by the time the guests arrived\" gives the time context; use \"had watered\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_217d491b5ffe83bf8877",
+      "lessonId": "past_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_past_perfect",
+      "level": 1,
+      "prompt": "Use Past Perfect to complete: Leo ___ the library before noon yesterday.",
+      "options": [
+        "am visiting",
+        "is visiting",
+        "was visiting",
+        "had visited"
+      ],
+      "answer": "had visited",
+      "explanation": "The past perfect marks an action completed before another past event. The cue \"before noon yesterday\" gives the time context; use \"had visited\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_ebd66483cbf211b4045a",
+      "lessonId": "past_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_past_perfect",
+      "level": 1,
+      "prompt": "Use Past Perfect to complete: We ___ the kitchen before the manager called.",
+      "options": [
+        "am cleaning",
+        "had cleaned",
+        "will clean",
+        "cleans"
+      ],
+      "answer": "had cleaned",
+      "explanation": "The past perfect marks an action completed before another past event. The cue \"before the manager called\" gives the time context; use \"had cleaned\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_25988b96037af4738e88",
+      "lessonId": "past_perfect",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_past_perfect",
+      "level": 1,
+      "prompt": "Use Past Perfect to complete: The students ___ dinner before the train left.",
+      "options": [
+        "is preparing",
+        "had prepared",
+        "prepared",
+        "am preparing"
+      ],
+      "answer": "had prepared",
+      "explanation": "The past perfect marks an action completed before another past event. The cue \"before the train left\" gives the time context; use \"had prepared\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_6b07f05dc1994a77be67",
+      "lessonId": "past_perfect",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_past_perfect",
+      "level": 1,
+      "prompt": "Use Past Perfect to complete: My parents ___ English by the end of the morning.",
+      "options": [
+        "studied",
+        "had studied",
+        "studies",
+        "will study"
+      ],
+      "answer": "had studied",
+      "explanation": "The past perfect marks an action completed before another past event. The cue \"by the end of the morning\" gives the time context; use \"had studied\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_be9b9d86c9b1b66c3c63",
+      "lessonId": "past_perfect",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_past_perfect",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Past Perfect sentence.",
+      "options": [
+        "You",
+        "started",
+        "had",
+        "rain",
+        "before",
+        "the",
+        "files",
+        "organized",
+        "the"
+      ],
+      "answer": "You had organized the files before the rain started.",
+      "explanation": "The past perfect marks an action completed before another past event. The cue \"before the rain started\" gives the time context; use \"had organized\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_3a1b3f28ed63d2882de2",
+      "lessonId": "past_perfect",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_past_perfect",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Past Perfect sentence.",
+      "options": [
+        "the",
+        "the",
+        "opened",
+        "doors",
+        "bicycle",
+        "had",
+        "repaired",
+        "The",
+        "manager",
+        "before"
+      ],
+      "answer": "The manager had repaired the bicycle before the doors opened.",
+      "explanation": "The past perfect marks an action completed before another past event. The cue \"before the doors opened\" gives the time context; use \"had repaired\" for this subject.",
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "lixilearn-server",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/server/src/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "generate:questions": "tsx scripts/generate-questions.ts",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "seed": "tsx scripts/seed.ts",
+    "emulator": "firebase emulators:start --only auth,firestore --project demo-lixilearn"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "firebase-admin": "^14.5.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

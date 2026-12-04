@@ -1,0 +1,171 @@
+{
+  "topic": {
+    "id": "grammar_near_future",
+    "skill": "grammar",
+    "title": "Near Future"
+  },
+  "lesson": {
+    "id": "near_future",
+    "skill": "grammar",
+    "topic": "grammar_near_future",
+    "level": 1,
+    "title": "Near Future",
+    "content": "Practice the form and use of Near Future with original examples."
+  },
+  "questions": [
+    {
+      "id": "q_73ba9f7200cde5ac0e51",
+      "lessonId": "near_future",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_near_future",
+      "level": 1,
+      "prompt": "Use the \"be going to\" form: I ___ on a project this weekend.",
+      "options": [
+        "am going work",
+        "are going work",
+        "are going to work",
+        "am going to work"
+      ],
+      "answer": "am going to work",
+      "explanation": "Be going to is commonly used for plans and predictions based on evidence. The cue \"this weekend\" gives the time context; use \"am going to work\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_6b122c96d92ea3d27cf4",
+      "lessonId": "near_future",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_near_future",
+      "level": 1,
+      "prompt": "Use the \"be going to\" form: Maya ___ the plants tomorrow morning.",
+      "options": [
+        "are going to water",
+        "am going water",
+        "am going to water",
+        "is going to water"
+      ],
+      "answer": "is going to water",
+      "explanation": "Be going to is commonly used for plans and predictions based on evidence. The cue \"tomorrow morning\" gives the time context; use \"is going to water\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_805f57eb514c7a375eae",
+      "lessonId": "near_future",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_near_future",
+      "level": 1,
+      "prompt": "Use the \"be going to\" form: Leo ___ the library later today.",
+      "options": [
+        "are going to visit",
+        "is going to visit",
+        "is going to visits",
+        "am going visit"
+      ],
+      "answer": "is going to visit",
+      "explanation": "Be going to is commonly used for plans and predictions based on evidence. The cue \"later today\" gives the time context; use \"is going to visit\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_7e62965cb3fd4375bdcd",
+      "lessonId": "near_future",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_near_future",
+      "level": 1,
+      "prompt": "Use the \"be going to\" form: We ___ the kitchen next month.",
+      "options": [
+        "is going clean",
+        "are going to clean",
+        "are going to cleans",
+        "am going to clean"
+      ],
+      "answer": "are going to clean",
+      "explanation": "Be going to is commonly used for plans and predictions based on evidence. The cue \"next month\" gives the time context; use \"are going to clean\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_363c5b7c27842e3d690d",
+      "lessonId": "near_future",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_near_future",
+      "level": 1,
+      "prompt": "Use the \"be going to\" form: The students ___ dinner on Saturday.",
+      "options": [
+        "are going prepare",
+        "are going to prepares",
+        "are going to prepare",
+        "am going prepare"
+      ],
+      "answer": "are going to prepare",
+      "explanation": "Be going to is commonly used for plans and predictions based on evidence. The cue \"on Saturday\" gives the time context; use \"are going to prepare\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_be70afcdf11b1ff35cec",
+      "lessonId": "near_future",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_near_future",
+      "level": 1,
+      "prompt": "Use the \"be going to\" form: My parents ___ English after lunch.",
+      "options": [
+        "am going to study",
+        "are going to study",
+        "are going to studies",
+        "is going to study"
+      ],
+      "answer": "are going to study",
+      "explanation": "Be going to is commonly used for plans and predictions based on evidence. The cue \"after lunch\" gives the time context; use \"are going to study\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_9b4a08fd48c81012446b",
+      "lessonId": "near_future",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_near_future",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Near Future sentence.",
+      "options": [
+        "to",
+        "soon",
+        "are",
+        "files",
+        "the",
+        "going",
+        "organize",
+        "You"
+      ],
+      "answer": "You are going to organize the files soon.",
+      "explanation": "Be going to is commonly used for plans and predictions based on evidence. The cue \"soon\" gives the time context; use \"are going to organize\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_109c4190cb6742da6d9e",
+      "lessonId": "near_future",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_near_future",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Near Future sentence.",
+      "options": [
+        "The",
+        "bicycle",
+        "is",
+        "going",
+        "manager",
+        "to",
+        "repair",
+        "the",
+        "evening",
+        "this"
+      ],
+      "answer": "The manager is going to repair the bicycle this evening.",
+      "explanation": "Be going to is commonly used for plans and predictions based on evidence. The cue \"this evening\" gives the time context; use \"is going to repair\" for this subject.",
+      "reviewed": false
+    }
+  ]
+}

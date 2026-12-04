@@ -1,0 +1,39 @@
+import express from "express";
+import { HttpError } from "./errors/http-error";
+import { attemptsRouter } from "./routes/attempts.routes";
+import { chatRouter } from "./routes/chat.routes";
+import { contentRouter } from "./routes/content.routes";
+import { healthRouter } from "./routes/health.routes";
+import { meRouter } from "./routes/me.routes";
+import { recommendRouter } from "./routes/recommend.routes";
+import { reviewRouter } from "./routes/review.routes";
+import { wordsRouter } from "./routes/words.routes";
+
+export const app = express();
+
+app.use(express.json());
+app.use("/health", healthRouter);
+app.use("/api/review", reviewRouter);
+app.use("/api/attempts", attemptsRouter);
+app.use("/api/me", meRouter);
+app.use("/api/words", wordsRouter);
+app.use("/api", contentRouter);
+app.use("/api/chat", chatRouter);
+app.use("/api/recommend", recommendRouter);
+app.use(
+  (
+    error: unknown,
+    _request: express.Request,
+    response: express.Response,
+    _next: express.NextFunction,
+  ) => {
+    console.error(error);
+    const statusCode = error instanceof HttpError ? error.statusCode : 500;
+    response.status(statusCode).json({
+      error:
+        error instanceof HttpError
+          ? error.message
+          : "Internal server error",
+    });
+  },
+);

@@ -1,0 +1,171 @@
+{
+  "topic": {
+    "id": "grammar_past_continuous",
+    "skill": "grammar",
+    "title": "Past Continuous"
+  },
+  "lesson": {
+    "id": "past_continuous",
+    "skill": "grammar",
+    "topic": "grammar_past_continuous",
+    "level": 1,
+    "title": "Past Continuous",
+    "content": "Practice the form and use of Past Continuous with original examples."
+  },
+  "questions": [
+    {
+      "id": "q_fd82b034ea1049150bf1",
+      "lessonId": "past_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_past_continuous",
+      "level": 1,
+      "prompt": "Use Past Continuous to complete: I ___ on a project at 8 p.m. yesterday.",
+      "options": [
+        "working",
+        "worked",
+        "has worked",
+        "was working"
+      ],
+      "answer": "was working",
+      "explanation": "The past continuous describes an action in progress at a past time. The cue \"at 8 p.m. yesterday\" gives the time context; use \"was working\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_24bb1ddeeb6ed92b81ae",
+      "lessonId": "past_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_past_continuous",
+      "level": 1,
+      "prompt": "Use Past Continuous to complete: Maya ___ the plants when the lights went out.",
+      "options": [
+        "are watering",
+        "were watering",
+        "will water",
+        "was watering"
+      ],
+      "answer": "was watering",
+      "explanation": "The past continuous describes an action in progress at a past time. The cue \"when the lights went out\" gives the time context; use \"was watering\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_6a37bbb05b6e8b14ea12",
+      "lessonId": "past_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_past_continuous",
+      "level": 1,
+      "prompt": "Use Past Continuous to complete: Leo ___ the library while the guests were arriving.",
+      "options": [
+        "were visiting",
+        "are visiting",
+        "have visited",
+        "was visiting"
+      ],
+      "answer": "was visiting",
+      "explanation": "The past continuous describes an action in progress at a past time. The cue \"while the guests were arriving\" gives the time context; use \"was visiting\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_e0a533f0c934b673fb22",
+      "lessonId": "past_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_past_continuous",
+      "level": 1,
+      "prompt": "Use Past Continuous to complete: We ___ the kitchen at this time last night.",
+      "options": [
+        "cleans",
+        "have cleaned",
+        "clean",
+        "were cleaning"
+      ],
+      "answer": "were cleaning",
+      "explanation": "The past continuous describes an action in progress at a past time. The cue \"at this time last night\" gives the time context; use \"were cleaning\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_41d7c09766410de5411f",
+      "lessonId": "past_continuous",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_past_continuous",
+      "level": 1,
+      "prompt": "Use Past Continuous to complete: The students ___ dinner when the phone rang.",
+      "options": [
+        "had prepared",
+        "have prepared",
+        "were preparing",
+        "are preparing"
+      ],
+      "answer": "were preparing",
+      "explanation": "The past continuous describes an action in progress at a past time. The cue \"when the phone rang\" gives the time context; use \"were preparing\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_ca98b02555f641116fda",
+      "lessonId": "past_continuous",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_past_continuous",
+      "level": 1,
+      "prompt": "Use Past Continuous to complete: My parents ___ English during the storm.",
+      "options": [
+        "studying",
+        "is studying",
+        "were studying",
+        "are studying"
+      ],
+      "answer": "were studying",
+      "explanation": "The past continuous describes an action in progress at a past time. The cue \"during the storm\" gives the time context; use \"were studying\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_8d60624ad2c127b1412b",
+      "lessonId": "past_continuous",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_past_continuous",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Past Continuous sentence.",
+      "options": [
+        "as",
+        "You",
+        "were",
+        "the",
+        "class",
+        "began",
+        "files",
+        "the",
+        "organizing"
+      ],
+      "answer": "You were organizing the files as the class began.",
+      "explanation": "The past continuous describes an action in progress at a past time. The cue \"as the class began\" gives the time context; use \"were organizing\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_e5df285b85e0458b228b",
+      "lessonId": "past_continuous",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_past_continuous",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Past Continuous sentence.",
+      "options": [
+        "manager",
+        "The",
+        "the",
+        "repairing",
+        "at",
+        "noon",
+        "bicycle",
+        "yesterday",
+        "was"
+      ],
+      "answer": "The manager was repairing the bicycle at noon yesterday.",
+      "explanation": "The past continuous describes an action in progress at a past time. The cue \"at noon yesterday\" gives the time context; use \"was repairing\" for this subject.",
+      "reviewed": false
+    }
+  ]
+}
