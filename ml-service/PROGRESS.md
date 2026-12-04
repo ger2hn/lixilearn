@@ -3,7 +3,7 @@
 Cập nhật lần cuối: 04/12/2026 bởi Copilot   Nhánh: feat/ml   Commit triển khai E1: 4f5af81
 
 ## Trạng thái
-Xanh: `.venv\Scripts\python.exe -m pytest -q` (23 passed); `compileall` thành công.
+Xanh: `.venv\Scripts\python.exe -m pytest -q` (33 passed); `compileall` thành công.
 
 ## Đã xong
 - [x] Pipeline RF Baseline E1, huấn luyện được từ Duolingo theo chunk, lấy mẫu seed 42 đủ 500.000 dòng.
@@ -30,13 +30,14 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (23 passed); `compileall` thành c
 - [x] Bước 4, việc 1: xác nhận chênh lệch E1/E2 do 130/222 dòng có `y_proba == 0.5`; `model.predict` tương đương `> 0.5`, còn `comparison.csv` dùng `>= 0.5`. Đã ghi quy tắc và nguồn chuẩn cho bảng so sánh vào `results/comparison.md`; không sửa metric artifacts gốc.
 - [x] Bước 4, việc 2 (E3b): thêm `train_tuned_app.py`; fit E2 features bỏ `learning_language`, `ui_language` bằng đúng tham số E3 (`max_depth=10`, `min_samples_leaf=4`, `max_features=log2`, `class_weight=None`), cùng mẫu 500.000 dòng và `splits/duolingo.json`; dùng `n_jobs=1`, nhãn dự đoán `y_proba >= 0.5`. Run `20261204T131720169021Z_duolingo`; test ROC-AUC 0.6053, PR-AUC 0.8932, F1 lớp âm 0.0302.
 - [x] Bổ sung paired bootstrap E3−E3b (200 lần, seed 42): Δ ROC-AUC +0.00287 [0.00185, 0.00397], Δ PR-AUC +0.00128 [0.00078, 0.00196]; E3b thấp hơn E3 với CI không chứa 0 ở cả hai metric, chênh lệch tuyệt đối nhỏ. Chỉ append vào `results/comparison_pairs.csv`, không chạy lại comparison tổng thể.
+- [x] FastAPI `/predict`: nạp `rf_tuned_app` lúc startup, dùng `build_features_v2` chung với huấn luyện, validate tối đa 200 item; thiếu model trả health `modelLoaded=false` và predict 503 kèm lệnh huấn luyện.
+- [x] Test API với TestClient: health, predict, item lần đầu, validation 422, giới hạn và thứ tự, thiếu model 503, xác suất trùng trực tiếp với pipeline đặc trưng (<1e-9); thêm README và dependencies FastAPI/uvicorn/httpx.
 
 ## Đang làm (dở dang)
 - Không có.
 
 ## Chưa làm
 - Chưa chạy exporter với Firebase Emulator hoặc snapshot app thật; cần có attempts trong Firestore.
-- FastAPI chưa làm; cần giao riêng.
 
 ## Vướng mắc / cần chủ dự án quyết định
 - Không có quyết định chặn việc hoàn thành E1. Đánh giá Duolingo có mất cân bằng nhãn và ROC-AUC test gần ngẫu nhiên; cần xem đây là hạn chế thực nghiệm, không diễn giải điểm F1 là hiệu năng tốt.
@@ -72,4 +73,4 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (23 passed); `compileall` thành c
 
 ## Bước tiếp theo đề xuất
 1. Giữ nguyên artifacts E1/E2/E3 và kết quả comparison cũ.
-2. Chỉ triển khai FastAPI `/predict` khi được giao riêng.
+2. Tích hợp API `/predict` với luồng `/recommend` ở server khi được giao.

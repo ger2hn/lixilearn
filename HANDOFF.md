@@ -14,7 +14,7 @@ Cập nhật lần cuối: 03/12/2026 (tuần 9/18)
 | /mobile | - | feat/mobile | [ ] chưa làm | Xem mobile/PROGRESS.md |
 | /server | - | feat/server | [ ] chưa làm | Xem server/PROGRESS.md |
 | /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Xem ml-service/PROGRESS.md |
-| ml-service FastAPI /predict | Copilot | feat/ml | [~] đang làm | Dùng rf_tuned_app; xem ml-service/PROGRESS.md |
+| ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng rf_tuned_app; xem ml-service/PROGRESS.md |
 | Tích hợp 3 nhánh | - | main | [ ] chưa làm | |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
@@ -68,6 +68,7 @@ Ký hiệu: [ ] chưa làm, [~] đang làm, [x] xong.
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|
+| 04/12/2026 | Copilot | Hoàn tất FastAPI `/health` và `/predict` dùng `rf_tuned_app`; thêm TestClient tests, README và dependencies | Tích hợp `/predict` vào luồng `/recommend` khi được giao |
 | 04/12/2026 | Copilot | Cập nhật trạng thái và quyết định triển khai FastAPI `/predict` dùng `rf_tuned_app` | Triển khai API, test, cập nhật README và requirements |
 | 04/12/2026 | Copilot | Hoàn tất ML E1-E3, so sánh 5 mô hình và báo cáo paired bootstrap; chọn RF E3 làm mục tiêu `/predict` theo đề tài, không tuyên bố vượt trội XGBoost | `/predict` chỉ triển khai khi được giao riêng |
 | 03/12/2026 | Claude (lập kế hoạch) | Viết AGENTS.md, PROMPTS.md, HANDOFF.md | Chạy Giai đoạn 0 |
