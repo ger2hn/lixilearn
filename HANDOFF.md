@@ -10,7 +10,7 @@ Cập nhật lần cuối: 03/12/2026 (tuần 9/18)
 
 | Hạng mục | Agent | Nhánh | Trạng thái | Ghi chú |
 |---|---|---|---|---|
-| Giai đoạn 0: dọn dẹp repo | Antigravity | main | [x] xong | Chạy trước tiên, tuần tự |
+| Giai đoạn 0: dọn dẹp repo | - | main | [ ] chưa làm | Chạy trước tiên, tuần tự |
 | /mobile | - | feat/mobile | [ ] chưa làm | Xem mobile/PROGRESS.md |
 | /server | - | feat/server | [ ] chưa làm | Xem server/PROGRESS.md |
 | /ml-service (RF Baseline E1) | - | feat/ml | [ ] chưa làm | Xem ml-service/PROGRESS.md |
@@ -59,15 +59,12 @@ Ký hiệu: [ ] chưa làm, [~] đang làm, [x] xong.
 ## 5. Vấn đề mở và rủi ro
 
 - Ít người dùng thử thì dữ liệu app nghèo: đã có Duolingo bổ sung, đánh giá GroupKFold, báo cáo riêng `source = app`.
-- (04/12/2026) Ảnh `mobile/assets/images/grammar/others.png`, `sentences.png`, `words.png` chưa được import ở đâu (tạm giữ nguyên).
-- (04/12/2026) Nội dung `case "past_continuous"` trong `mobile/data/tenses.ts` vừa viết lại (Usage 3, Structure, Adverbs Commonly Used, Notes, Examples) đang chờ chủ dự án duyệt.
-- (04/12/2026) Kết quả rà 12 thì còn lại trong `mobile/data/tenses.ts` (chưa sửa): `present_continuous` dán nhầm tiêu đề/mô tả *Adverbs of Frequency* ở bảng trạng từ và thiếu `**` ở `Notes`; `future_continuous` thiếu mục `Examples`; `near_future` thiếu `Adverbs Commonly Used`; `present_simple` thiếu `**` ở `Notes`; `future_simple` lỗi `**` ở Usage 2; `present_perfect`, `simple_past`, `past_perfect` còn vài lỗi chính tả/ngữ pháp nhỏ ở câu ví dụ.
+- (Ghi thêm các vấn đề mới phát sinh ở đây, kèm ngày.)
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|
-| 04/12/2026 | Antigravity | Hoàn thành Giai đoạn 0 + bổ sung: tách `/mobile`, dọn code/gói thừa, xóa Gemini key ở `chat.tsx`, gán 5.946 `wordId` cố định, sửa link `present_simple` + đổi tên `future_perfect_continuous.md`, viết lại `past_continuous`, đồng bộ Expo SDK 53 (`tsc` & `expo start` xanh) | Chủ dự án duyệt `past_continuous` + các lỗi nhỏ ở 12 thì còn lại, revoke Gemini key cũ, tách 3 nhánh song song (`feat/mobile`, `feat/server`, `feat/ml`) |
 | 03/12/2026 | Claude (lập kế hoạch) | Viết AGENTS.md, PROMPTS.md, HANDOFF.md | Chạy Giai đoạn 0 |
 
 ---
