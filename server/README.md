@@ -38,3 +38,18 @@ npm run emulator
 The emulator project is `demo-lixilearn`; Auth uses port 9099 and Firestore uses port 8080.
 The `.env.example` points the server at these local emulators. Never put production credentials
 or API keys in source control.
+
+## API conventions
+
+All application endpoints use the `/api` prefix and require a Firebase ID token in the
+`Authorization: Bearer <token>` header; `/health` is public. Attempt payloads use
+`tzOffsetMinutes` with the same sign convention as JavaScript `Date.getTimezoneOffset()`:
+UTC minus local time (for example, `-420` for UTC+7).
+
+Run the Firestore transaction tests against a started emulator with:
+
+```powershell
+$env:RUN_FIRESTORE_INTEGRATION = "true"
+$env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8080"
+npm test -- src/services/attempts.service.emulator.test.ts
+```

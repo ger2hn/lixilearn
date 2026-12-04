@@ -1,20 +1,20 @@
 # PROGRESS - server
 
-Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Commit mới nhất: f7c86ac
+Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Commit mới nhất: 4a6bf48
 
 ## Trạng thái
-Xanh: `npm --prefix server run typecheck` và `npm --prefix server test -- src/services/srs.test.ts` đều pass.
+Xanh: `npm --prefix server run typecheck`, `npm --prefix server test`, và Firestore Emulator transaction tests đều pass.
 
 ## Đã xong
 - [x] Bước 1: khởi tạo Express + TypeScript, env, cấu hình Firebase Emulator, `/health`, Vitest và README hướng dẫn chạy (commit của bước này).
-- [x] Bước 2: Firebase Admin/Auth Emulator, Bearer token middleware và GET/PUT `/api/me` (đang commit).
-- [x] Bước 3: SM-2 thuần, test trước khi viết service, quality 0–5, ease tối thiểu 1.3, reset và dueAt (đang commit).
+- [x] Bước 2: Firebase Admin/Auth Emulator, Bearer token middleware và GET/PUT `/api/me` (commit `f7c86ac`).
+- [x] Bước 3: SM-2 thuần, test trước khi viết service, quality 0–5, ease tối thiểu 1.3, reset và dueAt (commit `4a6bf48`).
+- [x] Bước 4: review, attempts, progress và bookmark; attempt/progress ghi cùng transaction, trường lịch sử được tính trước khi ghi (commit của bước này).
 
 ## Đang làm (dở dang)
 - Chưa có bước nào dở dang.
 
 ## Chưa làm
-- [ ] Bước 4: review, attempts, progress và bookmark trong transaction.
 - [ ] Bước 5: sinh/validate/seed nội dung và GET `/lessons`, `/questions`.
 - [ ] Bước 6: `/chat` và `/recommend`.
 - [ ] Bước 7: Firestore rules và kiểm thử Emulator/Supertest.
@@ -31,7 +31,8 @@ Xanh: `npm --prefix server run typecheck` và `npm --prefix server test -- src/s
 - `npm --prefix server run typecheck`
 - `npm --prefix server test`
 - `npm --prefix server run emulator` (cần cài Java và Firebase CLI)
+- Với Emulator đang chạy: đặt `RUN_FIRESTORE_INTEGRATION=true` và `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`, rồi chạy `npm test -- src/services/attempts.service.emulator.test.ts`.
 
 ## Bước tiếp theo đề xuất
-1. Thiết kế transaction duy nhất cho lượt review/attempt và cập nhật SRS.
-2. Viết kiểm thử lượt đầu/lặp lại/sai và kiểm tra đúng snapshot "trước lượt".
+1. Sinh nội dung từ vựng và ngữ pháp theo các nguồn được cho phép.
+2. Xây validator/seed idempotent và API đọc lessons/questions.
