@@ -24,20 +24,22 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (20 passed); `compileall` thành c
 - [x] Chọn E1 mới nhất `20261204T091502494822Z_duolingo`; E2 `20261204T100207559876Z_duolingo`; E3 `20261204T102042527999Z_duolingo`; Logistic Regression `20261204T104951410581Z_duolingo`; XGBoost `20261204T105003957018Z_duolingo`.
 - [x] Tính lại test metrics ở ngưỡng 0.5 và train positive rate chung 0.8533343; 95% CI ROC-AUC/PR-AUC dùng bootstrap theo user 200 lần (seed 42). Tỉ lệ train lấy từ config hoặc `metrics.train.class_distribution`, không cần fallback sang raw sample.
 - [x] Sinh `results/comparison.csv`, ROC/PR chung và bar chart ROC-AUC/PR-AUC có CI; CSV có run_id, thời gian train, train/test metrics và train-test gaps tại ngưỡng 0.5.
+- [x] Bước 3: tạo `results/comparison_pairs.csv` bằng paired user bootstrap 200 lần, seed 42, và `results/comparison.md`; không fit lại mô hình.
+- [x] Paired deltas (E3 trừ mô hình so sánh): E3−E2 ROC +0.07603 [0.07013, 0.08169], PR +0.02962 [0.02652, 0.03224]; E3−XGBoost ROC +0.00070 [−0.00046, 0.00221], PR +0.00003 [−0.00063, 0.00079]; E3−Logistic ROC +0.00937 [0.00687, 0.01193], PR +0.00432 [0.00312, 0.00561]. E2−E1 ROC +0.00492 [0.00216, 0.00737], PR +0.00105 [−0.00006, 0.00205].
+- [x] Kết luận theo paired CI và đối chiếu CI riêng; chọn RF E3 làm mục tiêu `/predict` theo trọng tâm đề tài, không tuyên bố vượt trội XGBoost.
 
 ## Đang làm (dở dang)
 - Không có.
 
 ## Chưa làm
 - Chưa chạy exporter với Firebase Emulator hoặc snapshot app thật; cần có attempts trong Firestore.
-- Bước 3 `results/comparison.md` chưa làm.
 - FastAPI chưa làm; cần giao riêng.
 
 ## Vướng mắc / cần chủ dự án quyết định
 - Không có quyết định chặn việc hoàn thành E1. Đánh giá Duolingo có mất cân bằng nhãn và ROC-AUC test gần ngẫu nhiên; cần xem đây là hạn chế thực nghiệm, không diễn giải điểm F1 là hiệu năng tốt.
 - Artifacts E1 cũ không lưu PR-AUC/F1 lớp âm; không chạy lại hay chỉnh sửa E1 để bổ sung hai metric này.
 - E3 test có F1 lớp âm 0.0244 và accuracy gần tỉ lệ lớp dương; không xem F1 dương cao là hiệu năng tốt cho lớp thiểu số.
-- `HANDOFF.md` vẫn ghi E1 là phạm vi hiện tại và E2/E3/so sánh còn về sau; code, git log và `ml-service/PROGRESS.md` đã ghi E1–E3 và so sánh mô hình. Không sửa `HANDOFF.md` vì file do chủ dự án sở hữu.
+- Kết quả so sánh giới hạn ở một seed, nhãn proxy và split Duolingo hiện có; xem mục hạn chế trong `results/comparison.md`.
 
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng lấy mẫu random-key cố định seed khi đọc CSV theo chunk để không nạp toàn bộ dữ liệu.
@@ -50,6 +52,8 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (20 passed); `compileall` thành c
 - E3 dùng một worker cho search và final fit do giới hạn RAM; cấu hình tuned được lưu riêng, không dùng test để chọn feature hay tham số.
 - So sánh LR/XGBoost dùng StandardScaler cho numeric của LR, OneHotEncoder cho ngôn ngữ, XGBoost `n_jobs=1`; tham số cố định, không tuning.
 - Compare chọn run `source=duolingo`, `mock=false` mới nhất cho từng version; train/time lấy theo run_id khớp giữa metrics và experiments. Ngưỡng train lấy từ config hoặc class distribution đã lưu; nếu thiếu mới đọc lại mẫu cố định và split, không fit.
+- Paired CI so hiệu số ROC-AUC/PR-AUC bằng cùng resample user cho cả hai mô hình trong từng cặp; kết luận khác biệt chỉ dựa trên CI hiệu số, đồng thời đối chiếu CI riêng.
+- Mục tiêu `/predict` được chọn là RF E3 theo định hướng đề tài; CI paired không cho thấy E3 khác biệt rõ với XGBoost.
 
 ## Cách chạy và kiểm tra nhanh
 - `.\.venv\Scripts\python.exe -m pytest -q`
@@ -63,6 +67,5 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (20 passed); `compileall` thành c
 - `.\.venv\Scripts\python.exe export_snapshot.py` (cần Firestore/Emulator đang chạy)
 
 ## Bước tiếp theo đề xuất
-1. Chờ chủ dự án duyệt Bước 3, viết `results/comparison.md` với caveats và CI chồng lấp.
-2. Giữ nguyên artifacts E1/E2/E3 và kết quả comparison.
-3. Giữ FastAPI riêng cho yêu cầu cụ thể.
+1. Giữ nguyên artifacts E1/E2/E3 và kết quả comparison.
+2. Chỉ triển khai FastAPI `/predict` khi được giao riêng.
