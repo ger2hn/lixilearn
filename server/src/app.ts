@@ -1,7 +1,10 @@
 import express from "express";
+import { HttpError } from "./errors/http-error";
 import { attemptsRouter } from "./routes/attempts.routes";
+import { chatRouter } from "./routes/chat.routes";
 import { healthRouter } from "./routes/health.routes";
 import { meRouter } from "./routes/me.routes";
+import { recommendRouter } from "./routes/recommend.routes";
 import { reviewRouter } from "./routes/review.routes";
 import { wordsRouter } from "./routes/words.routes";
 
@@ -13,6 +16,8 @@ app.use("/api/review", reviewRouter);
 app.use("/api/attempts", attemptsRouter);
 app.use("/api/me", meRouter);
 app.use("/api/words", wordsRouter);
+app.use("/api/chat", chatRouter);
+app.use("/api/recommend", recommendRouter);
 app.use(
   (
     error: unknown,
@@ -21,6 +26,12 @@ app.use(
     _next: express.NextFunction,
   ) => {
     console.error(error);
-    response.status(500).json({ error: "Internal server error" });
+    const statusCode = error instanceof HttpError ? error.statusCode : 500;
+    response.status(statusCode).json({
+      error:
+        error instanceof HttpError
+          ? error.message
+          : "Internal server error",
+    });
   },
 );

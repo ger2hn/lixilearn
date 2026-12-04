@@ -53,3 +53,8 @@ $env:RUN_FIRESTORE_INTEGRATION = "true"
 $env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8080"
 npm test -- src/services/attempts.service.emulator.test.ts
 ```
+
+`POST /api/chat` uses `GEMINI_API_KEY` from the server environment and returns a friendly
+message when the key is not configured. `GET /api/recommend` currently returns due SRS items
+with `probability: null`; `ML_SERVICE_URL` is reserved for a future compatible `/predict`
+integration.
