@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import Header from "@/components/ui/Header";
 import FlashcardCard from "@/components/review/FlashcardCard";
 import ReviewRatingButtons from "@/components/review/ReviewRatingButtons";
@@ -120,7 +121,18 @@ export default function ReviewScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <Header title="Ôn tập" showBackButton={false} />
+      <Header
+        title="Ôn tập"
+        showBackButton={false}
+        rightIcon={
+          <Ionicons
+            name="game-controller-outline"
+            size={22}
+            color={theme.colors.primary}
+          />
+        }
+        onRightPress={() => router.push("/game")}
+      />
       {isLoading ? (
         <View style={styles.centered}>
           <ActivityIndicator size="large" color={theme.colors.primary} />

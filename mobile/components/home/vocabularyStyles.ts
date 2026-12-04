@@ -179,6 +179,22 @@ export const vocabularyStyles = StyleSheet.create({
     color: "#555",
     fontSize: 12,
   },
+  practiceButton: {
+    minHeight: theme.sizes.touchTarget,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    marginHorizontal: theme.spacing.large,
+    marginTop: theme.spacing.small,
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.primary,
+  },
+  practiceButtonText: {
+    marginLeft: theme.spacing.small,
+    color: theme.colors.white,
+    fontSize: theme.typography.body,
+    fontWeight: "600",
+  },
   wordList: {
     flex: 1,
     backgroundColor: "#F5F5F7",

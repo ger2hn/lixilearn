@@ -126,6 +126,10 @@ export default function RootLayout() {
           name="profile"
           options={{ headerShown: false, title: "Hồ sơ" }}
         />
+        <Stack.Screen
+          name="game"
+          options={{ headerShown: false, title: "Luyện tập" }}
+        />
         <Stack.Screen name="+not-found" />
         <Stack.Screen
           name="word"
