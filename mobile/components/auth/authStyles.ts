@@ -1,0 +1,163 @@
+import { StyleSheet } from "react-native";
+import { theme } from "@/constants/theme";
+
+export const authStyles = StyleSheet.create({
+  safeArea: { flex: 1, backgroundColor: theme.colors.background },
+  flex: { flex: 1 },
+  content: {
+    flexGrow: 1,
+    justifyContent: "center",
+    padding: theme.spacing.large,
+  },
+  card: {
+    padding: theme.spacing.xlarge,
+    borderRadius: theme.radius.large,
+    backgroundColor: theme.colors.surface,
+  },
+  title: {
+    color: theme.colors.text,
+    fontSize: theme.typography.heading,
+    fontWeight: "700",
+  },
+  subtitle: {
+    marginTop: theme.spacing.small,
+    marginBottom: theme.spacing.xlarge,
+    color: theme.colors.textMuted,
+    fontSize: theme.typography.body,
+    lineHeight: theme.typography.lineHeight,
+  },
+  label: {
+    marginTop: theme.spacing.large,
+    marginBottom: theme.spacing.xsmall,
+    color: theme.colors.text,
+    fontSize: theme.typography.body,
+    fontWeight: "600",
+  },
+  input: {
+    minHeight: theme.sizes.touchTarget,
+    marginBottom: theme.spacing.large,
+    paddingHorizontal: theme.spacing.medium,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.medium,
+    color: theme.colors.text,
+    fontSize: theme.typography.body,
+  },
+  error: {
+    marginBottom: theme.spacing.medium,
+    color: theme.colors.error,
+    fontSize: theme.typography.body,
+  },
+  primaryButton: {
+    minHeight: theme.sizes.touchTarget,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.primary,
+  },
+  disabled: { opacity: 0.6 },
+  primaryButtonText: {
+    color: theme.colors.white,
+    fontSize: theme.typography.body,
+    fontWeight: "700",
+  },
+  footer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: theme.spacing.large,
+  },
+  footerText: {
+    marginRight: theme.spacing.xsmall,
+    color: theme.colors.textMuted,
+    fontSize: theme.typography.body,
+  },
+  link: {
+    color: theme.colors.primary,
+    fontSize: theme.typography.body,
+    fontWeight: "700",
+  },
+  consentRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    minHeight: theme.sizes.touchTarget,
+    marginTop: theme.spacing.small,
+    marginBottom: theme.spacing.large,
+  },
+  checkbox: {
+    width: theme.sizes.touchTarget / 2,
+    height: theme.sizes.touchTarget / 2,
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: theme.spacing.medium,
+    borderWidth: 1,
+    borderColor: theme.colors.textMuted,
+    borderRadius: theme.radius.small,
+  },
+  checkboxChecked: {
+    borderColor: theme.colors.primary,
+    backgroundColor: theme.colors.primary,
+  },
+  checkmark: {
+    color: theme.colors.white,
+    fontSize: theme.typography.body,
+    fontWeight: "700",
+  },
+  consentText: {
+    flex: 1,
+    color: theme.colors.text,
+    fontSize: theme.typography.small,
+    lineHeight: theme.typography.lineHeight,
+  },
+  profileContent: {
+    flex: 1,
+    padding: theme.spacing.large,
+  },
+  center: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: theme.spacing.xlarge,
+  },
+  readOnly: {
+    minHeight: theme.sizes.touchTarget,
+    paddingVertical: theme.spacing.medium,
+    color: theme.colors.textMuted,
+    fontSize: theme.typography.body,
+  },
+  helpText: {
+    marginTop: theme.spacing.medium,
+    color: theme.colors.textMuted,
+    fontSize: theme.typography.body,
+    textAlign: "center",
+  },
+  notice: {
+    marginVertical: theme.spacing.medium,
+    color: theme.colors.success,
+    fontSize: theme.typography.body,
+  },
+  secondaryButton: {
+    minHeight: theme.sizes.touchTarget,
+    justifyContent: "center",
+    paddingHorizontal: theme.spacing.xlarge,
+    marginTop: theme.spacing.large,
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.primary,
+  },
+  secondaryButtonText: {
+    color: theme.colors.white,
+    fontSize: theme.typography.body,
+    fontWeight: "600",
+  },
+  signOutButton: {
+    minHeight: theme.sizes.touchTarget,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: theme.spacing.medium,
+  },
+  signOutText: {
+    color: theme.colors.error,
+    fontSize: theme.typography.body,
+    fontWeight: "600",
+  },
+});

@@ -8,6 +8,7 @@ type HeaderProps = {
   onBack?: () => void;
   rightIcon?: React.ReactNode;
   onRightPress?: () => void;
+  rightActions?: React.ReactNode;
 };
 
 export default function Header({
@@ -16,6 +17,7 @@ export default function Header({
   onBack,
   rightIcon,
   onRightPress,
+  rightActions,
 }: HeaderProps) {
   const handleBack = () => {
     if (onBack) return onBack();
@@ -34,7 +36,9 @@ export default function Header({
 
       <Text style={styles.headerTitle}>{title}</Text>
 
-      {rightIcon ? (
+      {rightActions ? (
+        <View style={styles.rightActions}>{rightActions}</View>
+      ) : rightIcon ? (
         <TouchableOpacity style={styles.menuButton} onPress={onRightPress}>
           {rightIcon}
         </TouchableOpacity>
@@ -73,6 +77,10 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: 20,
     justifyContent: "center",
+    alignItems: "center",
+  },
+  rightActions: {
+    flexDirection: "row",
     alignItems: "center",
   },
 });

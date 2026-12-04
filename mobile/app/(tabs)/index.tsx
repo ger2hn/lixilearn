@@ -41,6 +41,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Feather, Ionicons } from "@expo/vector-icons";
 import { WordItem } from "@/components/home/WordItem";
 import { StatusBar } from "expo-status-bar";
+import { router } from "expo-router";
 import {
   FilterState,
   letterOptions,
@@ -408,23 +409,39 @@ export default function VocabularyScreen(): React.ReactElement {
       <Header
         title={showingBookmarks ? "Từ vựng đã lưu" : "Từ vựng"}
         showBackButton={false}
-        rightIcon={
-          <View style={styles.bookmarkIconContainer}>
-            <Feather
-              name="bookmark"
-              size={22}
-              color={showingBookmarks ? "#4B79E4" : "#333"}
-            />
-            {getBookmarkedCount() > 0 && (
-              <View style={styles.bookmarkBadge}>
-                <Text style={styles.bookmarkBadgeText}>
-                  {getBookmarkedCount()}
-                </Text>
+        rightActions={
+          <>
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel="Hồ sơ"
+              style={styles.headerActionButton}
+              onPress={() => router.push("/profile")}
+            >
+              <Feather name="user" size={22} color="#333" />
+            </TouchableOpacity>
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel="Từ vựng đã lưu"
+              style={styles.headerActionButton}
+              onPress={toggleBookmarksView}
+            >
+              <View style={styles.bookmarkIconContainer}>
+                <Feather
+                  name="bookmark"
+                  size={22}
+                  color={showingBookmarks ? "#4B79E4" : "#333"}
+                />
+                {getBookmarkedCount() > 0 && (
+                  <View style={styles.bookmarkBadge}>
+                    <Text style={styles.bookmarkBadgeText}>
+                      {getBookmarkedCount()}
+                    </Text>
+                  </View>
+                )}
               </View>
-            )}
-          </View>
+            </TouchableOpacity>
+          </>
         }
-        onRightPress={toggleBookmarksView}
       />
 
       {showSearch ? (
@@ -776,6 +793,12 @@ const styles = StyleSheet.create({
   },
   bookmarkIconContainer: {
     position: "relative",
+  },
+  headerActionButton: {
+    width: 40,
+    height: 40,
+    alignItems: "center",
+    justifyContent: "center",
   },
   bookmarkBadge: {
     position: "absolute",

@@ -3,17 +3,28 @@ import {
   ThemeProvider,
 } from "@react-navigation/native";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
+import { router, Stack, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
+import { onAuthStateChanged, type User } from "firebase/auth";
+import { theme } from "@/constants/theme";
+import { isMockMode } from "@/services/api";
+import { getFirebaseAuth } from "@/services/firebase";
 import "react-native-reanimated";
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
+  const segments = useSegments();
+  const isAuthRoute = segments[0] === "(auth)";
   const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
   });
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(isMockMode);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [authRetry, setAuthRetry] = useState(0);
 
   useEffect(() => {
     if (loaded) {
@@ -21,7 +32,82 @@ export default function RootLayout() {
     }
   }, [loaded]);
 
+  useEffect(() => {
+    if (isMockMode) {
+      setAuthReady(true);
+      return;
+    }
+
+    try {
+      return onAuthStateChanged(
+        getFirebaseAuth(),
+        (user) => {
+          setAuthUser(user);
+          setAuthReady(true);
+          setAuthError(null);
+        },
+        (error) => {
+          setAuthError(error.message);
+          setAuthReady(true);
+        },
+      );
+    } catch (error) {
+      setAuthError(
+        error instanceof Error ? error.message : "Lỗi khởi tạo đăng nhập.",
+      );
+      setAuthReady(true);
+    }
+  }, [authRetry]);
+
+  useEffect(() => {
+    if (!loaded || !authReady) {
+      return;
+    }
+
+    if (isMockMode && isAuthRoute) {
+      router.replace("/(tabs)");
+    } else if (!isMockMode && !authUser && !isAuthRoute) {
+      router.replace("/(auth)/login");
+    }
+  }, [authReady, authUser, isAuthRoute, loaded]);
+
   if (!loaded) {
+    return null;
+  }
+
+  if (!authReady) {
+    return (
+      <View style={styles.statusScreen}>
+        <ActivityIndicator size="large" color={theme.colors.primary} />
+        <Text style={styles.statusText}>Đang kiểm tra đăng nhập...</Text>
+      </View>
+    );
+  }
+
+  if (authError) {
+    return (
+      <View style={styles.statusScreen}>
+        <Text style={styles.errorTitle}>Không thể kiểm tra đăng nhập</Text>
+        <Text style={styles.statusText}>{authError}</Text>
+        <TouchableOpacity
+          accessibilityRole="button"
+          style={styles.retryButton}
+          onPress={() => {
+            setAuthReady(false);
+            setAuthError(null);
+            setAuthRetry((value) => value + 1);
+          }}
+        >
+          <Text style={styles.retryText}>Thử lại</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
+  if (
+    (isMockMode && isAuthRoute) ||
+    (!isMockMode && !authUser && !isAuthRoute)
+  ) {
     return null;
   }
 
@@ -31,6 +117,14 @@ export default function RootLayout() {
         <Stack.Screen
           name="(tabs)"
           options={{ headerShown: false, title: "" }}
+        />
+        <Stack.Screen
+          name="(auth)"
+          options={{ headerShown: false, title: "Tài khoản" }}
+        />
+        <Stack.Screen
+          name="profile"
+          options={{ headerShown: false, title: "Hồ sơ" }}
         />
         <Stack.Screen name="+not-found" />
         <Stack.Screen
@@ -71,3 +165,38 @@ export default function RootLayout() {
     </ThemeProvider>
   );
 }
+
+const styles = {
+  statusScreen: {
+    flex: 1,
+    justifyContent: "center" as const,
+    alignItems: "center" as const,
+    padding: theme.spacing.xlarge,
+    backgroundColor: theme.colors.background,
+  },
+  statusText: {
+    marginTop: theme.spacing.medium,
+    color: theme.colors.text,
+    fontSize: theme.typography.body,
+    textAlign: "center" as const,
+  },
+  errorTitle: {
+    color: theme.colors.error,
+    fontSize: theme.typography.subtitle,
+    fontWeight: "700" as const,
+    textAlign: "center" as const,
+  },
+  retryButton: {
+    minHeight: theme.sizes.touchTarget,
+    marginTop: theme.spacing.large,
+    paddingHorizontal: theme.spacing.xlarge,
+    borderRadius: theme.radius.medium,
+    justifyContent: "center" as const,
+    backgroundColor: theme.colors.primary,
+  },
+  retryText: {
+    color: theme.colors.white,
+    fontSize: theme.typography.body,
+    fontWeight: "600" as const,
+  },
+};

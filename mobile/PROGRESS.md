@@ -1,19 +1,19 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Commit mới nhất: commit nền tảng (cùng commit với cập nhật này)
+Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Commit mới nhất: commit Auth (cùng commit với cập nhật này)
 
 ## Trạng thái
 xanh: `npx tsc --noEmit` trong `mobile/` đã chạy sau khi thêm Firebase, API client, mock và theme.
 
 ## Đã xong
 - [x] Giai đoạn 0 và đồng bộ Expo SDK 53 (các commit được ghi lại trong lịch sử bên dưới).
-- [x] Bước 1: thêm Firebase JS SDK, Auth persistence bằng AsyncStorage, cấu hình Auth Emulator theo dev, API client gắn ID token, dữ liệu mock theo schema API và theme dùng chung. `npx tsc --noEmit` pass.
+- [x] Bước 1: thêm Firebase JS SDK, Auth persistence bằng AsyncStorage, cấu hình Auth Emulator theo dev, API client gắn ID token, dữ liệu mock theo schema API và theme dùng chung. `npx tsc --noEmit` pass (commit `7772efd`).
+- [x] Bước 2: đăng nhập/đăng ký email, consent bắt buộc, route guard, sửa tên hồ sơ và đăng xuất; mock bỏ qua Auth. `npx tsc --noEmit` pass.
 
 ## Đang làm (dở dang)
 - Không có.
 
 ## Chưa làm
-- [ ] Bước 2: đăng nhập/đăng ký, consent, route guard, hồ sơ và đăng xuất; mock bỏ qua Auth.
 - [ ] Bước 3: đọc/ghi bookmark và trạng thái từ API, giữ nguyên UI; giữ streak cục bộ.
 - [ ] Bước 4: màn Ôn tập Flashcard (chờ duyệt bố cục trước khi code).
 - [ ] Bước 5: Game Engine dùng chung, lấy câu hỏi và ghi attempt.
@@ -45,6 +45,6 @@ xanh: `npx tsc --noEmit` trong `mobile/` đã chạy sau khi thêm Firebase, API
 - Trước phiên này: `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` và `npx expo start --port 8081` đã xanh theo ghi nhận cũ.
 
 ## Bước tiếp theo
-1. Hoàn tất bước Auth và hồ sơ; xác minh luồng mock vẫn không yêu cầu đăng nhập.
-2. Chuyển bookmark/progress sang API mà không đổi giao diện hiện có.
+1. Chuyển bookmark/progress sang API mà không đổi giao diện hiện có.
+2. Giữ streak và nhắc giờ ở AsyncStorage.
 3. Trước khi code màn Flashcard, gửi bố cục để chủ dự án duyệt.
