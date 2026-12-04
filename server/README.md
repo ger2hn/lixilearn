@@ -46,13 +46,17 @@ All application endpoints use the `/api` prefix and require a Firebase ID token 
 `tzOffsetMinutes` with the same sign convention as JavaScript `Date.getTimezoneOffset()`:
 UTC minus local time (for example, `-420` for UTC+7).
 
-Run the Firestore transaction tests against a started emulator with:
+Run the API and Firestore rules integration tests against started emulators with:
 
 ```powershell
 $env:RUN_FIRESTORE_INTEGRATION = "true"
 $env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8080"
-npm test -- src/services/attempts.service.emulator.test.ts
+$env:FIREBASE_AUTH_EMULATOR_HOST = "127.0.0.1:9099"
+npm test
 ```
+
+`firestore.rules` permits authenticated clients to read only their own user documents and
+subcollections; all client writes and all other direct Firestore access are denied.
 
 `POST /api/chat` uses `GEMINI_API_KEY` from the server environment and returns a friendly
 message when the key is not configured. `GET /api/recommend` currently returns due SRS items
