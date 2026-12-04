@@ -303,6 +303,215 @@ def bootstrap_user_auc_intervals(
     return intervals
 
 
+def bootstrap_user_auc_difference(
+    user_ids: np.ndarray,
+    y_true: np.ndarray,
+    probabilities_a: np.ndarray,
+    probabilities_b: np.ndarray,
+    n_resamples: int = BOOTSTRAP_RESAMPLES,
+    seed: int = BOOTSTRAP_SEED,
+) -> dict[str, dict[str, float | bool | int]]:
+    """Paired percentile CI for A-minus-B ROC-AUC and PR-AUC by user."""
+    users = np.asarray(user_ids).astype(str)
+    truth = np.asarray(y_true, dtype="int8")
+    probability_a = np.asarray(probabilities_a, dtype="float64")
+    probability_b = np.asarray(probabilities_b, dtype="float64")
+    if (
+        len(users) != len(truth)
+        or len(probability_a) != len(truth)
+        or len(probability_b) != len(truth)
+        or n_resamples < 1
+    ):
+        raise ValueError("Paired bootstrap inputs have incompatible lengths.")
+    if len(np.unique(users)) < 2 or np.unique(truth).size != 2:
+        raise ValueError("Paired bootstrap needs at least two users and both labels.")
+    if (
+        not np.isfinite(probability_a).all()
+        or not np.isfinite(probability_b).all()
+        or not np.logical_and(
+            np.logical_and(probability_a >= 0, probability_a <= 1),
+            np.logical_and(probability_b >= 0, probability_b <= 1),
+        ).all()
+    ):
+        raise ValueError("Paired bootstrap probabilities must be finite and in [0, 1].")
+
+    grouped_indices = pd.Series(np.arange(len(users))).groupby(
+        pd.Series(users), sort=False
+    ).indices
+    unique_users = np.asarray(list(grouped_indices), dtype=str)
+    generator = np.random.default_rng(seed)
+    differences: dict[str, list[float]] = {"roc_auc": [], "pr_auc": []}
+
+    for _ in range(n_resamples):
+        sampled_users = generator.choice(
+            unique_users, size=len(unique_users), replace=True
+        )
+        indices = np.concatenate([grouped_indices[user] for user in sampled_users])
+        sampled_truth = truth[indices]
+        if np.unique(sampled_truth).size != 2:
+            continue
+        for metric, scorer in (
+            ("roc_auc", roc_auc_score),
+            ("pr_auc", average_precision_score),
+        ):
+            differences[metric].append(
+                float(
+                    scorer(sampled_truth, probability_a[indices])
+                    - scorer(sampled_truth, probability_b[indices])
+                )
+            )
+
+    if not differences["roc_auc"]:
+        raise ValueError("No valid paired bootstrap samples were produced.")
+    output: dict[str, dict[str, float | bool | int]] = {}
+    observed = {
+        "roc_auc": float(
+            roc_auc_score(truth, probability_a)
+            - roc_auc_score(truth, probability_b)
+        ),
+        "pr_auc": float(
+            average_precision_score(truth, probability_a)
+            - average_precision_score(truth, probability_b)
+        ),
+    }
+    for metric, values in differences.items():
+        lower, upper = np.percentile(values, [2.5, 97.5])
+        output[metric] = {
+            "mean_difference": float(np.mean(values)),
+            "observed_difference": observed[metric],
+            "ci95_lower": float(lower),
+            "ci95_upper": float(upper),
+            "ci95_excludes_zero": bool(lower > 0 or upper < 0),
+            "valid_resamples": len(values),
+        }
+    return output
+
+
+def compare_e3_app_pair(
+    results_dir: Path = RESULTS_DIR,
+    n_bootstrap: int = BOOTSTRAP_RESAMPLES,
+    seed: int = BOOTSTRAP_SEED,
+) -> dict[str, Any]:
+    """Append the E3-vs-E3b paired bootstrap row without rewriting old results."""
+    experiments_path = results_dir / "experiments.csv"
+    if not experiments_path.is_file():
+        raise FileNotFoundError(f"Missing tracking file: {experiments_path}")
+    with experiments_path.open(encoding="utf-8", newline="") as file:
+        experiments = list(csv.DictReader(file))
+
+    loaded: dict[str, tuple[str, dict, dict, pd.DataFrame]] = {}
+    for version in ("rf_tuned", "rf_tuned_app"):
+        run_id, run_dir, config = _latest_run(results_dir, version)
+        metrics = json.loads((run_dir / "metrics.json").read_text(encoding="utf-8"))
+        if metrics.get("run_id") != run_id:
+            raise ValueError(f"run_id in metrics does not match {run_id}.")
+        _experiment_for_run(experiments, run_id, version)
+        predictions = _load_predictions(
+            run_dir / "predictions_test.csv", metrics
+        )
+        loaded[version] = (run_id, config, metrics, predictions)
+
+    e3_id, e3_config, _, e3_predictions = loaded["rf_tuned"]
+    app_id, app_config, _, app_predictions = loaded["rf_tuned_app"]
+    for field in (
+        "source",
+        "mock",
+        "rows",
+        "users",
+        "seed",
+        "recall_threshold",
+        "train_rows",
+        "test_rows",
+        "train_users",
+        "test_users",
+    ):
+        if e3_config.get(field) != app_config.get(field):
+            raise ValueError(f"E3b.{field} does not match E3.")
+    if Path(e3_config["snapshot"]).resolve() != Path(app_config["snapshot"]).resolve():
+        raise ValueError("E3b snapshot does not match E3.")
+    if not e3_config.get("split_file", "").replace("\\", "/").endswith(
+        "splits/duolingo.json"
+    ) or not app_config.get("split_file", "").replace("\\", "/").endswith(
+        "splits/duolingo.json"
+    ):
+        raise ValueError("E3 and E3b must use the frozen Duolingo split.")
+    if not e3_predictions["user_id"].reset_index(drop=True).equals(
+        app_predictions["user_id"].reset_index(drop=True)
+    ) or not np.array_equal(e3_predictions["y_true"], app_predictions["y_true"]):
+        raise ValueError("E3 and E3b test predictions are not row-aligned.")
+
+    difference = bootstrap_user_auc_difference(
+        e3_predictions["user_id"].astype(str).to_numpy(),
+        e3_predictions["y_true"].to_numpy(dtype="int8"),
+        e3_predictions["y_proba"].to_numpy(dtype="float64"),
+        app_predictions["y_proba"].to_numpy(dtype="float64"),
+        n_resamples=n_bootstrap,
+        seed=seed,
+    )
+    row: dict[str, Any] = {
+        "pair": "E3-E3b",
+        "model_a": "rf_tuned",
+        "run_id_a": e3_id,
+        "model_b": "rf_tuned_app",
+        "run_id_b": app_id,
+        "bootstrap_resamples": n_bootstrap,
+        "valid_resamples": difference["roc_auc"]["valid_resamples"],
+        "seed": seed,
+    }
+    for metric in ("roc_auc", "pr_auc"):
+        result = difference[metric]
+        row.update(
+            {
+                f"{metric}_mean_difference": result["mean_difference"],
+                f"{metric}_observed_difference": result["observed_difference"],
+                f"{metric}_ci95_lower": result["ci95_lower"],
+                f"{metric}_ci95_upper": result["ci95_upper"],
+                f"{metric}_ci95_excludes_zero": result["ci95_excludes_zero"],
+            }
+        )
+
+    pairs_path = results_dir / "comparison_pairs.csv"
+    columns = [
+        "pair",
+        "model_a",
+        "run_id_a",
+        "model_b",
+        "run_id_b",
+        "bootstrap_resamples",
+        "valid_resamples",
+        "seed",
+        "roc_auc_mean_difference",
+        "roc_auc_observed_difference",
+        "roc_auc_ci95_lower",
+        "roc_auc_ci95_upper",
+        "roc_auc_ci95_excludes_zero",
+        "pr_auc_mean_difference",
+        "pr_auc_observed_difference",
+        "pr_auc_ci95_lower",
+        "pr_auc_ci95_upper",
+        "pr_auc_ci95_excludes_zero",
+    ]
+    if pairs_path.is_file():
+        with pairs_path.open(encoding="utf-8", newline="") as file:
+            reader = csv.DictReader(file)
+            existing = list(reader)
+            existing_columns = reader.fieldnames
+        if existing_columns != columns:
+            raise ValueError(f"Unexpected comparison pair schema in {pairs_path}.")
+        if any(existing_row.get("pair") == row["pair"] for existing_row in existing):
+            raise FileExistsError(
+                f"Refusing to replace existing E3-E3b row in {pairs_path}."
+            )
+    else:
+        raise FileNotFoundError(
+            f"Existing comparison pairs are required to preserve previous results: {pairs_path}"
+        )
+    with pairs_path.open("a", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=columns)
+        writer.writerow(row)
+    return row
+
+
 def _read_model_runs(results_dir: Path) -> list[dict[str, Any]]:
     experiments_path = results_dir / "experiments.csv"
     if not experiments_path.is_file():
@@ -570,7 +779,16 @@ def main() -> None:
         default=BOOTSTRAP_RESAMPLES,
         help="Số lần bootstrap theo user (mặc định 200).",
     )
+    parser.add_argument(
+        "--e3-app-pair",
+        action="store_true",
+        help="Chỉ thêm paired bootstrap E3–E3b vào comparison_pairs.csv.",
+    )
     args = parser.parse_args()
+    if args.e3_app_pair:
+        row = compare_e3_app_pair(n_bootstrap=args.bootstrap)
+        print(json.dumps(row, ensure_ascii=False, indent=2))
+        return
     comparison = run_comparison(n_bootstrap=args.bootstrap)
     print(comparison[["version", "run_id", "threshold_name", "roc_auc", "pr_auc"]])
     print(f"Đã lưu comparison.csv và biểu đồ tại {RESULTS_DIR}")

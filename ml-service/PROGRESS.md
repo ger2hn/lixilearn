@@ -3,7 +3,7 @@
 Cập nhật lần cuối: 04/12/2026 bởi Copilot   Nhánh: feat/ml   Commit triển khai E1: 4f5af81
 
 ## Trạng thái
-Xanh: `.venv\Scripts\python.exe -m pytest -q` (20 passed); `compileall` thành công.
+Xanh: `.venv\Scripts\python.exe -m pytest -q` (23 passed); `compileall` thành công.
 
 ## Đã xong
 - [x] Pipeline RF Baseline E1, huấn luyện được từ Duolingo theo chunk, lấy mẫu seed 42 đủ 500.000 dòng.
@@ -28,6 +28,8 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (20 passed); `compileall` thành c
 - [x] Paired deltas (E3 trừ mô hình so sánh): E3−E2 ROC +0.07603 [0.07013, 0.08169], PR +0.02962 [0.02652, 0.03224]; E3−XGBoost ROC +0.00070 [−0.00046, 0.00221], PR +0.00003 [−0.00063, 0.00079]; E3−Logistic ROC +0.00937 [0.00687, 0.01193], PR +0.00432 [0.00312, 0.00561]. E2−E1 ROC +0.00492 [0.00216, 0.00737], PR +0.00105 [−0.00006, 0.00205].
 - [x] Kết luận theo paired CI và đối chiếu CI riêng; chọn RF E3 làm mục tiêu `/predict` theo trọng tâm đề tài, không tuyên bố vượt trội XGBoost.
 - [x] Bước 4, việc 1: xác nhận chênh lệch E1/E2 do 130/222 dòng có `y_proba == 0.5`; `model.predict` tương đương `> 0.5`, còn `comparison.csv` dùng `>= 0.5`. Đã ghi quy tắc và nguồn chuẩn cho bảng so sánh vào `results/comparison.md`; không sửa metric artifacts gốc.
+- [x] Bước 4, việc 2 (E3b): thêm `train_tuned_app.py`; fit E2 features bỏ `learning_language`, `ui_language` bằng đúng tham số E3 (`max_depth=10`, `min_samples_leaf=4`, `max_features=log2`, `class_weight=None`), cùng mẫu 500.000 dòng và `splits/duolingo.json`; dùng `n_jobs=1`, nhãn dự đoán `y_proba >= 0.5`. Run `20261204T131720169021Z_duolingo`; test ROC-AUC 0.6053, PR-AUC 0.8932, F1 lớp âm 0.0302.
+- [x] Bổ sung paired bootstrap E3−E3b (200 lần, seed 42): Δ ROC-AUC +0.00287 [0.00185, 0.00397], Δ PR-AUC +0.00128 [0.00078, 0.00196]; E3b thấp hơn E3 với CI không chứa 0 ở cả hai metric, chênh lệch tuyệt đối nhỏ. Chỉ append vào `results/comparison_pairs.csv`, không chạy lại comparison tổng thể.
 
 ## Đang làm (dở dang)
 - Không có.
@@ -51,6 +53,7 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (20 passed); `compileall` thành c
 - E2 giới hạn worker fit tạm thời còn 1 do bộ nhớ khả dụng thấp; model vẫn giữ `n_jobs=-1` đã chốt và mọi dữ liệu/nhãn/split trùng E1.
 - E3 chọn feature bằng average precision trên GroupKFold 3 folds, chỉ từ 10.000 dòng lấy ngẫu nhiên cố định trong train; RandomizedSearchCV 8 lượt, GridSearchCV 5 cấu hình quanh nghiệm tốt.
 - E3 dùng một worker cho search và final fit do giới hạn RAM; cấu hình tuned được lưu riêng, không dùng test để chọn feature hay tham số.
+- E3b đọc tham số E3 đã lưu, không tuning; bỏ hai categorical language columns để tương thích input app. `OneHotEncoder(handle_unknown="ignore")` ở E3 xử lý ngôn ngữ lạ bằng vector one-hot toàn 0 cho cột categorical đó, không phát sinh lỗi.
 - So sánh LR/XGBoost dùng StandardScaler cho numeric của LR, OneHotEncoder cho ngôn ngữ, XGBoost `n_jobs=1`; tham số cố định, không tuning.
 - Compare chọn run `source=duolingo`, `mock=false` mới nhất cho từng version; train/time lấy theo run_id khớp giữa metrics và experiments. Ngưỡng train lấy từ config hoặc class distribution đã lưu; nếu thiếu mới đọc lại mẫu cố định và split, không fit.
 - Paired CI so hiệu số ROC-AUC/PR-AUC bằng cùng resample user cho cả hai mô hình trong từng cặp; kết luận khác biệt chỉ dựa trên CI hiệu số, đồng thời đối chiếu CI riêng.
@@ -68,5 +71,5 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (20 passed); `compileall` thành c
 - `.\.venv\Scripts\python.exe export_snapshot.py` (cần Firestore/Emulator đang chạy)
 
 ## Bước tiếp theo đề xuất
-1. Giữ nguyên artifacts E1/E2/E3 và kết quả comparison.
+1. Giữ nguyên artifacts E1/E2/E3 và kết quả comparison cũ.
 2. Chỉ triển khai FastAPI `/predict` khi được giao riêng.

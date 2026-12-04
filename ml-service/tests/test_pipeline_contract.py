@@ -13,6 +13,7 @@ from compare import (
     _experiment_for_run,
     _latest_run,
     _train_positive_rate,
+    bootstrap_user_auc_difference,
     bootstrap_user_auc_intervals,
     calculate_threshold_metrics,
 )
@@ -24,6 +25,7 @@ from train_classical_models import (
     _validate_provenance,
 )
 from train_tuned import _fold_indices, build_refined_grid, select_feature_version
+from train_tuned_app import _e3_parameters, build_app_compatible_features
 
 
 def test_duolingo_labels_use_configured_recall_threshold():
@@ -154,6 +156,74 @@ def test_v2_features_work_with_app_aliases_and_zero_history():
     assert set(features.columns).isdisjoint(FORBIDDEN_COLUMNS)
 
 
+def test_e3b_features_keep_e2_history_without_language_columns():
+    rows = pd.DataFrame(
+        {
+            "delta": [None, 12.0],
+            "history_seen": [0, 3],
+            "history_correct": [0, 2],
+            "isFirstSeen": [True, False],
+            "learning_language": ["en", "fr"],
+            "ui_language": ["en", "en"],
+            "source": ["duolingo", "duolingo"],
+            "correct": [False, True],
+            "quality": [1, 4],
+            "responseTimeMs": [500, 700],
+        }
+    )
+
+    features = build_app_compatible_features(rows)
+
+    assert tuple(features.columns) == (
+        "delta",
+        "history_seen",
+        "history_correct",
+        "isFirstSeen",
+        "log_delta",
+        "historical_accuracy",
+        "history_wrong",
+        "delta_x_historical_accuracy",
+    )
+    assert features["historical_accuracy"].tolist() == pytest.approx([0.0, 2 / 3])
+    assert features["history_wrong"].tolist() == [0.0, 1.0]
+    assert set(features.columns).isdisjoint({"learning_language", "ui_language"})
+    assert set(features.columns).isdisjoint(FORBIDDEN_COLUMNS)
+
+
+def test_e3b_reuses_saved_e3_parameters_and_limits_fit_workers():
+    config = {
+        "tuning": {
+            "grid_search": {
+                "best_params": {
+                    "classifier__max_depth": 10,
+                    "classifier__min_samples_leaf": 4,
+                    "classifier__max_features": "log2",
+                    "classifier__class_weight": None,
+                }
+            },
+            "final_model_parameters": {
+                "max_depth": 10,
+                "min_samples_leaf": 4,
+                "max_features": "log2",
+                "class_weight": None,
+                "random_state": 42,
+                "n_estimators": 100,
+                "n_jobs": -1,
+            },
+        }
+    }
+
+    assert _e3_parameters(config) == {
+        "max_depth": 10,
+        "min_samples_leaf": 4,
+        "max_features": "log2",
+        "class_weight": None,
+        "random_state": 42,
+        "n_estimators": 100,
+        "n_jobs": 1,
+    }
+
+
 def test_metrics_include_pr_auc_and_negative_class_f1():
     metrics = calculate_metrics(
         y_true=np.array([0, 0, 1, 1]),
@@ -264,6 +334,25 @@ def test_user_bootstrap_auc_intervals_are_reproducible():
     assert first == second
     assert 0.0 <= first["model"]["roc_auc"][0] <= first["model"]["roc_auc"][1] <= 1.0
     assert 0.0 <= first["model"]["pr_auc"][0] <= first["model"]["pr_auc"][1] <= 1.0
+
+
+def test_paired_user_bootstrap_auc_difference_is_reproducible():
+    users = np.repeat(["a", "b", "c", "d"], 2)
+    truth = np.array([0, 1, 0, 1, 0, 1, 0, 1])
+    probabilities_a = np.array([0.1, 0.9, 0.2, 0.8, 0.3, 0.7, 0.4, 0.6])
+    probabilities_b = np.array([0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6])
+
+    first = bootstrap_user_auc_difference(
+        users, truth, probabilities_a, probabilities_b, n_resamples=25, seed=42
+    )
+    second = bootstrap_user_auc_difference(
+        users, truth, probabilities_a, probabilities_b, n_resamples=25, seed=42
+    )
+
+    assert first == second
+    assert first["roc_auc"]["observed_difference"] > 0
+    assert first["pr_auc"]["observed_difference"] > 0
+    assert first["roc_auc"]["valid_resamples"] > 0
 
 
 @pytest.mark.parametrize(

@@ -2,7 +2,7 @@
 
 ## Phạm vi và cách tính
 
-So sánh dùng artifacts đã lưu của năm run Duolingo `mock=false`; không huấn luyện lại. Các mô hình dùng cùng mẫu 500.000 dòng và cùng split theo `user_id`. Test metrics được tính lại từ `predictions_test.csv`; F1 và các metric phụ thuộc ngưỡng được tính lại từ `y_proba` ở cả hai ngưỡng.
+Bảng so sánh gốc dùng artifacts của năm run Duolingo `mock=false`; phần E3b bên dưới là phép so sánh bổ sung. Không huấn luyện lại các mô hình cũ. Tất cả dùng cùng mẫu 500.000 dòng và cùng split theo `user_id`. Test metrics được tính từ `predictions_test.csv`; F1 và các metric phụ thuộc ngưỡng được tính lại từ `y_proba` ở cả hai ngưỡng.
 
 Ngưỡng thứ hai là tỉ lệ lớp dương train chung **0.8533343**. Giá trị lấy từ `metrics.train.class_distribution` của E1/E2/E3 và `config.train_positive_rate` của Logistic Regression/XGBoost; không cần tính lại từ dữ liệu thô. PR-AUC trong báo cáo là Average Precision. Mốc “luôn đoán lớp dương” dùng score hằng bằng 1; Accuracy bằng tỉ lệ dương test, ROC-AUC bằng 0.5 và PR-AUC bằng tỉ lệ dương test.
 
@@ -56,8 +56,20 @@ Mỗi bootstrap resample lấy cùng danh sách user cho cả hai mô hình tron
 | E3 − E2 | +0.0760 (+0.0701–+0.0817) | +0.0296 (+0.0265–+0.0322) | Cả hai hiệu số ổn định và đáng kể về độ lớn. CI riêng của E3 và E2 không chồng lấp ở cả hai metric. |
 | E3 − XGBoost | +0.0007 (−0.0005–+0.0022) | +0.00003 (−0.00063–+0.00079) | Cả hai CI paired chứa 0, chưa phân biệt được. CI riêng của E3/XGBoost cũng chồng lấp ở ROC-AUC và PR-AUC. PR-AUC quan sát được của XGBoost cao hơn E3 khoảng 0.00002, nhưng khác biệt không ổn định. |
 | E3 − Logistic | +0.0094 (+0.0069–+0.0119) | +0.0043 (+0.0031–+0.0056) | Cả hai hiệu số ổn định nhưng nhỏ. CI riêng của E3/Logistic chồng lấp; paired CI không chứa 0 ở cả hai metric. |
+| E3 − E3b | +0.0029 (+0.0019–+0.0040) | +0.0013 (+0.0008–+0.0020) | E3 cao hơn E3b ở cả hai metric; cả hai CI paired không chứa 0. Chênh lệch có ý nghĩa thống kê nhưng nhỏ về độ lớn. |
 
 RF E3 có hiệu số ổn định so với E2 và Logistic Regression. Không có khác biệt ổn định giữa E3 và XGBoost; vì vậy không kết luận một mô hình trong cặp này vượt trội.
+
+### Bổ sung E3b tương thích app
+
+E3b (`rf_tuned_app`) dùng tám đặc trưng E2, bỏ `learning_language` và `ui_language`, nhưng giữ nguyên mẫu/split và tham số tốt nhất của E3. Fit dùng một worker; dự đoán lớp dương theo `y_proba >= 0.5`.
+
+| Mô hình | ROC-AUC | PR-AUC (Average Precision) | F1 lớp âm |
+|---|---:|---:|---:|
+| E3 | 0.6082 | 0.8945 | 0.0244 |
+| E3b | 0.6053 | 0.8932 | 0.0302 |
+
+Paired user bootstrap (200 resamples, seed 42) cho hiệu số **E3 − E3b** là +0.00287 ROC-AUC (95% CI +0.00185 đến +0.00397) và +0.00128 PR-AUC (95% CI +0.00078 đến +0.00196); cả hai CI đều không chứa 0. Vì vậy E3b thấp hơn E3 một chút với khác biệt có ý nghĩa thống kê trong mẫu này, song mức giảm tuyệt đối nhỏ. Kết quả paired được thêm vào `comparison_pairs.csv`; bảng/biểu đồ tổng hợp cũ không bị ghi đè.
 
 ## Thời gian và chênh lệch train-test
 
@@ -83,4 +95,4 @@ Gaps bằng metric train trừ metric test tại ngưỡng 0.5; số liệu trai
 
 ## Mô hình dự kiến dùng cho `/predict`
 
-Chọn Random Forest E3 (`rf_tuned`) cho `/predict` vì Random Forest là mô hình chính theo mục tiêu đề tài và kết quả E3/XGBoost chưa phân biệt được rõ ở ROC-AUC hoặc PR-AUC. Đây là quyết định theo mục tiêu đề tài, **không phải tuyên bố E3 vượt trội**: XGBoost có PR-AUC quan sát được nhỉnh hơn rất ít, nhưng paired CI của hiệu số chứa 0. Chưa xây API `/predict` trong bước này.
+Chọn Random Forest E3 (`rf_tuned`) cho `/predict` theo mục tiêu đề tài; E3b giữ vai trò phiên bản tương thích app. E3b thấp hơn E3 một mức nhỏ ở ROC-AUC và PR-AUC trong paired bootstrap. So sánh E3/XGBoost vẫn chưa phân biệt được rõ; không tuyên bố E3 vượt trội XGBoost. Chưa xây API `/predict` trong bước này.
