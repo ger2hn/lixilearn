@@ -1,53 +1,50 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-04 bởi Antigravity   Nhánh: main   Commit mới nhất: af7f3db (trước commit PROGRESS.md)
+Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Commit mới nhất: commit nền tảng (cùng commit với cập nhật này)
 
 ## Trạng thái
-xanh:
-- `npx expo install --fix` trong `mobile/`: exit code 0, đồng bộ 18 gói trong phạm vi Expo SDK 53 / RN 0.79.6 (không nâng bản major; tự thêm config plugins `@react-native-community/datetimepicker`, `expo-audio`, `expo-font`, `expo-web-browser` vào `app.json`).
-- `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` trong `mobile/`: exit code 0, 0 lỗi (đã kiểm tra khi có `.expo/types/router.d.ts`).
-- `npx expo start --port 8081` trong `mobile/`: khởi động sạch tới `Starting Metro Bundler` / `Waiting on http://localhost:8081`, không còn cảnh báo lệch phiên bản gói.
-- `node mobile/scripts/assign-word-ids.js`: gán 5.946 `id` duy nhất trên 26 file JSON (44 hậu tố trùng `(word, pos)`).
+xanh: `npx tsc --noEmit` trong `mobile/` đã chạy sau khi thêm Firebase, API client, mock và theme.
 
 ## Đã xong
-- [x] Khởi tạo git (`main`), commit baseline (`b424255`), tạo cấu trúc monorepo và chuyển Expo vào `/mobile` (`af2f17f`)
-- [x] Dọn dẹp thư viện thừa, file mẫu, ảnh trùng, code chết, import thừa, `console.log` (`194596c`)
-- [x] Xóa Gemini API key hard-code trong `mobile/app/(tabs)/chat.tsx`, đổi persona AI Mentor trung tính (`bcb1f4b`)
-- [x] Tạo `mobile/scripts/assign-word-ids.js`, gán `id` cố định cho `oxford_words/*.json`, cập nhật `index.tsx` (`97dddf2`)
-- [x] Sửa link `simple_present` -> `present_simple` trong `mobile/data/tenses.ts` (`042f8a5`)
-- [x] Chuẩn hóa `.gitignore`, `mobile/.env.example`, `README.md`, `.github/copilot-instructions.md` (`50ad394`)
-- [x] Đổi tên `mobile/assets/md/grammar/tenses/future/future_perfect_continous.md` -> `future_perfect_continuous.md` (`15513c1`)
-- [x] Viết lại Usage 3, Structure, Adverbs Commonly Used, Notes, Examples cho `case "past_continuous"` trong `mobile/data/tenses.ts` (`7fd94f0`)
-- [x] Sửa kiểu `Href` cho `tense.link` trong `mobile/app/tenses/index.tsx` để pass `typedRoutes` sau khi sinh `.expo/types/router.d.ts` (`d61ee26`)
-- [x] Chạy `npx expo install --fix` đồng bộ patch/minor SDK 53 và xác minh `tsc` + `expo start` xanh (`af7f3db`)
+- [x] Giai đoạn 0 và đồng bộ Expo SDK 53 (các commit được ghi lại trong lịch sử bên dưới).
+- [x] Bước 1: thêm Firebase JS SDK, Auth persistence bằng AsyncStorage, cấu hình Auth Emulator theo dev, API client gắn ID token, dữ liệu mock theo schema API và theme dùng chung. `npx tsc --noEmit` pass.
 
 ## Đang làm (dở dang)
-- Không có (hoàn thành Giai đoạn 0 và phần bổ sung).
+- Không có.
 
 ## Chưa làm
-- [ ] Giai đoạn tiếp theo trên nhánh riêng (`feat/mobile`): Auth (Firebase JS SDK), `services/api.ts`, Game Engine, SRS, tích hợp `/server` và `/ml-service`.
+- [ ] Bước 2: đăng nhập/đăng ký, consent, route guard, hồ sơ và đăng xuất; mock bỏ qua Auth.
+- [ ] Bước 3: đọc/ghi bookmark và trạng thái từ API, giữ nguyên UI; giữ streak cục bộ.
+- [ ] Bước 4: màn Ôn tập Flashcard (chờ duyệt bố cục trước khi code).
+- [ ] Bước 5: Game Engine dùng chung, lấy câu hỏi và ghi attempt.
+- [ ] Bước 6: kết nối tab Lixi AI tới `/chat`.
 
 ## Vướng mắc / cần chủ dự án quyết định
-- **Chờ chủ dự án duyệt**: Nội dung mới viết lại cho `case "past_continuous"` trong `mobile/data/tenses.ts` (Usage 3, Structure, Adverbs Commonly Used, Notes, Examples).
-- **Rà soát 12 thì còn lại trong `mobile/data/tenses.ts`** (chưa sửa theo chỉ đạo):
-  - `present_continuous`: tiêu đề & mô tả bảng trạng từ (dòng 295–296) bị copy nhầm từ `present_simple` (`Adverbs of Frequency`); `#### **Notes` thiếu `**` đóng (dòng 311); dòng 280 thiếu dấu chấm.
-  - `future_continuous`: thiếu mục `#### **Examples**`; lỗi viết hoa trong bảng trạng từ (dòng 236–237).
-  - `near_future`: thiếu mục `Adverbs Commonly Used` (khác với 11 thì còn lại).
-  - `present_simple`: `#### **Notes` thiếu `**` đóng (dòng 172).
-  - `future_simple`: lỗi `**` ở Usage 2 (`Predictions...` và `It will likely rain**`, dòng 742–743).
-  - `present_perfect`, `simple_past`, `past_perfect`: vài lỗi chính tả/ngữ pháp nhỏ trong câu ví dụ (`The job done`, `Pasts facts`, `Did you visited grandparents.`, `two year ago`, `When I arrived. she...`).
-- Ảnh `mobile/assets/images/grammar/others.png`, `sentences.png`, `words.png` chưa được import ở đâu.
+- Repo ban đầu đang ở `feat/server`, chưa có nhánh `feat/mobile`; đã tạo nhánh `feat/mobile` từ HEAD hiện tại theo xác nhận của chủ dự án.
+- Thay đổi staged ngoài phạm vi `AGENT.md` → `AGENTS.md` được giữ nguyên, không đưa vào commit mobile.
+- Nội dung `past_continuous` mới và các lỗi rà soát trong `mobile/data/tenses.ts` vẫn chờ chủ dự án duyệt; không thuộc nhiệm vụ này.
 
-## Quyết định kỹ thuật đã đưa ra (nằm trong phạm vi thư mục)
-- `mobile/scripts/assign-word-ids.js`: chuẩn hóa `slug(word)_slug(pos)` bằng NFKD bỏ dấu, chỉ giữ `[a-z0-9_]`, thêm hậu tố `_2`, `_3` khi trùng `(word, pos)`.
-- Sửa `router.push(tense.link.toString())` -> `router.push(tense.link as Href)` ở `mobile/app/tenses/index.tsx` vì `typedRoutes` từ `.expo/types/router.d.ts` không nhận kiểu `string` chung chung.
+## Quyết định kỹ thuật đã đưa ra
+- Dùng `firebase@11.10.0`: bản mới nhất kéo `@firebase/ai` yêu cầu Node `>=24.12.0`, trong khi môi trường hiện dùng Node 22.
+- Khởi tạo Auth với `getReactNativePersistence(AsyncStorage)`; thêm khai báo type React Native do public type entry của Firebase không khai báo hàm này, dù runtime React Native có export.
+- Chỉ kết nối Auth Emulator khi `__DEV__` và mock không bật. Android Emulator mặc định dùng `10.0.2.2`; có thể đặt `EXPO_PUBLIC_FIREBASE_AUTH_EMULATOR_URL` cho thiết bị thật.
+- Mock chỉ bật khi `__DEV__` và `EXPO_PUBLIC_USE_MOCK=true`; API thật lấy ID token từ Firebase Auth.
 
 ## Cách chạy và kiểm tra nhanh
 - `cd mobile && yarn install`
 - `cd mobile && npx tsc --noEmit`
 - `cd mobile && npx expo start`
 
-## Bước tiếp theo đề xuất
-1. Chủ dự án duyệt nội dung `past_continuous` mới trong `mobile/data/tenses.ts` (và các lỗi rà soát ở 12 thì còn lại nếu muốn sửa trước khi `/server` import).
-2. Chủ dự án revoke Gemini API key cũ trên Google AI Studio.
-3. Khởi tạo worktree/nhánh `feat/mobile`, `feat/server`, `feat/ml`.
+## Lịch sử Giai đoạn 0
+- [x] Khởi tạo git (`main`), tạo cấu trúc monorepo và chuyển Expo vào `/mobile` (`af2f17f`).
+- [x] Dọn thư viện thừa, file mẫu, ảnh trùng, code chết, import thừa và `console.log` (`194596c`).
+- [x] Xóa Gemini API key hard-code trong chat (`bcb1f4b`).
+- [x] Gán ID cố định cho 5.946 từ Oxford và cập nhật màn từ vựng (`97dddf2`).
+- [x] Sửa link `simple_present`, đổi tên markdown bị sai chính tả, viết lại `past_continuous`, đồng bộ Expo SDK 53 (`042f8a5`, `15513c1`, `7fd94f0`, `af7f3db`).
+- [x] Chuẩn hóa cấu hình dự án và sửa kiểu route `Href` (`50ad394`, `d61ee26`).
+- Trước phiên này: `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` và `npx expo start --port 8081` đã xanh theo ghi nhận cũ.
+
+## Bước tiếp theo
+1. Hoàn tất bước Auth và hồ sơ; xác minh luồng mock vẫn không yêu cầu đăng nhập.
+2. Chuyển bookmark/progress sang API mà không đổi giao diện hiện có.
+3. Trước khi code màn Flashcard, gửi bố cục để chủ dự án duyệt.

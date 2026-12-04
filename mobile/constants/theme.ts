@@ -1,0 +1,70 @@
+export const Colors = {
+  light: {
+    text: "#11181C",
+    background: "#FFFFFF",
+    tint: "#0A7EA4",
+    icon: "#687076",
+    tabIconDefault: "#687076",
+    tabIconSelected: "#0A7EA4",
+  },
+  dark: {
+    text: "#ECEDEE",
+    background: "#151718",
+    tint: "#FFFFFF",
+    icon: "#9BA1A6",
+    tabIconDefault: "#9BA1A6",
+    tabIconSelected: "#FFFFFF",
+  },
+} as const;
+
+export const theme = {
+  colors: {
+    ...Colors.light,
+    primary: "#4B79E4",
+    primaryDark: "#3864C9",
+    secondary: "#E35F34",
+    surface: "#FFFFFF",
+    surfaceMuted: "#F3F4F6",
+    textMuted: "#777777",
+    border: "#E5E7EB",
+    success: "#34A853",
+    error: "#D64545",
+    warning: "#F2C94C",
+    white: "#FFFFFF",
+    black: "#000000",
+    wordPartsOfSpeech: {
+      verb: { light: "#F8E2DD", main: "#E35F34", dark: "#C5502C" },
+      noun: { light: "#F3ECD8", main: "#DBC174", dark: "#BA9F54" },
+      adjective: { light: "#DCE7F7", main: "#5B8AC5", dark: "#4A73A5" },
+      adverb: { light: "#DDF3E7", main: "#5BC58A", dark: "#4AA575" },
+      preposition: { light: "#F3DCE7", main: "#C55B8A", dark: "#A54A73" },
+      other: { light: "#E8E8E8", main: "#888888", dark: "#666666" },
+    },
+  },
+  typography: {
+    small: 12,
+    body: 16,
+    subtitle: 18,
+    title: 22,
+    heading: 28,
+    lineHeight: 24,
+  },
+  spacing: {
+    xsmall: 4,
+    small: 8,
+    medium: 12,
+    large: 16,
+    xlarge: 24,
+    xxlarge: 32,
+  },
+  radius: {
+    small: 4,
+    medium: 12,
+    large: 16,
+    round: 999,
+  },
+  sizes: {
+    touchTarget: 48,
+    icon: 24,
+  },
+} as const;
