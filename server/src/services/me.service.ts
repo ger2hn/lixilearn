@@ -32,7 +32,7 @@ export async function getOrCreateMe(
   if (!snapshot.exists) {
     throw new Error("User profile was not created");
   }
-  return { uid, ...snapshot.data() };
+  return { ...snapshot.data(), uid };
 }
 
 export async function updateMe(
@@ -64,5 +64,5 @@ export async function updateMe(
   if (!snapshot.exists) {
     throw new Error("User profile was not updated");
   }
-  return { uid, ...snapshot.data() };
+  return { ...snapshot.data(), uid };
 }

@@ -1,0 +1,179 @@
+{
+  "topic": {
+    "id": "grammar_future_perfect_continuous",
+    "skill": "grammar",
+    "title": "Future Perfect Continuous"
+  },
+  "lesson": {
+    "id": "future_perfect_continuous",
+    "skill": "grammar",
+    "topic": "grammar_future_perfect_continuous",
+    "level": 1,
+    "title": "Future Perfect Continuous",
+    "content": "Practice the form and use of Future Perfect Continuous with original examples."
+  },
+  "questions": [
+    {
+      "id": "q_82fbfcdfcedf6ced0f2b",
+      "lessonId": "future_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_future_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Future Perfect Continuous to complete: I ___ on a project for two years by next June.",
+      "options": [
+        "will have been working",
+        "is working",
+        "works",
+        "are working"
+      ],
+      "answer": "will have been working",
+      "explanation": "The future perfect continuous emphasizes duration up to a future point. The cue \"for two years by next June\" gives the time context; use \"will have been working\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_469e31a12ecd4acccfae",
+      "lessonId": "future_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_future_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Future Perfect Continuous to complete: Maya ___ the plants for an hour by noon tomorrow.",
+      "options": [
+        "will have been watering",
+        "was watering",
+        "watered",
+        "am watering"
+      ],
+      "answer": "will have been watering",
+      "explanation": "The future perfect continuous emphasizes duration up to a future point. The cue \"for an hour by noon tomorrow\" gives the time context; use \"will have been watering\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_86c30867d0ee955942e0",
+      "lessonId": "future_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_future_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Future Perfect Continuous to complete: Leo ___ the library for several months by the end of the year.",
+      "options": [
+        "am visiting",
+        "has visited",
+        "will have been visiting",
+        "is visiting"
+      ],
+      "answer": "will have been visiting",
+      "explanation": "The future perfect continuous emphasizes duration up to a future point. The cue \"for several months by the end of the year\" gives the time context; use \"will have been visiting\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_77dd33d4e17cfa381e6f",
+      "lessonId": "future_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_future_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Future Perfect Continuous to complete: We ___ the kitchen for a week by Friday.",
+      "options": [
+        "clean",
+        "will have been cleaning",
+        "am cleaning",
+        "is cleaning"
+      ],
+      "answer": "will have been cleaning",
+      "explanation": "The future perfect continuous emphasizes duration up to a future point. The cue \"for a week by Friday\" gives the time context; use \"will have been cleaning\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_c35513cc8f4425ff6028",
+      "lessonId": "future_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_future_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Future Perfect Continuous to complete: The students ___ dinner for three hours by the time you arrive.",
+      "options": [
+        "preparing",
+        "will have been preparing",
+        "is preparing",
+        "prepare"
+      ],
+      "answer": "will have been preparing",
+      "explanation": "The future perfect continuous emphasizes duration up to a future point. The cue \"for three hours by the time you arrive\" gives the time context; use \"will have been preparing\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_9cb85475a4f7e8a458f8",
+      "lessonId": "future_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_future_perfect_continuous",
+      "level": 1,
+      "prompt": "Use Future Perfect Continuous to complete: My parents ___ English for a decade by 2030.",
+      "options": [
+        "are studying",
+        "will have been studying",
+        "has studied",
+        "am studying"
+      ],
+      "answer": "will have been studying",
+      "explanation": "The future perfect continuous emphasizes duration up to a future point. The cue \"for a decade by 2030\" gives the time context; use \"will have been studying\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_ba5a0cdcf11c66af182d",
+      "lessonId": "future_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_future_perfect_continuous",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Future Perfect Continuous sentence.",
+      "options": [
+        "by",
+        "will",
+        "files",
+        "months",
+        "You",
+        "have",
+        "for",
+        "the",
+        "been",
+        "next",
+        "spring",
+        "six",
+        "organizing"
+      ],
+      "answer": "You will have been organizing the files for six months by next spring.",
+      "explanation": "The future perfect continuous emphasizes duration up to a future point. The cue \"for six months by next spring\" gives the time context; use \"will have been organizing\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_7763bc2a8471c8241a8c",
+      "lessonId": "future_perfect_continuous",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_future_perfect_continuous",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Future Perfect Continuous sentence.",
+      "options": [
+        "Monday",
+        "two",
+        "days",
+        "The",
+        "will",
+        "bicycle",
+        "repairing",
+        "been",
+        "have",
+        "the",
+        "for",
+        "manager",
+        "by"
+      ],
+      "answer": "The manager will have been repairing the bicycle for two days by Monday.",
+      "explanation": "The future perfect continuous emphasizes duration up to a future point. The cue \"for two days by Monday\" gives the time context; use \"will have been repairing\" for this subject.",
+      "reviewed": false
+    }
+  ]
+}

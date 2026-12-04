@@ -1,0 +1,174 @@
+{
+  "topic": {
+    "id": "grammar_future_perfect",
+    "skill": "grammar",
+    "title": "Future Perfect"
+  },
+  "lesson": {
+    "id": "future_perfect",
+    "skill": "grammar",
+    "topic": "grammar_future_perfect",
+    "level": 1,
+    "title": "Future Perfect",
+    "content": "Practice the form and use of Future Perfect with original examples."
+  },
+  "questions": [
+    {
+      "id": "q_ae1f0090d0fe8cc6aa33",
+      "lessonId": "future_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_future_perfect",
+      "level": 1,
+      "prompt": "Use Future Perfect to complete: I ___ on a project by Friday.",
+      "options": [
+        "has worked",
+        "was working",
+        "worked",
+        "will have worked"
+      ],
+      "answer": "will have worked",
+      "explanation": "The future perfect describes completion before a future time. The cue \"by Friday\" gives the time context; use \"will have worked\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_d2b9b6e294281e21560c",
+      "lessonId": "future_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_future_perfect",
+      "level": 1,
+      "prompt": "Use Future Perfect to complete: Maya ___ the plants before the guests arrive.",
+      "options": [
+        "will have watered",
+        "am watering",
+        "have watered",
+        "water"
+      ],
+      "answer": "will have watered",
+      "explanation": "The future perfect describes completion before a future time. The cue \"before the guests arrive\" gives the time context; use \"will have watered\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_7aa54872aa4093da04c3",
+      "lessonId": "future_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_future_perfect",
+      "level": 1,
+      "prompt": "Use Future Perfect to complete: Leo ___ the library by the end of this month.",
+      "options": [
+        "was visiting",
+        "visit",
+        "has visited",
+        "will have visited"
+      ],
+      "answer": "will have visited",
+      "explanation": "The future perfect describes completion before a future time. The cue \"by the end of this month\" gives the time context; use \"will have visited\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_d7c51e04728586067147",
+      "lessonId": "future_perfect",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_future_perfect",
+      "level": 1,
+      "prompt": "Use Future Perfect to complete: We ___ the kitchen before noon tomorrow.",
+      "options": [
+        "will have cleaned",
+        "cleaned",
+        "were cleaning",
+        "cleans"
+      ],
+      "answer": "will have cleaned",
+      "explanation": "The future perfect describes completion before a future time. The cue \"before noon tomorrow\" gives the time context; use \"will have cleaned\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_f437e4b342407535ec07",
+      "lessonId": "future_perfect",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_future_perfect",
+      "level": 1,
+      "prompt": "Use Future Perfect to complete: The students ___ dinner by next summer.",
+      "options": [
+        "will have prepared",
+        "prepare",
+        "had prepared",
+        "am preparing"
+      ],
+      "answer": "will have prepared",
+      "explanation": "The future perfect describes completion before a future time. The cue \"by next summer\" gives the time context; use \"will have prepared\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_4f726984733a1b46f705",
+      "lessonId": "future_perfect",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_future_perfect",
+      "level": 1,
+      "prompt": "Use Future Perfect to complete: My parents ___ English by the time the meeting starts.",
+      "options": [
+        "has studied",
+        "will have studied",
+        "are studying",
+        "study"
+      ],
+      "answer": "will have studied",
+      "explanation": "The future perfect describes completion before a future time. The cue \"by the time the meeting starts\" gives the time context; use \"will have studied\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_caae4992b8785cbc1507",
+      "lessonId": "future_perfect",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_future_perfect",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Future Perfect sentence.",
+      "options": [
+        "the",
+        "files",
+        "have",
+        "organized",
+        "by",
+        "time",
+        "you",
+        "You",
+        "return",
+        "the",
+        "will"
+      ],
+      "answer": "You will have organized the files by the time you return.",
+      "explanation": "The future perfect describes completion before a future time. The cue \"by the time you return\" gives the time context; use \"will have organized\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_828ad270b335bcd6a941",
+      "lessonId": "future_perfect",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_future_perfect",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Future Perfect sentence.",
+      "options": [
+        "the",
+        "The",
+        "deadline",
+        "repaired",
+        "before",
+        "manager",
+        "have",
+        "the",
+        "bicycle",
+        "will"
+      ],
+      "answer": "The manager will have repaired the bicycle before the deadline.",
+      "explanation": "The future perfect describes completion before a future time. The cue \"before the deadline\" gives the time context; use \"will have repaired\" for this subject.",
+      "reviewed": false
+    }
+  ]
+}

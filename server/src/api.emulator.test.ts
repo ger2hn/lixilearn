@@ -11,6 +11,10 @@ const authEmulatorHost =
   process.env.FIREBASE_AUTH_EMULATOR_HOST ?? "127.0.0.1:9099";
 const firestoreEmulatorHost =
   process.env.FIRESTORE_EMULATOR_HOST ?? "127.0.0.1:8080";
+const contentSuffix = randomUUID();
+const testLessonId = `api-lesson-${contentSuffix}`;
+const testTopicId = `api-topic-${contentSuffix}`;
+const testQuestionId = `api-question-${contentSuffix}`;
 
 interface EmulatorUser {
   uid: string;
@@ -59,7 +63,30 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
     otherUid = `other-${randomUUID()}`;
     originalGeminiApiKey = env.geminiApiKey;
     env.geminiApiKey = undefined;
-    await db.collection("users").doc(otherUid).set({ displayName: "Other" });
+    await Promise.all([
+      db.collection("users").doc(otherUid).set({ displayName: "Other" }),
+      db.collection("lessons").doc(testLessonId).set({
+        id: testLessonId,
+        skill: "grammar",
+        topic: testTopicId,
+        level: 1,
+        title: "API test lesson",
+        content: "Original API test content.",
+      }),
+      db.collection("questions").doc(testQuestionId).set({
+        id: testQuestionId,
+        lessonId: testLessonId,
+        skill: "grammar",
+        gameType: "multiple_choice",
+        topic: testTopicId,
+        level: 1,
+        prompt: "Choose the test answer.",
+        options: ["correct", "incorrect"],
+        answer: "correct",
+        explanation: "This is the test answer.",
+        reviewed: false,
+      }),
+    ]);
   });
 
   afterAll(async () => {
@@ -68,6 +95,8 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
       await Promise.all([
         db.recursiveDelete(db.collection("users").doc(user.uid)),
         auth.deleteUser(user.uid),
+        db.collection("lessons").doc(testLessonId).delete(),
+        db.collection("questions").doc(testQuestionId).delete(),
       ]);
     }
     if (otherUid) {
@@ -88,6 +117,33 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
       role: "user",
       consentData: false,
     });
+
+    const unfilteredLessons = await request(app)
+      .get("/api/lessons?skill=&topic=&level=")
+      .set("Authorization", `Bearer ${user.idToken}`);
+    expect(unfilteredLessons.status).toBe(200);
+
+    const lessons = await request(app)
+      .get(`/api/lessons?skill=grammar&topic=${testTopicId}&level=1`)
+      .set("Authorization", `Bearer ${user.idToken}`);
+    expect(lessons.status).toBe(200);
+    expect(lessons.body).toHaveLength(1);
+    expect(lessons.body[0].id).toBe(testLessonId);
+
+    const questions = await request(app)
+      .get(`/api/questions?lessonId=${testLessonId}`)
+      .set("Authorization", `Bearer ${user.idToken}`);
+    expect(questions.status).toBe(200);
+    expect(questions.body).toHaveLength(1);
+    expect(questions.body[0].id).toBe(testQuestionId);
+
+    expect(
+      (
+        await request(app)
+          .get("/api/questions")
+          .set("Authorization", `Bearer ${user.idToken}`)
+      ).status,
+    ).toBe(400);
 
     const updatedMe = await request(app)
       .put("/api/me")
@@ -200,6 +256,12 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
       headers: authorization,
     });
     expect(otherRead.status).toBe(403);
+
+    const directContentRead = await fetch(
+      documentUrl(`lessons/${testLessonId}`),
+      { headers: authorization },
+    );
+    expect(directContentRead.status).toBe(403);
 
     const write = await fetch(
       `${documentUrl(`users/${user.uid}`)}?updateMask.fieldPaths=displayName`,

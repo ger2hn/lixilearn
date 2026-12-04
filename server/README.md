@@ -62,3 +62,18 @@ subcollections; all client writes and all other direct Firestore access are deni
 message when the key is not configured. `GET /api/recommend` currently returns due SRS items
 with `probability: null`; `ML_SERVICE_URL` is reserved for a future compatible `/predict`
 integration.
+
+## Learning content
+
+From this directory, generate the original grammar exercises, validate the JSON, then seed it:
+
+```powershell
+npm run generate:questions
+npm run validate:content
+npm run seed
+```
+
+The generator imports the tense catalog from `mobile/data/tenses.ts` and writes 13 grammar
+lessons (including Near Future) with eight reviewed-false questions each. Oxford-derived
+vocabulary content is intentionally not generated; no Oxford definitions or examples are
+copied into this server.

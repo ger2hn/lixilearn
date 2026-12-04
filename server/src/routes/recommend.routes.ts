@@ -9,8 +9,8 @@ recommendRouter.get("/", requireAuth, async (request, response, next) => {
     const due = await getDueReviews(request.authUser!.uid, 20);
     response.status(200).json(
       due.map(({ wordId, ...progress }) => ({
-        itemId: wordId,
         ...progress,
+        itemId: wordId,
         probability: null,
       })),
     );

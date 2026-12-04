@@ -2,6 +2,7 @@ import express from "express";
 import { HttpError } from "./errors/http-error";
 import { attemptsRouter } from "./routes/attempts.routes";
 import { chatRouter } from "./routes/chat.routes";
+import { contentRouter } from "./routes/content.routes";
 import { healthRouter } from "./routes/health.routes";
 import { meRouter } from "./routes/me.routes";
 import { recommendRouter } from "./routes/recommend.routes";
@@ -16,6 +17,7 @@ app.use("/api/review", reviewRouter);
 app.use("/api/attempts", attemptsRouter);
 app.use("/api/me", meRouter);
 app.use("/api/words", wordsRouter);
+app.use("/api", contentRouter);
 app.use("/api/chat", chatRouter);
 app.use("/api/recommend", recommendRouter);
 app.use(

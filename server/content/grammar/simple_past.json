@@ -1,0 +1,168 @@
+{
+  "topic": {
+    "id": "grammar_simple_past",
+    "skill": "grammar",
+    "title": "Simple Past"
+  },
+  "lesson": {
+    "id": "simple_past",
+    "skill": "grammar",
+    "topic": "grammar_simple_past",
+    "level": 1,
+    "title": "Simple Past",
+    "content": "Practice the form and use of Simple Past with original examples."
+  },
+  "questions": [
+    {
+      "id": "q_563076072c01a0253d41",
+      "lessonId": "simple_past",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_simple_past",
+      "level": 1,
+      "prompt": "Use Simple Past to complete: I ___ on a project yesterday.",
+      "options": [
+        "have worked",
+        "work",
+        "is working",
+        "worked"
+      ],
+      "answer": "worked",
+      "explanation": "The simple past describes a completed action in the past. The cue \"yesterday\" gives the time context; use \"worked\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_7d569ca1bc4349126563",
+      "lessonId": "simple_past",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_simple_past",
+      "level": 1,
+      "prompt": "Use Simple Past to complete: Maya ___ the plants last Saturday.",
+      "options": [
+        "was watering",
+        "watered",
+        "has watered",
+        "is watering"
+      ],
+      "answer": "watered",
+      "explanation": "The simple past describes a completed action in the past. The cue \"last Saturday\" gives the time context; use \"watered\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_5553e66e9f9a28b7ac49",
+      "lessonId": "simple_past",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_simple_past",
+      "level": 1,
+      "prompt": "Use Simple Past to complete: Leo ___ the library two days ago.",
+      "options": [
+        "are visiting",
+        "will visit",
+        "am visiting",
+        "visited"
+      ],
+      "answer": "visited",
+      "explanation": "The simple past describes a completed action in the past. The cue \"two days ago\" gives the time context; use \"visited\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_0276246a928ca8a7bcb5",
+      "lessonId": "simple_past",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_simple_past",
+      "level": 1,
+      "prompt": "Use Simple Past to complete: We ___ the kitchen in 2020.",
+      "options": [
+        "are cleaning",
+        "cleaned",
+        "cleans",
+        "have cleaned"
+      ],
+      "answer": "cleaned",
+      "explanation": "The simple past describes a completed action in the past. The cue \"in 2020\" gives the time context; use \"cleaned\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_ee65c25388d9215f0aa2",
+      "lessonId": "simple_past",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_simple_past",
+      "level": 1,
+      "prompt": "Use Simple Past to complete: The students ___ dinner earlier this morning.",
+      "options": [
+        "prepares",
+        "prepare",
+        "prepared",
+        "have prepared"
+      ],
+      "answer": "prepared",
+      "explanation": "The simple past describes a completed action in the past. The cue \"earlier this morning\" gives the time context; use \"prepared\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_fe60c0a7ea864eb3e2ee",
+      "lessonId": "simple_past",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_simple_past",
+      "level": 1,
+      "prompt": "Use Simple Past to complete: My parents ___ English last month.",
+      "options": [
+        "am studying",
+        "study",
+        "has studied",
+        "studied"
+      ],
+      "answer": "studied",
+      "explanation": "The simple past describes a completed action in the past. The cue \"last month\" gives the time context; use \"studied\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_ee4362f0e6a5513cf731",
+      "lessonId": "simple_past",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_simple_past",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Simple Past sentence.",
+      "options": [
+        "files",
+        "work",
+        "You",
+        "yesterday",
+        "the",
+        "after",
+        "organized"
+      ],
+      "answer": "You organized the files after work yesterday.",
+      "explanation": "The simple past describes a completed action in the past. The cue \"after work yesterday\" gives the time context; use \"organized\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_443850cc92a9b2671650",
+      "lessonId": "simple_past",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_simple_past",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Simple Past sentence.",
+      "options": [
+        "manager",
+        "evening",
+        "The",
+        "the",
+        "previous",
+        "bicycle",
+        "the",
+        "repaired"
+      ],
+      "answer": "The manager repaired the bicycle the previous evening.",
+      "explanation": "The simple past describes a completed action in the past. The cue \"the previous evening\" gives the time context; use \"repaired\" for this subject.",
+      "reviewed": false
+    }
+  ]
+}

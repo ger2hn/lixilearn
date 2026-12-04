@@ -345,8 +345,8 @@ export async function getDueReviews(
     .get();
 
   return snapshot.docs.map((document) => ({
-    wordId: document.id,
     ...document.data(),
+    wordId: document.id,
   }));
 }
 
@@ -360,8 +360,8 @@ export async function getWordProgress(
     .get();
 
   return snapshot.docs.map((document) => ({
-    wordId: document.id,
     ...document.data(),
+    wordId: document.id,
   }));
 }
 

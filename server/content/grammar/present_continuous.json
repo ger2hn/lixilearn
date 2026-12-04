@@ -1,0 +1,168 @@
+{
+  "topic": {
+    "id": "grammar_present_continuous",
+    "skill": "grammar",
+    "title": "Present Continuous"
+  },
+  "lesson": {
+    "id": "present_continuous",
+    "skill": "grammar",
+    "topic": "grammar_present_continuous",
+    "level": 1,
+    "title": "Present Continuous",
+    "content": "Practice the form and use of Present Continuous with original examples."
+  },
+  "questions": [
+    {
+      "id": "q_373db79e056671093209",
+      "lessonId": "present_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_continuous",
+      "level": 1,
+      "prompt": "Use Present Continuous to complete: I ___ on a project right now.",
+      "options": [
+        "am working",
+        "is working",
+        "are working",
+        "have worked"
+      ],
+      "answer": "am working",
+      "explanation": "The present continuous describes an action in progress around now. The cue \"right now\" gives the time context; use \"am working\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_be05843a4e5aaec699c3",
+      "lessonId": "present_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_continuous",
+      "level": 1,
+      "prompt": "Use Present Continuous to complete: Maya ___ the plants at the moment.",
+      "options": [
+        "waters",
+        "is watering",
+        "will water",
+        "water"
+      ],
+      "answer": "is watering",
+      "explanation": "The present continuous describes an action in progress around now. The cue \"at the moment\" gives the time context; use \"is watering\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_60592ad5aeb7d8c55e01",
+      "lessonId": "present_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_continuous",
+      "level": 1,
+      "prompt": "Use Present Continuous to complete: Leo ___ the library currently.",
+      "options": [
+        "is visiting",
+        "visits",
+        "visited",
+        "have visited"
+      ],
+      "answer": "is visiting",
+      "explanation": "The present continuous describes an action in progress around now. The cue \"currently\" gives the time context; use \"is visiting\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_634e18bd53c7bdd1aad6",
+      "lessonId": "present_continuous",
+      "skill": "grammar",
+      "gameType": "multiple_choice",
+      "topic": "grammar_present_continuous",
+      "level": 1,
+      "prompt": "Use Present Continuous to complete: We ___ the kitchen this afternoon.",
+      "options": [
+        "cleaned",
+        "cleans",
+        "am cleaning",
+        "are cleaning"
+      ],
+      "answer": "are cleaning",
+      "explanation": "The present continuous describes an action in progress around now. The cue \"this afternoon\" gives the time context; use \"are cleaning\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_62400585cc8b3525863d",
+      "lessonId": "present_continuous",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_present_continuous",
+      "level": 1,
+      "prompt": "Use Present Continuous to complete: The students ___ dinner today.",
+      "options": [
+        "are preparing",
+        "have prepared",
+        "were preparing",
+        "was preparing"
+      ],
+      "answer": "are preparing",
+      "explanation": "The present continuous describes an action in progress around now. The cue \"today\" gives the time context; use \"are preparing\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_a30acefe953bc73e03b3",
+      "lessonId": "present_continuous",
+      "skill": "grammar",
+      "gameType": "fill_blank",
+      "topic": "grammar_present_continuous",
+      "level": 1,
+      "prompt": "Use Present Continuous to complete: My parents ___ English while everyone is busy.",
+      "options": [
+        "are studying",
+        "will study",
+        "has studied",
+        "studying"
+      ],
+      "answer": "are studying",
+      "explanation": "The present continuous describes an action in progress around now. The cue \"while everyone is busy\" gives the time context; use \"are studying\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_8b87d9c28f77aac5f610",
+      "lessonId": "present_continuous",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_present_continuous",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Present Continuous sentence.",
+      "options": [
+        "just",
+        "the",
+        "files",
+        "You",
+        "organizing",
+        "now",
+        "are"
+      ],
+      "answer": "You are organizing the files just now.",
+      "explanation": "The present continuous describes an action in progress around now. The cue \"just now\" gives the time context; use \"are organizing\" for this subject.",
+      "reviewed": false
+    },
+    {
+      "id": "q_39f1627b7aa0ccc624a7",
+      "lessonId": "present_continuous",
+      "skill": "grammar",
+      "gameType": "arrange_sentence",
+      "topic": "grammar_present_continuous",
+      "level": 1,
+      "prompt": "Arrange the words to make a correct Present Continuous sentence.",
+      "options": [
+        "repairing",
+        "bicycle",
+        "is",
+        "present",
+        "manager",
+        "the",
+        "The",
+        "at"
+      ],
+      "answer": "The manager is repairing the bicycle at present.",
+      "explanation": "The present continuous describes an action in progress around now. The cue \"at present\" gives the time context; use \"is repairing\" for this subject.",
+      "reviewed": false
+    }
+  ]
+}
