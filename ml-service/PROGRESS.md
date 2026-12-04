@@ -27,6 +27,7 @@ Xanh: `.venv\Scripts\python.exe -m pytest -q` (20 passed); `compileall` thành c
 - [x] Bước 3: tạo `results/comparison_pairs.csv` bằng paired user bootstrap 200 lần, seed 42, và `results/comparison.md`; không fit lại mô hình.
 - [x] Paired deltas (E3 trừ mô hình so sánh): E3−E2 ROC +0.07603 [0.07013, 0.08169], PR +0.02962 [0.02652, 0.03224]; E3−XGBoost ROC +0.00070 [−0.00046, 0.00221], PR +0.00003 [−0.00063, 0.00079]; E3−Logistic ROC +0.00937 [0.00687, 0.01193], PR +0.00432 [0.00312, 0.00561]. E2−E1 ROC +0.00492 [0.00216, 0.00737], PR +0.00105 [−0.00006, 0.00205].
 - [x] Kết luận theo paired CI và đối chiếu CI riêng; chọn RF E3 làm mục tiêu `/predict` theo trọng tâm đề tài, không tuyên bố vượt trội XGBoost.
+- [x] Bước 4, việc 1: xác nhận chênh lệch E1/E2 do 130/222 dòng có `y_proba == 0.5`; `model.predict` tương đương `> 0.5`, còn `comparison.csv` dùng `>= 0.5`. Đã ghi quy tắc và nguồn chuẩn cho bảng so sánh vào `results/comparison.md`; không sửa metric artifacts gốc.
 
 ## Đang làm (dở dang)
 - Không có.
