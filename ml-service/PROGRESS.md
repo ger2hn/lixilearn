@@ -1,6 +1,6 @@
 # PROGRESS - ml-service
 
-Cập nhật lần cuối: 04/12/2026 bởi Copilot   Nhánh: feat/ml   Commit gần nhất trước E1: ac876a6
+Cập nhật lần cuối: 04/12/2026 bởi Copilot   Nhánh: feat/ml   Commit triển khai E1: 4f5af81
 
 ## Trạng thái
 Xanh: `.venv\Scripts\python.exe -m pytest -q` (5 passed); `compileall` và kiểm tra JSON notebook thành công.
