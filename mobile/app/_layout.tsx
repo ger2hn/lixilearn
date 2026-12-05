@@ -8,12 +8,22 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as Notifications from "expo-notifications";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  LogBox,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { theme } from "@/constants/theme";
 import { isMockMode } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
 import "react-native-reanimated";
+
+LogBox.ignoreLogs([
+  /^expo-notifications: (?:Android )?Push notifications \(remote notifications\) functionality provided by expo-notifications was removed from Expo Go/,
+]);
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
