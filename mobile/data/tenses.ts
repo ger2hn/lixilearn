@@ -108,6 +108,32 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "past_continuous":
+      return `#### **Giải thích tiếng Việt**
+
+Thì quá khứ tiếp diễn diễn tả hành động đang xảy ra tại một thời điểm trong quá khứ. Thì này dùng để nói về hành động đang diễn ra thì bị một việc ngắn hơn xen vào, hai hành động đồng thời, hoặc làm bối cảnh cho câu chuyện.
+
+#### **Cách dùng**
+
+- **Đang diễn ra tại một thời điểm:** _At 8 PM last night, I was watching TV._ (Tối qua lúc 8 giờ, tôi đang xem TV.)
+- **Hai hành động cùng diễn ra:** _While he was reading, I was cooking._ (Trong khi anh ấy đang đọc sách, tôi đang nấu ăn.)
+- **Hành động dài bị hành động ngắn xen vào:** _I was taking a shower when the phone rang._ (Tôi đang tắm thì điện thoại reo.)
+
+#### **Cấu trúc**
+
+- **Khẳng định:** S + was/were + V-ing. _I was reading a book at 9 PM._ (Lúc 9 giờ tôi đang đọc sách.)
+- **Phủ định:** S + was/were not + V-ing. _We weren’t sleeping when you called._ (Chúng tôi không ngủ khi bạn gọi.)
+- **Câu hỏi:** Was/Were + S + V-ing? _Were you studying at 10 PM yesterday?_ (Hôm qua lúc 10 giờ bạn đang học à?)
+
+Các cụm **at + giờ trong quá khứ**, **while**, **when**, **all day/night yesterday** thường đứng đầu hoặc cuối câu. Quá khứ tiếp diễn nhấn mạnh quá trình đang diễn ra; quá khứ đơn thường diễn tả hành động hoàn tất hoặc hành động ngắn xen vào. Động từ chỉ trạng thái thường không dùng ở dạng tiếp diễn: _I knew the answer at that time._ (Lúc đó tôi biết câu trả lời.)
+
+#### **Ví dụ**
+
+- _I was doing my homework at 8 PM last night._ (Tối qua lúc 8 giờ tôi đang làm bài tập.)
+- _She wasn’t listening when the teacher explained the lesson._ (Cô ấy không lắng nghe khi giáo viên giải thích bài.)
+- _Were they playing tennis while it was raining?_ (Họ đang chơi quần vợt khi trời mưa à?)
+- _While we were waiting for the bus, we saw an old friend._ (Trong khi chờ xe buýt, chúng tôi gặp một người bạn cũ.)
+- _He was working in the garden all afternoon._ (Anh ấy làm việc trong vườn suốt buổi chiều.)`;
     case "simple_past":
       return `#### **Giải thích tiếng Việt**
 
