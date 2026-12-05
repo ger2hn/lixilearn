@@ -1034,6 +1034,16 @@ Exclamatory sentences can be used as emphatic imperatives to give strong command
 
 export const getSentenceVietnamese = (sentence: string): string | undefined => {
   switch (sentence) {
+    case 'exclamatory_sentences':
+      return `#### **Giải thích tiếng Việt**
+
+Câu cảm thán diễn tả cảm xúc mạnh như vui mừng, ngạc nhiên, tức giận hoặc buồn bã. Hai mẫu phổ biến là **What + (a/an) + cụm danh từ + chủ ngữ + động từ!** và **How + tính từ/trạng từ + chủ ngữ + động từ!**
+
+#### **Ví dụ**
+
+- _What a beautiful view this is!_ (Khung cảnh này đẹp quá!)
+- _How cold it is today!_ (Hôm nay trời lạnh quá!)
+- _What an exciting game!_ (Trận đấu thật hào hứng!)`;
     case 'comparison_sentences':
       return `#### **Giải thích tiếng Việt**
 
