@@ -108,6 +108,23 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "future_simple":
+      return `#### **Giải thích tiếng Việt**
+
+Thì tương lai đơn diễn tả dự đoán, quyết định ngay lúc nói, lời hứa, đề nghị hoặc sự việc sẽ xảy ra trong tương lai.
+
+#### **Cách dùng và cấu trúc**
+
+- Dự đoán: _It will rain tomorrow._ (Ngày mai trời sẽ mưa.)
+- Quyết định tức thời: _I'll answer the phone._ (Tôi sẽ nghe điện thoại.)
+- Lời hứa/đề nghị: _I will help you with your homework._ (Tôi sẽ giúp bạn làm bài tập.)
+
+Cấu trúc: **S + will + động từ nguyên mẫu**. Phủ định: **will not (won't) + động từ nguyên mẫu**. Câu hỏi: **Will + S + động từ nguyên mẫu?**
+
+#### **Ví dụ**
+
+- _She won't forget your birthday._ (Cô ấy sẽ không quên sinh nhật bạn.)
+- _Will they join us for dinner?_ (Họ sẽ ăn tối cùng chúng ta chứ?)`;
     case "past_perfect_continuous":
       return `#### **Giải thích tiếng Việt**
 
