@@ -1,6 +1,6 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration   Commit mới nhất của mobile: 67d795d
+Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration   Commit mới nhất: 885ee29
 
 ## Trạng thái
 `npx tsc --noEmit` pass; `npx jest components/screens/timer/reminder-weekdays.test.ts --runInBand` pass (2/2). Chưa chạy thử trực tiếp trên điện thoại.
@@ -42,21 +42,22 @@ Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration  
 - [x] Xác minh: `npx tsc --noEmit` pass; `npx jest --runInBand` — 3 suites, 7 tests pass (bao gồm kiểm thử chuẩn hóa/tìm kiếm).
 - [ ] Chưa thử tìm kiếm/bookmark trên điện thoại thật.
 
-## Giai đoạn 2B (đang thực hiện, 2026-12-06)
+## Giai đoạn 2B (2026-12-06)
 - [x] Đợt UI: Việt hóa nhãn/nút/hướng dẫn/thông báo ở app và tập trung chuỗi trong `constants/strings.ts`; ánh xạ lỗi Auth/API/nhắc nhở sang tiếng Việt.
 - [x] Gỡ hai khối quảng bá ngữ pháp cùng styles; bỏ dòng consent khỏi Profile nhưng giữ xác nhận consent bắt buộc khi đăng ký.
-- [x] Thì Present Simple, Present Continuous, Present Perfect, Present Perfect Continuous, Future Continuous, Simple Past, Past Continuous, Past Perfect và Past Perfect Continuous: thêm phần giải thích và ví dụ tiếng Anh có nghĩa tiếng Việt.
 - [x] Đủ 13 thì hiện có: mỗi thì có phần giải thích tiếng Việt và ví dụ tiếng Anh kèm nghĩa tiếng Việt.
-- [x] Passive Voice, Reported Speech: thêm giải thích tiếng Việt và ví dụ tiếng Anh có nghĩa tiếng Việt.
 - [x] Đủ 8 loại câu hiện có: thêm phần giải thích tiếng Việt và ví dụ tiếng Anh kèm nghĩa tiếng Việt.
-- [ ] Chờ quyết định riêng về nội dung câu hỏi grammar trên server: cả 13 JSON đều thiếu trường tiếng Việt cho `prompt` và `explanation`; chưa sửa JSON/schema.
-- [x] Kiểm tra đợt UI: `npx tsc --noEmit` pass; Jest — 3 suites, 7 tests pass.
+- [x] Rà soát UI và tập trung chuỗi hiển thị trong `constants/strings.ts`; bài học dùng `data/tenses.ts` và `data/sentences.ts`.
+- [ ] Cần quyết định về nội dung câu hỏi grammar trên server: cả 13 gói JSON đều thiếu trường tiếng Việt cho `prompt` và `explanation`; chưa sửa JSON/schema.
+- [x] Xác minh cuối: `npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` — 3 suites, 7 tests pass.
+- [ ] Chuỗi học vẫn bằng tiếng Anh nếu không có nguồn dịch: nội dung từ vựng Oxford (5.946 mục chưa có trường bản dịch tiếng Việt), câu hỏi/giải thích grammar do server trả về, và câu trả lời do AI tạo. Không tự dịch dữ liệu Oxford hoặc thay đổi JSON/API.
 
 ## Vướng mắc / cần chủ dự án quyết định
 - Các thay đổi tích hợp hiện nằm trên `feat/integration`; `main` chưa có các commit tích hợp sau `290454f`.
 - Bookmark trên trang chi tiết từ đã được nối với API hiện tại trong Giai đoạn 1.
 - Tài khoản mới có thể chưa có flashcard đến hạn; cần chờ SRS hoặc dùng tài khoản thử riêng để đặt `dueAt` về quá khứ.
 - Nội dung `past_continuous` mới và các lỗi rà soát trong `mobile/data/tenses.ts` vẫn chờ chủ dự án duyệt; không thuộc nhiệm vụ này.
+- Giai đoạn 2B đã được code/kiểm tra; còn chờ quyết định về trường dịch câu hỏi grammar phía server và kiểm tra UI trên điện thoại.
 
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng `firebase@11.10.0`: bản mới nhất kéo `@firebase/ai` yêu cầu Node `>=24.12.0`, trong khi môi trường hiện dùng Node 22.
