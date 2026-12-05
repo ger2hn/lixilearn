@@ -108,6 +108,30 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "past_perfect":
+      return `#### **Giải thích tiếng Việt**
+
+Thì quá khứ hoàn thành diễn tả hành động đã xảy ra trước một hành động hoặc thời điểm khác trong quá khứ. Thì này giúp làm rõ sự việc nào xảy ra trước.
+
+#### **Cách dùng**
+
+- **Hành động hoàn tất trước một hành động quá khứ khác:** _When I arrived, she had already left._ (Khi tôi đến, cô ấy đã rời đi.)
+- **Hành động hoàn tất trước một mốc thời gian trong quá khứ:** _By 10 AM, they had eaten breakfast._ (Trước 10 giờ sáng, họ đã ăn sáng.)
+- **Dùng trong lời nói gián tiếp hoặc câu điều kiện loại ba:** _She said she had visited Paris._ (Cô ấy nói rằng cô ấy đã đến Paris.)
+
+#### **Cấu trúc**
+
+- **Khẳng định:** S + had + V3. _He had finished his homework before dinner._ (Anh ấy đã làm xong bài tập trước bữa tối.)
+- **Phủ định:** S + had not (hadn't) + V3. _We hadn't met him before the party._ (Chúng tôi chưa gặp anh ấy trước bữa tiệc.)
+- **Câu hỏi:** Had + S + V3? _Had you studied English before moving to the UK?_ (Bạn đã học tiếng Anh trước khi chuyển đến Anh chưa?)
+
+Các cụm **before**, **after**, **already**, **by the time**, **never** và **just** thường đi với thì này. Trong câu có hai sự việc quá khứ, quá khứ hoàn thành thường đánh dấu sự việc xảy ra trước.
+
+#### **Ví dụ**
+
+- _By the time we reached the station, the train had already left._ (Khi chúng tôi đến ga, tàu đã rời đi.)
+- _He hadn't eaten anything before the meeting._ (Anh ấy chưa ăn gì trước cuộc họp.)
+- _If they had prepared better, they would have won the competition._ (Nếu họ chuẩn bị tốt hơn, họ đã thắng cuộc thi.)`;
     case "past_continuous":
       return `#### **Giải thích tiếng Việt**
 
