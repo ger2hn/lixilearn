@@ -106,6 +106,42 @@ export const tenses = [
     },
   ];
 
+export const getTenseVietnamese = (tense: string): string | undefined => {
+  switch (tense) {
+    case "present_simple":
+      return `#### **Giải thích tiếng Việt**
+
+Thì hiện tại đơn diễn tả sự thật hiển nhiên, thói quen, hoạt động lặp lại, lịch trình cố định và trạng thái.
+
+#### **Cách dùng**
+
+1. **Sự thật và quy luật chung**: _The sun rises in the east._ (Mặt trời mọc ở phía đông.)
+2. **Thói quen, hoạt động thường ngày**: _She drinks coffee every morning._ (Cô ấy uống cà phê mỗi sáng.)
+3. **Lịch trình cố định**: _The train leaves at 7:00 AM._ (Tàu khởi hành lúc 7 giờ sáng.)
+4. **Trạng thái, cảm xúc và giác quan**: _I love this song._ (Tôi yêu bài hát này.)
+
+#### **Cấu trúc**
+
+- **Khẳng định:** S + V(s/es) + O. Ví dụ: _He likes football._ (Anh ấy thích bóng đá.)
+- **Phủ định:** S + do/does not + động từ nguyên mẫu + O. Ví dụ: _She doesn't like chocolate._ (Cô ấy không thích sô-cô-la.)
+- **Câu hỏi:** Do/Does + S + động từ nguyên mẫu + O? Ví dụ: _Do you like reading books?_ (Bạn có thích đọc sách không?)
+
+Với he/she/it, động từ thường thêm **-s** hoặc **-es**. Nếu động từ kết thúc bằng phụ âm + **y**, đổi **y** thành **ies**: _She studies English._ (Cô ấy học tiếng Anh.) Sau **does/doesn't**, động từ chính trở về nguyên mẫu: _He doesn't like football._ (Anh ấy không thích bóng đá.)
+
+Trạng từ tần suất thường đứng trước động từ thường nhưng đứng sau động từ **to be**: _She always arrives on time._ (Cô ấy luôn đến đúng giờ.); _He is never late._ (Anh ấy không bao giờ đến muộn.)
+
+#### **Ví dụ**
+
+- _I read books every night._ (Tôi đọc sách mỗi tối.)
+- _My mom doesn’t eat spicy food._ (Mẹ tôi không ăn đồ cay.)
+- _Do you like ice cream?_ (Bạn có thích kem không?)
+- _The bus arrives at 6 PM every day._ (Xe buýt đến lúc 6 giờ chiều mỗi ngày.)
+- _She rarely goes out at night._ (Cô ấy hiếm khi ra ngoài vào buổi tối.)`;
+    default:
+      return undefined;
+  }
+};
+
 export const getTense = (tense: string): string | undefined => {
   switch (tense) {
     case "present_simple": {

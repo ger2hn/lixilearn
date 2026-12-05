@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { strings } from "@/constants/strings";
 import { grammarSearchNames } from "@/constants/strings";
-import { getTense, tenses } from "@/data/tenses";
+import { getTense, getTenseVietnamese, tenses } from "@/data/tenses";
 import { api, isMockMode } from "@/services/api";
 import {
   createGrammarBookmarkId,
@@ -34,7 +34,15 @@ export default function TenseDetailScreen() {
   useEffect(() => {
     if (tense) {
       // If content exists for this tense
-      setMarkdown(getTense(tense) ?? `# ${strings.common.notFoundTitle}`);
+      const englishContent = getTense(tense);
+      const vietnameseContent = getTenseVietnamese(tense);
+      setMarkdown(
+        englishContent
+          ? vietnameseContent
+            ? `${englishContent}\n\n---\n\n${vietnameseContent}`
+            : englishContent
+          : `# ${strings.common.notFoundTitle}`,
+      );
       const englishName = tenses.find((item) => item.link.endsWith(`/${tense}`))?.title ?? tense;
       const vietnameseName = grammarSearchNames.tenses[tense as keyof typeof grammarSearchNames.tenses];
       setTitle(vietnameseName ? `${vietnameseName} (${englishName})` : englishName);
