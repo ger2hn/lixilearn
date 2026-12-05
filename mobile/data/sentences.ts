@@ -1034,6 +1034,16 @@ Exclamatory sentences can be used as emphatic imperatives to give strong command
 
 export const getSentenceVietnamese = (sentence: string): string | undefined => {
   switch (sentence) {
+    case 'wish_sentences':
+      return `#### **Giải thích tiếng Việt**
+
+Câu với **wish** diễn tả mong ước hoặc điều trái với thực tế. Dùng quá khứ đơn cho mong ước hiện tại, **could** cho khả năng, **would** cho mong muốn thay đổi trong tương lai; dùng quá khứ hoàn thành để tiếc nuối quá khứ.
+
+#### **Ví dụ**
+
+- _I wish I lived near the beach._ (Ước gì tôi sống gần biển.)
+- _She wishes she could speak Japanese._ (Cô ấy ước mình có thể nói tiếng Nhật.)
+- _I wish I had studied harder._ (Tôi ước mình đã học chăm hơn.)`;
     case 'conditional_sentences':
       return `#### **Giải thích tiếng Việt**
 
