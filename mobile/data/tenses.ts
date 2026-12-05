@@ -108,6 +108,32 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "simple_past":
+      return `#### **Giải thích tiếng Việt**
+
+Thì quá khứ đơn diễn tả hành động đã hoàn tất vào một thời điểm trong quá khứ và hiện không còn diễn ra.
+
+#### **Cách dùng**
+
+- **Hành động đã kết thúc, thường có thời điểm cụ thể:** _She visited Paris last summer._ (Cô ấy đã đến Paris vào mùa hè năm ngoái.)
+- **Kể chuỗi hành động trong quá khứ:** _He woke up, brushed his teeth, and left for work._ (Anh ấy thức dậy, đánh răng rồi đi làm.)
+- **Thói quen lặp lại trong quá khứ:** _When I was a child, I played outside every day._ (Khi còn nhỏ, ngày nào tôi cũng chơi ở ngoài.)
+- **Sự kiện/lịch sử đã xảy ra:** _The Wright brothers invented the airplane._ (Anh em nhà Wright đã phát minh ra máy bay.)
+
+#### **Cấu trúc**
+
+- **Khẳng định:** S + V2/V-ed + O. _She bought a new car._ (Cô ấy đã mua một chiếc xe mới.)
+- **Phủ định:** S + did not/didn’t + động từ nguyên mẫu. _She didn’t go to the party._ (Cô ấy đã không đến bữa tiệc.)
+- **Câu hỏi:** Did + S + động từ nguyên mẫu? _Did you watch the match yesterday?_ (Hôm qua bạn có xem trận đấu không?)
+
+Động từ có quy tắc thường thêm **-ed**; động từ bất quy tắc đổi dạng (go → went, buy → bought). Sau **did/didn’t**, động từ chính luôn ở dạng nguyên mẫu: _She didn’t go_, không dùng _didn’t went_. Từ chỉ thời gian như **yesterday**, **last week**, **two years ago** thường đứng cuối câu.
+
+#### **Ví dụ**
+
+- _I studied English last night._ (Tối qua tôi đã học tiếng Anh.)
+- _She didn't like this movie._ (Cô ấy đã không thích bộ phim này.)
+- _They travelled to Spain two years ago._ (Họ đã đi Tây Ban Nha hai năm trước.)
+- _He finished his work before dinner._ (Anh ấy đã hoàn thành công việc trước bữa tối.)`;
     case "future_continuous":
       return `#### **Giải thích tiếng Việt**
 
