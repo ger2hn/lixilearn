@@ -1034,6 +1034,16 @@ Exclamatory sentences can be used as emphatic imperatives to give strong command
 
 export const getSentenceVietnamese = (sentence: string): string | undefined => {
   switch (sentence) {
+    case 'imperative_sentences':
+      return `#### **Giải thích tiếng Việt**
+
+Câu mệnh lệnh dùng để đưa ra yêu cầu, hướng dẫn, lời khuyên hoặc lời mời. Câu thường bắt đầu bằng động từ nguyên mẫu và lược chủ ngữ **you**. Dùng **please** để lời nói lịch sự hơn; dùng **don't** để tạo mệnh lệnh phủ định.
+
+#### **Ví dụ**
+
+- _Please close the door._ (Vui lòng đóng cửa.)
+- _Don't touch the wet paint._ (Đừng chạm vào lớp sơn ướt.)
+- _Let's take a break._ (Chúng ta nghỉ giải lao nhé.)`;
     case 'question_tags':
       return `#### **Giải thích tiếng Việt**
 

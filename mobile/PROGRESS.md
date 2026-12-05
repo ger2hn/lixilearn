@@ -48,7 +48,7 @@ Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration  
 - [x] Thì Present Simple, Present Continuous, Present Perfect, Present Perfect Continuous, Future Continuous, Simple Past, Past Continuous, Past Perfect và Past Perfect Continuous: thêm phần giải thích và ví dụ tiếng Anh có nghĩa tiếng Việt.
 - [x] Đủ 13 thì hiện có: mỗi thì có phần giải thích tiếng Việt và ví dụ tiếng Anh kèm nghĩa tiếng Việt.
 - [x] Passive Voice, Reported Speech: thêm giải thích tiếng Việt và ví dụ tiếng Anh có nghĩa tiếng Việt.
-- [ ] Các loại câu còn lại: Imperative Sentences, Comparison Sentences, Exclamatory Sentences.
+- [ ] Các loại câu còn lại: Comparison Sentences, Exclamatory Sentences.
 - [ ] Chờ quyết định riêng về nội dung câu hỏi grammar trên server: cả 13 JSON đều thiếu trường tiếng Việt cho `prompt` và `explanation`; chưa sửa JSON/schema.
 - [x] Kiểm tra đợt UI: `npx tsc --noEmit` pass; Jest — 3 suites, 7 tests pass.
 
