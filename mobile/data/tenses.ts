@@ -108,6 +108,22 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "future_perfect":
+      return `#### **Giải thích tiếng Việt**
+
+Thì tương lai hoàn thành diễn tả hành động sẽ hoàn tất trước một thời điểm hoặc hành động khác trong tương lai.
+
+#### **Cách dùng và cấu trúc**
+
+- Hoàn tất trước một mốc tương lai: _By next June, I will have graduated._ (Đến tháng Sáu năm sau, tôi sẽ tốt nghiệp.)
+- Hoàn tất trước hành động khác: _She will have finished dinner before we arrive._ (Cô ấy sẽ ăn tối xong trước khi chúng ta đến.)
+
+Cấu trúc: **S + will have + V3**. Phủ định: **S + will not have + V3**. Câu hỏi: **Will + S + have + V3?** Các cụm **by**, **by the time**, **before** thường đi kèm.
+
+#### **Ví dụ**
+
+- _They will have completed the project by Friday._ (Họ sẽ hoàn thành dự án trước thứ Sáu.)
+- _Will you have read the book by then?_ (Đến lúc đó bạn sẽ đọc xong cuốn sách chứ?)`;
     case "future_simple":
       return `#### **Giải thích tiếng Việt**
 
