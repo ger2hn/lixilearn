@@ -108,6 +108,22 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "near_future":
+      return `#### **Giải thích tiếng Việt**
+
+Cấu trúc **be going to** thường diễn tả dự định đã có từ trước hoặc dự đoán dựa trên dấu hiệu hiện tại.
+
+#### **Cách dùng và cấu trúc**
+
+- Dự định/kế hoạch: _I'm going to learn Japanese next year._ (Tôi định học tiếng Nhật vào năm sau.)
+- Dự đoán có căn cứ: _Look at those clouds! It's going to rain._ (Nhìn những đám mây kia kìa! Trời sắp mưa.)
+
+Cấu trúc: **S + am/is/are + going to + động từ nguyên mẫu**. Phủ định thêm **not** sau động từ **to be**. Câu hỏi đảo **am/is/are** lên trước chủ ngữ.
+
+#### **Ví dụ**
+
+- _They are going to move to a new apartment._ (Họ dự định chuyển đến căn hộ mới.)
+- _Is she going to attend the meeting?_ (Cô ấy có định tham dự cuộc họp không?)`;
     case "future_perfect_continuous":
       return `#### **Giải thích tiếng Việt**
 
