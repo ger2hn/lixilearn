@@ -1034,6 +1034,16 @@ Exclamatory sentences can be used as emphatic imperatives to give strong command
 
 export const getSentenceVietnamese = (sentence: string): string | undefined => {
   switch (sentence) {
+    case 'reported_speech':
+      return `#### **Giải thích tiếng Việt**
+
+Câu tường thuật thuật lại lời nói của người khác. Khi lùi thì, đại từ và từ chỉ thời gian/nơi chốn có thể thay đổi; câu hỏi đổi sang trật tự câu kể.
+
+#### **Ví dụ**
+
+- _“I am tired,” she said._ → _She said that she was tired._ (Cô ấy nói rằng cô ấy mệt.)
+- _“Where do you live?” he asked._ → _He asked me where I lived._ (Anh ấy hỏi tôi sống ở đâu.)
+- _“I will call you tomorrow,” Lan said._ → _Lan said she would call me the next day._ (Lan nói sẽ gọi cho tôi vào ngày hôm sau.)`;
     case 'passive_voice':
       return `#### **Giải thích tiếng Việt**
 
