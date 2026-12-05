@@ -5,11 +5,19 @@ import {
   Text,
   StyleSheet,
   SafeAreaView,
+  Alert,
 } from "react-native";
 import Header from "@/components/ui/Header";
 import Markdown from "react-native-markdown-display";
 import { useEffect, useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
+import { strings } from "@/constants/strings";
 import { getSentence } from "@/data/sentences";
+import {
+  createGrammarBookmarkId,
+  getGrammarBookmarks,
+  setGrammarBookmark,
+} from "@/services/grammar-bookmarks";
 
 // Store markdown content directly in a JavaScript object instead of trying to import files
 
@@ -18,6 +26,9 @@ export default function SentenceDetailScreen() {
 
   const [markdown, setMarkdown] = useState<string>("");
   const [title, setTitle] = useState<string>("Tense Detail");
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [isSavingBookmark, setIsSavingBookmark] = useState(false);
+  const bookmarkId = createGrammarBookmarkId("sentence", sentence);
 
   useEffect(() => {
     if (sentence) {
@@ -36,12 +47,50 @@ export default function SentenceDetailScreen() {
     }
   }, [sentence]);
 
+  useEffect(() => {
+    let isMounted = true;
+    void getGrammarBookmarks()
+      .then((ids) => {
+        if (isMounted) setIsBookmarked(ids.includes(bookmarkId));
+      })
+      .catch(() => {
+        if (isMounted) {
+          Alert.alert(strings.grammarBookmarks.loadError);
+        }
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [bookmarkId]);
+
+  const toggleBookmark = async (): Promise<void> => {
+    if (isSavingBookmark) return;
+    setIsSavingBookmark(true);
+    try {
+      const updatedIds = await setGrammarBookmark(bookmarkId, !isBookmarked);
+      setIsBookmarked(updatedIds.includes(bookmarkId));
+    } catch (error) {
+      console.error("[Grammar] Không cập nhật được bookmark loại câu.", error);
+      Alert.alert(strings.grammarBookmarks.saveError);
+    } finally {
+      setIsSavingBookmark(false);
+    }
+  };
+
 
   return (
     <SafeAreaView style={styles.container}>
       <Header
         title={title}
         showBackButton={true}
+        rightIcon={
+          <Ionicons
+            name={isBookmarked ? "bookmark" : "bookmark-outline"}
+            size={22}
+            color={isBookmarked ? "#4B79E4" : "#333"}
+          />
+        }
+        onRightPress={() => void toggleBookmark()}
       />
 
       <ScrollView

@@ -1,19 +1,97 @@
 import {
   SafeAreaView,
-  StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
   ScrollView,
   Image,
   StatusBar,
 } from "react-native";
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { useIsFocused } from "@react-navigation/native";
 import { router } from "expo-router";
 import Header from "@/components/ui/Header";
+import { styles } from "@/components/grammar/grammar.styles";
+import { grammarSearchNames, strings } from "@/constants/strings";
+import { sentences } from "@/data/sentences";
+import { tenses } from "@/data/tenses";
+import {
+  createGrammarBookmarkId,
+  getGrammarBookmarks,
+} from "@/services/grammar-bookmarks";
+import { filterBySearch } from "@/utils/search";
+import GrammarSearchResult from "@/components/grammar/GrammarSearchResult";
+import type { GrammarSearchItem } from "@/components/grammar/GrammarSearchResult";
+
+const tenseVietnameseNames = grammarSearchNames.tenses as Record<string, string>;
+const sentenceVietnameseNames = grammarSearchNames.sentences as Record<
+  string,
+  string
+>;
+
+const grammarSearchItems: GrammarSearchItem[] = [
+  ...tenses.map((tense) => {
+    const id = tense.link.split("/").pop() ?? "";
+    return {
+      bookmarkId: createGrammarBookmarkId("tense", id),
+      kind: "tense" as const,
+      englishName: tense.title,
+      vietnameseName: tenseVietnameseNames[id] ?? tense.title,
+      link: tense.link,
+    };
+  }),
+  ...sentences.map((sentence) => {
+    const id = sentence.link.split("/").pop() ?? "";
+    return {
+      bookmarkId: createGrammarBookmarkId("sentence", id),
+      kind: "sentence" as const,
+      englishName: sentence.title,
+      vietnameseName: sentenceVietnameseNames[id] ?? sentence.title,
+      link: sentence.link,
+    };
+  }),
+];
+
 export default function Grammar(): React.ReactElement {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [showBookmarks, setShowBookmarks] = useState(false);
+  const [bookmarkLoadError, setBookmarkLoadError] = useState<string | null>(null);
+  const isFocused = useIsFocused();
+  const filteredItems = useMemo(
+    () =>
+      filterBySearch(grammarSearchItems, searchQuery, (item) => [
+        item.englishName,
+        item.vietnameseName,
+      ]),
+    [searchQuery],
+  );
+  const savedItems = useMemo(
+    () => grammarSearchItems.filter((item) => bookmarks.includes(item.bookmarkId)),
+    [bookmarks],
+  );
+
+  useEffect(() => {
+    if (!isFocused) return;
+    let isMounted = true;
+    setBookmarkLoadError(null);
+    void getGrammarBookmarks()
+      .then((ids) => {
+        if (isMounted) setBookmarks(ids);
+      })
+      .catch(() => {
+        if (isMounted) {
+          setBookmarkLoadError(strings.grammarBookmarks.loadError);
+        }
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [isFocused]);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
@@ -25,7 +103,23 @@ export default function Grammar(): React.ReactElement {
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
           <Ionicons name="search" size={20} color="#777" />
-          <Text style={styles.searchPlaceholder}>Tìm kiếm chủ đề</Text>
+          <TextInput
+            accessibilityLabel={strings.search.grammarPlaceholder}
+            style={styles.searchPlaceholder}
+            placeholder={strings.search.grammarPlaceholder}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            returnKeyType="search"
+          />
+          {searchQuery.length > 0 ? (
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel={strings.search.clear}
+              onPress={() => setSearchQuery("")}
+            >
+              <Ionicons name="close-circle" size={20} color="#777" />
+            </TouchableOpacity>
+          ) : null}
         </View>
       </View>
 
@@ -33,19 +127,68 @@ export default function Grammar(): React.ReactElement {
         style={styles.grammarBox}
         showsVerticalScrollIndicator={false}
       >
+        <View style={styles.savedSection}>
+          <TouchableOpacity
+            accessibilityRole="button"
+            style={styles.savedHeader}
+            onPress={() => setShowBookmarks((visible) => !visible)}
+          >
+            <Ionicons name="bookmark-outline" size={20} color="#4B79E4" />
+            <Text style={styles.savedTitle}>
+              {strings.grammarBookmarks.title} ({savedItems.length})
+            </Text>
+            <MaterialIcons
+              name={showBookmarks ? "keyboard-arrow-up" : "keyboard-arrow-down"}
+              size={24}
+              color="#888"
+            />
+          </TouchableOpacity>
+          {showBookmarks ? (
+            bookmarkLoadError ? (
+              <Text accessibilityRole="alert" style={styles.boxSubTitle}>
+                {bookmarkLoadError}
+              </Text>
+            ) : savedItems.length > 0 ? (
+              savedItems.map((item) => <GrammarSearchResult item={item} key={item.bookmarkId} />)
+            ) : (
+              <Text style={styles.boxSubTitle}>
+                {strings.grammarBookmarks.empty}
+              </Text>
+            )
+          ) : null}
+        </View>
+        {searchQuery.trim() ? (
+          filteredItems.length > 0 ? (
+            filteredItems.map((item) => <GrammarSearchResult item={item} key={item.bookmarkId} />)
+          ) : (
+            <View style={styles.emptySearch}>
+              <Text style={styles.sectionTitle}>{strings.search.noResults}</Text>
+              <TouchableOpacity
+                accessibilityRole="button"
+                onPress={() => setSearchQuery("")}
+              >
+                <Text style={styles.clearSearchText}>
+                  {strings.search.clear}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          )
+        ) : (
+          <>
         <Text style={styles.sectionTitle}>Các chủ đề cơ bản</Text>
 
-        <TouchableOpacity style={styles.boxItem}>
+        <TouchableOpacity
+          accessibilityRole="button"
+          style={styles.boxItem}
+          onPress={() => router.push("/tenses")}
+        >
           <View style={[styles.iconContainer, { backgroundColor: "#E5EDFF" }]}>
             <Image
               source={require("@/assets/images/topics/tenses.png")}
               style={{ width: 28, height: 28 }}
             />
           </View>
-          <TouchableOpacity
-            onPress={() => router.push("/tenses")}
-            style={styles.textContainer}
-          >
+          <View style={styles.textContainer}>
             <Text style={styles.boxTitle}>Tenses (các thì cơ bản)</Text>
             <Text style={styles.boxSubTitle}>13 tenses in English</Text>
             <View style={styles.progressContainer}>
@@ -54,21 +197,22 @@ export default function Grammar(): React.ReactElement {
               </View>
               <Text style={styles.progressText}>75%</Text>
             </View>
-          </TouchableOpacity>
+          </View>
           <MaterialIcons name="keyboard-arrow-right" size={24} color="#888" />
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.boxItem}>
+        <TouchableOpacity
+          accessibilityRole="button"
+          style={styles.boxItem}
+          onPress={() => router.push("/sentences")}
+        >
           <View style={[styles.iconContainer, { backgroundColor: "#FFE5E5" }]}>
             <Image
               source={require("@/assets/images/topics/sentences.png")}
               style={{ width: 28, height: 28 }}
             />
           </View>
-          <TouchableOpacity
-            onPress={() => router.push("/sentences")}
-            style={styles.textContainer}
-          >
+          <View style={styles.textContainer}>
             <Text style={styles.boxTitle}>Sentences (Các loại câu)</Text>
             <Text style={styles.boxSubTitle}>Sentences in English</Text>
             <View style={styles.progressContainer}>
@@ -77,7 +221,7 @@ export default function Grammar(): React.ReactElement {
               </View>
               <Text style={styles.progressText}>40%</Text>
             </View>
-          </TouchableOpacity>
+          </View>
           <MaterialIcons name="keyboard-arrow-right" size={24} color="#888" />
         </TouchableOpacity>
 
@@ -92,204 +236,12 @@ export default function Grammar(): React.ReactElement {
               <Text style={styles.newGrammarSubtitle}>
                 Explore our latest grammar lessons, updated weekly
               </Text>
-              <TouchableOpacity style={styles.exploreButton}>
-                <Text style={styles.exploreButtonText}>Explore Now</Text>
-              </TouchableOpacity>
             </View>
           </LinearGradient>
         </View>
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: "#FFFFFF",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: "#F5F5F5",
-  },
-  starButton: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  iconContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 16,
-  },
-  premiumBadge: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  premiumText: {
-    marginLeft: 6,
-    color: "#FF9800",
-    fontWeight: "600",
-    fontSize: 14,
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
-  },
-  closeButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#F5F5F5",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  searchContainer: {
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-  },
-  searchBar: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: "#F5F5F7",
-    borderRadius: 12,
-  },
-  searchPlaceholder: {
-    color: "#999",
-    marginLeft: 10,
-    fontSize: 14,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
-    marginBottom: 16,
-    marginTop: 8,
-  },
-  grammarBox: {
-    paddingHorizontal: 20,
-    paddingTop: 10,
-  },
-  boxItem: {
-    width: "100%",
-    marginBottom: 16,
-    backgroundColor: "#FFFFFF",
-    padding: 16,
-    borderRadius: 16,
-    flexDirection: "row",
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.05,
-    shadowRadius: 5,
-    elevation: 2,
-  },
-  iconBackground: {
-    width: 56,
-    height: 56,
-    borderRadius: 16,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  featherIcon: {
-    alignSelf: "center",
-  },
-  textContainer: {
-    flex: 1,
-    marginLeft: 16,
-  },
-  boxTitle: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
-    marginBottom: 4,
-  },
-  boxSubTitle: {
-    color: "#777",
-    fontSize: 13,
-    marginBottom: 8,
-  },
-  boxIcon: {
-    width: 28,
-    height: 28,
-    tintColor: "#FFFFFF",
-  },
-  progressContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  progressBar: {
-    flex: 1,
-    height: 4,
-    backgroundColor: "#F0F0F0",
-    borderRadius: 2,
-    marginRight: 8,
-  },
-  progressFill: {
-    height: 4,
-    backgroundColor: "#4B79E4",
-    borderRadius: 2,
-  },
-  progressText: {
-    fontSize: 12,
-    color: "#999",
-    width: 30,
-  },
-  newGrammarSection: {
-    marginBottom: 26,
-  },
-  newGrammarContainer: {
-    flexDirection: "row",
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 20,
-    overflow: "hidden",
-  },
-  newGrammarContent: {
-    flex: 1,
-  },
-  newGrammarTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#333",
-    marginTop: 8,
-    marginBottom: 4,
-  },
-  newGrammarSubtitle: {
-    fontSize: 13,
-    color: "#666",
-    marginBottom: 12,
-  },
-  newGrammarImage: {
-    width: 60,
-    height: 60,
-  },
-  exploreButton: {
-    backgroundColor: "#FF9800",
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-    alignSelf: "flex-start",
-  },
-  exploreButtonText: {
-    color: "#FFFFFF",
-    fontWeight: "600",
-    fontSize: 12,
-  },
-});

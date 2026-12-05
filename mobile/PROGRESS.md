@@ -34,6 +34,14 @@ Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration  
 - [x] Xác minh: `npx tsc --noEmit` pass; `npx jest --runInBand` — 2 suites, 4 tests pass.
 - [ ] Chờ chủ dự án thử luồng trên điện thoại thật; chưa xác minh quyền/notification runtime.
 
+## Giai đoạn 2A (2026-12-06)
+- [x] Thêm tìm kiếm dùng chung, không phân biệt hoa thường/dấu tiếng Việt; Grammar tìm gộp thì và loại câu, trang Thì lọc theo Anh/Việt; giữ nguyên hành vi tìm kiếm trang Các loại câu.
+- [x] Thêm xóa nhanh và trạng thái không có kết quả; gỡ nút lọc không có hành động ở trang Thì.
+- [x] Thêm bookmark thì/loại câu và danh sách Đã lưu trong Ngữ pháp bằng AsyncStorage theo UID (mock dùng khóa riêng trên thiết bị); không thay đổi API/schema.
+- [x] Rà soát nút không phản hồi trong phạm vi: gỡ đính kèm chat, nút Explore/See all/filter rỗng; các nút đã có hành động được giữ.
+- [x] Xác minh: `npx tsc --noEmit` pass; `npx jest --runInBand` — 3 suites, 7 tests pass (bao gồm kiểm thử chuẩn hóa/tìm kiếm).
+- [ ] Chưa thử tìm kiếm/bookmark trên điện thoại thật.
+
 ## Vướng mắc / cần chủ dự án quyết định
 - Các thay đổi tích hợp hiện nằm trên `feat/integration`; `main` chưa có các commit tích hợp sau `290454f`.
 - Bookmark trên trang chi tiết từ đã được nối với API hiện tại trong Giai đoạn 1.

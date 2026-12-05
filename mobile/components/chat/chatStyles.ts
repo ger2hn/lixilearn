@@ -103,9 +103,6 @@ export const chatStyles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 14,
   },
-  attachButton: {
-    padding: 4,
-  },
   input: {
     flex: 1,
     fontSize: 16,

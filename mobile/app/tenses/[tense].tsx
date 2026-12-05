@@ -6,19 +6,29 @@ import {
   StyleSheet,
   SafeAreaView,
   TouchableOpacity,
+  Alert,
 } from "react-native";
 import Header from "@/components/ui/Header";
 import Markdown from "react-native-markdown-display";
 import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
+import { strings } from "@/constants/strings";
 import { getTense } from "@/data/tenses";
 import { api, isMockMode } from "@/services/api";
+import {
+  createGrammarBookmarkId,
+  getGrammarBookmarks,
+  setGrammarBookmark,
+} from "@/services/grammar-bookmarks";
 
 export default function TenseDetailScreen() {
   const { tense } = useLocalSearchParams<{ tense: string }>();
   const [markdown, setMarkdown] = useState<string>("");
   const [title, setTitle] = useState<string>("Tense Detail");
   const [lessonId, setLessonId] = useState<string | null>(null);
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [isSavingBookmark, setIsSavingBookmark] = useState(false);
+  const bookmarkId = createGrammarBookmarkId("tense", tense);
 
   useEffect(() => {
     if (tense) {
@@ -36,6 +46,22 @@ export default function TenseDetailScreen() {
       setTitle("Not Found");
     }
   }, [tense]);
+
+  useEffect(() => {
+    let isMounted = true;
+    void getGrammarBookmarks()
+      .then((ids) => {
+        if (isMounted) setIsBookmarked(ids.includes(bookmarkId));
+      })
+      .catch(() => {
+        if (isMounted) {
+          Alert.alert(strings.grammarBookmarks.loadError);
+        }
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [bookmarkId]);
 
   useEffect(() => {
     let isMounted = true;
@@ -79,11 +105,33 @@ export default function TenseDetailScreen() {
     }
   };
 
+  const toggleBookmark = async (): Promise<void> => {
+    if (isSavingBookmark) return;
+    setIsSavingBookmark(true);
+    try {
+      const updatedIds = await setGrammarBookmark(bookmarkId, !isBookmarked);
+      setIsBookmarked(updatedIds.includes(bookmarkId));
+    } catch (error) {
+      console.error("[Grammar] Không cập nhật được bookmark thì.", error);
+      Alert.alert(strings.grammarBookmarks.saveError);
+    } finally {
+      setIsSavingBookmark(false);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <Header
         title={title}
         showBackButton={true}
+        rightIcon={
+          <Ionicons
+            name={isBookmarked ? "bookmark" : "bookmark-outline"}
+            size={22}
+            color={isBookmarked ? "#4B79E4" : "#333"}
+          />
+        }
+        onRightPress={() => void toggleBookmark()}
       />
 
 

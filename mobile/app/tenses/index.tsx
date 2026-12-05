@@ -1,7 +1,7 @@
 import {
   SafeAreaView,
-  StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
   ScrollView,
@@ -10,15 +10,29 @@ import {
   Animated,
   DimensionValue,
 } from "react-native";
-import {useState, useEffect} from "react";
+import {useMemo, useState, useEffect} from "react";
 import { Ionicons, MaterialIcons, Feather } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";
+import { styles } from '@/components/tenses/tenses.styles';
 import { LinearGradient } from "expo-linear-gradient";
 import { tenses } from "@/data/tenses";
 import { Href, router } from "expo-router";
+import { grammarSearchNames, strings } from "@/constants/strings";
+import { filterBySearch } from "@/utils/search";
+
+const tenseVietnameseNames = grammarSearchNames.tenses as Record<string, string>;
 
 export default function Tenses() {
   const [animatedValue] = useState(new Animated.Value(0));
+  const [searchQuery, setSearchQuery] = useState("");
+  const filteredTenses = useMemo(
+    () =>
+      filterBySearch(tenses, searchQuery, (tense) => {
+        const id = tense.link.split("/").pop() ?? "";
+        return [tense.title, tenseVietnameseNames[id] ?? ""];
+      }),
+    [searchQuery],
+  );
   
       useEffect(() => {
           Animated.timing(animatedValue, {
@@ -40,11 +54,24 @@ export default function Tenses() {
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
           <Ionicons name="search" size={20} color="#777" />
-          <Text style={styles.searchPlaceholder}>Tìm kiếm thì...</Text>
+          <TextInput
+            accessibilityLabel={strings.search.tensesPlaceholder}
+            style={styles.searchPlaceholder}
+            placeholder={strings.search.tensesPlaceholder}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            returnKeyType="search"
+          />
+          {searchQuery.length > 0 ? (
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel={strings.search.clear}
+              onPress={() => setSearchQuery("")}
+            >
+              <Ionicons name="close-circle" size={20} color="#777" />
+            </TouchableOpacity>
+          ) : null}
         </View>
-        <TouchableOpacity style={styles.filterButton}>
-          <Feather name="sliders" size={20} color="#4B79E4" />
-        </TouchableOpacity>
       </View>
 
 
@@ -53,18 +80,28 @@ export default function Tenses() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        {/* Tenses Section */}
+        {searchQuery.trim() && filteredTenses.length === 0 ? (
+          <View style={styles.emptySearch}>
+            <Text style={styles.sectionTitle}>{strings.search.noResults}</Text>
+            <TouchableOpacity
+              accessibilityRole="button"
+              onPress={() => setSearchQuery("")}
+            >
+              <Text style={styles.clearSearchText}>{strings.search.clear}</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <>
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Các thì cơ bản</Text>
-          <TouchableOpacity>
-            <Text style={styles.seeAllButton}></Text>
-          </TouchableOpacity>
         </View>
 
-        {tenses.map((tense, index) => (
+        {filteredTenses.map((tense) => {
+          const index = tenses.indexOf(tense);
+          return (
           <TouchableOpacity
             onPress={() => router.push(tense.link as Href)}
-            key={index}
+            key={tense.link}
             style={styles.boxItem}
           >
              <View style={[styles.iconContainer, { backgroundColor: tense.bgColor }]}>
@@ -100,7 +137,8 @@ export default function Tenses() {
 
             <MaterialIcons name="keyboard-arrow-right" size={24} color="#aaa" />
           </TouchableOpacity>
-        ))}
+          );
+        })}
 
         {/* New Grammar Section */}
         <View style={styles.newGrammarSection}>
@@ -122,15 +160,6 @@ export default function Tenses() {
                 conditional tenses
               </Text>
 
-              <TouchableOpacity style={styles.exploreButton}>
-                <Text style={styles.exploreButtonText}>Explore Now</Text>
-                <Feather
-                  name="arrow-right"
-                  size={14}
-                  color="#FFF"
-                  style={styles.buttonIcon}
-                />
-              </TouchableOpacity>
             </View>
 
             <Image
@@ -182,6 +211,8 @@ export default function Tenses() {
             </View>
           </LinearGradient>
         </View>
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -196,338 +227,3 @@ function getProgressWidth(index: number): DimensionValue {
   const progress: DimensionValue[] = ["75%", "60%", "90%", "40%", "25%", "85%", "10%"];
   return progress[index % progress.length];
 }
-
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: "#FFFFFF",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: "#F5F5F5",
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#F5F5F7",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
-  },
-  menuButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#F5F5F7",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  searchContainer: {
-    flexDirection: "row",
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    alignItems: "center",
-  },
-  searchBar: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: "#F5F5F7",
-    borderRadius: 12,
-  },
-  searchPlaceholder: {
-    color: "#999",
-    marginLeft: 10,
-    fontSize: 14,
-  },
-  iconContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 16,
-},
-  filterButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: "#F5F5F7",
-    justifyContent: "center",
-    alignItems: "center",
-    marginLeft: 10,
-  },
-  statsContainer: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    paddingVertical: 15,
-    backgroundColor: "#F8F9FD",
-    marginHorizontal: 20,
-    borderRadius: 15,
-    marginBottom: 15,
-  },
-  statItem: {
-    alignItems: "center",
-  },
-  statValue: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
-  },
-  statLabel: {
-    fontSize: 12,
-    color: "#777",
-    marginTop: 4,
-  },
-  statDivider: {
-    width: 1,
-    height: 30,
-    backgroundColor: "#E0E0E0",
-  },
-  sectionHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 16,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
-  },
-  seeAllButton: {
-    fontSize: 14,
-    color: "#4B79E4",
-    fontWeight: "600",
-  },
-  grammarBox: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    paddingBottom: 30,
-  },
-  boxItem: {
-    width: "100%",
-    marginBottom: 16,
-    backgroundColor: "#FFFFFF",
-    padding: 16,
-    borderRadius: 16,
-    flexDirection: "row",
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  iconBackground: {
-    width: 56,
-    height: 56,
-    borderRadius: 16,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  textContainer: {
-    flex: 1,
-    marginLeft: 16,
-  },
-  titleRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 4,
-  },
-  boxTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#333",
-  },
-  popularBadge: {
-    backgroundColor: "#FFF0C8",
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 10,
-    marginLeft: 8,
-  },
-  popularText: {
-    color: "#FF9800",
-    fontSize: 10,
-    fontWeight: "600",
-  },
-  boxSubTitle: {
-    color: "#777",
-    fontSize: 13,
-    marginBottom: 8,
-    lineHeight: 18,
-  },
-  boxIcon: {
-    width: 28,
-    height: 28,
-    tintColor: "#FFFFFF",
-  },
-  progressContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  progressBar: {
-    flex: 1,
-    height: 4,
-    backgroundColor: "#F0F0F0",
-    borderRadius: 2,
-    marginRight: 8,
-  },
-  progressFill: {
-    height: 4,
-    backgroundColor: "#4B79E4",
-    borderRadius: 2,
-  },
-  progressText: {
-    fontSize: 12,
-    color: "#999",
-    width: 30,
-  },
-  newGrammarSection: {
-    marginTop: 10,
-    marginBottom: 20,
-  },
-  newGrammarContainer: {
-    flexDirection: "row",
-    borderRadius: 20,
-    padding: 20,
-    overflow: "hidden",
-    alignItems: "center",
-  },
-  newGrammarContent: {
-    flex: 1,
-  },
-  newBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#FF9800",
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 12,
-    alignSelf: "flex-start",
-    marginBottom: 8,
-  },
-  newBadgeText: {
-    color: "#FFF",
-    fontSize: 10,
-    fontWeight: "700",
-    marginLeft: 4,
-  },
-  newGrammarTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
-    marginBottom: 8,
-  },
-  newGrammarSubtitle: {
-    fontSize: 13,
-    color: "#666",
-    marginBottom: 16,
-    lineHeight: 18,
-  },
-  newGrammarImage: {
-    width: 80,
-    height: 80,
-    tintColor: "#FF9800",
-    opacity: 0.8,
-  },
-  exploreButton: {
-    backgroundColor: "#FF9800",
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 12,
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  exploreButtonText: {
-    color: "#FFFFFF",
-    fontWeight: "600",
-    fontSize: 13,
-  },
-  buttonIcon: {
-    marginLeft: 6,
-  },
-  practiceSection: {
-    marginBottom: 20,
-  },
-  practiceContainer: {
-    flexDirection: "row",
-    borderRadius: 20,
-    padding: 20,
-    overflow: "hidden",
-  },
-  practiceContent: {
-    flex: 1,
-  },
-  practiceTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
-    marginBottom: 8,
-  },
-  practiceSubtitle: {
-    fontSize: 13,
-    color: "#666",
-    marginBottom: 16,
-    lineHeight: 18,
-  },
-  practiceButton: {
-    backgroundColor: "#FFFFFF",
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 12,
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  practiceButtonText: {
-    color: "#4B79E4",
-    fontWeight: "600",
-    fontSize: 13,
-  },
-  practiceButtonIcon: {
-    marginLeft: 6,
-  },
-  practiceStatsContainer: {
-    flexDirection: "column",
-    justifyContent: "center",
-    marginLeft: 10,
-  },
-  practiceStatItem: {
-    alignItems: "center",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 12,
-    padding: 8,
-    marginBottom: 8,
-    width: 80,
-  },
-  practiceStatValue: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#4B79E4",
-  },
-  practiceStatLabel: {
-    fontSize: 10,
-    color: "#777",
-  },
-});

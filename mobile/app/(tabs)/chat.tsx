@@ -179,10 +179,6 @@ export default function ChatScreen() {
           style={styles.inputContainer}
         >
           <View style={styles.inputWrapper}>
-            <TouchableOpacity style={styles.attachButton}>
-              <Ionicons name="add-circle-outline" size={24} color="#4B79E4" />
-            </TouchableOpacity>
-
             <TextInput
               style={styles.input}
               value={inputText}
