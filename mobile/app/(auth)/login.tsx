@@ -16,6 +16,7 @@ import { theme } from "@/constants/theme";
 import { authStyles } from "@/components/auth/authStyles";
 import { getFirebaseAuth } from "@/services/firebase";
 import { isMockMode } from "@/services/api";
+import { withAuthRequestTimeout } from "@/services/auth-request";
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
@@ -34,16 +35,20 @@ export default function LoginScreen() {
     setErrorMessage(null);
     try {
       if (!isMockMode) {
-        await signInWithEmailAndPassword(
-          getFirebaseAuth(),
-          normalizedEmail,
-          password,
+        await withAuthRequestTimeout(() =>
+          signInWithEmailAndPassword(
+            getFirebaseAuth(),
+            normalizedEmail,
+            password,
+          ),
         );
       }
       router.replace("/(tabs)");
     } catch (error) {
       setErrorMessage(
-        error instanceof Error ? error.message : "Đăng nhập không thành công.",
+        error instanceof Error
+          ? error.message
+          : "Đăng nhập không thành công. Hãy thử lại.",
       );
     } finally {
       setIsSubmitting(false);

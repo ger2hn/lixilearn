@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import { HttpError } from "./errors/http-error";
 import { attemptsRouter } from "./routes/attempts.routes";
 import { chatRouter } from "./routes/chat.routes";
@@ -11,6 +12,14 @@ import { wordsRouter } from "./routes/words.routes";
 
 export const app = express();
 
+if (process.env.NODE_ENV !== "production") {
+  app.use(
+    cors({
+      origin: (origin, callback) =>
+        callback(null, origin === "http://localhost:8081"),
+    }),
+  );
+}
 app.use(express.json());
 app.use("/health", healthRouter);
 app.use("/api/review", reviewRouter);

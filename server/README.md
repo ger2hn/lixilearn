@@ -1,14 +1,13 @@
 # LixiLearn server
 
-## Requirements
+## Yêu cầu
 
-- Node.js 20 or newer and npm.
-- Java 17 or newer for Firebase Emulator Suite.
-- Firebase CLI (`npm install --global firebase-tools`).
+- Node.js 20+ và npm.
+- Java 17+ và Firebase CLI khi chạy Emulator.
 
-## Install and run
+## Cài đặt
 
-From this directory:
+Từ thư mục `server/`:
 
 ```powershell
 npm install
@@ -16,59 +15,59 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-The health endpoint is available at `http://localhost:3000/health`.
-
-Run the type check and tests with:
-
-```powershell
-npm run typecheck
-npm test
-```
+Server đọc `PORT` (mặc định 3000) và lắng nghe `0.0.0.0` để điện thoại trong cùng mạng LAN truy cập được. `GET /health` không cần token.
 
 ## Firebase Emulator
 
-Install Java and make sure `java -version` works in PowerShell. Install the Firebase CLI with
-`npm install --global firebase-tools`, then start the Auth and Firestore emulators from this
-directory:
+Trong `server/.env`, đặt `FIREBASE_PROJECT_ID=demo-lixilearn` và cấu hình đồng thời:
+
+```dotenv
+FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+```
+
+Khởi chạy Auth và Firestore Emulator:
 
 ```powershell
 npm run emulator
 ```
 
-The emulator project is `demo-lixilearn`; Auth uses port 9099 and Firestore uses port 8080.
-The `.env.example` points the server at these local emulators. Never put production credentials
-or API keys in source control.
+Với điện thoại thật, Auth Emulator URL của mobile phải trỏ đến IP LAN laptop, không dùng `localhost`. Để seed nội dung vào Emulator, chạy `npm run seed`; lệnh này mặc định dùng Auth/Firestore Emulator tại `127.0.0.1`.
 
-## API conventions
-
-All application endpoints use the `/api` prefix and require a Firebase ID token in the
-`Authorization: Bearer <token>` header; `/health` is public. Attempt payloads use
-`tzOffsetMinutes` with the same sign convention as JavaScript `Date.getTimezoneOffset()`:
-UTC minus local time (for example, `-420` for UTC+7).
-
-Run the API and Firestore rules integration tests against started emulators with:
+Chạy toàn bộ test tích hợp và unit test, không bỏ qua nhóm Emulator:
 
 ```powershell
 $env:RUN_FIRESTORE_INTEGRATION = "true"
-$env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8080"
+$env:FIREBASE_PROJECT_ID = "demo-lixilearn"
 $env:FIREBASE_AUTH_EMULATOR_HOST = "127.0.0.1:9099"
+$env:FIRESTORE_EMULATOR_HOST = "127.0.0.1:8080"
 npm test
+npm run typecheck
 ```
 
-`firestore.rules` permits authenticated clients to read only their own user documents and
-subcollections; all client writes and all other direct Firestore access are denied.
+## Firebase thật
 
-`POST /api/chat` uses `GEMINI_API_KEY` from the server environment and returns a friendly
-message when the key is not configured. `GET /api/recommend` returns due SRS items and uses
-`ML_SERVICE_URL` to request predictions from the ML service. Set it to
-`http://localhost:8000` when the ML service is running locally. Predictions rank items with
-lower probabilities first; they are ranking scores, not calibrated absolute probabilities.
-If the URL is unset or the ML service is unavailable, the endpoint falls back to SRS order
-with `probability: null`.
+Trong `server/.env`, đặt project ID và `GOOGLE_APPLICATION_CREDENTIALS` trỏ tới service account JSON được lưu ngoài repository. Không đặt các biến Emulator khi dùng Firebase thật. Khi thiếu project ID hoặc service account, server/seed sẽ dừng với thông báo cấu hình.
 
-## Learning content
+Sau khi chọn project trong Firebase CLI và triển khai rules, nạp nội dung bằng cờ xác nhận:
 
-From this directory, generate the original grammar exercises, validate the JSON, then seed it:
+```powershell
+firebase use <FIREBASE_PROJECT_ID>
+firebase deploy --only firestore:rules
+npm run seed -- --real
+```
+
+Seed dùng document IDs tất định và ghi dạng merge nên chạy lại không tạo thêm lesson/question trùng.
+
+## API và ML
+
+Các endpoint nghiệp vụ dùng tiền tố `/api` và yêu cầu Firebase ID token dạng `Authorization: Bearer <token>`; `/health` là public. `tzOffsetMinutes` dùng cùng dấu với `Date.getTimezoneOffset()` (UTC trừ giờ địa phương; UTC+7 là `-420`). Firestore Rules chỉ cho người dùng đọc tài liệu của chính họ; client không được ghi trực tiếp. `POST /api/chat` dùng `GEMINI_API_KEY` phía server và trả lời thân thiện nếu key chưa cấu hình.
+
+`GET /api/recommend` dùng `ML_SERVICE_URL` để gọi ML API (mặc định gợi ý `http://localhost:8000`). Khi ML không sẵn sàng hoặc URL không đặt, endpoint trả danh sách theo SRS với `probability: null`. Điểm model chỉ dùng xếp hạng, không phải xác suất tuyệt đối đã hiệu chỉnh.
+
+## Nội dung ngữ pháp
+
+Từ thư mục `server/`, có thể sinh và kiểm tra nội dung rồi seed:
 
 ```powershell
 npm run generate:questions
@@ -76,7 +75,4 @@ npm run validate:content
 npm run seed
 ```
 
-The generator imports the tense catalog from `mobile/data/tenses.ts` and writes 13 grammar
-lessons (including Near Future) with eight reviewed-false questions each. Oxford-derived
-vocabulary content is intentionally not generated; no Oxford definitions or examples are
-copied into this server.
+`npm run seed` dùng Emulator; thêm `-- --real` để seed Firebase thật. Generator ghi 13 bài học, mỗi bài tám câu `reviewed: false`; không sinh hoặc lưu dữ liệu Oxford ở server.

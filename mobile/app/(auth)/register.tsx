@@ -19,6 +19,7 @@ import { theme } from "@/constants/theme";
 import { authStyles } from "@/components/auth/authStyles";
 import { api, isMockMode } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
+import { withAuthRequestTimeout } from "@/services/auth-request";
 
 export default function RegisterScreen() {
   const [displayName, setDisplayName] = useState("");
@@ -46,24 +47,31 @@ export default function RegisterScreen() {
     setIsSubmitting(true);
     setErrorMessage(null);
     try {
-      if (isMockMode) {
-        await api.updateMe({ displayName: normalizedName, consentData: true });
-      } else {
-        const auth = getFirebaseAuth();
-        const user = auth.currentUser;
-        if (accountCreated && user) {
-          await updateProfile(user, { displayName: normalizedName });
+      await withAuthRequestTimeout(async () => {
+        if (isMockMode) {
+          await api.updateMe({ displayName: normalizedName, consentData: true });
         } else {
-          const credential = await createUserWithEmailAndPassword(
-            auth,
-            normalizedEmail,
-            password,
-          );
-          setAccountCreated(true);
-          await updateProfile(credential.user, { displayName: normalizedName });
+          const auth = getFirebaseAuth();
+          const user = auth.currentUser;
+          if (accountCreated && user) {
+            await updateProfile(user, { displayName: normalizedName });
+          } else {
+            const credential = await createUserWithEmailAndPassword(
+              auth,
+              normalizedEmail,
+              password,
+            );
+            setAccountCreated(true);
+            await updateProfile(credential.user, {
+              displayName: normalizedName,
+            });
+          }
+          await api.updateMe({
+            displayName: normalizedName,
+            consentData: true,
+          });
         }
-        await api.updateMe({ displayName: normalizedName, consentData: true });
-      }
+      });
       router.replace("/(tabs)");
     } catch (error) {
       setErrorMessage(
