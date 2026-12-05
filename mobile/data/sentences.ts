@@ -1034,6 +1034,16 @@ Exclamatory sentences can be used as emphatic imperatives to give strong command
 
 export const getSentenceVietnamese = (sentence: string): string | undefined => {
   switch (sentence) {
+    case 'comparison_sentences':
+      return `#### **Giải thích tiếng Việt**
+
+Câu so sánh dùng tính từ hoặc trạng từ để nêu mức độ giống/khác nhau giữa người, vật hoặc hành động. So sánh hơn thường dùng **-er / more ... than**; so sánh nhất dùng **the -est / the most ...**; so sánh bằng dùng **as ... as**.
+
+#### **Ví dụ**
+
+- _This bag is cheaper than that one._ (Chiếc túi này rẻ hơn chiếc kia.)
+- _She is the most experienced member of the team._ (Cô ấy là thành viên giàu kinh nghiệm nhất nhóm.)
+- _The two rooms are as large as each other._ (Hai căn phòng rộng bằng nhau.)`;
     case 'imperative_sentences':
       return `#### **Giải thích tiếng Việt**
 
