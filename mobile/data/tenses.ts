@@ -108,6 +108,25 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "future_continuous":
+      return `#### **Giải thích tiếng Việt**
+
+Thì tương lai tiếp diễn diễn tả hành động sẽ đang diễn ra tại một thời điểm cụ thể trong tương lai. Thì này cũng dùng cho việc dự kiến/sắp xếp, câu hỏi lịch sự về dự định, hoặc hành động đang diễn ra khi một sự việc khác xảy đến.
+
+#### **Cách dùng**
+
+- **Đang diễn ra ở thời điểm tương lai:** _At 8 PM tomorrow, I will be studying._ (Tối mai lúc 8 giờ, tôi sẽ đang học.)
+- **Kế hoạch hoặc dự đoán:** _She will be attending a conference next Monday._ (Thứ Hai tới cô ấy sẽ tham dự một hội nghị.)
+- **Hỏi lịch sự về dự định:** _Will you be joining us for dinner?_ (Bạn sẽ dùng bữa tối cùng chúng tôi chứ?)
+- **Chồng lấn với một sự việc khác:** _When you arrive, I will be waiting for you._ (Khi bạn đến, tôi sẽ đang đợi bạn.)
+
+#### **Cấu trúc**
+
+- **Khẳng định:** S + will be + V-ing. _He will be working late tonight._ (Tối nay anh ấy sẽ làm việc muộn.)
+- **Phủ định:** S + will not/won’t be + V-ing. _She won’t be coming to the party._ (Cô ấy sẽ không đến bữa tiệc.)
+- **Câu hỏi:** Will + S + be + V-ing? _Will you be waiting for me?_ (Bạn sẽ đợi tôi chứ?)
+
+Các cụm như **at this time tomorrow**, **next week**, **when...**, **by noon**, **all day** thường cho biết thời điểm/khoảng thời gian của hành động. So với tương lai đơn, thì này nhấn mạnh quá trình đang diễn ra tại thời điểm tương lai, còn tương lai đơn thường nhấn mạnh hành động hoặc quyết định. Không dùng dạng tiếp diễn với động từ chỉ trạng thái: _I will know the answer soon._ (Tôi sẽ sớm biết câu trả lời.)`;
     case "present_perfect_continuous":
       return `#### **Giải thích tiếng Việt**
 
