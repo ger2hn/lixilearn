@@ -8,6 +8,7 @@ import VocabularyFilterPanel from "@/components/home/VocabularyFilterPanel";
 import VocabularyResults from "@/components/home/VocabularyResults";
 import { vocabularyStyles as styles } from "@/components/home/vocabularyStyles";
 import { useVocabularyProgress } from "@/hooks/useVocabularyProgress";
+import { strings } from "@/constants/strings";
 import {
   type FilterState,
 } from "@/types/vocabulary";
@@ -68,16 +69,14 @@ export default function VocabularyScreen() {
   }, [activeFilters, searchText, showingBookmarks, vocabularyData]);
 
   const activeFiltersText = showingBookmarks
-    ? "Showing bookmarked words only"
+    ? strings.vocabulary.showingSaved
     : [
-        activeFilters.letter && `letter: ${activeFilters.letter}`,
+        activeFilters.letter && strings.vocabulary.letterSummary(activeFilters.letter),
         activeFilters.pos.length > 0 &&
-          `pos: ${activeFilters.pos.join(", ")}`,
+          strings.vocabulary.posSummary(activeFilters.pos.map((pos) => strings.vocabulary.partOfSpeechNames[pos] ?? pos).join(", ")),
         activeFilters.status.length > 0 &&
-          `status: ${activeFilters.status.join(", ")}`,
-      ]
-        .filter(Boolean)
-        .join(" • ");
+          strings.vocabulary.statusSummary(activeFilters.status.map((status) => strings.vocabulary.statusNames[status] ?? status).join(", ")),
+      ].filter(Boolean).join(" • ");
 
   const toggleLetterFilter = (letter: string) => {
     setActiveFilters((previous) => ({ ...previous, letter }));
@@ -106,13 +105,13 @@ export default function VocabularyScreen() {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar style="dark" />
       <Header
-        title={showingBookmarks ? "Từ vựng đã lưu" : "Từ vựng"}
+        title={showingBookmarks ? strings.vocabulary.savedTitle : strings.vocabulary.title}
         showBackButton={false}
         rightActions={
           <>
             <TouchableOpacity
               accessibilityRole="button"
-              accessibilityLabel="Hồ sơ"
+              accessibilityLabel={strings.vocabulary.profile}
               style={styles.headerActionButton}
               onPress={() => router.push("/profile")}
             >
@@ -120,7 +119,7 @@ export default function VocabularyScreen() {
             </TouchableOpacity>
             <TouchableOpacity
               accessibilityRole="button"
-              accessibilityLabel="Từ vựng đã lưu"
+              accessibilityLabel={strings.vocabulary.savedTitle}
               style={styles.headerActionButton}
               onPress={() => setShowingBookmarks((value) => !value)}
             >

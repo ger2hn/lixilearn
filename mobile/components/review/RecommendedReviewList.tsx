@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { theme } from "@/constants/theme";
 import type { VocabularyWord } from "@/types/vocabulary";
+import { strings } from "@/constants/strings";
 
 interface RecommendedReviewListProps {
   words: VocabularyWord[];
@@ -18,14 +19,14 @@ export default function RecommendedReviewList({
   }
 
   const description = error
-    ? "Gợi ý chưa tải được; đang dùng lịch ôn SRS."
+    ? strings.review.recommendationFallback
     : isModelRanked
-      ? "Đã xếp ưu tiên cho bạn."
-      : "Đang theo lịch ôn SRS.";
+      ? strings.review.recommendationRanked
+      : strings.review.recommendationSrs;
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Nên ôn trước</Text>
+      <Text style={styles.title}>{strings.review.reviewFirst}</Text>
       <Text style={styles.description}>{description}</Text>
       {words.map((word, index) => (
         <View key={word.id} style={styles.row}>

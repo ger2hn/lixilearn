@@ -19,6 +19,8 @@ import { onAuthStateChanged, type User } from "firebase/auth";
 import { theme } from "@/constants/theme";
 import { isMockMode } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
+import { strings } from "@/constants/strings";
+import { getAuthRequestErrorMessage } from "@/services/auth-request";
 import "react-native-reanimated";
 
 LogBox.ignoreLogs([
@@ -68,13 +70,13 @@ export default function RootLayout() {
           setAuthError(null);
         },
         (error) => {
-          setAuthError(error.message);
+          setAuthError(getAuthRequestErrorMessage(error));
           setAuthReady(true);
         },
       );
     } catch (error) {
       setAuthError(
-        error instanceof Error ? error.message : "Lỗi khởi tạo đăng nhập.",
+        getAuthRequestErrorMessage(error),
       );
       setAuthReady(true);
     }
@@ -100,7 +102,7 @@ export default function RootLayout() {
     return (
       <View style={styles.statusScreen}>
         <ActivityIndicator size="large" color={theme.colors.primary} />
-        <Text style={styles.statusText}>Đang kiểm tra đăng nhập...</Text>
+        <Text style={styles.statusText}>{strings.common.authChecking}</Text>
       </View>
     );
   }
@@ -108,7 +110,7 @@ export default function RootLayout() {
   if (authError) {
     return (
       <View style={styles.statusScreen}>
-        <Text style={styles.errorTitle}>Không thể kiểm tra đăng nhập</Text>
+        <Text style={styles.errorTitle}>{strings.common.authCheckFailed}</Text>
         <Text style={styles.statusText}>{authError}</Text>
         <TouchableOpacity
           accessibilityRole="button"
@@ -119,7 +121,7 @@ export default function RootLayout() {
             setAuthRetry((value) => value + 1);
           }}
         >
-          <Text style={styles.retryText}>Thử lại</Text>
+          <Text style={styles.retryText}>{strings.common.retry}</Text>
         </TouchableOpacity>
       </View>
     );

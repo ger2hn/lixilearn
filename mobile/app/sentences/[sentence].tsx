@@ -11,8 +11,8 @@ import Header from "@/components/ui/Header";
 import Markdown from "react-native-markdown-display";
 import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
-import { strings } from "@/constants/strings";
-import { getSentence } from "@/data/sentences";
+import { grammarSearchNames, strings } from "@/constants/strings";
+import { getSentence, sentences } from "@/data/sentences";
 import {
   createGrammarBookmarkId,
   getGrammarBookmarks,
@@ -25,7 +25,7 @@ export default function SentenceDetailScreen() {
   const { sentence } = useLocalSearchParams<{ sentence: string }>();
 
   const [markdown, setMarkdown] = useState<string>("");
-  const [title, setTitle] = useState<string>("Tense Detail");
+  const [title, setTitle] = useState<string>(strings.grammar.sentenceTypesCard);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isSavingBookmark, setIsSavingBookmark] = useState(false);
   const bookmarkId = createGrammarBookmarkId("sentence", sentence);
@@ -33,17 +33,13 @@ export default function SentenceDetailScreen() {
   useEffect(() => {
     if (sentence) {
       // If content exists for this sentence
-      setMarkdown(getSentence(sentence) as string);
-      // Extract title from the sentence ID
-      const formattedTitle = sentence
-        .split("_")
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
-
-      setTitle(formattedTitle);
+      setMarkdown(getSentence(sentence) ?? `# ${strings.common.notFoundTitle}`);
+      const englishName = sentences.find((item) => item.link.endsWith(`/${sentence}`))?.title ?? sentence;
+      const vietnameseName = grammarSearchNames.sentences[sentence as keyof typeof grammarSearchNames.sentences];
+      setTitle(vietnameseName ? `${vietnameseName} (${englishName})` : englishName);
     } else {
-      setMarkdown("# 404\n\nTense content not found.");
-      setTitle("Not Found");
+      setMarkdown(`# ${strings.common.notFoundTitle}`);
+      setTitle(strings.common.notFoundTitle);
     }
   }, [sentence]);
 
@@ -101,7 +97,7 @@ export default function SentenceDetailScreen() {
           <Markdown style={markdownStyles}>{markdown}</Markdown>
         ) : (
           <View style={styles.loadingContainer}>
-            <Text style={styles.loadingText}>Loading...</Text>
+            <Text style={styles.loadingText}>{strings.common.loading}</Text>
           </View>
         )}
 

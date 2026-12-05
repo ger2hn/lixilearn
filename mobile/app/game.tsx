@@ -17,6 +17,7 @@ import {
   LOCAL_VOCABULARY_LESSON_ID,
 } from "@/data/vocabularyQuestions";
 import { theme } from "@/constants/theme";
+import { strings } from "@/constants/strings";
 import {
   api,
   type Lesson,
@@ -151,11 +152,11 @@ export default function GameScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <Header title="Luyện tập" />
+      <Header title={strings.game.title} />
       {isLoadingLessons ? (
         <View style={styles.result}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={styles.resultText}>Đang tải chủ đề...</Text>
+          <Text style={styles.resultText}>{strings.game.loadingTopics}</Text>
         </View>
       ) : lessonsError ? (
         <View style={styles.result}>
@@ -167,22 +168,22 @@ export default function GameScreen() {
             style={styles.secondaryButton}
             onPress={() => void loadLessons()}
           >
-            <Text style={styles.secondaryButtonText}>Thử lại</Text>
+            <Text style={styles.secondaryButtonText}>{strings.game.tryAgain}</Text>
           </TouchableOpacity>
         </View>
       ) : lessons.length === 0 ? (
         <View style={styles.result}>
-          <Text style={styles.resultTitle}>Chưa có chủ đề học</Text>
+          <Text style={styles.resultTitle}>{strings.game.noTopics}</Text>
           <Text style={styles.resultText}>
             {skill === "grammar"
-              ? "Hiện chưa có bài ngữ pháp để luyện tập."
-              : "Hiện chưa có từ vựng để luyện tập."}
+              ? strings.game.noGrammar
+              : strings.game.noVocabulary}
           </Text>
         </View>
       ) : isLoadingQuestions ? (
         <View style={styles.result}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={styles.resultText}>Đang tải câu hỏi...</Text>
+          <Text style={styles.resultText}>{strings.game.loadingQuestions}</Text>
         </View>
       ) : questionsError ? (
         <View style={styles.result}>
@@ -195,7 +196,7 @@ export default function GameScreen() {
               style={styles.secondaryButton}
               onPress={() => void loadLessonQuestions(selectedLesson)}
             >
-              <Text style={styles.secondaryButtonText}>Thử lại</Text>
+              <Text style={styles.secondaryButtonText}>{strings.game.tryAgain}</Text>
             </TouchableOpacity>
           ) : null}
           <TouchableOpacity
@@ -203,7 +204,7 @@ export default function GameScreen() {
             style={styles.secondaryButton}
             onPress={returnToLessons}
           >
-            <Text style={styles.secondaryButtonText}>Chọn chủ đề khác</Text>
+            <Text style={styles.secondaryButtonText}>{strings.game.chooseAnother}</Text>
           </TouchableOpacity>
         </View>
       ) : questions.length > 0 ? (
@@ -215,10 +216,10 @@ export default function GameScreen() {
         <ScrollView contentContainerStyle={styles.content}>
           <Text style={styles.resultText}>
             {skill === "vocabulary" && letter
-              ? `Chọn chủ đề để luyện từ bắt đầu bằng chữ ${letter}.`
+              ? strings.game.chooseLetter(letter)
               : skill === "grammar"
-                ? "Chọn bài ngữ pháp để luyện tập."
-                : "Chọn chủ đề bạn muốn luyện tập."}
+                ? strings.game.chooseGrammar
+                : strings.game.chooseTopic}
           </Text>
           {lessons.map((lesson) => (
             <TouchableOpacity
@@ -230,7 +231,7 @@ export default function GameScreen() {
               <Text style={styles.lessonTitle}>
                 {lesson.title ?? lesson.topic}
               </Text>
-              <Text style={styles.resultText}>Cấp độ {lesson.level}</Text>
+              <Text style={styles.resultText}>{strings.game.lessonLevel(lesson.level)}</Text>
             </TouchableOpacity>
           ))}
         </ScrollView>

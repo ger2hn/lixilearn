@@ -1,5 +1,6 @@
 import type { VocabularyWord } from "@/types/vocabulary";
 import type { PlayableQuestion } from "@/services/api";
+import { strings } from "@/constants/strings";
 
 export const LOCAL_VOCABULARY_LESSON_ID = "local_oxford_vocabulary";
 
@@ -114,7 +115,7 @@ function makeQuestion(
       itemId: word.id,
       topic: "Oxford",
       level: 1,
-      prompt: `What does "${word.word}" mean?`,
+      prompt: strings.game.meaningPrompt(word.word),
       options,
       answer: definition,
       explanation: definition,

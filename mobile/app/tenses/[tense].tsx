@@ -13,7 +13,8 @@ import Markdown from "react-native-markdown-display";
 import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { strings } from "@/constants/strings";
-import { getTense } from "@/data/tenses";
+import { grammarSearchNames } from "@/constants/strings";
+import { getTense, tenses } from "@/data/tenses";
 import { api, isMockMode } from "@/services/api";
 import {
   createGrammarBookmarkId,
@@ -24,7 +25,7 @@ import {
 export default function TenseDetailScreen() {
   const { tense } = useLocalSearchParams<{ tense: string }>();
   const [markdown, setMarkdown] = useState<string>("");
-  const [title, setTitle] = useState<string>("Tense Detail");
+  const [title, setTitle] = useState<string>(strings.tenses.listTitle);
   const [lessonId, setLessonId] = useState<string | null>(null);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isSavingBookmark, setIsSavingBookmark] = useState(false);
@@ -33,17 +34,13 @@ export default function TenseDetailScreen() {
   useEffect(() => {
     if (tense) {
       // If content exists for this tense
-      setMarkdown(getTense(tense) ?? "# 404\n\nTense content not found.");
-      // Extract title from the tense ID
-      const formattedTitle = tense
-        .split("_")
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
-
-      setTitle(formattedTitle);
+      setMarkdown(getTense(tense) ?? `# ${strings.common.notFoundTitle}`);
+      const englishName = tenses.find((item) => item.link.endsWith(`/${tense}`))?.title ?? tense;
+      const vietnameseName = grammarSearchNames.tenses[tense as keyof typeof grammarSearchNames.tenses];
+      setTitle(vietnameseName ? `${vietnameseName} (${englishName})` : englishName);
     } else {
-      setMarkdown("# 404\n\nTense content not found.");
-      setTitle("Not Found");
+      setMarkdown(`# ${strings.common.notFoundTitle}`);
+      setTitle(strings.common.notFoundTitle);
     }
   }, [tense]);
 
@@ -143,13 +140,13 @@ export default function TenseDetailScreen() {
           <Markdown style={markdownStyles}>{markdown}</Markdown>
         ) : (
           <View style={styles.loadingContainer}>
-            <Text style={styles.loadingText}>Loading...</Text>
+            <Text style={styles.loadingText}>{strings.common.loading}</Text>
           </View>
         )}
 
         {lessonId ? (
           <View style={styles.practiceSection}>
-            <Text style={styles.practiceSectionTitle}>Practice This Tense</Text>
+            <Text style={styles.practiceSectionTitle}>{strings.tenses.detailPractice}</Text>
             <TouchableOpacity
               style={styles.practiceButton}
               onPress={openLessonGame}
@@ -160,7 +157,7 @@ export default function TenseDetailScreen() {
                 color="#FFFFFF"
                 style={styles.buttonIcon}
               />
-              <Text style={styles.practiceButtonText}>Take a Quiz</Text>
+              <Text style={styles.practiceButtonText}>{strings.tenses.quiz}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -173,7 +170,7 @@ export default function TenseDetailScreen() {
                 color="#4B79E4"
                 style={styles.buttonIcon}
               />
-              <Text style={styles.exerciseButtonText}>Exercises</Text>
+              <Text style={styles.exerciseButtonText}>{strings.tenses.exercises}</Text>
             </TouchableOpacity>
           </View>
         ) : null}

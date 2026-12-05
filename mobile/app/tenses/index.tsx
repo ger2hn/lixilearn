@@ -5,16 +5,15 @@ import {
   TouchableOpacity,
   View,
   ScrollView,
-  Image,
   StatusBar,
   Animated,
   DimensionValue,
 } from "react-native";
 import {useMemo, useState, useEffect} from "react";
 import { Ionicons, MaterialIcons, Feather } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import Header from "@/components/ui/Header";
 import { styles } from '@/components/tenses/tenses.styles';
-import { LinearGradient } from "expo-linear-gradient";
 import { tenses } from "@/data/tenses";
 import { Href, router } from "expo-router";
 import { grammarSearchNames, strings } from "@/constants/strings";
@@ -46,7 +45,7 @@ export default function Tenses() {
       <StatusBar barStyle="dark-content" backgroundColor="#FFF" />
       {/* Header  */}
       <Header
-        title="English Tenses"
+        title={strings.tenses.listTitle}
         showBackButton={true}
       />
 
@@ -93,7 +92,7 @@ export default function Tenses() {
         ) : (
           <>
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Các thì cơ bản</Text>
+          <Text style={styles.sectionTitle}>{strings.tenses.sectionBasic}</Text>
         </View>
 
         {filteredTenses.map((tense) => {
@@ -111,10 +110,12 @@ export default function Tenses() {
 
             <View style={styles.textContainer}>
               <View style={styles.titleRow}>
-                <Text style={styles.boxTitle}>{tense.title}</Text>
+                <Text style={styles.boxTitle}>
+                  {tenseVietnameseNames[tense.link.split("/").pop() ?? ""] ?? tense.title} ({tense.title})
+                </Text>
                 {index < 3 && (
                   <View style={styles.popularBadge}>
-                    <Text style={styles.popularText}>Popular</Text>
+                    <Text style={styles.popularText}>{strings.tenses.popular}</Text>
                   </View>
                 )}
               </View>
@@ -140,35 +141,6 @@ export default function Tenses() {
           );
         })}
 
-        {/* New Grammar Section */}
-        <View style={styles.newGrammarSection}>
-          <LinearGradient
-            colors={["#FFF7E0", "#FFF0C8"]}
-            style={styles.newGrammarContainer}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-          >
-            <View style={styles.newGrammarContent}>
-              <View style={styles.newBadge}>
-                <MaterialIcons name="new-releases" size={14} color="#FFF" />
-                <Text style={styles.newBadgeText}>NEW</Text>
-              </View>
-
-              <Text style={styles.newGrammarTitle}>Master Advanced Tenses</Text>
-              <Text style={styles.newGrammarSubtitle}>
-                Our latest grammar lessons include perfect continuous forms and
-                conditional tenses
-              </Text>
-
-            </View>
-
-            <Image
-              source={require("../../assets/images/grammar/tenses.png")}
-              style={styles.newGrammarImage}
-            />
-          </LinearGradient>
-        </View>
-
         {/* Practice Section */}
         <View style={styles.practiceSection}>
           <LinearGradient
@@ -178,9 +150,9 @@ export default function Tenses() {
             end={{ x: 1, y: 1 }}
           >
             <View style={styles.practiceContent}>
-              <Text style={styles.practiceTitle}>Daily Practice</Text>
+              <Text style={styles.practiceTitle}>{strings.tenses.practiceTitle}</Text>
               <Text style={styles.practiceSubtitle}>
-                Complete today's tense exercises to improve your skills
+                {strings.tenses.practiceDescription}
               </Text>
 
               <TouchableOpacity
@@ -189,7 +161,7 @@ export default function Tenses() {
                   router.push({ pathname: "/game", params: { skill: "grammar" } })
                 }
               >
-                <Text style={styles.practiceButtonText}>Start Practice</Text>
+                <Text style={styles.practiceButtonText}>{strings.tenses.startPractice}</Text>
                 <Feather
                   name="play"
                   size={14}
@@ -202,11 +174,11 @@ export default function Tenses() {
             <View style={styles.practiceStatsContainer}>
               <View style={styles.practiceStatItem}>
                 <Text style={styles.practiceStatValue}>85%</Text>
-                <Text style={styles.practiceStatLabel}>Accuracy</Text>
+                <Text style={styles.practiceStatLabel}>{strings.tenses.accuracy}</Text>
               </View>
               <View style={styles.practiceStatItem}>
                 <Text style={styles.practiceStatValue}>12</Text>
-                <Text style={styles.practiceStatLabel}>Day Streak</Text>
+                <Text style={styles.practiceStatLabel}>{strings.tenses.dayStreak}</Text>
               </View>
             </View>
           </LinearGradient>

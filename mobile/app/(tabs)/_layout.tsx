@@ -4,6 +4,7 @@ import { Platform, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { HapticTab } from "@/components/HapticTab";
 import { Colors } from "@/constants/Colors";
+import { strings } from "@/constants/strings";
 
 export default function TabLayout() {
   return (
@@ -24,14 +25,14 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Từ vựng",
+          title: strings.tabs.vocabulary,
           tabBarIcon: () => <Image source={require('@/assets/images/tabbar/vocab.png')} style={{ width: 28, height: 28 }} />,
         }}
       />
       <Tabs.Screen
         name="review"
         options={{
-          title: "Ôn tập",
+          title: strings.tabs.review,
           tabBarIcon: ({ color }) => (
             <Ionicons name="albums-outline" size={28} color={color} />
           ),
@@ -40,14 +41,14 @@ export default function TabLayout() {
       <Tabs.Screen
         name="grammar"
         options={{
-          title: "Ngữ pháp",
+          title: strings.tabs.grammar,
           tabBarIcon: () => <Image source={require('@/assets/images/tabbar/grammar.png')} style={{ width: 28, height: 28 }} />,
         }}
       />
       <Tabs.Screen
         name="timer"
         options={{
-          title: "Hẹn giờ",
+          title: strings.tabs.timer,
           tabBarIcon: () => <Image source={require('@/assets/images/tabbar/streak.png')} style={{ width: 28, height: 28 }} />,
         }}
       />
@@ -55,7 +56,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="chat"
         options={{
-          title: "Lixi AI",
+          title: strings.tabs.chat,
           tabBarIcon: () => <Image source={require('@/assets/images/tabbar/bot.png')} style={{ width: 28, height: 28 }} />,
         }}
       />

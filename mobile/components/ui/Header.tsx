@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { Feather } from "@expo/vector-icons";
 import { StyleSheet, View, TouchableOpacity, Text } from 'react-native';
+import { strings } from "@/constants/strings";
 
 type HeaderProps = {
   title?: string;
@@ -12,7 +13,7 @@ type HeaderProps = {
 };
 
 export default function Header({
-  title = "Header",
+  title = strings.common.headerDefault,
   showBackButton = true,
   onBack,
   rightIcon,

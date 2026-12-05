@@ -16,6 +16,7 @@ import { Ionicons } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";
 import { chatStyles as styles } from "@/components/chat/chatStyles";
 import { api } from "@/services/api";
+import { strings } from "@/constants/strings";
 
 // Message types
 type MessageType = {
@@ -29,7 +30,7 @@ export default function ChatScreen() {
   const [messages, setMessages] = useState<MessageType[]>([
     {
       id: "1",
-      text: "Xin chào! Mình là LixiLearn AI Mentor, trợ lý đồng hành cùng bạn học tiếng Anh. Bạn có thể hỏi mình về từ vựng, ngữ pháp hoặc luyện viết câu nhé!",
+      text: strings.chat.welcome,
       isUser: false,
       timestamp: new Date(),
     },
@@ -47,7 +48,7 @@ export default function ChatScreen() {
     try {
       const { reply } = await api.sendChat(userMessage);
       if (reply.toLowerCase().includes("not configured")) {
-        return "Lixi AI chưa được cấu hình khóa dịch vụ. Bạn vẫn có thể tiếp tục học trong ứng dụng.";
+        return strings.chat.keyMissing;
       }
       return reply;
     } finally {
@@ -89,7 +90,7 @@ export default function ChatScreen() {
       setSendError(
         error instanceof Error
           ? error.message
-          : "Không gửi được tin nhắn. Vui lòng thử lại.",
+          : strings.chat.sendFailedFallback,
       );
     }
   };
@@ -148,7 +149,7 @@ export default function ChatScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
-      <Header title="LixiLearn AI🤖" />
+      <Header title={strings.tabs.chat} />
 
       <View style={styles.container}>
         <FlatList
@@ -162,13 +163,13 @@ export default function ChatScreen() {
         {/* Typing indicator */}
         {isLoading && (
           <View style={styles.typingIndicator}>
-            <Text style={styles.typingText}>Lixi AI đang nhập...</Text>
+            <Text style={styles.typingText}>{strings.chat.typing}</Text>
             <ActivityIndicator size="small" color="#6b7280" />
           </View>
         )}
         {sendError ? (
           <Text accessibilityRole="alert" style={styles.sendError}>
-            Không gửi được tin nhắn: {sendError}
+            {strings.chat.sendFailed(sendError)}
           </Text>
         ) : null}
 
@@ -184,7 +185,7 @@ export default function ChatScreen() {
               value={inputText}
               onChangeText={setInputText}
               editable={!isLoading}
-              placeholder="Nhập tin nhắn... )_"
+              placeholder={strings.chat.placeholder}
               placeholderTextColor="#9ca3af"
               multiline
               maxLength={500}

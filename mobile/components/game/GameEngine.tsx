@@ -10,6 +10,7 @@ import {
 import { api, type PlayableQuestion } from "@/services/api";
 import { theme } from "@/constants/theme";
 import { gameStyles as styles } from "@/components/game/gameStyles";
+import { strings } from "@/constants/strings";
 import GameResults from "@/components/game/GameResults";
 
 interface GameEngineProps {
@@ -80,7 +81,7 @@ export default function GameEngine({
       }
     } catch (error) {
       setSubmitError(
-        error instanceof Error ? error.message : "Không thể lưu kết quả.",
+        error instanceof Error ? error.message : strings.game.saveFailed,
       );
     } finally {
       setIsSubmitting(false);
@@ -132,6 +133,11 @@ export default function GameEngine({
         Câu {currentIndex + 1} / {questions.length}
       </Text>
       <View style={styles.questionCard}>
+        <Text style={styles.feedbackText}>
+          {question.gameType === "fill_blank"
+            ? strings.game.fillMissingWord
+            : strings.game.chooseAnswer}
+        </Text>
         <Text style={styles.prompt}>{question.prompt}</Text>
         {question.gameType === "multiple_choice" ? (
           <View style={styles.options}>
@@ -158,12 +164,12 @@ export default function GameEngine({
           </View>
         ) : (
           <TextInput
-            accessibilityLabel="Câu trả lời"
+            accessibilityLabel={strings.game.answer}
             style={styles.input}
             value={answer}
             onChangeText={setAnswer}
             editable={!isAnswered && pendingAnswer === null}
-            placeholder="Nhập câu trả lời"
+            placeholder={strings.game.answerPlaceholder}
             autoCapitalize="none"
             returnKeyType="done"
             onSubmitEditing={() => void submitAnswer()}
@@ -183,11 +189,11 @@ export default function GameEngine({
                 !wasCorrect && styles.feedbackTitleIncorrect,
               ]}
             >
-              {wasCorrect ? "Chính xác!" : "Chưa chính xác"}
+              {wasCorrect ? strings.game.correct : strings.game.incorrect}
             </Text>
             {!wasCorrect ? (
               <Text style={styles.feedbackText}>
-                Đáp án: {question.answer}
+                {strings.game.answerLabel}: {question.answer}
               </Text>
             ) : null}
             <Text style={styles.feedbackText}>{question.explanation}</Text>
@@ -206,8 +212,8 @@ export default function GameEngine({
           >
             <Text style={styles.submitText}>
               {currentIndex + 1 === questions.length
-                ? "Xem kết quả"
-                : "Câu tiếp theo"}
+                ? strings.game.seeResults
+                : strings.game.next}
             </Text>
           </TouchableOpacity>
         ) : (
@@ -224,7 +230,7 @@ export default function GameEngine({
               <ActivityIndicator color={theme.colors.white} />
             ) : (
               <Text style={styles.submitText}>
-                {pendingAnswer ? "Gửi lại kết quả" : "Kiểm tra"}
+                {pendingAnswer ? strings.game.retrySave : strings.game.check}
               </Text>
             )}
           </TouchableOpacity>

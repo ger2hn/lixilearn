@@ -2,6 +2,7 @@ import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import { getNotificationWeekdays } from "@/components/screens/timer/reminder-weekdays";
 import type { Reminder } from "@/components/screens/timer/types";
+import { strings } from "@/constants/strings";
 
 const REMINDER_CHANNEL_ID = "study-reminders";
 
@@ -19,7 +20,7 @@ export async function scheduleReminderNotification(
 ): Promise<string | null> {
   const weekdays = getNotificationWeekdays(reminder.days);
   if (weekdays.length === 0) {
-    throw new Error("Hãy chọn ít nhất một ngày trong tuần.");
+    throw new Error(strings.timer.selectDayRequired);
   }
 
   const [hours, minutes] = reminder.time.split(":").map(Number);
@@ -31,13 +32,13 @@ export async function scheduleReminderNotification(
     minutes < 0 ||
     minutes > 59
   ) {
-    throw new Error("Thời gian nhắc nhở không hợp lệ.");
+    throw new Error(strings.timer.invalidTime);
   }
 
   if (Platform.OS === "android") {
     try {
       await Notifications.setNotificationChannelAsync(REMINDER_CHANNEL_ID, {
-        name: "Nhắc nhở học tập",
+        name: strings.timer.channelName,
         importance: Notifications.AndroidImportance.DEFAULT,
       });
       logReminderDiagnostic("Đã tạo/cập nhật notification channel.", {
@@ -46,7 +47,7 @@ export async function scheduleReminderNotification(
     } catch (error) {
       console.error("[Reminder] Không tạo được notification channel.", error);
       throw new Error(
-        "Không thể thiết lập kênh thông báo. Hãy kiểm tra cài đặt thông báo của ứng dụng.",
+        strings.timer.channelSetupFailed,
       );
     }
   }
@@ -56,7 +57,7 @@ export async function scheduleReminderNotification(
     currentPermissions = await Notifications.getPermissionsAsync();
   } catch (error) {
     console.error("[Reminder] Không đọc được trạng thái quyền thông báo.", error);
-    throw new Error("Không thể kiểm tra quyền thông báo trên thiết bị.");
+    throw new Error(strings.timer.permissionCheckFailed);
   }
   logReminderDiagnostic("Đã đọc trạng thái quyền thông báo.", {
     granted: currentPermissions.granted,
@@ -69,7 +70,7 @@ export async function scheduleReminderNotification(
       permissions = await Notifications.requestPermissionsAsync();
     } catch (error) {
       console.error("[Reminder] Yêu cầu quyền thông báo thất bại.", error);
-      throw new Error("Không thể yêu cầu quyền thông báo trên thiết bị.");
+      throw new Error(strings.timer.permissionRequestFailed);
     }
   }
   logReminderDiagnostic("Đã hoàn tất yêu cầu quyền thông báo.", {
@@ -81,21 +82,19 @@ export async function scheduleReminderNotification(
     return null;
   }
 
-  const messages = [
-    "Đã đến giờ học tiếng Anh rồi! 🇬🇧",
-    "Bạn ơi, hãy dành 10 phút học tiếng Anh nào!",
-    "Streak của bạn sẽ mất nếu không học hôm nay đấy!",
-    `Đã đến giờ học ${reminder.category} rồi!`,
-    "Bạn còn nhớ cam kết học tiếng Anh không?",
+  const notificationMessage = strings.timer.notificationBodies[
+    Math.floor(Math.random() * strings.timer.notificationBodies.length)
   ];
-  const body = messages[Math.floor(Math.random() * messages.length)];
+  const body = typeof notificationMessage === "function"
+    ? notificationMessage(reminder.category)
+    : notificationMessage;
   const notificationIds: string[] = [];
 
   try {
     for (const weekday of weekdays) {
       const id = await Notifications.scheduleNotificationAsync({
         content: {
-          title: "⏰ LixiLearn AI nhắc bạn học tiếng Anh!",
+          title: strings.timer.notificationTitle,
           body,
           sound: "1.wav",
           badge: 1,
@@ -159,7 +158,7 @@ export async function cancelReminderNotifications(
     } catch (error) {
       console.error("[Reminder] Không hủy được lịch thông báo.", error);
       throw new Error(
-        "Không thể hủy lịch thông báo trên thiết bị. Vui lòng thử lại.",
+        strings.timer.cancelFailed,
       );
     }
   }

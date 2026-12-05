@@ -13,6 +13,7 @@ import { Feather } from '@expo/vector-icons';
 import Header from "@/components/ui/Header";
 import { sentences } from '@/data/sentences';
 import { SentenceItem } from '@/components/sentences/SentenceItem';
+import { strings } from '@/constants/strings';
 
 export default function Sentences() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -37,7 +38,7 @@ export default function Sentences() {
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
 
       <Header
-        title="Các loại câu"
+        title={strings.grammar.sentenceTypesCard}
         showBackButton={true}
       />
 
@@ -47,7 +48,7 @@ export default function Sentences() {
           <Feather name="search" size={18} color="#8E8E93" style={styles.searchIcon} />
           <TextInput
             style={styles.searchInput}
-            placeholder="Nhập loại câu..."
+            placeholder={strings.search.sentenceTypesPlaceholder}
             placeholderTextColor="#8E8E93"
             value={searchQuery}
             onChangeText={setSearchQuery}

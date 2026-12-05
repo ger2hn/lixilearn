@@ -40,7 +40,9 @@ export default function GrammarSearchResult({ item }: Props): React.ReactElement
         />
       </View>
       <View style={styles.textContainer}>
-        <Text style={styles.boxTitle}>{item.englishName}</Text>
+        <Text style={styles.boxTitle}>
+          {item.vietnameseName} ({item.englishName})
+        </Text>
         <Text style={styles.boxSubTitle}>
           {item.kind === "tense"
             ? strings.search.tenseCategory

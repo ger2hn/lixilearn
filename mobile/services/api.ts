@@ -1,5 +1,6 @@
 import { signOut } from "firebase/auth";
 import { getFirebaseAuth } from "@/services/firebase";
+import { strings } from "@/constants/strings";
 
 export type Skill = "vocabulary" | "grammar";
 export type GameType =
@@ -89,7 +90,7 @@ interface ApiRequestOptions {
 
 const API_REQUEST_TIMEOUT_MS = 15_000;
 const SESSION_EXPIRED_MESSAGE =
-  "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
+  strings.errors.sessionExpired;
 
 const apiBaseUrl = (
   process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:3000/api"
@@ -210,27 +211,27 @@ const updateMockProgress = (wordId: string, quality: number): void => {
   progress.lastReviewedAt = new Date().toISOString();
 };
 
-const getErrorMessage = (body: unknown, status: number): string => {
+const getErrorMessage = (_body: unknown, status: number): string => {
   if (status === 401) {
     return SESSION_EXPIRED_MESSAGE;
   }
-  if (
-    typeof body === "object" &&
-    body !== null &&
-    "message" in body &&
-    typeof body.message === "string"
-  ) {
-    return body.message;
+  switch (status) {
+    case 400:
+    case 422:
+      return strings.errors.apiBadRequest;
+    case 403:
+      return strings.errors.apiForbidden;
+    case 404:
+      return strings.errors.apiNotFound;
+    case 409:
+      return strings.errors.apiConflict;
+    case 429:
+      return strings.errors.apiRateLimited;
+    default:
+      return status >= 500
+        ? strings.errors.apiServerFailure
+        : strings.errors.apiGenericFailure;
   }
-  if (
-    typeof body === "object" &&
-    body !== null &&
-    "error" in body &&
-    typeof body.error === "string"
-  ) {
-    return body.error;
-  }
-  return `Yêu cầu thất bại (mã ${status}). Vui lòng thử lại.`;
 };
 
 const fetchWithTimeout = async (
@@ -246,10 +247,10 @@ const fetchWithTimeout = async (
     return await fetch(url, { ...init, signal: controller.signal });
   } catch (error) {
     if (controller.signal.aborted) {
-      throw new Error("Máy chủ phản hồi quá chậm. Vui lòng thử lại.");
+      throw new Error(strings.errors.apiTimeout);
     }
     if (error instanceof TypeError) {
-      throw new Error("Không thể kết nối máy chủ. Kiểm tra mạng rồi thử lại.");
+      throw new Error(strings.errors.apiNetwork);
     }
     throw error;
   } finally {
@@ -265,7 +266,7 @@ const getResponseBody = async (response: Response): Promise<unknown> => {
   try {
     return JSON.parse(responseText);
   } catch {
-    throw new Error("Máy chủ trả về dữ liệu không hợp lệ.");
+    throw new Error(strings.errors.apiMalformed);
   }
 };
 
@@ -284,7 +285,7 @@ const request = async <T>(
   const auth = getFirebaseAuth();
   const currentUser = auth.currentUser;
   if (!currentUser) {
-    throw new Error("Bạn cần đăng nhập để sử dụng dữ liệu học tập.");
+    throw new Error(strings.errors.loginRequired);
   }
 
   const init: RequestInit = {
@@ -313,7 +314,7 @@ const request = async <T>(
           : undefined;
       if (errorCode === "auth/network-request-failed") {
         throw new Error(
-          "Không thể làm mới phiên do lỗi mạng. Kiểm tra kết nối rồi thử lại.",
+          strings.errors.tokenRefreshNetwork,
         );
       }
       await endSession();

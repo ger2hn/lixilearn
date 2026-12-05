@@ -9,6 +9,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { WordItem } from "@/components/home/WordItem";
 import { vocabularyStyles as styles } from "@/components/home/vocabularyStyles";
 import type { VocabularyWord } from "@/types/vocabulary";
+import { strings } from "@/constants/strings";
 
 interface VocabularyResultsProps {
   words: VocabularyWord[];
@@ -41,7 +42,7 @@ export default function VocabularyResults({
       {isLoading ? (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="#4B79E4" />
-          <Text style={styles.loadingText}>Loading vocabulary data...</Text>
+          <Text style={styles.loadingText}>{strings.vocabulary.loading}</Text>
         </View>
       ) : loadError ? (
         <View style={styles.loadErrorContainer}>
@@ -53,7 +54,7 @@ export default function VocabularyResults({
             style={styles.retryButton}
             onPress={onRetry}
           >
-            <Text style={styles.retryButtonText}>Thử lại</Text>
+            <Text style={styles.retryButtonText}>{strings.vocabulary.retry}</Text>
           </TouchableOpacity>
         </View>
       ) : (
@@ -71,14 +72,14 @@ export default function VocabularyResults({
                 <>
                   <Ionicons name="bookmark-outline" size={48} color="#CCC" />
                   <Text style={styles.emptyText}>
-                    No bookmarked words found
+                    {strings.vocabulary.noSavedWords}
                   </Text>
                 </>
               ) : (
                 <>
                   <Ionicons name="search-outline" size={48} color="#CCC" />
                   <Text style={styles.emptyText}>
-                    No words found matching your filters
+                    {strings.vocabulary.noFilteredWords}
                   </Text>
                 </>
               )}
@@ -86,7 +87,7 @@ export default function VocabularyResults({
                 style={styles.resetButton}
                 onPress={onClearFilters}
               >
-                <Text style={styles.resetButtonText}>Reset Filters</Text>
+                <Text style={styles.resetButtonText}>{strings.vocabulary.resetFilters}</Text>
               </TouchableOpacity>
             </View>
           }

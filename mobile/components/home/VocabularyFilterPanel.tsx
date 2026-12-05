@@ -14,6 +14,7 @@ import {
 import { getPosColor } from "@/data/vocabulary";
 import { theme } from "@/constants/theme";
 import { vocabularyStyles as styles } from "@/components/home/vocabularyStyles";
+import { strings } from "@/constants/strings";
 
 interface VocabularyFilterPanelProps {
   activeFilters: FilterState;
@@ -31,15 +32,17 @@ interface VocabularyFilterPanelProps {
 }
 
 const FilterButton = ({
+  value,
   title,
   isActive,
   onPress,
 }: {
+  value: string;
   title: string;
   isActive: boolean;
   onPress: () => void;
 }) => {
-  const posColor = posOptions.includes(title) ? getPosColor(title).main : null;
+  const posColor = posOptions.includes(value) ? getPosColor(value).main : null;
   return (
     <TouchableOpacity
       style={[
@@ -103,7 +106,7 @@ export default function VocabularyFilterPanel({
           />
           <TextInput
             style={styles.searchInput}
-            placeholder="Search words"
+              placeholder={strings.vocabulary.searchPlaceholder}
             value={searchText}
             onChangeText={onSearchTextChange}
             autoFocus
@@ -125,7 +128,7 @@ export default function VocabularyFilterPanel({
             onPress={onToggleSearch}
           >
             <Ionicons name="search" size={18} color="#777" />
-            <Text style={styles.searchPromptText}>Tìm kiếm từ vựng</Text>
+            <Text style={styles.searchPromptText}>{strings.vocabulary.search}</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -134,12 +137,13 @@ export default function VocabularyFilterPanel({
         <View style={styles.filterSection}>
           <ScrollView showsVerticalScrollIndicator={false}>
             <View style={styles.filterRow}>
-              <Text style={styles.filterLabel}>Loại từ:</Text>
+              <Text style={styles.filterLabel}>{strings.vocabulary.partOfSpeech}</Text>
               <ScrollableFilterRow>
                 {posOptions.map((pos) => (
                   <FilterButton
                     key={pos}
-                    title={pos}
+                    value={pos}
+                    title={strings.vocabulary.partOfSpeechNames[pos] ?? pos}
                     isActive={activeFilters.pos.includes(pos)}
                     onPress={() => onTogglePos(pos)}
                   />
@@ -148,7 +152,7 @@ export default function VocabularyFilterPanel({
             </View>
 
             <View style={styles.filterRow}>
-              <Text style={styles.filterLabel}>Từ:</Text>
+              <Text style={styles.filterLabel}>{strings.vocabulary.letter}</Text>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -189,7 +193,7 @@ export default function VocabularyFilterPanel({
                 style={styles.clearFiltersButton}
                 onPress={onClearFilters}
               >
-                <Text style={styles.clearFiltersText}>Xoá</Text>
+                <Text style={styles.clearFiltersText}>{strings.vocabulary.clear}</Text>
               </TouchableOpacity>
             </View>
             <TouchableOpacity
@@ -199,7 +203,7 @@ export default function VocabularyFilterPanel({
             >
               <Ionicons name="play" size={18} color={theme.colors.white} />
               <Text style={styles.practiceButtonText}>
-                Luyện tập chữ {letter}
+                {strings.vocabulary.practiceLetter(letter)}
               </Text>
             </TouchableOpacity>
           </ScrollView>

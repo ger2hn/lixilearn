@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import type { Reminder } from "./types";
 import styles from "./timerStyles";
+import { strings } from "@/constants/strings";
 
 interface ReminderListProps {
   reminders: Reminder[];
@@ -16,13 +17,13 @@ interface ReminderListProps {
 }
 
 const dayLabels: Array<[keyof Reminder["days"], string]> = [
-  ["monday", "T2"],
-  ["tuesday", "T3"],
-  ["wednesday", "T4"],
-  ["thursday", "T5"],
-  ["friday", "T6"],
-  ["saturday", "T7"],
-  ["sunday", "CN"],
+  ["monday", strings.timer.weekdays[1]],
+  ["tuesday", strings.timer.weekdays[2]],
+  ["wednesday", strings.timer.weekdays[3]],
+  ["thursday", strings.timer.weekdays[4]],
+  ["friday", strings.timer.weekdays[5]],
+  ["saturday", strings.timer.weekdays[6]],
+  ["sunday", strings.timer.weekdays[0]],
 ];
 
 export default function ReminderList({
@@ -40,7 +41,7 @@ export default function ReminderList({
           style={styles.emptyImage}
         />
         <Text style={styles.emptyText}>
-          Chưa có nhắc nhở nào. Hãy thêm giờ học để duy trì thói quen!
+          {strings.timer.noReminders}
         </Text>
       </View>
     );
@@ -85,6 +86,8 @@ export default function ReminderList({
               thumbColor="#FFFFFF"
             />
             <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel={strings.timer.deleteReminder}
               style={styles.deleteButton}
               onPress={() => onDelete(reminder.id)}
             >

@@ -24,6 +24,7 @@ import {
 } from "@/services/api";
 import { orderByRecommendation } from "@/services/recommendation-order";
 import type { VocabularyWord } from "@/types/vocabulary";
+import { strings } from "@/constants/strings";
 
 interface ReviewItem {
   progress: WordProgress;
@@ -88,7 +89,7 @@ export default function ReviewScreen() {
         .map((progress) => progress.wordId);
       if (unknownWordIds.length > 0) {
         throw new Error(
-          `Không tìm thấy ${unknownWordIds.length} từ trong dữ liệu Oxford cục bộ.`,
+          strings.review.unknownWords(unknownWordIds.length),
         );
       }
 
@@ -97,7 +98,7 @@ export default function ReviewScreen() {
           const word = wordsById.get(progress.wordId);
           if (!word) {
             throw new Error(
-              `Không tìm thấy từ ${progress.wordId} trong dữ liệu Oxford cục bộ.`,
+              strings.review.unknownWord(progress.wordId),
             );
           }
           return { progress, word };
@@ -109,7 +110,7 @@ export default function ReviewScreen() {
     } catch (error) {
       if (requestId !== loadRequestId.current) return;
       setLoadError(
-        error instanceof Error ? error.message : "Không thể tải thẻ ôn tập.",
+        error instanceof Error ? error.message : strings.review.loadFailed,
       );
     } finally {
       if (requestId === loadRequestId.current) {
@@ -153,7 +154,7 @@ export default function ReviewScreen() {
       setIsFlipped(false);
     } catch (error) {
       setSubmitError(
-        error instanceof Error ? error.message : "Không thể lưu kết quả ôn tập.",
+        error instanceof Error ? error.message : strings.review.submitFailed,
       );
     } finally {
       setIsSubmitting(false);
@@ -165,7 +166,7 @@ export default function ReviewScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Header
-        title="Ôn tập"
+        title={strings.tabs.review}
         showBackButton={false}
         rightIcon={
           <Ionicons
@@ -179,7 +180,7 @@ export default function ReviewScreen() {
       {isLoading ? (
         <View style={styles.centered}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={styles.message}>Đang tải từ đến hạn...</Text>
+          <Text style={styles.message}>{strings.review.loading}</Text>
         </View>
       ) : loadError ? (
         <View style={styles.centered}>
@@ -191,7 +192,7 @@ export default function ReviewScreen() {
             style={styles.actionButton}
             onPress={() => void loadDueReviews()}
           >
-            <Text style={styles.actionButtonText}>Thử lại</Text>
+            <Text style={styles.actionButtonText}>{strings.common.retry}</Text>
           </TouchableOpacity>
         </View>
       ) : reviewItems.length === 0 ? (
@@ -201,7 +202,7 @@ export default function ReviewScreen() {
             size={48}
             color={theme.colors.success}
           />
-          <Text style={styles.message}>Hiện không có từ nào đến hạn ôn.</Text>
+          <Text style={styles.message}>{strings.review.noDueWords}</Text>
         </View>
       ) : completed ? (
         <View style={styles.centered}>
@@ -211,14 +212,14 @@ export default function ReviewScreen() {
             color={theme.colors.success}
           />
           <Text style={styles.message}>
-            Hoàn thành! Bạn đã ôn {reviewItems.length} từ đến hạn.
+            {strings.review.completed(reviewItems.length)}
           </Text>
           <TouchableOpacity
             accessibilityRole="button"
             style={styles.actionButton}
             onPress={() => void loadDueReviews()}
           >
-            <Text style={styles.actionButtonText}>Cập nhật danh sách</Text>
+            <Text style={styles.actionButtonText}>{strings.review.refresh}</Text>
           </TouchableOpacity>
         </View>
       ) : currentItem ? (
@@ -234,7 +235,7 @@ export default function ReviewScreen() {
             error={recommendationError}
           />
           <Text style={styles.progressLabel}>
-            Thẻ {currentIndex + 1} / {reviewItems.length}
+            {strings.review.card(currentIndex + 1, reviewItems.length)}
           </Text>
           <FlashcardCard
             word={currentItem.word}

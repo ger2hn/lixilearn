@@ -14,6 +14,8 @@ import { theme } from "@/constants/theme";
 import { authStyles } from "@/components/auth/authStyles";
 import { api, isMockMode, type UserProfile } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
+import { strings } from "@/constants/strings";
+import { getAuthRequestErrorMessage } from "@/services/auth-request";
 
 export default function ProfileScreen() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -32,9 +34,7 @@ export default function ProfileScreen() {
       setDisplayName(currentProfile.displayName);
     } catch (error) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Không thể tải thông tin hồ sơ.",
+        getAuthRequestErrorMessage(error),
       );
     } finally {
       setIsLoading(false);
@@ -48,7 +48,7 @@ export default function ProfileScreen() {
   const handleSave = async () => {
     const normalizedName = displayName.trim();
     if (!normalizedName || !profile) {
-      setErrorMessage("Tên hiển thị không được để trống.");
+      setErrorMessage(strings.profile.emptyName);
       return;
     }
 
@@ -66,10 +66,10 @@ export default function ProfileScreen() {
       }
       setProfile(updatedProfile);
       setDisplayName(updatedProfile.displayName);
-      setNotice("Đã lưu tên hiển thị.");
+      setNotice(strings.profile.saved);
     } catch (error) {
       setErrorMessage(
-        error instanceof Error ? error.message : "Không thể lưu hồ sơ.",
+        getAuthRequestErrorMessage(error),
       );
     } finally {
       setIsSaving(false);
@@ -86,22 +86,22 @@ export default function ProfileScreen() {
       await signOut(getFirebaseAuth());
     } catch (error) {
       setErrorMessage(
-        error instanceof Error ? error.message : "Không thể đăng xuất.",
+        getAuthRequestErrorMessage(error),
       );
     }
   };
 
   const email = isMockMode
-    ? "Đăng nhập đã được bỏ qua"
+    ? strings.profile.mockEmail
     : getFirebaseAuth().currentUser?.email ?? "—";
 
   return (
     <SafeAreaView style={authStyles.safeArea}>
-      <Header title="Hồ sơ" />
+      <Header title={strings.profile.title} />
       {isLoading ? (
         <View style={authStyles.center}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={authStyles.helpText}>Đang tải hồ sơ...</Text>
+          <Text style={authStyles.helpText}>{strings.profile.loading}</Text>
         </View>
       ) : errorMessage && !profile ? (
         <View style={authStyles.center}>
@@ -113,34 +113,29 @@ export default function ProfileScreen() {
             style={authStyles.secondaryButton}
             onPress={loadProfile}
           >
-            <Text style={authStyles.secondaryButtonText}>Thử lại</Text>
+            <Text style={authStyles.secondaryButtonText}>{strings.profile.retry}</Text>
           </TouchableOpacity>
         </View>
       ) : profile ? (
         <View style={authStyles.profileContent}>
           {isMockMode ? (
             <Text style={authStyles.helpText}>
-              Chế độ mock đang bật; tài khoản không bắt buộc.
+              {strings.profile.mockEnabled}
             </Text>
           ) : null}
 
-          <Text style={authStyles.label}>Email</Text>
+          <Text style={authStyles.label}>{strings.profile.email}</Text>
           <Text style={authStyles.readOnly}>{email}</Text>
 
-          <Text style={authStyles.label}>Tên hiển thị</Text>
+          <Text style={authStyles.label}>{strings.profile.displayName}</Text>
           <TextInput
-            accessibilityLabel="Tên hiển thị"
+            accessibilityLabel={strings.profile.displayName}
             style={authStyles.input}
             value={displayName}
             onChangeText={setDisplayName}
             editable={!isSaving}
             maxLength={80}
           />
-
-          <Text style={authStyles.label}>Đồng ý dữ liệu học tập</Text>
-          <Text style={authStyles.readOnly}>
-            {profile.consentData ? "Đã đồng ý" : "Chưa đồng ý"}
-          </Text>
 
           {errorMessage ? (
             <Text accessibilityRole="alert" style={authStyles.error}>
@@ -161,7 +156,7 @@ export default function ProfileScreen() {
             {isSaving ? (
               <ActivityIndicator color={theme.colors.white} />
             ) : (
-              <Text style={authStyles.primaryButtonText}>Lưu thay đổi</Text>
+              <Text style={authStyles.primaryButtonText}>{strings.profile.save}</Text>
             )}
           </TouchableOpacity>
 
@@ -171,7 +166,7 @@ export default function ProfileScreen() {
               style={authStyles.signOutButton}
               onPress={handleSignOut}
             >
-              <Text style={authStyles.signOutText}>Đăng xuất</Text>
+              <Text style={authStyles.signOutText}>{strings.profile.signOut}</Text>
             </TouchableOpacity>
           ) : null}
         </View>

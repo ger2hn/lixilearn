@@ -20,6 +20,7 @@ import { authStyles } from "@/components/auth/authStyles";
 import { api, isMockMode } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
 import { withAuthRequestTimeout } from "@/services/auth-request";
+import { strings } from "@/constants/strings";
 
 export default function RegisterScreen() {
   const [displayName, setDisplayName] = useState("");
@@ -35,12 +36,12 @@ export default function RegisterScreen() {
     const normalizedName = displayName.trim();
     if (!normalizedName || !normalizedEmail || password.length < 6) {
       setErrorMessage(
-        "Nhập tên, email hợp lệ và mật khẩu có ít nhất 6 ký tự.",
+        strings.auth.invalidRegister,
       );
       return;
     }
     if (!consentData) {
-      setErrorMessage("Bạn cần đồng ý thu thập dữ liệu học tập để đăng ký.");
+      setErrorMessage(strings.auth.consentRequired);
       return;
     }
 
@@ -77,7 +78,7 @@ export default function RegisterScreen() {
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : "Không thể hoàn tất đăng ký. Hãy thử lại.",
+          : strings.auth.registerFailed,
       );
     } finally {
       setIsSubmitting(false);
@@ -95,30 +96,30 @@ export default function RegisterScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={authStyles.card}>
-            <Text style={authStyles.title}>Tạo tài khoản</Text>
+            <Text style={authStyles.title}>{strings.auth.registerTitle}</Text>
             <Text style={authStyles.subtitle}>
-              Đồng bộ tiến độ học tập của bạn trên LixiLearn.
+              {strings.auth.registerSubtitle}
             </Text>
 
-            <Text style={authStyles.label}>Tên hiển thị</Text>
+            <Text style={authStyles.label}>{strings.auth.displayName}</Text>
             <TextInput
-              accessibilityLabel="Tên hiển thị"
+              accessibilityLabel={strings.auth.displayName}
               style={authStyles.input}
               value={displayName}
               onChangeText={setDisplayName}
-              placeholder="Tên của bạn"
+              placeholder={strings.auth.namePlaceholder}
               autoComplete="name"
               textContentType="name"
               editable={!isSubmitting}
             />
 
-            <Text style={authStyles.label}>Email</Text>
+            <Text style={authStyles.label}>{strings.auth.email}</Text>
             <TextInput
-              accessibilityLabel="Email"
+              accessibilityLabel={strings.auth.email}
               style={authStyles.input}
               value={email}
               onChangeText={setEmail}
-              placeholder="you@example.com"
+              placeholder={strings.auth.emailPlaceholder}
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
@@ -126,13 +127,13 @@ export default function RegisterScreen() {
               editable={!isSubmitting}
             />
 
-            <Text style={authStyles.label}>Mật khẩu</Text>
+            <Text style={authStyles.label}>{strings.auth.password}</Text>
             <TextInput
-              accessibilityLabel="Mật khẩu"
+              accessibilityLabel={strings.auth.password}
               style={authStyles.input}
               value={password}
               onChangeText={setPassword}
-              placeholder="Ít nhất 6 ký tự"
+              placeholder={strings.auth.passwordPlaceholder}
               secureTextEntry
               autoComplete="new-password"
               textContentType="newPassword"
@@ -157,8 +158,7 @@ export default function RegisterScreen() {
                 ) : null}
               </View>
               <Text style={authStyles.consentText}>
-                Tôi đồng ý để LixiLearn thu thập dữ liệu học tập nhằm lưu tiến
-                độ và cá nhân hóa nội dung.
+                {strings.auth.consentText}
               </Text>
             </TouchableOpacity>
 
@@ -181,18 +181,18 @@ export default function RegisterScreen() {
                 <ActivityIndicator color={theme.colors.white} />
               ) : (
                 <Text style={authStyles.primaryButtonText}>
-                  {accountCreated ? "Thử lưu lại" : "Tạo tài khoản"}
+                  {accountCreated ? strings.auth.retryRegister : strings.auth.register}
                 </Text>
               )}
             </TouchableOpacity>
 
             <View style={authStyles.footer}>
-              <Text style={authStyles.footerText}>Đã có tài khoản?</Text>
+              <Text style={authStyles.footerText}>{strings.auth.hasAccount}</Text>
               <TouchableOpacity
                 accessibilityRole="button"
                 onPress={() => router.replace("/(auth)/login")}
               >
-                <Text style={authStyles.link}>Đăng nhập</Text>
+                <Text style={authStyles.link}>{strings.auth.login}</Text>
               </TouchableOpacity>
             </View>
           </View>

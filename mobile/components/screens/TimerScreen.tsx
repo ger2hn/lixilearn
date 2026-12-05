@@ -11,8 +11,9 @@ import {
   cancelReminderNotifications,
   scheduleReminderNotification,
 } from "@/services/reminder-notifications";
+import { strings } from "@/constants/strings";
 
-const categories = ["Từ vựng", "Ngữ pháp", "Đọc hiểu", "Nghe", "Nói"];
+const categories = [...strings.timer.categories];
 
 function getErrorMessage(error: unknown): string {
   return error instanceof Error
@@ -41,7 +42,7 @@ export default function TimerScreen() {
     saturday: true,
     sunday: true,
   });
-  const [selectedCategory, setSelectedCategory] = useState("Từ vựng");
+  const [selectedCategory, setSelectedCategory] = useState<string>(categories[0]);
 
   const addReminder = async (): Promise<void> => {
     const time = selectedTime.toLocaleTimeString([], {
@@ -61,8 +62,8 @@ export default function TimerScreen() {
       const notificationId = await scheduleReminderNotification(newReminder);
       if (!notificationId) {
         Alert.alert(
-          "Cần quyền thông báo",
-          "Hãy cho phép LixiLearn gửi thông báo trong phần cài đặt của điện thoại.",
+          strings.timer.permissionTitle,
+          strings.timer.permissionMessage,
         );
         return;
       }
@@ -72,10 +73,10 @@ export default function TimerScreen() {
       setReminders(updatedReminders);
       await saveReminders(updatedReminders);
       setShowModal(false);
-      Alert.alert("Thành công", `Đã tạo nhắc nhở học tiếng Anh lúc ${time}`);
+      Alert.alert(strings.timer.successTitle, strings.timer.createdAt(time));
     } catch (error) {
       console.error("[Reminder] Tạo nhắc nhở thất bại.", error);
-      Alert.alert("Không thể tạo nhắc nhở", getErrorMessage(error));
+      Alert.alert(strings.timer.createFailed, getErrorMessage(error));
     }
   };
 
@@ -88,7 +89,7 @@ export default function TimerScreen() {
       await saveReminders(updatedReminders);
     } catch (error) {
       console.error("[Reminder] Xóa nhắc nhở thất bại.", error);
-      Alert.alert("Không thể xóa nhắc nhở", getErrorMessage(error));
+      Alert.alert(strings.timer.deleteFailed, getErrorMessage(error));
     }
   };
 
@@ -112,8 +113,8 @@ export default function TimerScreen() {
         });
         if (!notificationId) {
           Alert.alert(
-            "Cần quyền thông báo",
-            "Hãy cho phép LixiLearn gửi thông báo trong phần cài đặt của điện thoại.",
+            strings.timer.permissionTitle,
+            strings.timer.permissionMessage,
           );
           return;
         }
@@ -127,7 +128,7 @@ export default function TimerScreen() {
       await saveReminders(updatedReminders);
     } catch (error) {
       console.error("[Reminder] Cập nhật nhắc nhở thất bại.", error);
-      Alert.alert("Không thể cập nhật nhắc nhở", getErrorMessage(error));
+      Alert.alert(strings.timer.updateFailed, getErrorMessage(error));
     }
   };
 
@@ -148,9 +149,9 @@ export default function TimerScreen() {
   const simulateCompletedLesson = async (): Promise<void> => {
     await updateStreak();
     Alert.alert(
-      "Bài học hoàn thành!",
-      `Chúc mừng! Bạn đã duy trì ${streakCount} ngày liên tiếp.`,
-      [{ text: "Tuyệt vời!" }],
+      strings.timer.lessonCompleted,
+      strings.timer.streakMessage(streakCount),
+      [{ text: strings.timer.great }],
     );
   };
 
@@ -163,7 +164,7 @@ export default function TimerScreen() {
       />
 
       <View style={styles.remindersSection}>
-        <Text style={styles.sectionTitle}>Nhắc nhở của bạn</Text>
+        <Text style={styles.sectionTitle}>{strings.timer.reminders}</Text>
         <ScrollView style={styles.remindersContainer}>
           <ReminderList
             reminders={reminders}

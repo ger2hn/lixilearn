@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import type { ReminderDays } from "./types";
 import styles from "./timerStyles";
+import { strings } from "@/constants/strings";
 
 interface ReminderEditorModalProps {
   visible: boolean;
@@ -27,13 +28,13 @@ interface ReminderEditorModalProps {
 }
 
 const selectableDays: Array<[keyof ReminderDays, string]> = [
-  ["monday", "T2"],
-  ["tuesday", "T3"],
-  ["wednesday", "T4"],
-  ["thursday", "T5"],
-  ["friday", "T6"],
-  ["saturday", "T7"],
-  ["sunday", "CN"],
+  ["monday", strings.timer.weekdays[1]],
+  ["tuesday", strings.timer.weekdays[2]],
+  ["wednesday", strings.timer.weekdays[3]],
+  ["thursday", strings.timer.weekdays[4]],
+  ["friday", strings.timer.weekdays[5]],
+  ["saturday", strings.timer.weekdays[6]],
+  ["sunday", strings.timer.weekdays[0]],
 ];
 
 export default function ReminderEditorModal({
@@ -62,15 +63,15 @@ export default function ReminderEditorModal({
       <View style={styles.modalContainer}>
         <View style={styles.modalContent}>
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>Tạo nhắc nhở học tập</Text>
-            <TouchableOpacity onPress={onClose}>
+            <Text style={styles.modalTitle}>{strings.timer.createReminder}</Text>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={strings.common.cancel} onPress={onClose}>
               <Ionicons name="close" size={24} color="#333" />
             </TouchableOpacity>
           </View>
 
           <ScrollView style={styles.modalScroll}>
             <View style={styles.fieldContainer}>
-              <Text style={styles.fieldLabel}>Chọn thời gian</Text>
+              <Text style={styles.fieldLabel}>{strings.timer.chooseTime}</Text>
               <TouchableOpacity
                 style={styles.timePickerButton}
                 onPress={onTimePickerOpen}
@@ -96,7 +97,7 @@ export default function ReminderEditorModal({
             )}
 
             <View style={styles.fieldContainer}>
-              <Text style={styles.fieldLabel}>Chọn ngày trong tuần</Text>
+              <Text style={styles.fieldLabel}>{strings.timer.chooseDays}</Text>
               <View style={styles.daysSelection}>
                 {selectableDays.map(([day, label]) => (
                   <TouchableOpacity
@@ -119,12 +120,12 @@ export default function ReminderEditorModal({
                 ))}
               </View>
               <Text style={styles.daysSelected}>
-                Đã chọn {selectedDaysCount} ngày
+                {strings.timer.daysSelected(selectedDaysCount)}
               </Text>
             </View>
 
             <View style={styles.fieldContainer}>
-              <Text style={styles.fieldLabel}>Chọn kỹ năng</Text>
+              <Text style={styles.fieldLabel}>{strings.timer.chooseSkill}</Text>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -158,7 +159,7 @@ export default function ReminderEditorModal({
           </ScrollView>
 
           <TouchableOpacity style={styles.saveButton} onPress={onSave}>
-            <Text style={styles.saveButtonText}>Tạo nhắc nhở</Text>
+            <Text style={styles.saveButtonText}>{strings.timer.createReminder}</Text>
           </TouchableOpacity>
         </View>
       </View>

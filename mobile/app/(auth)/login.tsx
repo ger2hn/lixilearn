@@ -17,6 +17,7 @@ import { authStyles } from "@/components/auth/authStyles";
 import { getFirebaseAuth } from "@/services/firebase";
 import { isMockMode } from "@/services/api";
 import { withAuthRequestTimeout } from "@/services/auth-request";
+import { strings } from "@/constants/strings";
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
@@ -27,7 +28,7 @@ export default function LoginScreen() {
   const handleLogin = async () => {
     const normalizedEmail = email.trim();
     if (!normalizedEmail || !password) {
-      setErrorMessage("Nhập email và mật khẩu để tiếp tục.");
+      setErrorMessage(strings.auth.invalidLogin);
       return;
     }
 
@@ -48,7 +49,7 @@ export default function LoginScreen() {
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : "Đăng nhập không thành công. Hãy thử lại.",
+          : strings.auth.loginFailed,
       );
     } finally {
       setIsSubmitting(false);
@@ -66,18 +67,18 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={authStyles.card}>
-            <Text style={authStyles.title}>Chào mừng bạn</Text>
+            <Text style={authStyles.title}>{strings.auth.loginTitle}</Text>
             <Text style={authStyles.subtitle}>
-              Đăng nhập để tiếp tục học cùng LixiLearn.
+              {strings.auth.loginSubtitle}
             </Text>
 
-            <Text style={authStyles.label}>Email</Text>
+            <Text style={authStyles.label}>{strings.auth.email}</Text>
             <TextInput
-              accessibilityLabel="Email"
+              accessibilityLabel={strings.auth.email}
               style={authStyles.input}
               value={email}
               onChangeText={setEmail}
-              placeholder="you@example.com"
+              placeholder={strings.auth.emailPlaceholder}
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
@@ -85,13 +86,13 @@ export default function LoginScreen() {
               editable={!isSubmitting}
             />
 
-            <Text style={authStyles.label}>Mật khẩu</Text>
+            <Text style={authStyles.label}>{strings.auth.password}</Text>
             <TextInput
-              accessibilityLabel="Mật khẩu"
+              accessibilityLabel={strings.auth.password}
               style={authStyles.input}
               value={password}
               onChangeText={setPassword}
-              placeholder="Nhập mật khẩu"
+              placeholder={strings.auth.passwordPlaceholder}
               secureTextEntry
               autoComplete="password"
               textContentType="password"
@@ -116,17 +117,17 @@ export default function LoginScreen() {
               {isSubmitting ? (
                 <ActivityIndicator color={theme.colors.white} />
               ) : (
-                <Text style={authStyles.primaryButtonText}>Đăng nhập</Text>
+                <Text style={authStyles.primaryButtonText}>{strings.auth.login}</Text>
               )}
             </TouchableOpacity>
 
             <View style={authStyles.footer}>
-              <Text style={authStyles.footerText}>Chưa có tài khoản?</Text>
+              <Text style={authStyles.footerText}>{strings.auth.noAccount}</Text>
               <TouchableOpacity
                 accessibilityRole="button"
                 onPress={() => router.push("/(auth)/register")}
               >
-                <Text style={authStyles.link}>Đăng ký</Text>
+                <Text style={authStyles.link}>{strings.auth.signUp}</Text>
               </TouchableOpacity>
             </View>
           </View>

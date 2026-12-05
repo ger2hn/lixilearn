@@ -172,33 +172,4 @@ export const styles = StyleSheet.create({
     color: "#999",
     width: 30,
   },
-  newGrammarSection: {
-    marginBottom: 26,
-  },
-  newGrammarContainer: {
-    flexDirection: "row",
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 20,
-    overflow: "hidden",
-  },
-  newGrammarContent: {
-    flex: 1,
-  },
-  newGrammarTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#333",
-    marginTop: 8,
-    marginBottom: 4,
-  },
-  newGrammarSubtitle: {
-    fontSize: 13,
-    color: "#666",
-    marginBottom: 12,
-  },
-  newGrammarImage: {
-    width: 60,
-    height: 60,
-  },
 });

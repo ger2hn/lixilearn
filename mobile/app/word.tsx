@@ -15,6 +15,7 @@ import { useRoute, RouteProp } from "@react-navigation/native";
 import { playPronunciation } from "@/utils/playing-mp3";
 import { StatusBar } from "expo-status-bar";
 import { api } from "@/services/api";
+import { strings } from "@/constants/strings";
 
 // Type definitions
 interface Example {
@@ -62,8 +63,8 @@ export default function WordDetailScreen() {
     } catch (error) {
       setIsBookmarked(!nextBookmarked);
       Alert.alert(
-        "Không thể cập nhật từ đã lưu",
-        error instanceof Error ? error.message : "Vui lòng thử lại.",
+        strings.word.cannotUpdateBookmark,
+        error instanceof Error ? error.message : strings.word.retry,
       );
     } finally {
       setIsSavingBookmark(false);
@@ -87,7 +88,7 @@ export default function WordDetailScreen() {
       
       {/* Header */}
      <Header
-       title="Chi tiết từ"
+       title={strings.word.detail}
        showBackButton={true}
        rightIcon={
          <Ionicons
@@ -103,12 +104,14 @@ export default function WordDetailScreen() {
         {/* Word header section */}
         <View style={styles.wordSection}>
           <Text style={styles.wordText}>{word.word}</Text>
-          <Text style={styles.posLabel}>A. Class: {formatPos(word.pos)}</Text>
+          <Text style={styles.posLabel}>
+            {strings.word.class}: {strings.vocabulary.partOfSpeechNames[word.pos] ?? formatPos(word.pos)} ({formatPos(word.pos)})
+          </Text>
         </View>
         
         {/* Phonetic section */}
         <View style={styles.sectionContainer}>
-          <Text style={styles.sectionTitle}>B. Phonetic</Text>
+          <Text style={styles.sectionTitle}>{strings.word.phonetic}</Text>
           <View style={styles.phoneticBox}>
             <View style={styles.phoneticRow}>
               <TouchableOpacity 
@@ -117,7 +120,7 @@ export default function WordDetailScreen() {
               >
                 <Ionicons name="volume-medium" size={22} color="#fff" />
               </TouchableOpacity>
-              <Text style={styles.phoneticText}>{word.phonetic_text} (US)</Text>
+              <Text style={styles.phoneticText}>{word.phonetic_text} ({strings.word.us})</Text>
             </View>
             
             <View style={styles.phoneticRow}>
@@ -127,14 +130,14 @@ export default function WordDetailScreen() {
               >
                 <Ionicons name="volume-medium" size={22} color="#fff" />
               </TouchableOpacity>
-              <Text style={styles.phoneticText}>{word.phonetic_am_text} (UK)</Text>
+              <Text style={styles.phoneticText}>{word.phonetic_am_text} ({strings.word.uk})</Text>
             </View>
           </View>
         </View>
         
         {/* Definition section */}
         <View style={styles.sectionContainer}>
-          <Text style={styles.sectionTitle}>C. Definition</Text>
+          <Text style={styles.sectionTitle}>{strings.word.definition}</Text>
           
           {word.senses && word.senses.map((sense, index) => (
             <View key={index} style={styles.definitionBlock}>
@@ -144,7 +147,7 @@ export default function WordDetailScreen() {
               
               {sense.examples && sense.examples.length > 0 && (
                 <View style={styles.examplesContainer}>
-                  <Text style={styles.examplesLabel}>Examples:</Text>
+                  <Text style={styles.examplesLabel}>{strings.word.examples}</Text>
                   {sense.examples.map((example, exIndex) => (
                     <View key={exIndex} style={styles.exampleItem}>
                       <Text style={styles.exampleNumber}>{exIndex + 1}.</Text>

@@ -10,7 +10,6 @@ import {
 } from "react-native";
 import React, { useEffect, useMemo, useState } from "react";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
 import { useIsFocused } from "@react-navigation/native";
 import { router } from "expo-router";
 import Header from "@/components/ui/Header";
@@ -96,7 +95,7 @@ export default function Grammar(): React.ReactElement {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
       <Header
-        title="Ngữ pháp"
+        title={strings.grammar.title}
         showBackButton={true}
       />
 
@@ -175,7 +174,7 @@ export default function Grammar(): React.ReactElement {
           )
         ) : (
           <>
-        <Text style={styles.sectionTitle}>Các chủ đề cơ bản</Text>
+        <Text style={styles.sectionTitle}>{strings.grammar.basicTopics}</Text>
 
         <TouchableOpacity
           accessibilityRole="button"
@@ -189,8 +188,8 @@ export default function Grammar(): React.ReactElement {
             />
           </View>
           <View style={styles.textContainer}>
-            <Text style={styles.boxTitle}>Tenses (các thì cơ bản)</Text>
-            <Text style={styles.boxSubTitle}>13 tenses in English</Text>
+            <Text style={styles.boxTitle}>{strings.grammar.tensesCard}</Text>
+            <Text style={styles.boxSubTitle}>{strings.grammar.tensesCount}</Text>
             <View style={styles.progressContainer}>
               <View style={styles.progressBar}>
                 <View style={[styles.progressFill, { width: "75%" }]} />
@@ -213,8 +212,8 @@ export default function Grammar(): React.ReactElement {
             />
           </View>
           <View style={styles.textContainer}>
-            <Text style={styles.boxTitle}>Sentences (Các loại câu)</Text>
-            <Text style={styles.boxSubTitle}>Sentences in English</Text>
+            <Text style={styles.boxTitle}>{strings.grammar.sentenceTypesCard}</Text>
+            <Text style={styles.boxSubTitle}>{strings.grammar.sentenceTypesDescription}</Text>
             <View style={styles.progressContainer}>
               <View style={styles.progressBar}>
                 <View style={[styles.progressFill, { width: "40%" }]} />
@@ -225,20 +224,6 @@ export default function Grammar(): React.ReactElement {
           <MaterialIcons name="keyboard-arrow-right" size={24} color="#888" />
         </TouchableOpacity>
 
-        <View style={styles.newGrammarSection}>
-          <LinearGradient
-            colors={["#FFF7E0", "#FFF0C8"]}
-            style={styles.newGrammarContainer}
-          >
-            <View style={styles.newGrammarContent}>
-              <MaterialIcons name="new-releases" size={24} color="#FF9800" />
-              <Text style={styles.newGrammarTitle}>New Grammar Topics</Text>
-              <Text style={styles.newGrammarSubtitle}>
-                Explore our latest grammar lessons, updated weekly
-              </Text>
-            </View>
-          </LinearGradient>
-        </View>
           </>
         )}
       </ScrollView>

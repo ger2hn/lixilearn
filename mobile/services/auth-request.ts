@@ -1,8 +1,7 @@
+import { strings } from "@/constants/strings";
+
 const AUTH_REQUEST_TIMEOUT_MS = 20_000;
-const TIMEOUT_MESSAGE =
-  "Máy chủ chưa phản hồi. Kiểm tra kết nối mạng và địa chỉ API rồi thử lại.";
-const NETWORK_MESSAGE =
-  "Không thể kết nối. Kiểm tra Wi-Fi, cấu hình Firebase và địa chỉ API rồi thử lại.";
+const TIMEOUT_MESSAGE = strings.errors.authTimeout;
 
 function getErrorCode(error: unknown): string | undefined {
   if (
@@ -24,12 +23,19 @@ export function getAuthRequestErrorMessage(error: unknown): string {
     code === "auth/network-request-failed" ||
     /network request failed|failed to fetch|network error/i.test(message)
   ) {
-    return NETWORK_MESSAGE;
+    return strings.errors.authNetwork;
   }
   if (message === TIMEOUT_MESSAGE) {
     return TIMEOUT_MESSAGE;
   }
-  return message || "Không thể hoàn tất yêu cầu. Hãy thử lại.";
+  if (code === "auth/invalid-email") return strings.errors.authInvalidEmail;
+  if (code === "auth/email-already-in-use") return strings.errors.authEmailInUse;
+  if (code === "auth/weak-password") return strings.errors.authWeakPassword;
+  if (["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(code ?? "")) {
+    return strings.errors.authWrongCredentials;
+  }
+  if (code?.startsWith("auth/")) return strings.errors.authDefault;
+  return message || strings.errors.authDefault;
 }
 
 export async function withAuthRequestTimeout<T>(

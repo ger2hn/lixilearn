@@ -8,6 +8,7 @@ import {
   View,
   Text,
 } from "react-native";
+import { strings } from "@/constants/strings";
 
 const getPosColor = (pos: string) => {
   switch (pos) {
@@ -61,7 +62,9 @@ export const WordItem = ({ item, onToggleStar }: WordItemProps) => {
             </TouchableOpacity>
           </View>
           <View style={[styles.posTag, { backgroundColor: posColors.main }]}>
-            <Text style={styles.posTagText}>{item.pos}</Text>
+            <Text style={styles.posTagText}>
+              {strings.vocabulary.partOfSpeechNames[item.pos] ?? item.pos}
+            </Text>
           </View>
         </View>
 
@@ -69,7 +72,7 @@ export const WordItem = ({ item, onToggleStar }: WordItemProps) => {
           {item.status?.toLowerCase() === "mastered" && (
             <View style={styles.masteredTag}>
               <Ionicons name="checkmark-circle" size={14} color="#34A853" />
-              <Text style={styles.masteredTagText}>Mastered</Text>
+              <Text style={styles.masteredTagText}>{strings.vocabulary.mastered}</Text>
             </View>
           )}
         </View>

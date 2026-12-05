@@ -1,6 +1,7 @@
 import { FontAwesome5 } from "@expo/vector-icons";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import styles from "./timerStyles";
+import { strings } from "@/constants/strings";
 
 interface TimerSummaryProps {
   streakCount: number;
@@ -8,7 +9,7 @@ interface TimerSummaryProps {
   onCompleteLesson: () => void;
 }
 
-const weekDays = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+const weekDays = strings.timer.weekdays;
 
 export default function TimerSummary({
   streakCount,
@@ -18,7 +19,7 @@ export default function TimerSummary({
   return (
     <>
       <View style={styles.header}>
-        <Text style={styles.title}>Lịch học tiếng Anh</Text>
+        <Text style={styles.title}>{strings.timer.title}</Text>
         <Image
           source={{
             uri: "https://d35aaqx5ub95lt.cloudfront.net/images/owls/speaking.svg",
@@ -31,7 +32,7 @@ export default function TimerSummary({
         <View style={styles.streakInfo}>
           <FontAwesome5 name="fire" size={24} color="#FF9500" />
           <Text style={styles.streakText}>{streakCount}</Text>
-          <Text style={styles.streakLabel}>ngày</Text>
+          <Text style={styles.streakLabel}>{strings.timer.days}</Text>
         </View>
 
         <TouchableOpacity
@@ -39,13 +40,13 @@ export default function TimerSummary({
           onPress={onCompleteLesson}
         >
           <Text style={styles.completeButtonText}>
-            Hoàn thành bài học hôm nay
+            {strings.timer.completeLesson}
           </Text>
         </TouchableOpacity>
       </View>
 
       <View style={styles.weeklyProgress}>
-        <Text style={styles.sectionTitle}>Tiến độ tuần này</Text>
+        <Text style={styles.sectionTitle}>{strings.timer.weeklyProgress}</Text>
         <View style={styles.progressContainer}>
           {weekDays.map((day, index) => (
             <View key={day} style={styles.progressDay}>

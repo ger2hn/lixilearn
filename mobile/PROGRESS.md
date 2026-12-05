@@ -42,6 +42,13 @@ Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration  
 - [x] Xác minh: `npx tsc --noEmit` pass; `npx jest --runInBand` — 3 suites, 7 tests pass (bao gồm kiểm thử chuẩn hóa/tìm kiếm).
 - [ ] Chưa thử tìm kiếm/bookmark trên điện thoại thật.
 
+## Giai đoạn 2B (đang thực hiện, 2026-12-06)
+- [x] Đợt UI: Việt hóa nhãn/nút/hướng dẫn/thông báo ở app và tập trung chuỗi trong `constants/strings.ts`; ánh xạ lỗi Auth/API/nhắc nhở sang tiếng Việt.
+- [x] Gỡ hai khối quảng bá ngữ pháp cùng styles; bỏ dòng consent khỏi Profile nhưng giữ xác nhận consent bắt buộc khi đăng ký.
+- [ ] Dịch nội dung 13 thì và 8 loại câu sang tiếng Việt theo từng nhóm commit; giữ ví dụ tiếng Anh kèm nghĩa tiếng Việt.
+- [ ] Chờ quyết định riêng về nội dung câu hỏi grammar trên server: cả 13 JSON đều thiếu trường tiếng Việt cho `prompt` và `explanation`; chưa sửa JSON/schema.
+- [x] Kiểm tra đợt UI: `npx tsc --noEmit` pass; Jest — 3 suites, 7 tests pass.
+
 ## Vướng mắc / cần chủ dự án quyết định
 - Các thay đổi tích hợp hiện nằm trên `feat/integration`; `main` chưa có các commit tích hợp sau `290454f`.
 - Bookmark trên trang chi tiết từ đã được nối với API hiện tại trong Giai đoạn 1.

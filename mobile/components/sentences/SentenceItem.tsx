@@ -3,6 +3,7 @@ import { router, type Href } from "expo-router";
 import { Feather } from '@expo/vector-icons';
 import { useEffect, useState } from "react";
 import type { sentences } from "@/data/sentences";
+import { grammarDescriptions, grammarSearchNames, strings } from "@/constants/strings";
 import {
     Animated,
     TouchableOpacity,
@@ -14,6 +15,9 @@ import {
 type SentenceItemProps = (typeof sentences)[number];
 
 export const SentenceItem = (item: SentenceItemProps) => {
+    const sentenceId = item.link.split("/").pop() ?? "";
+    const vietnameseName = grammarSearchNames.sentences[sentenceId as keyof typeof grammarSearchNames.sentences];
+    const vietnameseDescription = grammarDescriptions.sentences[sentenceId as keyof typeof grammarDescriptions.sentences];
     const [animatedValue] = useState(new Animated.Value(0));
 
     useEffect(() => {
@@ -53,15 +57,17 @@ export const SentenceItem = (item: SentenceItemProps) => {
 
                 <View style={styles.sentenceInfo}>
                     <View style={styles.titleContainer}>
-                        <Text style={styles.sentenceTitle}>{item.title}</Text>
+                        <Text style={styles.sentenceTitle}>
+                            {vietnameseName ? `${vietnameseName} (${item.title})` : item.title}
+                        </Text>
                         {item.premium && (
                             <View style={styles.premiumBadge}>
                                 <Feather name="gift" size={10} color="#FFFFFF" />
-                                <Text style={styles.premiumText}>PRO</Text>
+                                <Text style={styles.premiumText}>{strings.grammar.premium}</Text>
                             </View>
                         )}
                     </View>
-                    <Text style={styles.sentenceDescription}>{item.use}</Text>
+                    <Text style={styles.sentenceDescription}>{vietnameseDescription ?? item.use}</Text>
                 </View>
             </TouchableOpacity>
         </Animated.View>
