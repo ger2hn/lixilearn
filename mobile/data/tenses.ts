@@ -108,6 +108,33 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "present_continuous":
+      return `#### **Giải thích tiếng Việt**
+
+Thì hiện tại tiếp diễn diễn tả hành động đang xảy ra lúc nói, tình huống tạm thời, kế hoạch tương lai đã sắp xếp hoặc xu hướng đang thay đổi.
+
+#### **Cách dùng**
+
+1. **Hành động đang diễn ra:** _She is reading a book._ (Cô ấy đang đọc sách.)
+2. **Tình huống tạm thời:** _I am staying at my friend's house this week._ (Tuần này tôi đang ở nhà bạn.)
+3. **Kế hoạch tương lai đã sắp xếp:** _We are meeting them at 7:00 AM._ (Chúng tôi sẽ gặp họ lúc 7 giờ sáng.)
+4. **Xu hướng hoặc sự thay đổi:** _The world is getting warmer._ (Thế giới đang ấm lên.)
+
+#### **Cấu trúc**
+
+- **Khẳng định:** S + am/is/are + V-ing + O. _He is watching TV._ (Anh ấy đang xem TV.)
+- **Phủ định:** S + am/is/are + not + V-ing + O. _She isn’t sleeping._ (Cô ấy không ngủ.)
+- **Câu hỏi:** Am/Is/Are + S + V-ing + O? _Are they coming to the meeting?_ (Họ có đang đến buổi họp không?)
+
+Trạng từ như **now**, **at the moment**, **right now** thường đứng đầu hoặc cuối câu. Khi thêm **-ing**, thông thường thêm trực tiếp; bỏ **-e** ở cuối (make → making), hoặc gấp đôi phụ âm cuối ở một số động từ ngắn (run → running).
+
+#### **Ví dụ**
+
+- _I am studying for my exam._ (Tôi đang ôn thi.)
+- _She isn’t listening to music._ (Cô ấy không nghe nhạc.)
+- _Are they coming to the party?_ (Họ có đến bữa tiệc không?)
+- _The weather is getting colder._ (Thời tiết đang lạnh hơn.)
+- _We are having lunch right now._ (Chúng tôi đang ăn trưa.)`;
     case "present_simple":
       return `#### **Giải thích tiếng Việt**
 
