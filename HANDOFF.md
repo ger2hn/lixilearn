@@ -4,22 +4,24 @@ Chỉ chủ dự án hoặc agent "Tích hợp" được sửa file này. Ba age
 chỉ ghi vào PROGRESS.md của thư mục mình. Ngoại lệ: AI sắp bị thay giữa chừng được phép cập nhật
 file này trước khi dừng.
 
-Cập nhật lần cuối: 03/12/2026 (tuần 9/18)
+Cập nhật lần cuối: 05/12/2026 (tuần 9/18)
 
 ## 1. Trạng thái hiện tại
 
 | Hạng mục | Agent | Nhánh | Trạng thái | Ghi chú |
 |---|---|---|---|---|
-| Giai đoạn 0: dọn dẹp repo | - | main | [ ] chưa làm | Chạy trước tiên, tuần tự |
-| /mobile | - | feat/mobile | [ ] chưa làm | Xem mobile/PROGRESS.md |
-| /server | Copilot | feat/server | [x] xong | ML `/predict` đã tích hợp vào `/recommend`; kiểm tra Emulator hoàn tất. Xem server/PROGRESS.md |
-| /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Xem ml-service/PROGRESS.md |
-| ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng rf_tuned_app; xem ml-service/PROGRESS.md |
-| Tích hợp 3 nhánh | - | main | [ ] chưa làm | |
+| Giai đoạn 0: dọn dẹp repo | Copilot | main | [x] xong | Đã hoàn tất; các nhánh tính năng cũ đã được tích hợp vào `main`. |
+| /mobile | Copilot | feat/mobile | [x] xong | Expo SDK 54; xem mobile/PROGRESS.md. Các sửa đổi tích hợp mới nằm trên `feat/integration`. |
+| /server | Copilot | feat/server | [x] xong | ML `/predict` đã tích hợp vào `/recommend`; 50 test Emulator pass, 0 skipped. |
+| /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Pipeline hoàn tất; không sửa `/ml-service` trong giai đoạn tích hợp này. |
+| ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng `rf_tuned_app`; xem ml-service/PROGRESS.md. |
+| Tích hợp local | Copilot | feat/integration | [~] đang làm | Cấu hình, API, timer và hướng dẫn đã commit; còn thiếu thử điện thoại/Firebase thật và snapshot Emulator có attempts. |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
 
 Ký hiệu: [ ] chưa làm, [~] đang làm, [x] xong.
+
+Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các commit tích hợp sau mốc đó chưa được merge.
 
 ## 2. Quyết định đã chốt (không đổi nếu chưa hỏi chủ dự án)
 
@@ -28,20 +30,22 @@ Ký hiệu: [ ] chưa làm, [~] đang làm, [x] xong.
 - Pipeline ML đã mở rộng từ RF Baseline (E1) sang Feature Engineering (E2), Hyperparameter Tuning (E3) và so sánh Logistic Regression/XGBoost trên cùng mẫu và split.
 - Mô hình dùng cho `/predict` là `rf_tuned_app` (RF tuned, bỏ hai cột ngôn ngữ vì app không có); chỉ dùng để xếp hạng, không dùng như xác suất tuyệt đối.
 - Cấu trúc thư mục phẳng: /mobile /server /ml-service /design. Luật chung ở AGENTS.md.
-- Backend Node.js + TypeScript (Express). **Chờ chủ dự án xác nhận** (đề cương ghi Node.js; kế hoạch gốc từng ghi Spring Boot).
+- Backend Node.js + TypeScript (Express) đã được chủ dự án xác nhận và triển khai.
 - Mobile chỉ dùng Firebase cho đăng nhập; mọi dữ liệu học tập đi qua server để log `attempts` sạch.
 - Nhãn ML = `correct` (app). Duolingo: recalled = p_recall >= ngưỡng (đề xuất 0.8, chốt sau khi xem phân bố).
 - Chia train/test theo user_id; cả 3 phiên bản RF dùng cùng snapshot và cùng split.
 - wordId phải cố định (gán bằng script ở Giai đoạn 0).
 - Chạy song song bằng git worktree, mỗi agent một thư mục và một nhánh.
-- Firebase project và Gemini key chưa có: dùng Emulator, mock, thông báo thân thiện.
+- Firebase project Spark đã được chủ dự án tạo cho chạy local. Trong lần kiểm tra này không có `server/.env`/credentials thực; không kết nối Firebase thật. Emulator chỉ dùng cho kiểm thử cục bộ và automation. Thiếu Gemini key phải giữ fallback thân thiện.
 
 ## 3. Việc của chủ dự án (agent không làm được)
 
 - [ ] Revoke Gemini API key cũ trên Google AI Studio (từng nằm trong app/(tabs)/chat.tsx)
-- [ ] Xác nhận backend dùng Node.js
+- [x] Xác nhận backend dùng Node.js/Express
 - [ ] Báo TS. Nguyễn Đức Hiền việc bỏ Gamification và chấm phát âm (có trong đề cương đã ký)
-- [ ] Tạo Firebase project thật và Gemini key mới khi sẵn sàng (không chặn việc dev)
+- [x] Tạo Firebase project Spark cho chạy local
+- [ ] Cấu hình credentials thật bên ngoài repository khi cần chạy kiểm chứng Firebase thật
+- [ ] Tạo Gemini key mới nếu cần dùng Lixi AI thật
 - [ ] Duyệt tay nội dung ngữ pháp (cờ `reviewed: false`)
 - [ ] Lên danh sách và hẹn ngày phát bản thử cho người dùng (dự kiến tuần 11)
 - [ ] Đọc lại các chỗ dễ sai trước khi merge: SRS, transaction và các trường "trước lượt" của attempt, Security Rules, tạo nhãn và chia theo user trong data.py
@@ -64,11 +68,19 @@ Ký hiệu: [ ] chưa làm, [~] đang làm, [x] xong.
 - (04/12/2026) Kết quả ML dùng nhãn proxy `p_recall >= 0.8`, không phải đúng/sai quan sát trực tiếp; lớp dương lệch khoảng 85%. Nền chỉ có 3 đặc trưng thô (`delta`, `history_seen`, `history_correct`) cùng các biến dẫn xuất; E3 tìm kiếm trên mẫu train con 10.000 dòng theo average precision. Mỗi mô hình chỉ có một seed. F1 lớp âm thấp, nhất là E3/Logistic Regression/XGBoost tại ngưỡng 0.5; so sánh paired bootstrap chưa phân biệt E3 và XGBoost ổn định.
 - Mô hình được huấn luyện từ người dùng Duolingo; xác suất chưa hiệu chỉnh cho người dùng app. ROC-AUC khoảng 0.61 và F1 lớp âm rất thấp, nên chỉ dùng xác suất để xếp hạng nội dung.
 - Tích hợp `/recommend` mới được xác minh bằng Firebase Emulator; chưa kiểm chứng với Firebase project hoặc dữ liệu người dùng thật.
+- Timer notifications đã được kiểm tra bằng TypeScript và test mapping weekday, nhưng chưa chạy trên điện thoại thật/Expo Go.
+- Tài khoản mới không có review đến hạn vì bookmark khởi tạo `dueAt: null`; cần chờ SRS hoặc dùng tài khoản test riêng để kiểm tra flashcard ngay.
+- Biểu tượng bookmark trên trang chi tiết từ hiện chưa có callback; bookmark hoạt động từ ngôi sao trong danh sách từ.
+- Step 5: exporter kết nối Emulator sau khi cấp ADC tạm nhưng không có attempts nên không tạo snapshot. `train_baseline.py --source app` chỉ được smoke-test trong bản sao tạm với dữ liệu `mock=true`; không có kết quả thực nghiệm và không giữ model/artifacts. `ml-service/PROGRESS.md` vẫn ghi exporter chưa chạy vì `/ml-service` được giữ chỉ đọc.
+- `ml-service/export_snapshot.py` dùng Firebase Admin ADC; cần credentials runtime để khởi tạo client ngay cả khi trỏ Emulator. Chưa kiểm thử exporter trên Firebase thật.
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|
+| 05/12/2026 | Copilot | Thêm checklist thử tay trên điện thoại vào README (`df06d0b`); tách TimerScreen, thêm quyền/channel/handler, sửa weekday và LogBox (`fdaa7a3`, `67d795d`) | Chờ chủ dự án thử trên thiết bị thật |
+| 05/12/2026 | Copilot | Thử ML Step 5: Emulator khởi động và exporter kết nối nhưng không có attempts; app training smoke chạy trong thư mục tạm với `mock=true`, không lưu artifacts vào repo | Cần dữ liệu attempts trên Emulator để export/train snapshot app thật; không sửa `/ml-service` |
+| 05/12/2026 | Copilot | Tích hợp Firebase/env, seed, CORS và LAN; thêm recommendations và script kiểm tra tích hợp (`2a18abf`, `945de22`, `a71a806`) | Các commit `feat/integration` chưa merge vào `main`; real Firebase và thiết bị chưa kiểm tra |
 | 04/12/2026 | Copilot | Tích hợp server `/recommend` với ML `/predict`; xác minh xác suất khớp direct predict, ghi prediction và SRS fallback trên Emulator; 49 test pass, không skip | Tích hợp/merge nhánh server và kiểm chứng lại khi có Firebase project thật |
 | 04/12/2026 | Copilot | Hoàn tất FastAPI `/health` và `/predict` dùng `rf_tuned_app`; thêm TestClient tests, README và dependencies | Tích hợp `/predict` vào luồng `/recommend` khi được giao |
 | 04/12/2026 | Copilot | Cập nhật trạng thái và quyết định triển khai FastAPI `/predict` dùng `rf_tuned_app` | Triển khai API, test, cập nhật README và requirements |

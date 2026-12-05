@@ -101,6 +101,14 @@ Sau mỗi thao tác, mở Firestore → Data (hoặc Emulator UI → Firestore) 
 6. **Lixi AI:** gửi một câu hỏi ngắn. Có `GEMINI_API_KEY` thì xem phản hồi; nếu để trống, app phải hiện thông báo thân thiện. Chat không tạo attempt hay document học tập trong Firestore.
 7. **Hẹn giờ:** cấp quyền thông báo, tạo lịch vào ngày hiện tại với giờ gần nhất có thể rồi đợi thông báo cục bộ. Sau khi xác nhận thông báo, tắt hoặc xóa lịch; lịch không được gửi lại ở lần lặp tiếp theo. Trên Android, channel “Nhắc nhở học tập” nằm trong cài đặt thông báo của Expo Go. Lịch được lưu cục bộ trên điện thoại; thao tác này không ghi Firestore.
 
+## Trạng thái xác minh tích hợp
+
+- Server: test Emulator 50/50 pass, 0 skipped; `npm run typecheck` pass. Script `integration:check` xác minh attempt, progress, `/recommend` và chat thiếu key trên Emulator.
+- Mobile: `npx tsc --noEmit` pass; test ánh xạ weekday thông báo 2/2 pass.
+- Firebase thật và thao tác trực tiếp trên điện thoại chưa được xác minh trong phiên này.
+- Step 5: exporter đã kết nối Firestore Emulator nhưng không có `attempts`, nên không tạo snapshot. `train_baseline.py --source app` chạy smoke test trong thư mục tạm bằng dữ liệu `mock=true`; không dùng kết quả làm thực nghiệm, không giữ model/artifacts.
+- Để xác minh export/train bằng dữ liệu app, cần có attempts thật trong Emulator và cấu hình ADC cho Firebase Admin SDK. Không có thay đổi nào trong `/ml-service`.
+
 ## Tài liệu từng phần
 
 - [Server](./server/README.md)

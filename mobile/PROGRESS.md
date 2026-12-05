@@ -1,34 +1,40 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Commit mới nhất: Game Engine (cùng commit với cập nhật này)
+Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration   Commit mới nhất của mobile: 67d795d
 
 ## Trạng thái
-`npx tsc --noEmit` pass sau khi hoàn tất kết nối Lixi AI và đối chiếu Game Engine với hợp đồng attempt mới.
+`npx tsc --noEmit` pass; `npx jest components/screens/timer/reminder-weekdays.test.ts --runInBand` pass (2/2). Chưa chạy thử trực tiếp trên điện thoại.
 
 ## Đã xong
-- [x] Giai đoạn 0 và đồng bộ Expo SDK 53 (các commit được ghi lại trong lịch sử bên dưới).
+- [x] Giai đoạn 0 hoàn tất; ứng dụng hiện dùng Expo SDK 54.
 - [x] Bước 1: thêm Firebase JS SDK, Auth persistence bằng AsyncStorage, cấu hình Auth Emulator theo dev, API client gắn ID token, dữ liệu mock theo schema API và theme dùng chung. `npx tsc --noEmit` pass (commit `7772efd`).
 - [x] Bước 2: đăng nhập/đăng ký email, consent bắt buộc, route guard, sửa tên hồ sơ và đăng xuất; mock bỏ qua Auth. `npx tsc --noEmit` pass (commit `8ec0bf9`).
 - [x] Bước 3: đọc progress/bookmark từ API, ghi bookmark qua API, chuyển bookmark cũ ở AsyncStorage một lần; giữ streak cục bộ. Tách màn từ vựng thành component nhỏ hơn, giữ nguyên UI. `npx tsc --noEmit` pass (commit `bb87479`).
 - [x] Bước 4: thêm tab Ôn tập và flashcard từ dữ liệu Oxford, chấm Again/Hard/Good/Easy và gửi `/review/submit` với thời gian + timezone. Bố cục đã được duyệt trước khi code. `npx tsc --noEmit` pass.
 - [x] Bước 5: Game Engine dùng chung cho multiple-choice/fill-blank; từ vựng sinh câu hỏi cục bộ từ Oxford (không gọi `/questions`), ngữ pháp lấy lessons và questions theo `lessonId`; gửi `/attempts` với đúng `itemType`, `itemId`, metadata. Flashcard chỉ gửi `/review/submit`. `npx tsc --noEmit` pass.
 - [x] Bước 6: tab Lixi AI gọi `api.sendChat` (Bearer token qua `services/api.ts`, mock giữ nguyên), hiển thị loading, lỗi gửi và thông báo tiếng Việt khi server báo thiếu Gemini key. Tách styles để component gọn; `npx tsc --noEmit` pass.
+- [x] Tích hợp bước 1: mobile đọc cấu hình Firebase từ env và chỉ kết nối Auth Emulator khi `EXPO_PUBLIC_FIREBASE_AUTH_EMULATOR_URL` có giá trị (commit `2a18abf`).
+- [x] Tích hợp bước 2: thêm danh sách gợi ý `/recommend` trong tab Ôn tập; `probability: null` vẫn dùng thứ tự SRS (commit `945de22`).
+- [x] Tích hợp bước 4: tách TimerScreen, xin quyền thông báo, tạo Android channel, đăng ký handler ở root, sửa weekday và chờ thao tác hủy/lập lịch; test weekday 2/2 (commit `fdaa7a3`). Thêm lọc cảnh báo remote push Expo Go (commit `67d795d`).
+- [x] Thêm hướng dẫn thử tay cho đăng ký, từ vựng, game, flashcard, ngữ pháp, chat và timer trong [README gốc](../README.md) (commit `df06d0b`).
 
 ## Đang làm (dở dang)
 - Không có.
 
 ## Chưa làm
-- Không còn việc nào trong phạm vi lần nhận việc này.
+- Chưa xác minh thao tác trên điện thoại thật; hướng dẫn và các bước kiểm tra Firestore nằm trong README gốc.
+- Emulator không có attempts để tạo snapshot app; xem trạng thái Step 5 trong HANDOFF/README.
 
 ## Vướng mắc / cần chủ dự án quyết định
-- Repo ban đầu đang ở `feat/server`, chưa có nhánh `feat/mobile`; đã tạo nhánh `feat/mobile` từ HEAD hiện tại theo xác nhận của chủ dự án.
-- Thay đổi staged ngoài phạm vi `AGENT.md` → `AGENTS.md` được giữ nguyên, không đưa vào commit mobile.
+- Các thay đổi tích hợp hiện nằm trên `feat/integration`; `main` chưa có các commit tích hợp sau `290454f`.
+- Biểu tượng bookmark trên trang chi tiết từ (`app/word.tsx`) hiện chưa có hành động; dùng ngôi sao trong danh sách từ.
+- Tài khoản mới có thể chưa có flashcard đến hạn; cần chờ SRS hoặc dùng tài khoản thử riêng để đặt `dueAt` về quá khứ.
 - Nội dung `past_continuous` mới và các lỗi rà soát trong `mobile/data/tenses.ts` vẫn chờ chủ dự án duyệt; không thuộc nhiệm vụ này.
 
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng `firebase@11.10.0`: bản mới nhất kéo `@firebase/ai` yêu cầu Node `>=24.12.0`, trong khi môi trường hiện dùng Node 22.
 - Khởi tạo Auth với `getReactNativePersistence(AsyncStorage)`; thêm khai báo type React Native do public type entry của Firebase không khai báo hàm này, dù runtime React Native có export.
-- Chỉ kết nối Auth Emulator khi `__DEV__` và mock không bật. Android Emulator mặc định dùng `10.0.2.2`; có thể đặt `EXPO_PUBLIC_FIREBASE_AUTH_EMULATOR_URL` cho thiết bị thật.
+- Chỉ kết nối Auth Emulator khi `EXPO_PUBLIC_FIREBASE_AUTH_EMULATOR_URL` có giá trị; thiết bị thật cần URL dùng IP LAN laptop.
 - Mock chỉ bật khi `__DEV__` và `EXPO_PUBLIC_USE_MOCK=true`; API thật lấy ID token từ Firebase Auth.
 - Bookmark/status hiện lấy từ `/words/progress`; cập nhật bookmark qua `PUT /words/:wordId/bookmark`. Bookmark cũ với định dạng `letter_word_index` được đổi sang wordId ổn định và xóa khỏi AsyncStorage chỉ sau khi API lưu thành công.
 - Câu từ vựng được sinh deterministic trên máy từ Oxford data; distractor multiple-choice cùng loại từ, fill-blank chỉ dùng ví dụ có từ đích nguyên dạng. Câu ngữ pháp lấy từ `/questions?lessonId=`.
@@ -49,4 +55,5 @@ Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/mobile   Comm
 - Trước phiên này: `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` và `npx expo start --port 8081` đã xanh theo ghi nhận cũ.
 
 ## Bước tiếp theo
-1. Khi backend/emulator sẵn sàng, chạy thử luồng luyện ngữ pháp và từ vựng end-to-end.
+1. Chủ dự án chạy checklist trên điện thoại với tài khoản thử và Firebase thật.
+2. Khi Emulator có attempts, chạy lại exporter/train trên snapshot app để xác minh dữ liệu thật; không dùng smoke test `mock=true` làm kết quả thực nghiệm.

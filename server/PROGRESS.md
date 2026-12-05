@@ -1,9 +1,9 @@
 # PROGRESS - server
 
-Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Commit trước lần sửa này: 6642de8
+Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration   Commit mới nhất của server: a71a806
 
 ## Trạng thái
-`typecheck` pass; 49/49 test pass khi Auth/Firestore Emulator bật, không có test bị skip.
+`npm run typecheck` pass; 50/50 test pass khi Auth/Firestore Emulator bật, 0 skipped (theo lần xác minh Step 3).
 
 ## Đã xong
 - [x] Bước 1: khởi tạo Express + TypeScript, env, cấu hình Firebase Emulator, `/health`, Vitest và README hướng dẫn chạy (commit của bước này).
@@ -14,6 +14,8 @@ Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Comm
 - [x] Bước 6: `/api/chat` proxy Gemini có rate limit, `/api/recommend` SRS fallback (commit `c7990a9`).
 - [x] Bước 7: Firestore rules, Supertest và test tích hợp Auth/Firestore Emulator (commit `1cf629e`).
 - [x] Bước 8: tích hợp ML `/predict` vào `/api/recommend`; xếp hạng xác suất thấp trước, lưu predictions không chặn phản hồi và fallback SRS khi ML unavailable (commit `6642de8`; live emulator check hoàn tất).
+- [x] Tích hợp bước 1: cấu hình Firebase Admin theo env, CORS dev, host `0.0.0.0`, seed có cờ `--real`, cập nhật README (commit `2a18abf`).
+- [x] Tích hợp bước 3: thêm `scripts/integration-check.ts` và `npm run integration:check`; mặc định Emulator, `--real` bắt buộc cho Firebase thật, test tạo tài khoản tạm và dọn dữ liệu sau chạy (commit `a71a806`).
 
 ## Đang làm (dở dang)
 - Chưa có bước nào dở dang.
@@ -22,7 +24,9 @@ Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Comm
 - Không còn bước nào trong phạm vi được giao.
 
 ## Vướng mắc / cần chủ dự án quyết định
-- Không còn vướng mắc chặn trong phạm vi được giao. Chủ dự án đã chọn gồm Near Future (13 mục) và bỏ nội dung Oxford.
+- Chưa chạy API trên Firebase thật trong phiên này; không có `server/.env` hoặc credentials thực trên máy làm việc.
+- Kiểm tra export ML trên Emulator không có attempts nên không tạo snapshot (xem README gốc/HANDOFF).
+- Chủ dự án đã chọn gồm Near Future (13 mục) và bỏ nội dung Oxford.
 - Một số lỗi định dạng/mô tả trong `mobile/data/tenses.ts` được giữ nguyên theo yêu cầu không sửa ngoài `/server`; nội dung luyện tập mới được viết độc lập, 0 câu bị loại.
 
 ## Quyết định kỹ thuật đã đưa ra
@@ -46,5 +50,5 @@ Cập nhật lần cuối: 2026-12-04 bởi Copilot   Nhánh: feat/server   Comm
 - Với Emulator đang chạy: đặt `RUN_FIRESTORE_INTEGRATION=true`, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`, `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`, rồi chạy `npm test`.
 
 ## Bước tiếp theo đề xuất
-1. Duyệt tay nội dung grammar có `reviewed: false`.
-2. Tích hợp/merge nhánh server với các nhánh còn lại; kiểm tra lại cấu hình khi có Firebase project thật.
+1. Chủ dự án thử các luồng trên điện thoại bằng tài khoản Firebase thử theo checklist trong README gốc.
+2. Khi sẵn sàng, xác minh API với cấu hình Firebase thật; không đưa credentials vào repository.
