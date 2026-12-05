@@ -1031,3 +1031,18 @@ Exclamatory sentences can be used as emphatic imperatives to give strong command
     }
   }
 }
+
+export const getSentenceVietnamese = (sentence: string): string | undefined => {
+  switch (sentence) {
+    case 'passive_voice':
+      return `#### **Giải thích tiếng Việt**
+
+Câu bị động đặt trọng tâm vào hành động hoặc đối tượng chịu tác động. Dùng **be** theo thì của câu chủ động, sau đó là quá khứ phân từ (V3). Có thể thêm **by + tác nhân** khi cần nêu người/vật thực hiện.
+
+#### **Ví dụ**
+
+- _The cake was baked by my grandmother._ (Chiếc bánh được bà tôi nướng.)
+- _The room has been decorated beautifully._ (Căn phòng đã được trang trí rất đẹp.)
+- _They clean the office every day._ → _The office is cleaned every day._ (Văn phòng được dọn mỗi ngày.)`;
+  }
+};

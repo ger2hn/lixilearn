@@ -12,7 +12,7 @@ import Markdown from "react-native-markdown-display";
 import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { grammarSearchNames, strings } from "@/constants/strings";
-import { getSentence, sentences } from "@/data/sentences";
+import { getSentence, getSentenceVietnamese, sentences } from "@/data/sentences";
 import {
   createGrammarBookmarkId,
   getGrammarBookmarks,
@@ -33,7 +33,12 @@ export default function SentenceDetailScreen() {
   useEffect(() => {
     if (sentence) {
       // If content exists for this sentence
-      setMarkdown(getSentence(sentence) ?? `# ${strings.common.notFoundTitle}`);
+      const englishContent = getSentence(sentence);
+      const vietnameseContent = getSentenceVietnamese(sentence);
+      setMarkdown(
+        [englishContent, vietnameseContent].filter(Boolean).join("\n\n---\n\n") ||
+          `# ${strings.common.notFoundTitle}`,
+      );
       const englishName = sentences.find((item) => item.link.endsWith(`/${sentence}`))?.title ?? sentence;
       const vietnameseName = grammarSearchNames.sentences[sentence as keyof typeof grammarSearchNames.sentences];
       setTitle(vietnameseName ? `${vietnameseName} (${englishName})` : englishName);
