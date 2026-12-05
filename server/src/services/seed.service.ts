@@ -38,13 +38,40 @@ export async function seedContentPackages(
 ): Promise<void> {
   validateContentPackages(packages);
   const documents = packages.flatMap(packageDocuments);
+  const reviewedByQuestionId = new Map<string, boolean>();
+  const questionDocuments = documents.filter(
+    (document) => document.collection === "questions",
+  );
+
+  for (let offset = 0; offset < questionDocuments.length; offset += 400) {
+    const chunk = questionDocuments.slice(offset, offset + 400);
+    const snapshots = await db.getAll(
+      ...chunk.map((document) =>
+        db.collection(document.collection).doc(document.id),
+      ),
+    );
+    snapshots.forEach((snapshot, index) => {
+      reviewedByQuestionId.set(
+        chunk[index].id,
+        snapshot.data()?.reviewed === true,
+      );
+    });
+  }
 
   for (let offset = 0; offset < documents.length; offset += 400) {
     const batch = db.batch();
     for (const document of documents.slice(offset, offset + 400)) {
+      const sourceReviewed =
+        "reviewed" in document.data && document.data.reviewed === true;
+      const data =
+        document.collection === "questions" &&
+        (reviewedByQuestionId.get(document.id) === true ||
+          sourceReviewed)
+          ? { ...document.data, reviewed: true }
+          : document.data;
       batch.set(
         db.collection(document.collection).doc(document.id),
-        { ...document.data },
+        { ...data },
         { merge: true },
       );
     }

@@ -15,7 +15,9 @@ import {
 const categories = ["Từ vựng", "Ngữ pháp", "Đọc hiểu", "Nghe", "Nói"];
 
 function getErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : "Vui lòng thử lại sau.";
+  return error instanceof Error
+    ? `${error.message}\nChi tiết kỹ thuật đã được ghi trong log phát triển.`
+    : "Không xác định được lỗi khi xử lý nhắc nhở. Vui lòng thử lại.";
 }
 
 export default function TimerScreen() {
@@ -72,6 +74,7 @@ export default function TimerScreen() {
       setShowModal(false);
       Alert.alert("Thành công", `Đã tạo nhắc nhở học tiếng Anh lúc ${time}`);
     } catch (error) {
+      console.error("[Reminder] Tạo nhắc nhở thất bại.", error);
       Alert.alert("Không thể tạo nhắc nhở", getErrorMessage(error));
     }
   };
@@ -84,6 +87,7 @@ export default function TimerScreen() {
       setReminders(updatedReminders);
       await saveReminders(updatedReminders);
     } catch (error) {
+      console.error("[Reminder] Xóa nhắc nhở thất bại.", error);
       Alert.alert("Không thể xóa nhắc nhở", getErrorMessage(error));
     }
   };
@@ -122,6 +126,7 @@ export default function TimerScreen() {
       setReminders(updatedReminders);
       await saveReminders(updatedReminders);
     } catch (error) {
+      console.error("[Reminder] Cập nhật nhắc nhở thất bại.", error);
       Alert.alert("Không thể cập nhật nhắc nhở", getErrorMessage(error));
     }
   };

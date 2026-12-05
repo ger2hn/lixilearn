@@ -70,4 +70,16 @@ describe.skipIf(!emulatorTest)("content seed (Firestore Emulator)", () => {
     expect(lesson.exists).toBe(true);
     expect(questions.size).toBe(8);
   });
+
+  it("preserves reviewed=true when reseeding a question", async () => {
+    cleanupPackage = createPackage();
+    const questionId = cleanupPackage.questions[0].id;
+    await seedContentPackages([cleanupPackage]);
+    await db.collection("questions").doc(questionId).update({ reviewed: true });
+
+    await seedContentPackages([cleanupPackage]);
+
+    const question = await db.collection("questions").doc(questionId).get();
+    expect(question.data()?.reviewed).toBe(true);
+  });
 });

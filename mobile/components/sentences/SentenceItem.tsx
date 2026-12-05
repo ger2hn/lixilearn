@@ -1,7 +1,8 @@
 
-import { router } from "expo-router";
+import { router, type Href } from "expo-router";
 import { Feather } from '@expo/vector-icons';
 import { useEffect, useState } from "react";
+import type { sentences } from "@/data/sentences";
 import {
     Animated,
     TouchableOpacity,
@@ -10,7 +11,9 @@ import {
     Text
 } from "react-native";
 
-export const SentenceItem = (item: any) => {
+type SentenceItemProps = (typeof sentences)[number];
+
+export const SentenceItem = (item: SentenceItemProps) => {
     const [animatedValue] = useState(new Animated.Value(0));
 
     useEffect(() => {
@@ -37,11 +40,15 @@ export const SentenceItem = (item: any) => {
         >
             <TouchableOpacity
                 style={[styles.sentenceItem]}
-                onPress={() => router.push(item.link)}
+                onPress={() => router.push(item.link as Href)}
                 activeOpacity={0.8}
             >
                 <View style={[styles.iconContainer, { backgroundColor: item.bgColor }]}>
-                    <Feather name={item.icon} size={22} color={item.iconColor} />
+                    <Feather
+                        name={item.icon as React.ComponentProps<typeof Feather>["name"]}
+                        size={22}
+                        color={item.iconColor}
+                    />
                 </View>
 
                 <View style={styles.sentenceInfo}>

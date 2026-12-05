@@ -34,7 +34,6 @@ export default function Tenses() {
       <Header
         title="English Tenses"
         showBackButton={true}
-        rightIcon={<Feather name="more-vertical" size={22} color="#333" />}
       />
 
       {/* Search Bar */}

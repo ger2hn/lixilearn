@@ -45,9 +45,11 @@ export default function ReviewScreen() {
   const [isModelRanked, setIsModelRanked] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const startedAt = useRef(Date.now());
+  const loadRequestId = useRef(0);
   const isFocused = useIsFocused();
 
   const loadDueReviews = useCallback(async () => {
+    const requestId = ++loadRequestId.current;
     setIsLoading(true);
     setLoadError(null);
     setRecommendationError(null);
@@ -66,6 +68,7 @@ export default function ReviewScreen() {
           }),
         ),
       ]);
+      if (requestId !== loadRequestId.current) return;
       const recommendations = recommendationResult.items ?? [];
       setRecommendationError(recommendationResult.error);
       setIsModelRanked(
@@ -104,11 +107,14 @@ export default function ReviewScreen() {
       setIsFlipped(false);
       startedAt.current = Date.now();
     } catch (error) {
+      if (requestId !== loadRequestId.current) return;
       setLoadError(
         error instanceof Error ? error.message : "Không thể tải thẻ ôn tập.",
       );
     } finally {
-      setIsLoading(false);
+      if (requestId === loadRequestId.current) {
+        setIsLoading(false);
+      }
     }
   }, []);
 
@@ -116,6 +122,9 @@ export default function ReviewScreen() {
     if (isFocused) {
       void loadDueReviews();
     }
+    return () => {
+      loadRequestId.current += 1;
+    };
   }, [isFocused, loadDueReviews]);
 
   const currentItem = reviewItems[currentIndex];

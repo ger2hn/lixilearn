@@ -25,9 +25,18 @@ Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration  
 - Chưa xác minh thao tác trên điện thoại thật; hướng dẫn và các bước kiểm tra Firestore nằm trong README gốc.
 - Emulator không có attempts để tạo snapshot app; xem trạng thái Step 5 trong HANDOFF/README.
 
+## Giai đoạn 1 (2026-12-06)
+- [x] Sửa sentence list render component React thay vì gọi component như hàm; bỏ icon menu/bookmark không có hành động và nối bookmark màn chi tiết từ với API hiện có.
+- [x] Trang chi tiết thì kiểm tra lesson/câu hỏi khả dụng rồi mới hiện quiz/exercises; game nhận `lessonId` và tự mở lesson được chọn. Trang chi tiết loại câu ẩn các nút do chưa có lesson tương ứng.
+- [x] API client đặt timeout fetch 15 giây, thử làm mới ID token đúng một lần sau 401, đăng xuất khi phiên vẫn bị từ chối; lỗi mạng/401 được hiển thị tiếng Việt.
+- [x] Bỏ migration bookmark từ khóa AsyncStorage toàn thiết bị để tránh nhập bookmark không rõ UID; thêm generation guard khi tải dữ liệu ở từ vựng và Ôn tập, cleanup cho I/O timer.
+- [x] Thêm log theo giai đoạn quyền/channel/lên lịch/xác nhận lịch nhắc; lỗi thao tác hiển thị Alert có chi tiết kỹ thuật, không suy đoán nguyên nhân trên thiết bị.
+- [x] Xác minh: `npx tsc --noEmit` pass; `npx jest --runInBand` — 2 suites, 4 tests pass.
+- [ ] Chờ chủ dự án thử luồng trên điện thoại thật; chưa xác minh quyền/notification runtime.
+
 ## Vướng mắc / cần chủ dự án quyết định
 - Các thay đổi tích hợp hiện nằm trên `feat/integration`; `main` chưa có các commit tích hợp sau `290454f`.
-- Biểu tượng bookmark trên trang chi tiết từ (`app/word.tsx`) hiện chưa có hành động; dùng ngôi sao trong danh sách từ.
+- Bookmark trên trang chi tiết từ đã được nối với API hiện tại trong Giai đoạn 1.
 - Tài khoản mới có thể chưa có flashcard đến hạn; cần chờ SRS hoặc dùng tài khoản thử riêng để đặt `dueAt` về quá khứ.
 - Nội dung `past_continuous` mới và các lỗi rà soát trong `mobile/data/tenses.ts` vẫn chờ chủ dự án duyệt; không thuộc nhiệm vụ này.
 

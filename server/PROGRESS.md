@@ -23,6 +23,11 @@ Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration  
 ## Chưa làm
 - Không còn bước nào trong phạm vi được giao.
 
+## Giai đoạn 1 (2026-12-06)
+- [x] Seed đọc trạng thái câu hỏi hiện có và giữ `reviewed: true` khi nạp lại package; giá trị `reviewed: true` từ nguồn cũng được giữ.
+- [x] Gemini request thêm `systemInstruction`: chỉ hỗ trợ học tiếng Anh, từ chối yêu cầu ngoài lề bằng tiếng Việt.
+- [x] Xác minh: `npm run typecheck` pass; test Gemini pass (3/3). Đã thêm kiểm tra Emulator cho việc giữ reviewed, nhưng 2 test Firestore bị skip do chưa bật Emulator; không kết nối Firebase thật.
+
 ## Vướng mắc / cần chủ dự án quyết định
 - Chưa chạy API trên Firebase thật trong phiên này; không có `server/.env` hoặc credentials thực trên máy làm việc.
 - Kiểm tra export ML trên Emulator không có attempts nên không tạo snapshot (xem README gốc/HANDOFF).

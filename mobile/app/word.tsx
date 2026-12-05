@@ -1,5 +1,7 @@
 import React from "react";
+import { useState } from "react";
 import {
+  Alert,
   StyleSheet,
   View,
   Text,
@@ -12,6 +14,7 @@ import { Feather, Ionicons } from "@expo/vector-icons";
 import { useRoute, RouteProp } from "@react-navigation/native";
 import { playPronunciation } from "@/utils/playing-mp3";
 import { StatusBar } from "expo-status-bar";
+import { api } from "@/services/api";
 
 // Type definitions
 interface Example {
@@ -46,6 +49,26 @@ type ParamList = {
 export default function WordDetailScreen() {
   const route = useRoute<RouteProp<ParamList, "WordDetail">>();
   const { word } = route.params;
+  const [isBookmarked, setIsBookmarked] = useState(word.starred);
+  const [isSavingBookmark, setIsSavingBookmark] = useState(false);
+
+  const toggleBookmark = async (): Promise<void> => {
+    if (isSavingBookmark) return;
+    const nextBookmarked = !isBookmarked;
+    setIsSavingBookmark(true);
+    setIsBookmarked(nextBookmarked);
+    try {
+      await api.updateWordBookmark(word.id, nextBookmarked);
+    } catch (error) {
+      setIsBookmarked(!nextBookmarked);
+      Alert.alert(
+        "Không thể cập nhật từ đã lưu",
+        error instanceof Error ? error.message : "Vui lòng thử lại.",
+      );
+    } finally {
+      setIsSavingBookmark(false);
+    }
+  };
 
   // Function to play pronunciation
   const handlePlayPronunciation = (type: string) => {
@@ -63,8 +86,18 @@ export default function WordDetailScreen() {
       <StatusBar style="dark" />
       
       {/* Header */}
-     <Header title="Chi tiết từ" showBackButton={true}
-             rightIcon={<Feather name="bookmark" size={22} color="#333" />} />
+     <Header
+       title="Chi tiết từ"
+       showBackButton={true}
+       rightIcon={
+         <Ionicons
+           name={isBookmarked ? "bookmark" : "bookmark-outline"}
+           size={22}
+           color={isBookmarked ? "#4B79E4" : "#333"}
+         />
+       }
+       onRightPress={() => void toggleBookmark()}
+     />
       
       <ScrollView style={styles.scrollContainer}>
         {/* Word header section */}

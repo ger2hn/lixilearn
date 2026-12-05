@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   SafeAreaView,
@@ -50,7 +50,12 @@ export default function GameScreen() {
   const {
     letter: letterParam,
     skill: skillParam,
-  } = useLocalSearchParams<{ letter?: string; skill?: string }>();
+    lessonId,
+  } = useLocalSearchParams<{
+    letter?: string;
+    skill?: string;
+    lessonId?: string;
+  }>();
   const letter = useMemo(() => {
     const value = typeof letterParam === "string" ? letterParam.toUpperCase() : "";
     return /^[A-Z]$/.test(value) ? value : null;
@@ -63,6 +68,7 @@ export default function GameScreen() {
   const [isLoadingQuestions, setIsLoadingQuestions] = useState(false);
   const [lessonsError, setLessonsError] = useState<string | null>(null);
   const [questionsError, setQuestionsError] = useState<string | null>(null);
+  const autoLoadedLessonId = useRef<string | null>(null);
 
   const loadLessons = useCallback(async () => {
     setIsLoadingLessons(true);
@@ -71,7 +77,9 @@ export default function GameScreen() {
       setLessons(
         skill === "vocabulary"
           ? [localVocabularyLesson]
-          : await api.getLessons({ skill: "grammar" }),
+          : (await api.getLessons({ skill: "grammar" })).filter(
+              (lesson) => !lessonId || lesson.id === lessonId,
+            ),
       );
     } catch (error) {
       setLessonsError(
@@ -80,13 +88,13 @@ export default function GameScreen() {
     } finally {
       setIsLoadingLessons(false);
     }
-  }, [skill]);
+  }, [lessonId, skill]);
 
   useEffect(() => {
     void loadLessons();
   }, [loadLessons]);
 
-  const loadLessonQuestions = async (lesson: Lesson) => {
+  const loadLessonQuestions = useCallback(async (lesson: Lesson) => {
     setSelectedLesson(lesson);
     setQuestions([]);
     setQuestionsError(null);
@@ -120,13 +128,26 @@ export default function GameScreen() {
     } finally {
       setIsLoadingQuestions(false);
     }
-  };
+  }, [letter, skill]);
 
   const returnToLessons = () => {
     setSelectedLesson(null);
     setQuestions([]);
     setQuestionsError(null);
   };
+
+  useEffect(() => {
+    const lesson = lessons[0];
+    if (
+      lessonId &&
+      lessons.length === 1 &&
+      lesson.id === lessonId &&
+      autoLoadedLessonId.current !== lessonId
+    ) {
+      autoLoadedLessonId.current = lessonId;
+      void loadLessonQuestions(lesson);
+    }
+  }, [lessonId, lessons, loadLessonQuestions]);
 
   return (
     <SafeAreaView style={styles.safeArea}>

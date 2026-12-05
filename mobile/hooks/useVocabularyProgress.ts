@@ -7,56 +7,41 @@ import { getAllVocabularyData } from "@/data/vocabulary";
 
 const BOOKMARKED_WORDS_KEY = "@vocabulary_bookmarked_words";
 
-const readLegacyBookmarkIds = (serializedIds: string | null): string[] => {
-  if (!serializedIds) {
-    return [];
-  }
-  const parsed: unknown = JSON.parse(serializedIds);
-  if (
-    !Array.isArray(parsed) ||
-    !parsed.every((wordId) => typeof wordId === "string")
-  ) {
-    throw new Error("Dữ liệu từ đã lưu cũ không hợp lệ.");
-  }
-  return parsed;
-};
-
 export const useVocabularyProgress = () => {
   const [vocabularyData, setVocabularyData] = useState<VocabularyWord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const pendingBookmarkIds = useRef(new Set<string>());
+  const loadRequestId = useRef(0);
+  const discardedLegacyBookmarks = useRef(false);
   const isFocused = useIsFocused();
 
   const loadVocabularyData = useCallback(async () => {
+    const requestId = ++loadRequestId.current;
     setIsLoading(true);
     setLoadError(null);
     try {
-      const { allWords, legacyIdToWordId } = getAllVocabularyData();
-      const [progress, legacyBookmarkData] = await Promise.all([
-        api.getWordProgress(),
-        AsyncStorage.getItem(BOOKMARKED_WORDS_KEY),
-      ]);
+      const { allWords } = getAllVocabularyData();
+      if (!discardedLegacyBookmarks.current) {
+        try {
+          await AsyncStorage.removeItem(BOOKMARKED_WORDS_KEY);
+        } catch (error) {
+          console.warn(
+            "[Vocabulary] Không xóa được dữ liệu bookmark legacy trên thiết bị.",
+            error,
+          );
+        }
+        discardedLegacyBookmarks.current = true;
+      }
+      const progress = await api.getWordProgress();
+      if (requestId !== loadRequestId.current) return;
       const progressByWordId = new Map(
         progress.map((item) => [item.wordId, item]),
       );
       const bookmarkedIds = new Set(
         progress.filter((item) => item.bookmarked).map((item) => item.wordId),
       );
-      const knownWordIds = new Set(allWords.map((word) => word.id));
-
-      for (const legacyId of readLegacyBookmarkIds(legacyBookmarkData)) {
-        const wordId = legacyIdToWordId.get(legacyId) ?? legacyId;
-        if (knownWordIds.has(wordId) && !bookmarkedIds.has(wordId)) {
-          await api.updateWordBookmark(wordId, true);
-          bookmarkedIds.add(wordId);
-        }
-      }
-
-      if (legacyBookmarkData !== null) {
-        await AsyncStorage.removeItem(BOOKMARKED_WORDS_KEY);
-      }
 
       setVocabularyData(
         allWords.map((word) => {
@@ -69,13 +54,16 @@ export const useVocabularyProgress = () => {
         }),
       );
     } catch (error) {
+      if (requestId !== loadRequestId.current) return;
       setLoadError(
         error instanceof Error
           ? error.message
           : "Không thể tải tiến độ từ vựng.",
       );
     } finally {
-      setIsLoading(false);
+      if (requestId === loadRequestId.current) {
+        setIsLoading(false);
+      }
     }
   }, []);
 
@@ -83,6 +71,9 @@ export const useVocabularyProgress = () => {
     if (isFocused) {
       void loadVocabularyData();
     }
+    return () => {
+      loadRequestId.current += 1;
+    };
   }, [isFocused, loadVocabularyData]);
 
   const toggleBookmark = useCallback(

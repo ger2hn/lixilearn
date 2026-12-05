@@ -11,14 +11,16 @@ export function useTimerData() {
   ]);
 
   useEffect(() => {
+    let isMounted = true;
+
     const loadReminders = async (): Promise<void> => {
       try {
         const savedReminders = await AsyncStorage.getItem("englishReminders");
-        if (savedReminders) {
+        if (isMounted && savedReminders) {
           setReminders(JSON.parse(savedReminders));
         }
       } catch (error) {
-        console.error("Lỗi khi tải reminders:", error);
+        if (isMounted) console.error("Lỗi khi tải reminders:", error);
       }
     };
 
@@ -26,6 +28,7 @@ export function useTimerData() {
       try {
         const streak = await AsyncStorage.getItem("streakCount");
         const lastLearnedDay = await AsyncStorage.getItem("lastLearned");
+        if (!isMounted) return;
 
         if (streak) setStreakCount(parseInt(streak));
         if (lastLearnedDay) setLastLearned(lastLearnedDay);
@@ -42,24 +45,27 @@ export function useTimerData() {
           }
         }
       } catch (error) {
-        console.error("Lỗi khi tải streak:", error);
+        if (isMounted) console.error("Lỗi khi tải streak:", error);
       }
     };
 
     const loadWeeklyProgress = async (): Promise<void> => {
       try {
         const progress = await AsyncStorage.getItem("weeklyProgress");
-        if (progress) {
+        if (isMounted && progress) {
           setWeeklyProgress(JSON.parse(progress));
         }
       } catch (error) {
-        console.error("Lỗi khi tải tuần tiến độ:", error);
+        if (isMounted) console.error("Lỗi khi tải tuần tiến độ:", error);
       }
     };
 
     void loadReminders();
     void loadStreak();
     void loadWeeklyProgress();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const saveReminders = async (updatedReminders: Reminder[]): Promise<void> => {

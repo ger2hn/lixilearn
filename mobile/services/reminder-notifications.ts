@@ -5,6 +5,15 @@ import type { Reminder } from "@/components/screens/timer/types";
 
 const REMINDER_CHANNEL_ID = "study-reminders";
 
+function logReminderDiagnostic(
+  message: string,
+  details?: Record<string, unknown>,
+): void {
+  if (__DEV__) {
+    console.info(`[Reminder] ${message}`, details ?? "");
+  }
+}
+
 export async function scheduleReminderNotification(
   reminder: Reminder,
 ): Promise<string | null> {
@@ -26,16 +35,48 @@ export async function scheduleReminderNotification(
   }
 
   if (Platform.OS === "android") {
-    await Notifications.setNotificationChannelAsync(REMINDER_CHANNEL_ID, {
-      name: "Nhắc nhở học tập",
-      importance: Notifications.AndroidImportance.DEFAULT,
-    });
+    try {
+      await Notifications.setNotificationChannelAsync(REMINDER_CHANNEL_ID, {
+        name: "Nhắc nhở học tập",
+        importance: Notifications.AndroidImportance.DEFAULT,
+      });
+      logReminderDiagnostic("Đã tạo/cập nhật notification channel.", {
+        platform: Platform.OS,
+      });
+    } catch (error) {
+      console.error("[Reminder] Không tạo được notification channel.", error);
+      throw new Error(
+        "Không thể thiết lập kênh thông báo. Hãy kiểm tra cài đặt thông báo của ứng dụng.",
+      );
+    }
   }
 
-  const currentPermissions = await Notifications.getPermissionsAsync();
-  const permissions = currentPermissions.granted
-    ? currentPermissions
-    : await Notifications.requestPermissionsAsync();
+  let currentPermissions: Notifications.NotificationPermissionsStatus;
+  try {
+    currentPermissions = await Notifications.getPermissionsAsync();
+  } catch (error) {
+    console.error("[Reminder] Không đọc được trạng thái quyền thông báo.", error);
+    throw new Error("Không thể kiểm tra quyền thông báo trên thiết bị.");
+  }
+  logReminderDiagnostic("Đã đọc trạng thái quyền thông báo.", {
+    granted: currentPermissions.granted,
+    status: currentPermissions.status,
+    canAskAgain: currentPermissions.canAskAgain,
+  });
+  let permissions = currentPermissions;
+  if (!currentPermissions.granted) {
+    try {
+      permissions = await Notifications.requestPermissionsAsync();
+    } catch (error) {
+      console.error("[Reminder] Yêu cầu quyền thông báo thất bại.", error);
+      throw new Error("Không thể yêu cầu quyền thông báo trên thiết bị.");
+    }
+  }
+  logReminderDiagnostic("Đã hoàn tất yêu cầu quyền thông báo.", {
+    granted: permissions.granted,
+    status: permissions.status,
+    canAskAgain: permissions.canAskAgain,
+  });
   if (!permissions.granted) {
     return null;
   }
@@ -72,14 +113,39 @@ export async function scheduleReminderNotification(
       notificationIds.push(id);
     }
   } catch (error) {
-    await Promise.all(
+    console.error("[Reminder] Không lên lịch được thông báo định kỳ.", error);
+    const cleanupResults = await Promise.allSettled(
       notificationIds.map((id) =>
         Notifications.cancelScheduledNotificationAsync(id),
       ),
     );
+    const cleanupFailures = cleanupResults.filter(
+      (result) => result.status === "rejected",
+    ).length;
+    if (cleanupFailures > 0) {
+      console.error("[Reminder] Không hủy hết lịch tạo dở.", {
+        failedCount: cleanupFailures,
+      });
+    }
     throw error;
   }
 
+  logReminderDiagnostic("Đã lên lịch nhắc nhở.", {
+    platform: Platform.OS,
+    weekdayCount: weekdays.length,
+    hour: hours,
+    minute: minutes,
+  });
+  try {
+    const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+    const scheduledIds = new Set(scheduled.map(({ identifier }) => identifier));
+    logReminderDiagnostic("Đã kiểm tra trạng thái lịch sau khi tạo.", {
+      expectedCount: notificationIds.length,
+      foundCount: notificationIds.filter((id) => scheduledIds.has(id)).length,
+    });
+  } catch (error) {
+    console.error("[Reminder] Không đọc lại được lịch đã tạo.", error);
+  }
   return notificationIds.join(",");
 }
 
@@ -88,6 +154,16 @@ export async function cancelReminderNotifications(
 ): Promise<void> {
   const ids = notificationIds?.split(",").filter(Boolean) ?? [];
   for (const id of ids) {
-    await Notifications.cancelScheduledNotificationAsync(id);
+    try {
+      await Notifications.cancelScheduledNotificationAsync(id);
+    } catch (error) {
+      console.error("[Reminder] Không hủy được lịch thông báo.", error);
+      throw new Error(
+        "Không thể hủy lịch thông báo trên thiết bị. Vui lòng thử lại.",
+      );
+    }
   }
+  logReminderDiagnostic("Đã xử lý yêu cầu hủy lịch thông báo.", {
+    count: ids.length,
+  });
 }

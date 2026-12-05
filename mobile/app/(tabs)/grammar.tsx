@@ -9,7 +9,7 @@ import {
   StatusBar,
 } from "react-native";
 import React from "react";
-import { Ionicons, MaterialIcons, Feather } from "@expo/vector-icons";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import Header from "@/components/ui/Header";
@@ -20,7 +20,6 @@ export default function Grammar(): React.ReactElement {
       <Header
         title="Ngữ pháp"
         showBackButton={true}
-        rightIcon={<Feather name="bookmark" size={22} color="#333" />}
       />
 
       <View style={styles.searchContainer}>

@@ -5,12 +5,10 @@ import {
   Text,
   StyleSheet,
   SafeAreaView,
-  TouchableOpacity,
 } from "react-native";
 import Header from "@/components/ui/Header";
 import Markdown from "react-native-markdown-display";
 import { useEffect, useState } from "react";
-import { Ionicons, Feather } from "@expo/vector-icons";
 import { getSentence } from "@/data/sentences";
 
 // Store markdown content directly in a JavaScript object instead of trying to import files
@@ -44,7 +42,6 @@ export default function SentenceDetailScreen() {
       <Header
         title={title}
         showBackButton={true}
-        rightIcon={<Feather name="bookmark" size={22} color="#333" />}
       />
 
       <ScrollView
@@ -59,28 +56,6 @@ export default function SentenceDetailScreen() {
           </View>
         )}
 
-        <View style={styles.practiceSection}>
-          <Text style={styles.practiceSectionTitle}>Practice This Tense</Text>
-          <TouchableOpacity style={styles.practiceButton}>
-            <Ionicons
-              name="play-circle"
-              size={22}
-              color="#FFFFFF"
-              style={styles.buttonIcon}
-            />
-            <Text style={styles.practiceButtonText}>Take a Quiz</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.exerciseButton}>
-            <Ionicons
-              name="document-text"
-              size={22}
-              color="#4B79E4"
-              style={styles.buttonIcon}
-            />
-            <Text style={styles.exerciseButtonText}>Exercises</Text>
-          </TouchableOpacity>
-        </View>
       </ScrollView>
     </SafeAreaView>
   );

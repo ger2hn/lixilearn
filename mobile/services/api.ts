@@ -1,3 +1,4 @@
+import { signOut } from "firebase/auth";
 import { getFirebaseAuth } from "@/services/firebase";
 
 export type Skill = "vocabulary" | "grammar";
@@ -85,6 +86,10 @@ interface ApiRequestOptions {
   method?: "GET" | "POST" | "PUT";
   body?: unknown;
 }
+
+const API_REQUEST_TIMEOUT_MS = 15_000;
+const SESSION_EXPIRED_MESSAGE =
+  "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.";
 
 const apiBaseUrl = (
   process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:3000/api"
@@ -206,6 +211,9 @@ const updateMockProgress = (wordId: string, quality: number): void => {
 };
 
 const getErrorMessage = (body: unknown, status: number): string => {
+  if (status === 401) {
+    return SESSION_EXPIRED_MESSAGE;
+  }
   if (
     typeof body === "object" &&
     body !== null &&
@@ -222,7 +230,51 @@ const getErrorMessage = (body: unknown, status: number): string => {
   ) {
     return body.error;
   }
-  return `API request failed (${status})`;
+  return `Yêu cầu thất bại (mã ${status}). Vui lòng thử lại.`;
+};
+
+const fetchWithTimeout = async (
+  url: string,
+  init: RequestInit,
+): Promise<Response> => {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(
+    () => controller.abort(),
+    API_REQUEST_TIMEOUT_MS,
+  );
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new Error("Máy chủ phản hồi quá chậm. Vui lòng thử lại.");
+    }
+    if (error instanceof TypeError) {
+      throw new Error("Không thể kết nối máy chủ. Kiểm tra mạng rồi thử lại.");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+};
+
+const getResponseBody = async (response: Response): Promise<unknown> => {
+  const responseText = await response.text();
+  if (!responseText) {
+    return undefined;
+  }
+  try {
+    return JSON.parse(responseText);
+  } catch {
+    throw new Error("Máy chủ trả về dữ liệu không hợp lệ.");
+  }
+};
+
+const endSession = async (): Promise<void> => {
+  try {
+    await signOut(getFirebaseAuth());
+  } catch {
+    // Giữ thông báo phiên hết hạn làm lỗi chính cho giao diện.
+  }
 };
 
 const request = async <T>(
@@ -235,27 +287,50 @@ const request = async <T>(
     throw new Error("Bạn cần đăng nhập để sử dụng dữ liệu học tập.");
   }
 
-  const token = await currentUser.getIdToken();
-  const response = await fetch(`${apiBaseUrl}${path}`, {
+  const init: RequestInit = {
     method: options.method ?? "GET",
     headers: {
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${await currentUser.getIdToken()}`,
       ...(options.body === undefined ? {} : { "Content-Type": "application/json" }),
     },
     ...(options.body === undefined
       ? {}
       : { body: JSON.stringify(options.body) }),
-  });
+  };
 
-  const responseText = await response.text();
-  let responseBody: unknown;
-  if (responseText) {
+  let response = await fetchWithTimeout(`${apiBaseUrl}${path}`, init);
+  if (response.status === 401) {
+    let freshToken: string;
     try {
-      responseBody = JSON.parse(responseText);
-    } catch {
-      throw new Error("Server trả về dữ liệu JSON không hợp lệ.");
+      freshToken = await currentUser.getIdToken(true);
+    } catch (error) {
+      const errorCode =
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        typeof error.code === "string"
+          ? error.code
+          : undefined;
+      if (errorCode === "auth/network-request-failed") {
+        throw new Error(
+          "Không thể làm mới phiên do lỗi mạng. Kiểm tra kết nối rồi thử lại.",
+        );
+      }
+      await endSession();
+      throw new Error(SESSION_EXPIRED_MESSAGE);
+    }
+    init.headers = {
+      ...(init.headers as Record<string, string>),
+      Authorization: `Bearer ${freshToken}`,
+    };
+    response = await fetchWithTimeout(`${apiBaseUrl}${path}`, init);
+    if (response.status === 401) {
+      await endSession();
+      throw new Error(SESSION_EXPIRED_MESSAGE);
     }
   }
+
+  const responseBody = await getResponseBody(response);
 
   if (!response.ok) {
     throw new Error(getErrorMessage(responseBody, response.status));

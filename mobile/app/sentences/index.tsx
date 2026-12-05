@@ -39,7 +39,6 @@ export default function Sentences() {
       <Header
         title="Các loại câu"
         showBackButton={true}
-        rightIcon={<Feather name="more-vertical" size={22} color="#333" />}
       />
 
       {/* Search Bar */}
@@ -67,7 +66,9 @@ export default function Sentences() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        {filteredSentenceTypes.map((item) => SentenceItem(item))}
+        {filteredSentenceTypes.map((item) => (
+          <SentenceItem key={item.id} {...item} />
+        ))}
       </ScrollView>
 
     </SafeAreaView>

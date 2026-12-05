@@ -36,6 +36,8 @@ describe("generateChatReply", () => {
     expect(reply).toBe("Keep practicing.");
     expect(options.headers).toMatchObject({ "x-goog-api-key": "server-key" });
     expect(options.body).toContain("Help me study");
+    expect(options.body).toContain("systemInstruction");
+    expect(options.body).toContain("Chỉ hỗ trợ học tiếng Anh");
   });
 
   it("surfaces upstream errors as a service failure", async () => {

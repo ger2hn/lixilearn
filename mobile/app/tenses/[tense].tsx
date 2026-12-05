@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import {
   View,
   ScrollView,
@@ -10,13 +10,15 @@ import {
 import Header from "@/components/ui/Header";
 import Markdown from "react-native-markdown-display";
 import { useEffect, useState } from "react";
-import { Ionicons, Feather } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import { getTense } from "@/data/tenses";
+import { api, isMockMode } from "@/services/api";
 
 export default function TenseDetailScreen() {
   const { tense } = useLocalSearchParams<{ tense: string }>();
   const [markdown, setMarkdown] = useState<string>("");
   const [title, setTitle] = useState<string>("Tense Detail");
+  const [lessonId, setLessonId] = useState<string | null>(null);
 
   useEffect(() => {
     if (tense) {
@@ -35,12 +37,53 @@ export default function TenseDetailScreen() {
     }
   }, [tense]);
 
+  useEffect(() => {
+    let isMounted = true;
+    setLessonId(null);
+
+    const findPlayableLesson = async (): Promise<void> => {
+      try {
+        const lessons = await api.getLessons({ skill: "grammar" });
+        const lesson = lessons.find(
+          (item) =>
+            item.id === tense ||
+            (isMockMode &&
+              tense === "present_simple" &&
+              item.id === "mock-grammar-present-simple"),
+        );
+        if (!lesson) return;
+        const questions = await api.getQuestions(lesson.id);
+        const hasPlayableQuestion = questions.some(
+          (question) =>
+            question.skill === "grammar" &&
+            (question.gameType === "multiple_choice" ||
+              question.gameType === "fill_blank"),
+        );
+        if (isMounted && hasPlayableQuestion) {
+          setLessonId(lesson.id);
+        }
+      } catch {
+        // Ẩn nút luyện tập khi không xác nhận được nội dung khả dụng.
+      }
+    };
+
+    void findPlayableLesson();
+    return () => {
+      isMounted = false;
+    };
+  }, [tense]);
+
+  const openLessonGame = (): void => {
+    if (lessonId) {
+      router.push({ pathname: "/game", params: { skill: "grammar", lessonId } });
+    }
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <Header
         title={title}
         showBackButton={true}
-        rightIcon={<Feather name="bookmark" size={22} color="#333" />}
       />
 
 
@@ -56,28 +99,36 @@ export default function TenseDetailScreen() {
           </View>
         )}
 
-        <View style={styles.practiceSection}>
-          <Text style={styles.practiceSectionTitle}>Practice This Tense</Text>
-          <TouchableOpacity style={styles.practiceButton}>
-            <Ionicons
-              name="play-circle"
-              size={22}
-              color="#FFFFFF"
-              style={styles.buttonIcon}
-            />
-            <Text style={styles.practiceButtonText}>Take a Quiz</Text>
-          </TouchableOpacity>
+        {lessonId ? (
+          <View style={styles.practiceSection}>
+            <Text style={styles.practiceSectionTitle}>Practice This Tense</Text>
+            <TouchableOpacity
+              style={styles.practiceButton}
+              onPress={openLessonGame}
+            >
+              <Ionicons
+                name="play-circle"
+                size={22}
+                color="#FFFFFF"
+                style={styles.buttonIcon}
+              />
+              <Text style={styles.practiceButtonText}>Take a Quiz</Text>
+            </TouchableOpacity>
 
-          <TouchableOpacity style={styles.exerciseButton}>
-            <Ionicons
-              name="document-text"
-              size={22}
-              color="#4B79E4"
-              style={styles.buttonIcon}
-            />
-            <Text style={styles.exerciseButtonText}>Exercises</Text>
-          </TouchableOpacity>
-        </View>
+            <TouchableOpacity
+              style={styles.exerciseButton}
+              onPress={openLessonGame}
+            >
+              <Ionicons
+                name="document-text"
+                size={22}
+                color="#4B79E4"
+                style={styles.buttonIcon}
+              />
+              <Text style={styles.exerciseButtonText}>Exercises</Text>
+            </TouchableOpacity>
+          </View>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
