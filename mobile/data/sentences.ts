@@ -1034,6 +1034,17 @@ Exclamatory sentences can be used as emphatic imperatives to give strong command
 
 export const getSentenceVietnamese = (sentence: string): string | undefined => {
   switch (sentence) {
+    case 'conditional_sentences':
+      return `#### **Giải thích tiếng Việt**
+
+Câu điều kiện nêu điều kiện và kết quả. Có bốn dạng thường học: sự thật chung (0), khả năng có thật trong tương lai (1), tình huống giả định hiện tại/tương lai (2), và điều trái với quá khứ (3).
+
+#### **Ví dụ**
+
+- _If you heat ice, it melts._ (Nếu làm nóng nước đá, nó tan.)
+- _If it rains tomorrow, we will stay home._ (Nếu ngày mai trời mưa, chúng tôi sẽ ở nhà.)
+- _If I had more time, I would learn French._ (Nếu có thêm thời gian, tôi sẽ học tiếng Pháp.)
+- _If she had studied, she would have passed._ (Nếu cô ấy học, cô ấy đã thi đỗ.)`;
     case 'reported_speech':
       return `#### **Giải thích tiếng Việt**
 
