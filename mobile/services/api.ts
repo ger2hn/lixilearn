@@ -28,6 +28,11 @@ export interface WordProgress {
   status: string;
 }
 
+export interface Recommendation {
+  itemId: string;
+  probability: number | null;
+}
+
 export interface Lesson {
   id: string;
   skill: Skill;
@@ -280,6 +285,14 @@ export const api = {
     isMockMode
       ? getMockDueReviews(limit)
       : request<WordProgress[]>(`/review/due?limit=${limit}`),
+
+  getRecommendations: async (): Promise<Recommendation[]> =>
+    isMockMode
+      ? getMockDueReviews(20).map((progress) => ({
+          itemId: progress.wordId,
+          probability: null,
+        }))
+      : request<Recommendation[]>("/recommend"),
 
   submitReview: async (input: SubmitReviewInput): Promise<void> => {
     if (isMockMode) {

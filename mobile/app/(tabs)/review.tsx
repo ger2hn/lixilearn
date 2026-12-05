@@ -12,11 +12,17 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import Header from "@/components/ui/Header";
 import FlashcardCard from "@/components/review/FlashcardCard";
+import RecommendedReviewList from "@/components/review/RecommendedReviewList";
 import ReviewRatingButtons from "@/components/review/ReviewRatingButtons";
 import { reviewStyles as styles } from "@/components/review/reviewStyles";
 import { getAllVocabularyData } from "@/data/vocabulary";
 import { theme } from "@/constants/theme";
-import { api, type SubmitReviewInput, type WordProgress } from "@/services/api";
+import {
+  api,
+  type SubmitReviewInput,
+  type WordProgress,
+} from "@/services/api";
+import { orderByRecommendation } from "@/services/recommendation-order";
 import type { VocabularyWord } from "@/types/vocabulary";
 
 interface ReviewItem {
@@ -33,6 +39,10 @@ export default function ReviewScreen() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [recommendationError, setRecommendationError] = useState<string | null>(
+    null,
+  );
+  const [isModelRanked, setIsModelRanked] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const startedAt = useRef(Date.now());
   const isFocused = useIsFocused();
@@ -40,13 +50,37 @@ export default function ReviewScreen() {
   const loadDueReviews = useCallback(async () => {
     setIsLoading(true);
     setLoadError(null);
+    setRecommendationError(null);
     setSubmitError(null);
     try {
-      const dueProgress = await api.getReviewDue(REVIEW_LIMIT);
+      const [dueProgress, recommendationResult] = await Promise.all([
+        api.getReviewDue(REVIEW_LIMIT),
+        api.getRecommendations().then(
+          (items) => ({ items, error: null }),
+          (error: unknown) => ({
+            items: null,
+            error:
+              error instanceof Error
+                ? error.message
+                : "Không thể tải gợi ý ôn tập.",
+          }),
+        ),
+      ]);
+      const recommendations = recommendationResult.items ?? [];
+      setRecommendationError(recommendationResult.error);
+      setIsModelRanked(
+        recommendations.some(
+          ({ probability }) => typeof probability === "number",
+        ),
+      );
+      const orderedProgress = orderByRecommendation(
+        dueProgress,
+        recommendations,
+      );
       const wordsById = new Map(
         getAllVocabularyData().allWords.map((word) => [word.id, word]),
       );
-      const unknownWordIds = dueProgress
+      const unknownWordIds = orderedProgress
         .filter((progress) => !wordsById.has(progress.wordId))
         .map((progress) => progress.wordId);
       if (unknownWordIds.length > 0) {
@@ -56,7 +90,7 @@ export default function ReviewScreen() {
       }
 
       setReviewItems(
-        dueProgress.map((progress) => {
+        orderedProgress.map((progress) => {
           const word = wordsById.get(progress.wordId);
           if (!word) {
             throw new Error(
@@ -183,6 +217,13 @@ export default function ReviewScreen() {
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
         >
+          <RecommendedReviewList
+            words={reviewItems
+              .slice(currentIndex, currentIndex + 3)
+              .map(({ word }) => word)}
+            isModelRanked={isModelRanked}
+            error={recommendationError}
+          />
           <Text style={styles.progressLabel}>
             Thẻ {currentIndex + 1} / {reviewItems.length}
           </Text>
