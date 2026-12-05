@@ -1034,6 +1034,16 @@ Exclamatory sentences can be used as emphatic imperatives to give strong command
 
 export const getSentenceVietnamese = (sentence: string): string | undefined => {
   switch (sentence) {
+    case 'question_tags':
+      return `#### **Giải thích tiếng Việt**
+
+Câu hỏi đuôi là câu hỏi ngắn ở cuối câu, thường dùng để xác nhận thông tin hoặc mời người nghe đồng tình. Câu khẳng định thường đi với đuôi phủ định và ngược lại; trợ động từ và đại từ trong đuôi phải phù hợp với mệnh đề chính.
+
+#### **Ví dụ**
+
+- _You are a student, aren't you?_ (Bạn là học sinh, phải không?)
+- _She doesn't like coffee, does she?_ (Cô ấy không thích cà phê, đúng không?)
+- _Let's start, shall we?_ (Chúng ta bắt đầu nhé?)`;
     case 'wish_sentences':
       return `#### **Giải thích tiếng Việt**
 
