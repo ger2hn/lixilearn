@@ -108,6 +108,23 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "past_perfect_continuous":
+      return `#### **Giải thích tiếng Việt**
+
+Thì quá khứ hoàn thành tiếp diễn nhấn mạnh một hành động đã diễn ra liên tục trong một khoảng thời gian trước một thời điểm hoặc hành động khác trong quá khứ.
+
+#### **Cách dùng và cấu trúc**
+
+- Hành động kéo dài trước một sự việc quá khứ: _They had been waiting for an hour before the bus arrived._ (Họ đã chờ suốt một tiếng trước khi xe buýt đến.)
+- Hành động kéo dài đến một mốc quá khứ: _By 8 PM, she had been working for five hours._ (Đến 8 giờ tối, cô ấy đã làm việc được năm tiếng.)
+- Nêu nguyên nhân của trạng thái trong quá khứ: _She was tired because she had been working all day._ (Cô ấy mệt vì đã làm việc cả ngày.)
+
+Cấu trúc: **S + had been + V-ing**. Phủ định: **S + had not been + V-ing**. Câu hỏi: **Had + S + been + V-ing?** Các cụm **for**, **since**, **all day** thường cho biết khoảng thời gian.
+
+#### **Ví dụ**
+
+- _I had been running for 30 minutes before it started raining._ (Tôi đã chạy được 30 phút trước khi trời bắt đầu mưa.)
+- _His hands were dirty because he had been painting the walls._ (Tay anh ấy bẩn vì anh ấy đã sơn tường.)`;
     case "past_perfect":
       return `#### **Giải thích tiếng Việt**
 
