@@ -70,7 +70,7 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 - Tích hợp `/recommend` mới được xác minh bằng Firebase Emulator; chưa kiểm chứng với Firebase project hoặc dữ liệu người dùng thật.
 - Timer notifications đã được kiểm tra bằng TypeScript và test mapping weekday, nhưng chưa chạy trên điện thoại thật/Expo Go.
 - Tài khoản mới không có review đến hạn vì bookmark khởi tạo `dueAt: null`; cần chờ SRS hoặc dùng tài khoản test riêng để kiểm tra flashcard ngay.
-- Biểu tượng bookmark trên trang chi tiết từ hiện chưa có callback; bookmark hoạt động từ ngôi sao trong danh sách từ.
+- Bookmark ở màn chi tiết từ đã nối với API hiện tại trong Giai đoạn 1; mục này đã xử lý.
 - Step 5: exporter kết nối Emulator sau khi cấp ADC tạm nhưng không có attempts nên không tạo snapshot. `train_baseline.py --source app` chỉ được smoke-test trong bản sao tạm với dữ liệu `mock=true`; không có kết quả thực nghiệm và không giữ model/artifacts. `ml-service/PROGRESS.md` vẫn ghi exporter chưa chạy vì `/ml-service` được giữ chỉ đọc.
 - `ml-service/export_snapshot.py` dùng Firebase Admin ADC; cần credentials runtime để khởi tạo client ngay cả khi trỏ Emulator. Chưa kiểm thử exporter trên Firebase thật.
 - Giai đoạn 2B: 13 gói câu hỏi grammar (`server/content/grammar/*.json`) hiện không có bản tiếng Việt cho `prompt` và `explanation`; cần quyết định có thêm trường tùy chọn `promptVi`/`explanationVi` trong nội dung và mapping API hay không. Không thay đổi schema/hợp đồng trong giai đoạn này. Nội dung Oxford (5.946 mục), câu hỏi từ API và câu trả lời AI vẫn có thể hiển thị tiếng Anh do chưa có nguồn bản dịch tương ứng.
