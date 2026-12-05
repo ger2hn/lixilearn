@@ -108,6 +108,30 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "present_perfect_continuous":
+      return `#### **Giải thích tiếng Việt**
+
+Thì hiện tại hoàn thành tiếp diễn diễn tả hành động bắt đầu trong quá khứ và vẫn đang diễn ra, hoặc vừa kết thúc nhưng còn dấu hiệu/tác động ở hiện tại.
+
+#### **Cách dùng**
+
+1. **Hành động bắt đầu trước đây và còn tiếp diễn:** _I have been working here for five years._ (Tôi đã và đang làm việc ở đây được năm năm.) _She has been studying since morning._ (Cô ấy đã học từ sáng đến giờ.)
+2. **Hành động vừa diễn ra, còn biểu hiện ở hiện tại:** _He has been running, so he is out of breath._ (Anh ấy vừa chạy nên đang hụt hơi.) _It has been raining; the ground is wet._ (Trời đã mưa nên mặt đất đang ướt.)
+
+#### **Cấu trúc**
+
+- **Khẳng định:** S + have/has + been + V-ing. _They have been waiting for an hour._ (Họ đã chờ được một giờ.)
+- **Phủ định:** S + have/has not + been + V-ing. _We haven’t been sleeping much lately._ (Gần đây chúng tôi ngủ không được nhiều.)
+- **Câu hỏi:** Have/Has + S + been + V-ing? _Have you been exercising regularly?_ (Bạn có tập thể dục đều đặn dạo này không?)
+
+**For** đi với khoảng thời gian; **since** đi với mốc bắt đầu. Các cụm **lately/recently**, **all day/morning/week** thường đặt cuối câu. So với hiện tại hoàn thành, thì này nhấn mạnh quá trình hoặc thời lượng; hiện tại hoàn thành thường nhấn mạnh kết quả. Động từ chỉ trạng thái thường không dùng ở dạng tiếp diễn: _I have known her for years._ (Tôi đã quen cô ấy nhiều năm.)
+
+#### **Ví dụ**
+
+- _She has been learning French for two years._ (Cô ấy đã học tiếng Pháp được hai năm.)
+- _It has been raining since morning._ (Trời đã mưa từ sáng đến giờ.)
+- _Have you been feeling okay lately?_ (Dạo này bạn có cảm thấy khỏe không?)
+- _We haven’t been sleeping well these days._ (Dạo này chúng tôi ngủ không ngon.)`;
     case "present_perfect":
       return `#### **Giải thích tiếng Việt**
 
