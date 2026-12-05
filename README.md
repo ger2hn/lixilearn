@@ -87,6 +87,20 @@ New-NetFirewallRule -DisplayName "LixiLearn Expo 8081" -Direction Inbound -Proto
    npm test
    ```
 
+## Hướng dẫn thử tay trên điện thoại
+
+Trước tiên làm theo phần Chạy với Firebase thật ở trên để thử bằng project dùng cho đồ án; đặt `EXPO_PUBLIC_USE_MOCK=false`. Nếu đổi `.env`, khởi động lại Expo bằng `npx expo start -c`. Dùng một tài khoản thử riêng và ghi lại UID trong Firebase Console → Authentication → Users. Khi chủ động chạy Emulator, mở Emulator UI trên laptop tại `http://127.0.0.1:4000` thay cho Firebase Console.
+
+Sau mỗi thao tác, mở Firestore → Data (hoặc Emulator UI → Firestore) và kiểm tra:
+
+1. **Đăng ký:** tạo tài khoản bằng email thử, tên hiển thị và đồng ý thu thập dữ liệu. Kiểm tra Authentication → Users có email/UID; trong Firestore kiểm tra `users/{uid}` có `displayName`, `role: "user"`, `consentData: true`, `consentAt` và `createdAt`.
+2. **Xem từ và lưu từ:** mở tab Từ vựng, chọn biểu tượng ngôi sao trên một từ. Chỉ mở/xem từ không ghi nội dung Oxford lên server; khi lưu từ, kiểm tra `users/{uid}/progress/{wordId}` có `bookmarked: true` (bỏ lưu thì thành `false`). `wordId` là ID ổn định của từ, không phải số thứ tự. **Lưu ý:** biểu tượng bookmark trên trang chi tiết từ hiện chưa có hành động; dùng ngôi sao ở danh sách từ để thử chức năng lưu.
+3. **Game từ vựng:** chọn Luyện tập → Từ vựng, trả lời một câu. Kiểm tra `users/{uid}/attempts` có đúng một document mới cho câu đó với `itemType: "word"`, `itemId` là `wordId`, `correct` và `quality` khớp câu trả lời; `users/{uid}/progress/{wordId}` cũng được cập nhật (`seenCount`, `lastReviewedAt`, `dueAt`). Mỗi câu chỉ tạo một attempt.
+4. **Flashcard:** vào Ôn tập và chấm một thẻ bằng Again/Hard/Good/Easy. Kiểm tra tiến độ từ được cập nhật và có đúng một attempt mới với `gameType: "flashcard"`, `itemType: "word"`, `quality` tương ứng và `correct` (true khi quality ≥ 3). Flashcard không gửi thêm `/attempts`. Tài khoản mới có thể chưa có thẻ đến hạn; nếu muốn thử ngay, dùng tài khoản thử riêng và trong Firestore đặt `dueAt` của progress test thành thời điểm đã qua, hoặc chờ đến lịch SRS. Không sửa dữ liệu của tài khoản người dùng khác.
+5. **Game ngữ pháp:** chọn Luyện tập → Ngữ pháp, mở một bài đã seed và trả lời một câu. Kiểm tra `users/{uid}/attempts` có đúng một document với `itemType: "question"`, `itemId` là ID câu hỏi, `skill: "grammar"` và kết quả đúng/sai. Câu hỏi nằm trong collection `questions`; lượt này không tạo hay cập nhật progress từ vựng.
+6. **Lixi AI:** gửi một câu hỏi ngắn. Có `GEMINI_API_KEY` thì xem phản hồi; nếu để trống, app phải hiện thông báo thân thiện. Chat không tạo attempt hay document học tập trong Firestore.
+7. **Hẹn giờ:** cấp quyền thông báo, tạo lịch vào ngày hiện tại với giờ gần nhất có thể rồi đợi thông báo cục bộ. Sau khi xác nhận thông báo, tắt hoặc xóa lịch; lịch không được gửi lại ở lần lặp tiếp theo. Trên Android, channel “Nhắc nhở học tập” nằm trong cài đặt thông báo của Expo Go. Lịch được lưu cục bộ trên điện thoại; thao tác này không ghi Firestore.
+
 ## Tài liệu từng phần
 
 - [Server](./server/README.md)
