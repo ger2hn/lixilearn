@@ -108,6 +108,22 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "future_perfect_continuous":
+      return `#### **Giải thích tiếng Việt**
+
+Thì tương lai hoàn thành tiếp diễn nhấn mạnh khoảng thời gian một hành động sẽ diễn ra liên tục tính đến một mốc trong tương lai.
+
+#### **Cách dùng và cấu trúc**
+
+- Nhấn mạnh thời lượng đến mốc tương lai: _By July, she will have been working here for ten years._ (Đến tháng Bảy, cô ấy sẽ làm việc ở đây được mười năm.)
+- Nêu hoạt động kéo dài trước một sự việc tương lai: _They will have been traveling for a day when they arrive._ (Khi đến nơi, họ sẽ đã đi đường suốt một ngày.)
+
+Cấu trúc: **S + will have been + V-ing**. Phủ định: **S + will not have been + V-ing**. Câu hỏi: **Will + S + have been + V-ing?** Thường dùng với **for** và một mốc tương lai.
+
+#### **Ví dụ**
+
+- _By noon, I will have been studying for three hours._ (Đến trưa, tôi sẽ học được ba tiếng.)
+- _How long will you have been living here by next year?_ (Đến năm sau, bạn sẽ sống ở đây được bao lâu?)`;
     case "future_perfect":
       return `#### **Giải thích tiếng Việt**
 
