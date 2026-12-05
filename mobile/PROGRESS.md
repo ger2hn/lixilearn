@@ -45,8 +45,8 @@ Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration  
 ## Giai đoạn 2B (đang thực hiện, 2026-12-06)
 - [x] Đợt UI: Việt hóa nhãn/nút/hướng dẫn/thông báo ở app và tập trung chuỗi trong `constants/strings.ts`; ánh xạ lỗi Auth/API/nhắc nhở sang tiếng Việt.
 - [x] Gỡ hai khối quảng bá ngữ pháp cùng styles; bỏ dòng consent khỏi Profile nhưng giữ xác nhận consent bắt buộc khi đăng ký.
-- [x] Thì Present Simple và Present Continuous: thêm phần giải thích và ví dụ tiếng Anh có nghĩa tiếng Việt.
-- [ ] Các thì còn lại: Present Perfect, Present Perfect Continuous, Future Continuous, Simple Past, Past Continuous, Past Perfect, Past Perfect Continuous, Future Simple, Future Perfect, Future Perfect Continuous, Near Future.
+- [x] Thì Present Simple, Present Continuous và Present Perfect: thêm phần giải thích và ví dụ tiếng Anh có nghĩa tiếng Việt.
+- [ ] Các thì còn lại: Present Perfect Continuous, Future Continuous, Simple Past, Past Continuous, Past Perfect, Past Perfect Continuous, Future Simple, Future Perfect, Future Perfect Continuous, Near Future.
 - [ ] Các loại câu: Passive Voice, Reported Speech, Conditional Sentences, Wish Sentences, Question Tags, Imperative Sentences, Comparison Sentences, Exclamatory Sentences.
 - [ ] Chờ quyết định riêng về nội dung câu hỏi grammar trên server: cả 13 JSON đều thiếu trường tiếng Việt cho `prompt` và `explanation`; chưa sửa JSON/schema.
 - [x] Kiểm tra đợt UI: `npx tsc --noEmit` pass; Jest — 3 suites, 7 tests pass.

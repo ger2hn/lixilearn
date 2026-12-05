@@ -108,6 +108,33 @@ export const tenses = [
 
 export const getTenseVietnamese = (tense: string): string | undefined => {
   switch (tense) {
+    case "present_perfect":
+      return `#### **Giải thích tiếng Việt**
+
+Thì hiện tại hoàn thành nói về việc đã xảy ra vào một thời điểm không xác định nhưng còn liên quan đến hiện tại; trải nghiệm; sự thay đổi; hoặc việc bắt đầu trong quá khứ và vẫn tiếp diễn đến nay.
+
+#### **Cách dùng**
+
+1. **Việc đã xảy ra, kết quả còn liên quan:** _I have finished my work._ (Tôi đã làm xong việc; kết quả này có ý nghĩa ở hiện tại.)
+2. **Trải nghiệm, không nêu thời điểm cụ thể:** _They have visited Japan._ (Họ đã từng đến Nhật Bản.)
+3. **Sự thay đổi theo thời gian:** _My English has improved since I started practicing._ (Tiếng Anh của tôi đã tiến bộ kể từ khi tôi bắt đầu luyện tập.)
+4. **Việc bắt đầu trong quá khứ và còn tiếp diễn:** _I have lived here for five years._ (Tôi đã sống ở đây được năm năm.)
+
+#### **Cấu trúc**
+
+- **Khẳng định:** S + have/has + V3. _She has visited France._ (Cô ấy đã đến Pháp.)
+- **Phủ định:** S + have/has not + V3. _They haven't seen this movie._ (Họ chưa xem bộ phim này.)
+- **Câu hỏi:** Have/Has + S + V3? _Have you ever eaten sushi?_ (Bạn đã từng ăn sushi chưa?)
+
+**For** đi với khoảng thời gian; **since** đi với mốc thời gian. _We have lived here for five years._ (Chúng tôi đã sống ở đây được năm năm.) _She has worked here since 2019._ (Cô ấy đã làm việc ở đây từ năm 2019.) Các trạng từ **just/already/ever/never** thường đứng trước V3; **yet** thường ở cuối câu phủ định hoặc câu hỏi. Phân biệt với quá khứ đơn: hiện tại hoàn thành không nêu thời điểm cụ thể và nhấn mạnh liên hệ hiện tại; quá khứ đơn nêu thời điểm đã kết thúc.
+
+#### **Ví dụ**
+
+- _She has just arrived at the airport._ (Cô ấy vừa đến sân bay.)
+- _Have you ever met a famous person?_ (Bạn đã từng gặp người nổi tiếng chưa?)
+- _We haven't finished the project yet._ (Chúng tôi vẫn chưa hoàn thành dự án.)
+- _They have worked here for ten years._ (Họ đã làm việc ở đây được mười năm.)
+- _The weather has changed a lot this month._ (Thời tiết đã thay đổi nhiều trong tháng này.)`;
     case "present_continuous":
       return `#### **Giải thích tiếng Việt**
 
