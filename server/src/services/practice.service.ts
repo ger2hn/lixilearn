@@ -71,11 +71,42 @@ export interface PracticePassageResponse {
   wordCount: number;
 }
 
+export type FallbackReason = "ai_unavailable" | "no_valid_questions";
+
 export interface PracticeGenerateResult {
   generatedBy: "ai" | "fallback";
+  fallbackReason?: FallbackReason;
   lessonIds: string[];
   passages: PracticePassageResponse[];
   questions: PracticeQuestionResponse[];
+}
+
+const DIAGNOSTIC_REASON_MAP: Record<string, string> = {
+  invalid: "invalid_item",
+  "game-type": "unsupported_game_type",
+  "missing-vietnamese": "missing_vi",
+  options: "invalid_options",
+  "duplicate-options": "duplicate_options",
+  "missing-answer": "no_single_answer",
+  "answer-not-in-options": "answer_not_in_options",
+  "no-single-answer": "no_single_answer",
+  arrange: "arrange_tokens_mismatch",
+  "answer-leak": "reveals_answer",
+  passage: "passage_invalid",
+  "passage-length": "passage_length",
+};
+
+function mapDiagnosticReason(reason: string): string {
+  return DIAGNOSTIC_REASON_MAP[reason] ?? reason;
+}
+
+function recordDiagnostic(
+  counts: Record<string, number>,
+  reason: string,
+): string {
+  const code = mapDiagnosticReason(reason);
+  counts[code] = (counts[code] ?? 0) + 1;
+  return code;
 }
 
 interface PreparedQuestion {
@@ -128,15 +159,43 @@ function filterBatch(
   raw: unknown,
   requested: ReadonlySet<string>,
   contexts: PracticeLessonContext[],
+  attemptLabel: string,
 ): PreparedQuestion[] {
-  if (!isRecord(raw) || !Array.isArray(raw.questions)) {
+  const questions = Array.isArray(raw)
+    ? raw
+    : isRecord(raw) && Array.isArray(raw.questions)
+      ? raw.questions
+      : undefined;
+  if (!questions) {
+    console.warn("[practice-ai] batch_invalid_shape", {
+      attempt: attemptLabel,
+      reason: "json_invalid",
+      rootType: Array.isArray(raw) ? "array" : raw === null ? "null" : typeof raw,
+      topLevelKeys: isRecord(raw) ? Object.keys(raw).slice(0, 8) : [],
+    });
     return [];
   }
-  const passages = Array.isArray(raw.passages) ? raw.passages : [];
+  if (Array.isArray(raw)) {
+    console.warn("[practice-ai] batch_array_root_normalized", {
+      attempt: attemptLabel,
+      rawCount: questions.length,
+    });
+  }
+  const passages =
+    isRecord(raw) && Array.isArray(raw.passages) ? raw.passages : [];
   const prepared: PreparedQuestion[] = [];
-  raw.questions.forEach((question, index) => {
+  const reasonCounts: Record<string, number> = {};
+  const rejectedItems: Array<{ index: number; gameType: string; reason: string }> = [];
+
+  questions.forEach((question, index) => {
+    const rawGameType =
+      isRecord(question) && typeof question.gameType === "string"
+        ? question.gameType
+        : "unknown";
     const checked = checkGeneratedQuestion(question);
     if (!checked.ok) {
+      const reason = recordDiagnostic(reasonCounts, checked.reason);
+      rejectedItems.push({ index, gameType: rawGameType, reason });
       return;
     }
     const passageIndex =
@@ -154,11 +213,23 @@ function filterBatch(
           : passageValue;
       const checkedPassage = checkPassage(passageText);
       if (!checkedPassage.ok) {
+        const reason = recordDiagnostic(reasonCounts, checkedPassage.reason);
+        rejectedItems.push({
+          index,
+          gameType: checked.value.gameType,
+          reason,
+        });
         return;
       }
       passage = checkedPassage.value;
     }
     if (!gameTypeAllowed(checked.value.gameType, Boolean(passage), requested)) {
+      const reason = recordDiagnostic(reasonCounts, "disallowed_game_type");
+      rejectedItems.push({
+        index,
+        gameType: checked.value.gameType,
+        reason,
+      });
       return;
     }
     prepared.push({
@@ -167,19 +238,99 @@ function filterBatch(
       context: contexts[index % contexts.length] ?? contexts[0],
     });
   });
+
+  console.info("[practice-ai] batch_summary", {
+    attempt: attemptLabel,
+    requestedGameTypes: [...requested],
+    rawCount: questions.length,
+    acceptedCount: prepared.length,
+    rejectedCount: rejectedItems.length,
+    reasonCounts,
+    ...(rejectedItems.length > 0 ? { rejectedItems } : {}),
+  });
   return prepared;
 }
 
 function dedupe(questions: PreparedQuestion[]): PreparedQuestion[] {
   const seen = new Set<string>();
-  return questions.filter((item) => {
+  let duplicateCount = 0;
+  const unique = questions.filter((item) => {
     const id = generatedQuestionId(item.question.prompt, item.question.answer);
     if (seen.has(id)) {
+      duplicateCount += 1;
       return false;
     }
     seen.add(id);
     return true;
   });
+  if (duplicateCount > 0) {
+    console.warn("[practice-ai] duplicate_questions_dropped", {
+      duplicateCount,
+    });
+  }
+  return unique;
+}
+
+function buildSchemaExample(gameTypes: readonly string[]): string {
+  const hasReading = gameTypes.includes("reading");
+  const examples: Record<string, unknown>[] = [];
+  if (gameTypes.includes("multiple_choice")) {
+    examples.push({
+      gameType: "multiple_choice",
+      prompt: "She ___ to work by bus every day.",
+      options: ["go", "goes", "going", "went"],
+      answer: "goes",
+      explanation: "Singular subject 'She' takes -es in the simple present.",
+      explanationVi: "Chủ ngữ số ít 'She' dùng động từ thêm -es ở thì hiện tại đơn.",
+    });
+  }
+  if (gameTypes.includes("fill_blank")) {
+    examples.push({
+      gameType: "fill_blank",
+      prompt: "He ___ coffee every morning.",
+      options: ["drinks", "drink", "drinking", "drank"],
+      answer: "drinks",
+      explanation: "Habits use simple present; singular subject takes -s.",
+      explanationVi: "Thói quen dùng thì hiện tại đơn; chủ ngữ số ít thêm -s.",
+    });
+  }
+  if (gameTypes.includes("arrange_sentence")) {
+    examples.push({
+      gameType: "arrange_sentence",
+      prompt: "Arrange the words into a correct sentence.",
+      options: ["tea", "always", "They", "morning.", "in", "the", "drink"],
+      answer: "They always drink tea in the morning.",
+      explanation: "Adverb of frequency 'always' comes before the main verb.",
+      explanationVi: "Trạng từ tần suất 'always' đứng trước động từ thường.",
+    });
+  }
+  if (hasReading) {
+    examples.push({
+      gameType: "multiple_choice",
+      prompt: "What does Linh usually do in the afternoon?",
+      options: [
+        "Reads in the library",
+        "Plays football",
+        "Cooks lunch",
+        "Visits friends",
+      ],
+      answer: "Reads in the library",
+      explanation: "The passage states she studies in the library in the afternoon.",
+      explanationVi: "Đoạn văn nêu rõ buổi chiều Linh học ở thư viện.",
+      passage: 0,
+    });
+  }
+  const template = hasReading
+    ? {
+        passages: [
+          {
+            text: "Write one cohesive English passage of 90 to 140 words here.",
+          },
+        ],
+        questions: examples,
+      }
+    : { questions: examples };
+  return `Chỉ trả JSON đúng cấu trúc sau (không dùng markdown):\n${JSON.stringify(template)}`;
 }
 
 function buildPrompt(
@@ -188,42 +339,64 @@ function buildPrompt(
   count: number,
   avoidPrompts: string[],
 ): string {
+  const requestedSet = new Set(gameTypes);
   const lessons = contexts
     .map((context) => {
-      const samples = context.samples.map((sample) => ({
+      const matchingSamples = context.fallbackQuestions.filter((sample) =>
+        requestedSet.has(sample.gameType),
+      );
+      const selectedSamples = (
+        matchingSamples.length > 0 ? matchingSamples : context.samples
+      ).slice(0, 2);
+      const samples = selectedSamples.map((sample) => ({
         gameType: sample.gameType,
         prompt: sample.prompt,
-        promptVi: sample.promptVi ?? "",
         options: sample.options,
         answer: sample.answer,
         explanation: sample.explanation,
         explanationVi: sample.explanationVi ?? "",
-        sentenceVi: sample.sentenceVi ?? "",
       }));
       return [
         `Bài ${context.title} (${context.id}), cấp ${String(context.level)}.`,
-        context.content,
+        context.content.slice(0, 1_500),
         samples.length
           ? `Câu mẫu: ${JSON.stringify(samples)}`
           : "Không có câu mẫu; hãy viết câu mới theo nội dung bài.",
       ].join("\n");
     })
-    .join("\n\n");
+    .join("\n\n")
+    .slice(0, 8_500);
+
+  const typeRules: string[] = [];
+  if (requestedSet.has("fill_blank")) {
+    typeRules.push(
+      'Với "fill_blank": BẮT BUỘC đặt "gameType": "fill_blank" (KHÔNG đặt "multiple_choice"), prompt có chỗ trống "___", options gồm 3-4 phương án có đúng 1 answer.',
+    );
+  }
+  if (requestedSet.has("arrange_sentence")) {
+    typeRules.push(
+      'Với "arrange_sentence": BẮT BUỘC đặt "gameType": "arrange_sentence"; prompt CHỈ là câu hướng dẫn ngắn tiếng Anh (tuyệt đối KHÔNG viết lại các từ xáo trộn hay đáp án vào prompt); options là mảng các từ đơn đã xáo trộn; answer là câu hoàn chỉnh ghép từ chính xác tất cả các từ trong options.',
+    );
+  }
+  if (requestedSet.has("reading")) {
+    typeRules.push(
+      'Với "reading": viết 1 đoạn văn tiếng Anh dài 90 đến 140 từ (bắt buộc trong khoảng 80-150 từ) trong passages[0].text và các câu hỏi dùng gameType "multiple_choice" kèm "passage": 0.',
+    );
+  }
+
   return [
-    `Hãy tạo ${count} câu ngữ pháp hoặc đọc hiểu mới.`,
-    `Dạng được phép: ${gameTypes.join(", ")}.`,
-    gameTypes.includes("reading")
-      ? "reading là một đoạn văn tiếng Anh dài 80 đến 150 từ và các câu multiple_choice có trường passage là chỉ số đoạn trong mảng passages."
-      : "",
+    `Hãy tạo ĐÚNG ${count} câu ngữ pháp hoặc đọc hiểu tiếng Anh mới.`,
+    `Các gameType được phép trả về: ${gameTypes.join(", ")}.`,
+    ...typeRules,
+    "promptVi và sentenceVi là tùy chọn; chỉ bắt buộc prompt, options, answer, explanation, explanationVi.",
     avoidPrompts.length > 0
-      ? `Không lặp các đề sau: ${avoidPrompts.join(" | ")}`
+      ? `Không lặp các đề sau: ${avoidPrompts.join(" | ").slice(0, 1_000)}`
       : "",
     lessons,
-    'Chỉ trả JSON {"passages":[{"text":"..."}],"questions":[{"gameType":"multiple_choice","prompt":"...","promptVi":"...","options":["..."],"answer":"...","explanation":"...","explanationVi":"...","sentenceVi":"...","passage":0}]}.',
+    buildSchemaExample(gameTypes),
   ]
     .filter(Boolean)
-    .join("\n\n")
-    .slice(0, 12_000);
+    .join("\n\n");
 }
 
 async function requestModel(prompt: string): Promise<unknown> {
@@ -262,7 +435,14 @@ function fallbackResult(
   contexts: PracticeLessonContext[],
   gameTypes: readonly string[],
   count: number,
+  fallbackReason: FallbackReason,
 ): PracticeGenerateResult {
+  console.warn("[practice-ai] entering_fallback", {
+    fallbackReason,
+    requestedGameTypes: gameTypes,
+    requestedCount: count,
+    lessonIds: contexts.map((context) => context.id),
+  });
   const requested = new Set(gameTypes);
   const accepts = (gameType: string) =>
     requested.has(gameType) ||
@@ -275,6 +455,7 @@ function fallbackResult(
   }
   return {
     generatedBy: "fallback",
+    fallbackReason,
     lessonIds: contexts.map((context) => context.id),
     passages: [],
     questions: questions.slice(0, count).map(toCuratedQuestion),
@@ -325,12 +506,12 @@ async function persistQuestions(
         topic: item.context.topic,
         level: item.context.level,
         prompt: item.question.prompt,
-        promptVi: item.question.promptVi,
+        ...(item.question.promptVi ? { promptVi: item.question.promptVi } : {}),
         options: item.question.options,
         answer: item.question.answer,
         explanation: item.question.explanation,
         explanationVi: item.question.explanationVi,
-        sentenceVi: item.question.sentenceVi,
+        ...(item.question.sentenceVi ? { sentenceVi: item.question.sentenceVi } : {}),
         ...(passageId ? { passageId } : {}),
         createdAt,
       },
@@ -344,12 +525,12 @@ async function persistQuestions(
       topic: item.context.topic,
       level: item.context.level,
       prompt: item.question.prompt,
-      promptVi: item.question.promptVi,
+      ...(item.question.promptVi ? { promptVi: item.question.promptVi } : {}),
       options: item.question.options,
       answer: item.question.answer,
       explanation: item.question.explanation,
       explanationVi: item.question.explanationVi,
-      sentenceVi: item.question.sentenceVi,
+      ...(item.question.sentenceVi ? { sentenceVi: item.question.sentenceVi } : {}),
       ...(passageId ? { passageId } : {}),
       source: "ai",
     });
@@ -378,48 +559,67 @@ export async function generatePracticeSet(
   );
   const requested = new Set(input.gameTypes);
   let accepted: PreparedQuestion[] = [];
+  let hadValidModelResponse = false;
   try {
+    const rawFirst = await requestModel(
+      buildPrompt(contexts, input.gameTypes, input.count, []),
+    );
+    hadValidModelResponse = true;
     accepted = dedupe(
-      filterBatch(
-        await requestModel(
-          buildPrompt(contexts, input.gameTypes, input.count, []),
-        ),
-        requested,
-        contexts,
-      ),
+      filterBatch(rawFirst, requested, contexts, "initial"),
     );
   } catch (error) {
     if (error instanceof HttpError) {
       throw error;
     }
-    return fallbackResult(contexts, input.gameTypes, input.count);
+    const reasonCode =
+      error instanceof GeminiCallError ? error.reasonCode : "unknown_error";
+    console.warn("[practice-ai] model_call_failed", {
+      attempt: "initial",
+      reasonCode,
+    });
+    const fallbackReason =
+      error instanceof GeminiCallError &&
+      (error.reasonCode === "json_invalid" || error.reasonCode === "empty_response")
+        ? "no_valid_questions"
+        : "ai_unavailable";
+    return fallbackResult(contexts, input.gameTypes, input.count, fallbackReason);
   }
 
   if (accepted.length < input.count) {
     try {
-      const more = filterBatch(
-        await requestModel(
-          buildPrompt(
-            contexts,
-            input.gameTypes,
-            input.count - accepted.length,
-            accepted.map((item) => item.question.prompt),
-          ),
+      const rawRetry = await requestModel(
+        buildPrompt(
+          contexts,
+          input.gameTypes,
+          input.count - accepted.length,
+          accepted.map((item) => item.question.prompt),
         ),
-        requested,
-        contexts,
       );
+      hadValidModelResponse = true;
+      const more = filterBatch(rawRetry, requested, contexts, "retry");
       accepted = dedupe([...accepted, ...more]);
     } catch (error) {
       if (error instanceof HttpError) {
         throw error;
       }
+      const reasonCode =
+        error instanceof GeminiCallError ? error.reasonCode : "unknown_error";
+      console.warn("[practice-ai] model_call_failed", {
+        attempt: "retry",
+        reasonCode,
+      });
     }
   }
 
   const chosen = accepted.slice(0, input.count);
   if (chosen.length === 0) {
-    return fallbackResult(contexts, input.gameTypes, input.count);
+    return fallbackResult(
+      contexts,
+      input.gameTypes,
+      input.count,
+      hadValidModelResponse ? "no_valid_questions" : "ai_unavailable",
+    );
   }
   return persistQuestions(chosen);
 }

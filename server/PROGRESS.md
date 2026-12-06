@@ -3,7 +3,7 @@
 Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integration
 
 ## Trạng thái
-`npm run typecheck` pass; lần xác minh Giai đoạn 3D (server): **18 suites, 72/72 tests pass, 0 skipped** trên Auth/Firestore Emulator (`FIREBASE_PROJECT_ID=demo-lixilearn`, `RUN_FIRESTORE_INTEGRATION=true`, `ML_SERVICE_URL=http://127.0.0.1:59999`, `GEMINI_API_KEY=""`).
+`npm run typecheck` pass; xác minh Phần B trên Auth/Firestore Emulator: **18 files, 75/75 tests pass, 0 skipped** (`FIREBASE_PROJECT_ID=demo-lixilearn`, `RUN_FIRESTORE_INTEGRATION=true`).
 
 ## Đã xong
 - [x] Bước 1: khởi tạo Express + TypeScript, env, cấu hình Firebase Emulator, `/health`, Vitest và README hướng dẫn chạy (commit của bước này).
@@ -56,7 +56,14 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - [x] Thêm route tests (`/api/practice/generate`, `/api/history`), test Emulator `generatedQuestions` cho `attempts` và end-to-end Emulator (`practice-history.emulator.test.ts`: mock Gemini, retry, stable id, fallback khi thiếu key/lỗi/rỗng, rate limit, isolation & cursor `/history`, `firestore.rules` chặn đọc/ghi) (`d068e4d`).
 - [x] Cập nhật `AGENTS.md` (ngoại lệ 3D) và `server/README.md` (`b800fc8`).
 - [x] Xác minh cuối Bước 2: `npm run typecheck` pass (0 lỗi); `firebase emulators:exec --only auth,firestore --project demo-lixilearn "npm test"` -> **18 files, 72 passed, 0 skipped**.
-- [ ] Chưa kiểm chứng gọi Gemini thật (thiếu `GEMINI_API_KEY` thật) và chưa nối phía mobile (Bước 3, mục 10–12).
+- [x] Tại thời điểm hoàn tất 3D chưa kiểm chứng Gemini thật/chưa nối mobile; các mục này đã được tiếp tục ở phần sửa đổi sau khi thử bên dưới.
+
+## Sửa đổi sau khi thử - Phần B (2026-12-07)
+- [x] Điều tra Gemini thật từng dạng qua `practice.service` + Firestore Emulator. Cả ba dạng trả JSON hợp lệ nhưng root array; filter cũ chỉ chấp nhận `{ questions: [...] }`, làm `fill_blank`/`arrange_sentence` bị loại và fallback. Đã chuẩn hóa root array. Lượt live sau sửa: `multiple_choice` 3/3, `fill_blank` 3/3, `arrange_sentence` 2/3 ban đầu (1 câu `arrange_tokens_mismatch`), sinh bù 1/1; cuối cùng cả ba bộ đều 3/3 câu AI.
+- [x] Validator cho phép từ lặp trong `arrange_sentence`, coi `promptVi`/`sentenceVi` là tùy chọn, chỉ bắt buộc `explanationVi`; tách mã đáp án không thuộc lựa chọn và loại JSON/shape, đồng thời log số lượng và lý do loại mà không ghi nội dung câu hoặc key.
+- [x] Rate limit đổi thành 6 request/phút/uid; 429 trả mã `PRACTICE_RATE_LIMITED`, `Retry-After` và `retryAfterSeconds`. Retry sinh bù nội bộ không tính thành request mới.
+- [x] Test mock từng gameType cho hợp lệ/không hợp lệ/fallback; route test 429 và Gemini JSON sai/`MAX_TOKENS`. `npm run typecheck` pass; Emulator 18 files/75 tests, 0 skipped.
+- [ ] Chờ chủ dự án thử trên điện thoại; chưa chạy C/D.
 
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng Express, TypeScript strict, Vitest và Firebase Admin SDK; cấu hình Emulator theo project `demo-lixilearn`.

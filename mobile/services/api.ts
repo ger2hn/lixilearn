@@ -99,6 +99,7 @@ export interface GeneratedPassage {
 
 export interface GeneratePracticeResponse {
   generatedBy: "ai" | "fallback";
+  fallbackReason?: "ai_unavailable" | "no_valid_questions";
   lessonIds: string[];
   passages: GeneratedPassage[];
   questions: Question[];
@@ -480,7 +481,7 @@ const updateMockProgress = (wordId: string, quality: number): void => {
   progress.lastReviewedAt = new Date().toISOString();
 };
 
-const getErrorMessage = (_body: unknown, status: number): string => {
+const getErrorMessage = (body: unknown, status: number): string => {
   if (status === 401) {
     return SESSION_EXPIRED_MESSAGE;
   }
@@ -495,6 +496,16 @@ const getErrorMessage = (_body: unknown, status: number): string => {
     case 409:
       return strings.errors.apiConflict;
     case 429:
+      if (
+        typeof body === "object" &&
+        body !== null &&
+        "code" in body &&
+        body.code === "PRACTICE_RATE_LIMITED" &&
+        "retryAfterSeconds" in body &&
+        typeof body.retryAfterSeconds === "number"
+      ) {
+        return strings.review.aiRateLimited(body.retryAfterSeconds);
+      }
       return strings.errors.apiRateLimited;
     default:
       return status >= 500

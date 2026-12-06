@@ -63,12 +63,35 @@ describe("generateChatReply", () => {
     const [, options] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(options.body).toContain("systemInstruction");
     expect(options.body).toContain("responseMimeType");
+    expect(JSON.parse(String(options.body))).toMatchObject({
+      generationConfig: { maxOutputTokens: 8_192 },
+    });
     expect(AbortSignal.timeout).toBeTypeOf("function");
 
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("timeout")));
     await expect(generatePracticeJson("Create a question", "test-key")).rejects.toBeInstanceOf(
       GeminiCallError,
     );
+  });
+
+  it("reports malformed model JSON without exposing response text", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              finishReason: "MAX_TOKENS",
+              content: { parts: [{ text: "not-json-secret-content" }] },
+            },
+          ],
+        }),
+        { status: 200 },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(generatePracticeJson("Create a question", "test-key"))
+      .rejects.toMatchObject({ reasonCode: "json_invalid" });
   });
 
   it("surfaces upstream errors as a service failure", async () => {

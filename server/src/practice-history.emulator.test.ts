@@ -369,4 +369,77 @@ describe.skipIf(!emulatorTest)("Practice generation and history (Emulator)", () 
     expect(allRejected.status).toBe(200);
     expect(allRejected.body.generatedBy).toBe("fallback");
   }, 15_000);
+
+  it("accepts and rejects mocked responses for each supported non-reading game type", async () => {
+    const cases = [
+      {
+        gameType: "multiple_choice",
+        question: {
+          gameType: "multiple_choice",
+          prompt: "She ___ to work every day.",
+          options: ["go", "goes", "going", "went"],
+          answer: "goes",
+          explanation: "Third-person singular takes -es.",
+          explanationVi: "Ngôi thứ ba số ít dùng động từ thêm -es.",
+        },
+      },
+      {
+        gameType: "fill_blank",
+        question: {
+          gameType: "fill_blank",
+          prompt: "He ___ coffee every morning.",
+          options: ["drinks", "drink", "drinking", "drank"],
+          answer: "drinks",
+          explanation: "Habits use the simple present.",
+          explanationVi: "Thói quen dùng thì hiện tại đơn.",
+        },
+      },
+      {
+        gameType: "arrange_sentence",
+        question: {
+          gameType: "arrange_sentence",
+          prompt: "Arrange the words into a correct sentence.",
+          options: ["She", "works", "here", "every", "day."],
+          answer: "She works here every day.",
+          explanation: "Use subject, verb, and time phrase order.",
+          explanationVi: "Câu theo thứ tự chủ ngữ, động từ và cụm thời gian.",
+        },
+      },
+    ] as const;
+
+    for (const testCase of cases) {
+      setPracticeModelForTests(async () => [testCase.question]);
+      const valid = await request(app)
+        .post("/api/practice/generate")
+        .set("Authorization", `Bearer ${userA.idToken}`)
+        .send({
+          source: "topic",
+          lessonId: "present_simple",
+          count: 1,
+          gameTypes: [testCase.gameType],
+        });
+      expect(valid.status).toBe(200);
+      expect(valid.body.generatedBy).toBe("ai");
+      expect(valid.body.questions[0].gameType).toBe(testCase.gameType);
+      createdQuestionIds.push(valid.body.questions[0].id);
+
+      const invalidQuestion =
+        testCase.gameType === "arrange_sentence"
+          ? { ...testCase.question, answer: "They work elsewhere." }
+          : { ...testCase.question, answer: "not-an-option" };
+      setPracticeModelForTests(async () => ({ questions: [invalidQuestion] }));
+      const invalid = await request(app)
+        .post("/api/practice/generate")
+        .set("Authorization", `Bearer ${userA.idToken}`)
+        .send({
+          source: "topic",
+          lessonId: "present_simple",
+          count: 1,
+          gameTypes: [testCase.gameType],
+        });
+      expect(invalid.status).toBe(200);
+      expect(invalid.body.generatedBy).toBe("fallback");
+      expect(invalid.body.fallbackReason).toBe("no_valid_questions");
+    }
+  }, 20_000);
 });

@@ -31,7 +31,7 @@ describe("checkGeneratedQuestion", () => {
     const result = checkGeneratedQuestion(
       validQuestion({ answer: "worked" }),
     );
-    expect(result).toMatchObject({ ok: false, reason: "answer-count" });
+    expect(result).toMatchObject({ ok: false, reason: "answer-not-in-options" });
   });
 
   it("drops duplicate options and prompts that reveal the answer", () => {
@@ -50,29 +50,47 @@ describe("checkGeneratedQuestion", () => {
     ).toMatchObject({ ok: false, reason: "answer-leak" });
   });
 
-  it("drops questions that are missing Vietnamese fields", () => {
-    const { promptVi: _promptVi, ...withoutPromptVi } = validQuestion();
-    expect(checkGeneratedQuestion(withoutPromptVi)).toMatchObject({
+  it("requires explanationVi while keeping promptVi and sentenceVi optional", () => {
+    const { promptVi: _promptVi, sentenceVi: _sentenceVi, ...withoutPromptVi } =
+      validQuestion();
+    const optionalResult = checkGeneratedQuestion(withoutPromptVi);
+    expect(optionalResult.ok).toBe(true);
+
+    const { explanationVi: _explanationVi, ...withoutExplanationVi } =
+      validQuestion();
+    expect(checkGeneratedQuestion(withoutExplanationVi)).toMatchObject({
       ok: false,
       reason: "missing-vietnamese",
     });
   });
 
-  it("checks arrange-sentence tokens and keeps a stable id", () => {
+  it("checks arrange-sentence tokens (allowing repeated words) and keeps a stable id", () => {
     const arrange = validQuestion({
       gameType: "arrange_sentence",
       prompt: "Arrange the words.",
-      promptVi: "Sắp xếp các từ.",
-      options: ["She", "works"],
-      answer: "She works",
+      options: ["the", "The", "manager", "bicycle", "repairs", "the"],
+      answer: "The manager repairs the bicycle the",
     });
     expect(checkGeneratedQuestion(arrange).ok).toBe(true);
     expect(
-      checkGeneratedQuestion({ ...arrange, answer: "She work" }),
+      checkGeneratedQuestion({ ...arrange, answer: "The manager work" }),
     ).toMatchObject({ ok: false, reason: "arrange" });
     expect(generatedQuestionId("  She WORKS ", "works")).toBe(
       generatedQuestionId("she works", " Works "),
     );
+  });
+
+  it("does not mistake a fill-blank answer for a leaked answer", () => {
+    expect(
+      checkGeneratedQuestion(
+        validQuestion({
+          gameType: "fill_blank",
+          prompt: "She ___ to work every day.",
+          options: ["go", "goes", "going", "went"],
+          answer: "goes",
+        }),
+      ).ok,
+    ).toBe(true);
   });
 });
 

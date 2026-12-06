@@ -8,12 +8,12 @@ export type CheckedGameType =
 export interface CheckedQuestion {
   gameType: CheckedGameType;
   prompt: string;
-  promptVi: string;
+  promptVi?: string;
   options: string[];
   answer: string;
   explanation: string;
   explanationVi: string;
-  sentenceVi: string;
+  sentenceVi?: string;
 }
 
 export interface CheckedPassage {
@@ -61,6 +61,19 @@ function requiredText(
   return trimmed;
 }
 
+function optionalText(
+  value: unknown,
+  maxLength: number,
+): string | undefined {
+  if (typeof value !== "string") {
+    return undefined;
+  }
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return undefined;
+  }
+  return trimmed.slice(0, maxLength);
+}
 function revealsAnswer(prompt: string, answer: string): boolean {
   const haystack = normalizeText(prompt).replace(/_+/g, " ");
   const needle = normalizeText(answer);
@@ -114,17 +127,17 @@ export function checkGeneratedQuestion(
     return { ok: false, reason: "game-type" };
   }
   const prompt = requiredText(value.prompt, 500);
-  const promptVi = requiredText(value.promptVi, 500);
+  const promptVi = optionalText(value.promptVi, 500);
   const explanation = requiredText(value.explanation, 2_000);
   const explanationVi = requiredText(value.explanationVi, 2_000);
-  const sentenceVi = requiredText(value.sentenceVi, 500);
+  const sentenceVi = optionalText(value.sentenceVi, 500);
   if (!prompt || !explanation) {
     return { ok: false, reason: "invalid" };
   }
-  if (!promptVi || !explanationVi || !sentenceVi) {
+  if (!explanationVi) {
     return { ok: false, reason: "missing-vietnamese" };
   }
-  if (!Array.isArray(value.options) || value.options.length < 2 || value.options.length > 12) {
+  if (!Array.isArray(value.options) || value.options.length < 2 || value.options.length > 16) {
     return { ok: false, reason: "options" };
   }
   const options = value.options.map((option) =>
@@ -133,13 +146,15 @@ export function checkGeneratedQuestion(
   if (options.some((option) => !option || option.length > 200)) {
     return { ok: false, reason: "options" };
   }
-  const normalizedOptions = options.map(normalizeText);
-  if (new Set(normalizedOptions).size !== normalizedOptions.length) {
-    return { ok: false, reason: "duplicate-options" };
+  if (value.gameType !== "arrange_sentence") {
+    const normalizedOptions = options.map(normalizeText);
+    if (new Set(normalizedOptions).size !== normalizedOptions.length) {
+      return { ok: false, reason: "duplicate-options" };
+    }
   }
   const answerText = requiredText(value.answer, 500);
   if (!answerText) {
-    return { ok: false, reason: "answer-count" };
+    return { ok: false, reason: "missing-answer" };
   }
 
   let answer = answerText;
@@ -154,13 +169,16 @@ export function checkGeneratedQuestion(
     const matches = options.filter(
       (option) => normalizeText(option) === normalizeText(answerText),
     );
-    if (matches.length !== 1) {
-      return { ok: false, reason: "answer-count" };
+    if (matches.length === 0) {
+      return { ok: false, reason: "answer-not-in-options" };
+    }
+    if (matches.length > 1) {
+      return { ok: false, reason: "no-single-answer" };
     }
     answer = matches[0];
   }
 
-  if (revealsAnswer(prompt, answer) || revealsAnswer(promptVi, answer)) {
+  if (revealsAnswer(prompt, answer)) {
     return { ok: false, reason: "answer-leak" };
   }
 
@@ -169,12 +187,12 @@ export function checkGeneratedQuestion(
     value: {
       gameType: value.gameType as CheckedGameType,
       prompt,
-      promptVi,
+      ...(promptVi ? { promptVi } : {}),
       options,
       answer,
       explanation,
       explanationVi,
-      sentenceVi,
+      ...(sentenceVi ? { sentenceVi } : {}),
     },
   };
 }

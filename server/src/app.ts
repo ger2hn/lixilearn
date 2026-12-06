@@ -42,11 +42,18 @@ app.use(
   ) => {
     console.error(error);
     const statusCode = error instanceof HttpError ? error.statusCode : 500;
+    if (error instanceof HttpError && error.retryAfterSeconds !== undefined) {
+      response.setHeader("Retry-After", error.retryAfterSeconds);
+    }
     response.status(statusCode).json({
       error:
         error instanceof HttpError
           ? error.message
           : "Internal server error",
+      ...(error instanceof HttpError && error.code ? { code: error.code } : {}),
+      ...(error instanceof HttpError && error.retryAfterSeconds !== undefined
+        ? { retryAfterSeconds: error.retryAfterSeconds }
+        : {}),
     });
   },
 );

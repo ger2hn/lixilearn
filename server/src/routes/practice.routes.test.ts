@@ -114,7 +114,7 @@ describe("POST /api/practice/generate validation and rate limit", () => {
     expect(generateMock).not.toHaveBeenCalled();
   });
 
-  it("enforces per-uid rate limit after 5 requests", async () => {
+  it("allows six generations per uid per minute and reports the retry delay", async () => {
     verifyIdToken.mockImplementation(async (token) =>
       decodedToken(token === "u2" ? "user-2" : "user-1"),
     );
@@ -125,7 +125,7 @@ describe("POST /api/practice/generate validation and rate limit", () => {
       gameTypes: ["multiple_choice", "reading"],
     };
 
-    for (let i = 0; i < 5; i += 1) {
+    for (let i = 0; i < 6; i += 1) {
       const ok = await request(app)
         .post("/api/practice/generate")
         .set("Authorization", "Bearer u1")
@@ -138,6 +138,11 @@ describe("POST /api/practice/generate validation and rate limit", () => {
       .set("Authorization", "Bearer u1")
       .send(payload);
     expect(limited.status).toBe(429);
+    expect(limited.body).toMatchObject({
+      code: "PRACTICE_RATE_LIMITED",
+      retryAfterSeconds: expect.any(Number),
+    });
+    expect(Number(limited.headers["retry-after"])).toBeGreaterThan(0);
 
     const otherUser = await request(app)
       .post("/api/practice/generate")

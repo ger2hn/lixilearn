@@ -1,9 +1,9 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-07 bởi Antigravity   Nhánh: feat/integration
+Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 
 ## Trạng thái
-`npx tsc --noEmit` pass; `npx jest --runInBand` pass (**10 suites, 26/26 tests, 0 skipped**). Đã hoàn thành Phần A (Sửa đổi sau khi thử); đang chờ duyệt để sang Phần B (sửa lỗi AI tạo đề). Chưa chạy thử trực tiếp trên điện thoại.
+`npx tsc --noEmit` pass; `npx jest --runInBand` pass (**10 suites, 26/26 tests, 0 skipped**). Phần A đã commit; Phần B đã sửa theo lỗi response shape thực tế của Gemini. Chưa chạy thử trực tiếp trên điện thoại.
 
 ## Đã xong
 - [x] Giai đoạn 0 hoàn tất; ứng dụng hiện dùng Expo SDK 54.
@@ -139,6 +139,11 @@ Cập nhật lần cuối: 2026-12-07 bởi Antigravity   Nhánh: feat/integrati
 - Trước phiên này: `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` và `npx expo start --port 8081` đã xanh theo ghi nhận cũ.
 
 ## Bước tiếp theo
-1. Chờ duyệt kết quả Phần A để chuyển sang Phần B (điều tra và sửa lỗi AI tạo đề phía server/mobile), Phần C (lịch sử theo phiên + ôn lại/xóa + đề mới), Phần D (nút Chọn chủ đề khác + độ khó + tiến độ bài tập).
+1. Chờ chủ dự án xác nhận trước khi bắt đầu Phần C hoặc D.
 2. Chủ dự án chạy checklist trên điện thoại với tài khoản thử và Firebase thật.
 3. Khi Emulator có attempts, chạy lại exporter/train trên snapshot app để xác minh dữ liệu thật; không dùng smoke test `mock=true` làm kết quả thực nghiệm.
+
+## Sửa đổi sau khi thử - Phần A/B (2026-12-07)
+- [x] Phần A: gỡ nút gửi thử thông báo, chỉ hiển thị đề tiếng Anh trong game và bỏ nguồn “Từ đến hạn”; giữ Flashcard/SRS.
+- [x] Phần B: khóa đồng bộ để một lượt bấm chỉ gửi một request `/practice/generate`; hiển thị riêng lỗi kết nối, giới hạn 429 có thời gian chờ và lý do fallback từ server.
+- [x] Xác minh: `npx tsc --noEmit` pass; Jest 10 suites/26 tests, 0 skipped.

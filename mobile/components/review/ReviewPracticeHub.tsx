@@ -14,13 +14,12 @@ import PracticeSourcePicker, {
 } from "@/components/review/PracticeSourcePicker";
 import { reviewStyles as styles } from "@/components/review/reviewStyles";
 import { useReviewSources } from "@/hooks/useReviewSources";
-import {
-  api,
-  type PracticeGenerateGameType,
-  type PracticeGenerateSource,
-  type WordProgress,
+import type {
+  PracticeGenerateGameType,
+  PracticeGenerateSource,
+  WordProgress,
 } from "@/services/api";
-import { saveGeneratedPracticeSession } from "@/services/generated-practice-session";
+import { useAiPracticeGeneration } from "@/hooks/useAiPracticeGeneration";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
 
@@ -40,8 +39,12 @@ export default function ReviewPracticeHub({
     "fill_blank",
     "reading",
   ]);
-  const [isGeneratingAi, setIsGeneratingAi] = useState(false);
-  const [aiGenerateError, setAiGenerateError] = useState<string | null>(null);
+  const {
+    isGenerating: isGeneratingAi,
+    error: aiGenerateError,
+    generate: generateAiPractice,
+    clearError: clearAiGenerateError,
+  } = useAiPracticeGeneration();
   const {
     dueItems,
     savedWordItems,
@@ -82,7 +85,7 @@ export default function ReviewPracticeHub({
     (isAiMode || mode !== "flashcard" || flashcardSource);
 
   const toggleAiGameType = (target: PracticeGenerateGameType): void => {
-    setAiGenerateError(null);
+    clearAiGenerateError();
     setAiGameTypes((current) =>
       current.includes(target)
         ? current.filter((item) => item !== target)
@@ -91,7 +94,7 @@ export default function ReviewPracticeHub({
   };
 
   const chooseSource = (nextSource: PracticeSource): void => {
-    setAiGenerateError(null);
+    clearAiGenerateError();
     setSource(nextSource);
     if (nextSource === "grammar_lesson" || nextSource === "saved_grammar") {
       const nextLessons = nextSource === "saved_grammar" ? savedGrammarLessons : lessons;
@@ -104,33 +107,18 @@ export default function ReviewPracticeHub({
     }
   };
 
-  const startPractice = async (): Promise<void> => {
+  const startPractice = (): void => {
     if (!canStart) return;
     if (isAiMode) {
-      setIsGeneratingAi(true);
-      setAiGenerateError(null);
-      try {
-        const result = await api.generatePractice({
-          source: aiSource,
-          ...((aiSource === "saved" || aiSource === "mixed") && savedGrammarItems.length > 0
-            ? { savedItems: savedGrammarItems }
-            : {}),
-          ...(aiSource === "topic" && selectedLesson ? { lessonId: selectedLesson.id } : {}),
-          count: aiCount,
-          gameTypes: aiGameTypes,
-        });
-        if (result.questions.length === 0) {
-          setAiGenerateError(strings.review.aiGenerateFailed);
-          return;
-        }
-        router.push({ pathname: "/game", params: { aiSessionId: saveGeneratedPracticeSession(result) } });
-      } catch (error) {
-        setAiGenerateError(
-          error instanceof Error ? error.message : strings.review.aiGenerateFailed,
-        );
-      } finally {
-        setIsGeneratingAi(false);
-      }
+      void generateAiPractice({
+        source: aiSource,
+        ...((aiSource === "saved" || aiSource === "mixed") && savedGrammarItems.length > 0
+          ? { savedItems: savedGrammarItems }
+          : {}),
+        ...(aiSource === "topic" && selectedLesson ? { lessonId: selectedLesson.id } : {}),
+        count: aiCount,
+        gameTypes: aiGameTypes,
+      });
       return;
     }
     if (mode === "flashcard") {
@@ -195,7 +183,7 @@ export default function ReviewPracticeHub({
         onChooseMode={setMode}
         onChooseLesson={setSelectedLessonId}
         onChooseAiSource={(next) => {
-          setAiGenerateError(null);
+          clearAiGenerateError();
           setAiSource(next);
         }}
         onChooseAiCount={setAiCount}
