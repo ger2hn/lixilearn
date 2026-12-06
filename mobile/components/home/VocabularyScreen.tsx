@@ -106,7 +106,15 @@ export default function VocabularyScreen() {
       <StatusBar style="dark" />
       <Header
         title={showingBookmarks ? strings.vocabulary.savedTitle : strings.vocabulary.title}
-        showBackButton={false}
+        showBackButton={showingBookmarks}
+        onBack={() => {
+          setShowingBookmarks(false);
+          if (router.canGoBack()) {
+            router.back();
+          } else {
+            router.replace("/(tabs)");
+          }
+        }}
         rightActions={
           <>
             <TouchableOpacity

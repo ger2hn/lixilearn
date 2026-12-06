@@ -1,6 +1,6 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration   Commit mới nhất: 885ee29
+Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 
 ## Trạng thái
 `npx tsc --noEmit` pass; `npx jest components/screens/timer/reminder-weekdays.test.ts --runInBand` pass (2/2). Chưa chạy thử trực tiếp trên điện thoại.
@@ -51,6 +51,11 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration   C
 - [ ] Cần quyết định về nội dung câu hỏi grammar trên server: cả 13 gói JSON đều thiếu trường tiếng Việt cho `prompt` và `explanation`; chưa sửa JSON/schema.
 - [x] Xác minh cuối: `npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` — 3 suites, 7 tests pass.
 - [ ] Chuỗi học vẫn bằng tiếng Anh nếu không có nguồn dịch: nội dung từ vựng Oxford (5.946 mục chưa có trường bản dịch tiếng Việt), câu hỏi/giải thích grammar do server trả về, và câu trả lời do AI tạo. Không tự dịch dữ liệu Oxford hoặc thay đổi JSON/API.
+
+## Bổ sung Giai đoạn 2C (2026-12-06)
+- [x] Chế độ danh sách từ vựng đã lưu hiện nút quay lại ở góc trái; gọi `router.back()` khi có lịch sử, nếu không thì quay về tab Từ vựng. Không đổi nội dung hoặc logic dữ liệu Oxford/bookmark.
+- [x] Rà các màn đã nêu: danh sách đã lưu ngữ pháp, chi tiết từ, game và Profile đã có nút quay lại Header; không cần thay đổi thêm.
+- [x] Xác minh: `npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` — 3 suites, 7 tests pass.
 
 ## Vướng mắc / cần chủ dự án quyết định
 - Các thay đổi tích hợp hiện nằm trên `feat/integration`; `main` chưa có các commit tích hợp sau `290454f`.
