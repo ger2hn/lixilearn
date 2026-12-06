@@ -147,18 +147,11 @@ export default function VocabularyScreen() {
         searchText={searchText}
         showSearch={showSearch}
         showingBookmarks={showingBookmarks}
-        letter={activeFilters.letter}
         onSearchTextChange={setSearchText}
         onToggleSearch={() => setShowSearch((value) => !value)}
         onToggleLetter={toggleLetterFilter}
         onTogglePos={togglePosFilter}
         onClearFilters={clearFilters}
-        onStartPractice={() =>
-          router.push({
-            pathname: "/game",
-            params: { letter: activeFilters.letter },
-          })
-        }
       />
       <VocabularyResults
         words={filteredData}

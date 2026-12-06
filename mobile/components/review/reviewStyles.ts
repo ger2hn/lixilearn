@@ -142,4 +142,77 @@ export const reviewStyles = StyleSheet.create({
     fontSize: theme.typography.body,
     fontWeight: "600",
   },
+  hubScroll: {
+    flex: 1,
+  },
+  hubContent: {
+    padding: theme.spacing.large,
+    paddingBottom: theme.spacing.xxlarge,
+  },
+  hubSectionTitle: {
+    marginTop: theme.spacing.large,
+    marginBottom: theme.spacing.small,
+    color: theme.colors.text,
+    fontSize: theme.typography.subtitle,
+    fontWeight: "700",
+  },
+  sourceGrid: {
+    gap: theme.spacing.small,
+  },
+  sourceOption: {
+    minHeight: theme.sizes.touchTarget,
+    justifyContent: "center",
+    paddingHorizontal: theme.spacing.medium,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.surface,
+  },
+  sourceOptionSelected: {
+    borderColor: theme.colors.primary,
+    backgroundColor: theme.colors.surfaceMuted,
+  },
+  sourceOptionText: {
+    color: theme.colors.text,
+    fontSize: theme.typography.body,
+    fontWeight: "600",
+  },
+  helperText: {
+    marginTop: theme.spacing.xsmall,
+    color: theme.colors.textMuted,
+    fontSize: theme.typography.small,
+    lineHeight: theme.typography.lineHeight,
+  },
+  lessonOption: {
+    minHeight: theme.sizes.touchTarget,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: theme.spacing.xsmall,
+    paddingHorizontal: theme.spacing.medium,
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.surfaceMuted,
+  },
+  lessonOptionSelected: {
+    borderWidth: 1,
+    borderColor: theme.colors.primary,
+  },
+  lessonOptionText: {
+    flex: 1,
+    color: theme.colors.text,
+    fontSize: theme.typography.body,
+  },
+  sourceError: {
+    marginTop: theme.spacing.small,
+    color: theme.colors.error,
+    fontSize: theme.typography.small,
+  },
+  recommendationEmpty: {
+    marginBottom: theme.spacing.large,
+    padding: theme.spacing.medium,
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.surface,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+  },
 });

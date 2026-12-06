@@ -11,57 +11,43 @@ import { useLocalSearchParams } from "expo-router";
 import Header from "@/components/ui/Header";
 import GameEngine from "@/components/game/GameEngine";
 import { gameStyles as styles } from "@/components/game/gameStyles";
-import { getAllVocabularyData } from "@/data/vocabulary";
-import {
-  generateVocabularyQuestions,
-  LOCAL_VOCABULARY_LESSON_ID,
-} from "@/data/vocabularyQuestions";
 import { theme } from "@/constants/theme";
 import { strings } from "@/constants/strings";
+import type { Lesson, PlayableQuestion, Skill } from "@/services/api";
+import { markGrammarQuestionsCompleted } from "@/services/grammar-practice-progress";
 import {
-  api,
-  type Lesson,
-  type PlayableQuestion,
-  type Question,
-  type Skill,
-} from "@/services/api";
-
-const vocabularyWords = getAllVocabularyData().allWords;
-const localVocabularyLesson: Lesson = {
-  id: LOCAL_VOCABULARY_LESSON_ID,
-  skill: "vocabulary",
-  topic: "Oxford",
-  level: 1,
-  title: strings.game.localVocabularyLesson,
-};
-
-const isPlayableQuestion = (
-  question: Question,
-  skill: Skill,
-): question is Question & {
-  gameType: "multiple_choice" | "fill_blank";
-} =>
-  (question.gameType === "multiple_choice" ||
-    question.gameType === "fill_blank") &&
-  question.skill === skill &&
-  (question.gameType !== "multiple_choice" ||
-    (Array.isArray(question.options) && question.options.length > 0));
+  getPracticeLessons,
+  getPracticeQuestions,
+} from "@/services/practice-content";
 
 export default function GameScreen() {
   const {
     letter: letterParam,
     skill: skillParam,
     lessonId,
+    source: sourceParam,
+    gameType: gameTypeParam,
   } = useLocalSearchParams<{
     letter?: string;
     skill?: string;
     lessonId?: string;
+    source?: string;
+    gameType?: string;
   }>();
   const letter = useMemo(() => {
     const value = typeof letterParam === "string" ? letterParam.toUpperCase() : "";
     return /^[A-Z]$/.test(value) ? value : null;
   }, [letterParam]);
-  const skill: Skill = skillParam === "grammar" ? "grammar" : "vocabulary";
+  const source = typeof sourceParam === "string" ? sourceParam : "";
+  const gameType = gameTypeParam === "fill_blank"
+    ? "fill_blank"
+    : gameTypeParam === "multiple_choice"
+      ? "multiple_choice"
+      : null;
+  const skill: Skill =
+    source === "saved_grammar" || source === "grammar_lesson" || skillParam === "grammar"
+      ? "grammar"
+      : "vocabulary";
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [questions, setQuestions] = useState<PlayableQuestion[]>([]);
@@ -70,18 +56,13 @@ export default function GameScreen() {
   const [lessonsError, setLessonsError] = useState<string | null>(null);
   const [questionsError, setQuestionsError] = useState<string | null>(null);
   const autoLoadedLessonId = useRef<string | null>(null);
+  const autoLoadedVocabularySource = useRef<string | null>(null);
 
-  const loadLessons = useCallback(async () => {
+  const loadLessons = useCallback(async (): Promise<void> => {
     setIsLoadingLessons(true);
     setLessonsError(null);
     try {
-      setLessons(
-        skill === "vocabulary"
-          ? [localVocabularyLesson]
-          : (await api.getLessons({ skill: "grammar" })).filter(
-              (lesson) => !lessonId || lesson.id === lessonId,
-            ),
-      );
+      setLessons(await getPracticeLessons(skill, source));
     } catch (error) {
       setLessonsError(
         error instanceof Error ? error.message : strings.game.lessonLoadFailed,
@@ -89,39 +70,30 @@ export default function GameScreen() {
     } finally {
       setIsLoadingLessons(false);
     }
-  }, [lessonId, skill]);
+  }, [skill, source]);
 
   useEffect(() => {
     void loadLessons();
   }, [loadLessons]);
 
-  const loadLessonQuestions = useCallback(async (lesson: Lesson) => {
+  const loadLessonQuestions = useCallback(async (lesson: Lesson): Promise<void> => {
     setSelectedLesson(lesson);
     setQuestions([]);
     setQuestionsError(null);
     setIsLoadingQuestions(true);
     try {
-      const playableQuestions =
-        skill === "vocabulary"
-          ? generateVocabularyQuestions(vocabularyWords, letter ?? undefined)
-          : (await api.getQuestions(lesson.id))
-              .filter((question) => isPlayableQuestion(question, "grammar"))
-              .map((question) => ({
-                ...question,
-                itemType: "question" as const,
-                itemId: question.id,
-              }));
-
-      if (playableQuestions.length === 0) {
+      const result = await getPracticeQuestions(lesson, skill, source, gameType, letter);
+      if (result.questions.length === 0) {
         setQuestionsError(
-          skill === "vocabulary" && letter
-            ? strings.game.noQuestionsForLetter(letter)
-            : strings.game.noPlayableQuestions,
+          result.allGrammarQuestionsCompleted
+            ? strings.game.grammarLessonCompleted
+            : skill === "vocabulary" && letter
+              ? strings.game.noQuestionsForLetter(letter)
+              : strings.game.noPlayableQuestions,
         );
         return;
       }
-
-      setQuestions(playableQuestions);
+      setQuestions(result.questions);
     } catch (error) {
       setQuestionsError(
         error instanceof Error ? error.message : strings.game.questionsLoadFailed,
@@ -129,26 +101,43 @@ export default function GameScreen() {
     } finally {
       setIsLoadingQuestions(false);
     }
-  }, [letter, skill]);
+  }, [gameType, letter, skill, source]);
 
-  const returnToLessons = () => {
+  const returnToLessons = (): void => {
     setSelectedLesson(null);
     setQuestions([]);
     setQuestionsError(null);
   };
 
   useEffect(() => {
-    const lesson = lessons[0];
-    if (
-      lessonId &&
-      lessons.length === 1 &&
-      lesson.id === lessonId &&
-      autoLoadedLessonId.current !== lessonId
-    ) {
+    const lesson = lessons.find((item) => item.id === lessonId);
+    if (lessonId && lesson && autoLoadedLessonId.current !== lessonId) {
       autoLoadedLessonId.current = lessonId;
       void loadLessonQuestions(lesson);
     }
   }, [lessonId, lessons, loadLessonQuestions]);
+
+  useEffect(() => {
+    if (
+      skill === "vocabulary" &&
+      ["due", "saved_vocabulary", "random"].includes(source) &&
+      autoLoadedVocabularySource.current !== source &&
+      lessons.length === 1
+    ) {
+      autoLoadedVocabularySource.current = source;
+      void loadLessonQuestions(lessons[0]);
+    }
+  }, [lessons, loadLessonQuestions, skill, source]);
+
+  const handlePerfectGrammarSet = async (questionIds: string[]): Promise<boolean> => {
+    try {
+      await markGrammarQuestionsCompleted(questionIds);
+      return true;
+    } catch (error) {
+      console.error(strings.review.practiceProgressSaveFailed, error);
+      return false;
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -160,9 +149,7 @@ export default function GameScreen() {
         </View>
       ) : lessonsError ? (
         <View style={styles.result}>
-          <Text accessibilityRole="alert" style={styles.error}>
-            {lessonsError}
-          </Text>
+          <Text accessibilityRole="alert" style={styles.error}>{lessonsError}</Text>
           <TouchableOpacity
             accessibilityRole="button"
             style={styles.secondaryButton}
@@ -175,9 +162,11 @@ export default function GameScreen() {
         <View style={styles.result}>
           <Text style={styles.resultTitle}>{strings.game.noTopics}</Text>
           <Text style={styles.resultText}>
-            {skill === "grammar"
-              ? strings.game.noGrammar
-              : strings.game.noVocabulary}
+            {source === "saved_grammar"
+              ? strings.game.noSavedGrammar
+              : skill === "grammar"
+                ? strings.game.noGrammar
+                : strings.game.noVocabulary}
           </Text>
         </View>
       ) : isLoadingQuestions ? (
@@ -187,9 +176,7 @@ export default function GameScreen() {
         </View>
       ) : questionsError ? (
         <View style={styles.result}>
-          <Text accessibilityRole="alert" style={styles.error}>
-            {questionsError}
-          </Text>
+          <Text accessibilityRole="alert" style={styles.error}>{questionsError}</Text>
           {selectedLesson ? (
             <TouchableOpacity
               accessibilityRole="button"
@@ -211,6 +198,7 @@ export default function GameScreen() {
         <GameEngine
           questions={questions}
           onChooseAnotherLesson={returnToLessons}
+          onPerfectGrammarSet={handlePerfectGrammarSet}
         />
       ) : (
         <ScrollView contentContainerStyle={styles.content}>
@@ -228,9 +216,7 @@ export default function GameScreen() {
               style={styles.lessonCard}
               onPress={() => void loadLessonQuestions(lesson)}
             >
-              <Text style={styles.lessonTitle}>
-                {lesson.title ?? lesson.topic}
-              </Text>
+              <Text style={styles.lessonTitle}>{lesson.title ?? lesson.topic}</Text>
               <Text style={styles.resultText}>{strings.game.lessonLevel(lesson.level)}</Text>
             </TouchableOpacity>
           ))}

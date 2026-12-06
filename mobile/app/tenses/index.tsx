@@ -6,12 +6,9 @@ import {
   View,
   ScrollView,
   StatusBar,
-  Animated,
-  DimensionValue,
 } from "react-native";
-import {useMemo, useState, useEffect} from "react";
+import { useMemo, useState } from "react";
 import { Ionicons, MaterialIcons, Feather } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
 import Header from "@/components/ui/Header";
 import { styles } from '@/components/tenses/tenses.styles';
 import { tenses } from "@/data/tenses";
@@ -22,7 +19,6 @@ import { filterBySearch } from "@/utils/search";
 const tenseVietnameseNames = grammarSearchNames.tenses as Record<string, string>;
 
 export default function Tenses() {
-  const [animatedValue] = useState(new Animated.Value(0));
   const [searchQuery, setSearchQuery] = useState("");
   const filteredTenses = useMemo(
     () =>
@@ -32,14 +28,6 @@ export default function Tenses() {
       }),
     [searchQuery],
   );
-  
-      useEffect(() => {
-          Animated.timing(animatedValue, {
-              toValue: 1,
-              duration: 800,
-              useNativeDriver: true,
-          }).start();
-      }, []);
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" backgroundColor="#FFF" />
@@ -123,17 +111,6 @@ export default function Tenses() {
                 {tense.use}
               </Text>
 
-              <View style={styles.progressContainer}>
-                <View style={styles.progressBar}>
-                  <View
-                    style={[
-                      styles.progressFill,
-                      { width: getProgressWidth(index) },
-                    ]}
-                  />
-                </View>
-                <Text style={styles.progressText}>{getProgress(index)}</Text>
-              </View>
             </View>
 
             <MaterialIcons name="keyboard-arrow-right" size={24} color="#aaa" />
@@ -141,61 +118,9 @@ export default function Tenses() {
           );
         })}
 
-        {/* Practice Section */}
-        <View style={styles.practiceSection}>
-          <LinearGradient
-            colors={["#E0F7FF", "#C8E8FF"]}
-            style={styles.practiceContainer}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-          >
-            <View style={styles.practiceContent}>
-              <Text style={styles.practiceTitle}>{strings.tenses.practiceTitle}</Text>
-              <Text style={styles.practiceSubtitle}>
-                {strings.tenses.practiceDescription}
-              </Text>
-
-              <TouchableOpacity
-                style={styles.practiceButton}
-                onPress={() =>
-                  router.push({ pathname: "/game", params: { skill: "grammar" } })
-                }
-              >
-                <Text style={styles.practiceButtonText}>{strings.tenses.startPractice}</Text>
-                <Feather
-                  name="play"
-                  size={14}
-                  color="#4B79E4"
-                  style={styles.practiceButtonIcon}
-                />
-              </TouchableOpacity>
-            </View>
-
-            <View style={styles.practiceStatsContainer}>
-              <View style={styles.practiceStatItem}>
-                <Text style={styles.practiceStatValue}>85%</Text>
-                <Text style={styles.practiceStatLabel}>{strings.tenses.accuracy}</Text>
-              </View>
-              <View style={styles.practiceStatItem}>
-                <Text style={styles.practiceStatValue}>12</Text>
-                <Text style={styles.practiceStatLabel}>{strings.tenses.dayStreak}</Text>
-              </View>
-            </View>
-          </LinearGradient>
-        </View>
           </>
         )}
       </ScrollView>
     </SafeAreaView>
   );
-}
-
-function getProgress(index: number): string {
-  const progress = ["75%", "60%", "90%", "40%", "25%", "85%", "10%"];
-  return progress[index % progress.length];
-}
-
-function getProgressWidth(index: number): DimensionValue {
-  const progress: DimensionValue[] = ["75%", "60%", "90%", "40%", "25%", "85%", "10%"];
-  return progress[index % progress.length];
 }

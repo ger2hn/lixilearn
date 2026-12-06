@@ -12,7 +12,6 @@ import {
   type FilterState,
 } from "@/types/vocabulary";
 import { getPosColor } from "@/data/vocabulary";
-import { theme } from "@/constants/theme";
 import { vocabularyStyles as styles } from "@/components/home/vocabularyStyles";
 import { strings } from "@/constants/strings";
 
@@ -22,13 +21,11 @@ interface VocabularyFilterPanelProps {
   searchText: string;
   showSearch: boolean;
   showingBookmarks: boolean;
-  letter: string;
   onSearchTextChange: (value: string) => void;
   onToggleSearch: () => void;
   onToggleLetter: (letter: string) => void;
   onTogglePos: (pos: string) => void;
   onClearFilters: () => void;
-  onStartPractice: () => void;
 }
 
 const FilterButton = ({
@@ -86,13 +83,11 @@ export default function VocabularyFilterPanel({
   searchText,
   showSearch,
   showingBookmarks,
-  letter,
   onSearchTextChange,
   onToggleSearch,
   onToggleLetter,
   onTogglePos,
   onClearFilters,
-  onStartPractice,
 }: VocabularyFilterPanelProps) {
   return (
     <>
@@ -196,16 +191,6 @@ export default function VocabularyFilterPanel({
                 <Text style={styles.clearFiltersText}>{strings.vocabulary.clear}</Text>
               </TouchableOpacity>
             </View>
-            <TouchableOpacity
-              accessibilityRole="button"
-              style={styles.practiceButton}
-              onPress={onStartPractice}
-            >
-              <Ionicons name="play" size={18} color={theme.colors.white} />
-              <Text style={styles.practiceButtonText}>
-                {strings.vocabulary.practiceLetter(letter)}
-              </Text>
-            </TouchableOpacity>
           </ScrollView>
         </View>
       ) : null}

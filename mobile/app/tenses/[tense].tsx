@@ -1,11 +1,10 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import {
   View,
   ScrollView,
   Text,
   StyleSheet,
   SafeAreaView,
-  TouchableOpacity,
   Alert,
 } from "react-native";
 import Header from "@/components/ui/Header";
@@ -15,7 +14,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { strings } from "@/constants/strings";
 import { grammarSearchNames } from "@/constants/strings";
 import { getTense, getTenseVietnamese, tenses } from "@/data/tenses";
-import { api, isMockMode } from "@/services/api";
 import {
   createGrammarBookmarkId,
   getGrammarBookmarks,
@@ -26,7 +24,6 @@ export default function TenseDetailScreen() {
   const { tense } = useLocalSearchParams<{ tense: string }>();
   const [markdown, setMarkdown] = useState<string>("");
   const [title, setTitle] = useState<string>(strings.tenses.listTitle);
-  const [lessonId, setLessonId] = useState<string | null>(null);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isSavingBookmark, setIsSavingBookmark] = useState(false);
   const bookmarkId = createGrammarBookmarkId("tense", tense);
@@ -67,48 +64,6 @@ export default function TenseDetailScreen() {
       isMounted = false;
     };
   }, [bookmarkId]);
-
-  useEffect(() => {
-    let isMounted = true;
-    setLessonId(null);
-
-    const findPlayableLesson = async (): Promise<void> => {
-      try {
-        const lessons = await api.getLessons({ skill: "grammar" });
-        const lesson = lessons.find(
-          (item) =>
-            item.id === tense ||
-            (isMockMode &&
-              tense === "present_simple" &&
-              item.id === "mock-grammar-present-simple"),
-        );
-        if (!lesson) return;
-        const questions = await api.getQuestions(lesson.id);
-        const hasPlayableQuestion = questions.some(
-          (question) =>
-            question.skill === "grammar" &&
-            (question.gameType === "multiple_choice" ||
-              question.gameType === "fill_blank"),
-        );
-        if (isMounted && hasPlayableQuestion) {
-          setLessonId(lesson.id);
-        }
-      } catch {
-        // Ẩn nút luyện tập khi không xác nhận được nội dung khả dụng.
-      }
-    };
-
-    void findPlayableLesson();
-    return () => {
-      isMounted = false;
-    };
-  }, [tense]);
-
-  const openLessonGame = (): void => {
-    if (lessonId) {
-      router.push({ pathname: "/game", params: { skill: "grammar", lessonId } });
-    }
-  };
 
   const toggleBookmark = async (): Promise<void> => {
     if (isSavingBookmark) return;
@@ -152,36 +107,6 @@ export default function TenseDetailScreen() {
           </View>
         )}
 
-        {lessonId ? (
-          <View style={styles.practiceSection}>
-            <Text style={styles.practiceSectionTitle}>{strings.tenses.detailPractice}</Text>
-            <TouchableOpacity
-              style={styles.practiceButton}
-              onPress={openLessonGame}
-            >
-              <Ionicons
-                name="play-circle"
-                size={22}
-                color="#FFFFFF"
-                style={styles.buttonIcon}
-              />
-              <Text style={styles.practiceButtonText}>{strings.tenses.quiz}</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.exerciseButton}
-              onPress={openLessonGame}
-            >
-              <Ionicons
-                name="document-text"
-                size={22}
-                color="#4B79E4"
-                style={styles.buttonIcon}
-              />
-              <Text style={styles.exerciseButtonText}>{strings.tenses.exercises}</Text>
-            </TouchableOpacity>
-          </View>
-        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
@@ -230,50 +155,6 @@ const styles = StyleSheet.create({
   loadingText: {
     fontSize: 16,
     color: "#888",
-  },
-  practiceSection: {
-    marginTop: 30,
-    padding: 20,
-    backgroundColor: "#F8F9FD",
-    borderRadius: 16,
-  },
-  practiceSectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
-    marginBottom: 16,
-  },
-  practiceButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#4B79E4",
-    paddingVertical: 12,
-    borderRadius: 12,
-    marginBottom: 12,
-  },
-  practiceButtonText: {
-    color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  exerciseButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#FFFFFF",
-    paddingVertical: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#4B79E4",
-  },
-  exerciseButtonText: {
-    color: "#4B79E4",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  buttonIcon: {
-    marginRight: 8,
   },
 });
 

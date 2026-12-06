@@ -155,50 +155,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: "#888",
   },
-  practiceSection: {
-    marginTop: 30,
-    padding: 20,
-    backgroundColor: "#F8F9FD",
-    borderRadius: 16,
-  },
-  practiceSectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#333",
-    marginBottom: 16,
-  },
-  practiceButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#4B79E4",
-    paddingVertical: 12,
-    borderRadius: 12,
-    marginBottom: 12,
-  },
-  practiceButtonText: {
-    color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  exerciseButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#FFFFFF",
-    paddingVertical: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#4B79E4",
-  },
-  exerciseButtonText: {
-    color: "#4B79E4",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  buttonIcon: {
-    marginRight: 8,
-  },
 });
 
 const markdownStyles = StyleSheet.create({

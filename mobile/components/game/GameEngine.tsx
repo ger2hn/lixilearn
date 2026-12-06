@@ -18,37 +18,33 @@ import { isQuestionAnswerCorrect } from "@/utils/question-localization";
 interface GameEngineProps {
   questions: PlayableQuestion[];
   onChooseAnotherLesson: () => void;
+  onPerfectGrammarSet?: (questionIds: string[]) => Promise<boolean>;
 }
 
-interface PendingAnswer {
-  value: string;
-  correct: boolean;
-  responseTimeMs: number;
-}
+interface PendingAnswer { value: string; correct: boolean; responseTimeMs: number }
 
 export default function GameEngine({
   questions,
   onChooseAnotherLesson,
+  onPerfectGrammarSet,
 }: GameEngineProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [isAnswered, setIsAnswered] = useState(false);
   const [wasCorrect, setWasCorrect] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
+  const [suggestNextLesson, setSuggestNextLesson] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [pendingAnswer, setPendingAnswer] = useState<PendingAnswer | null>(
     null,
   );
   const startedAt = useRef(Date.now());
+  const advancingRef = useRef(false);
   const question = questions[currentIndex];
   const isComplete = currentIndex >= questions.length;
-
   const submitAnswer = async () => {
-    if (!question || isAnswered || isSubmitting) {
-      return;
-    }
-
+    if (!question || isAnswered || isSubmitting) return;
     const currentAnswer = pendingAnswer ?? {
       value: answer.trim(),
       correct: isQuestionAnswerCorrect(answer, question.answer),
@@ -57,7 +53,6 @@ export default function GameEngine({
     if (!currentAnswer.value) {
       return;
     }
-
     setPendingAnswer(currentAnswer);
     setIsSubmitting(true);
     setSubmitError(null);
@@ -80,15 +75,25 @@ export default function GameEngine({
         setCorrectCount((count) => count + 1);
       }
     } catch (error) {
-      setSubmitError(
-        error instanceof Error ? error.message : strings.game.saveFailed,
-      );
+      setSubmitError(error instanceof Error ? error.message : strings.game.saveFailed);
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const goToNextQuestion = () => {
+  const goToNextQuestion = async () => {
+    if (advancingRef.current) return;
+    advancingRef.current = true;
+    const isFinalQuestion = currentIndex + 1 === questions.length;
+    const isPerfectGrammarSet =
+      isFinalQuestion &&
+      wasCorrect &&
+      correctCount === questions.length &&
+      questions.every((item) => item.skill === "grammar");
+    if (isPerfectGrammarSet) {
+      const saved = await onPerfectGrammarSet?.(questions.map((item) => item.id));
+      setSuggestNextLesson(saved === true);
+    }
     setCurrentIndex((index) => index + 1);
     setAnswer("");
     setIsAnswered(false);
@@ -96,6 +101,7 @@ export default function GameEngine({
     setSubmitError(null);
     setPendingAnswer(null);
     startedAt.current = Date.now();
+    advancingRef.current = false;
   };
 
   const restart = () => {
@@ -104,6 +110,7 @@ export default function GameEngine({
     setIsAnswered(false);
     setWasCorrect(false);
     setCorrectCount(0);
+    setSuggestNextLesson(false);
     setSubmitError(null);
     setPendingAnswer(null);
     startedAt.current = Date.now();
@@ -116,10 +123,10 @@ export default function GameEngine({
         total={questions.length}
         onRestart={restart}
         onChooseAnotherLesson={onChooseAnotherLesson}
+        suggestNextLesson={suggestNextLesson}
       />
     );
   }
-
   if (!question) {
     return null;
   }

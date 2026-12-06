@@ -87,6 +87,14 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 - [x] Xác minh: `npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` — 4 suites, 12 tests pass.
 - [ ] Chưa kiểm tra bố cục tab trên màn hình nhỏ và chưa thử luồng đổi mật khẩu/đăng xuất trên thiết bị thật.
 
+## Bổ sung Giai đoạn 3B: Trung tâm Ôn tập (2026-12-06)
+- [x] Chuyển tab Ôn tập thành màn chọn nguồn và chế độ, có khối Nên ôn trước từ `/recommend` nhưng không hiển thị xác suất. Nguồn gồm từ đến hạn, từ đã lưu, ngữ pháp đã lưu, bài ngữ pháp và từ vựng ngẫu nhiên; trạng thái rỗng/lỗi có hướng dẫn.
+- [x] Flashcard chạy trong Ôn tập và chỉ gọi `/review/submit`; các mode trắc nghiệm/điền từ mở Game, tiếp tục dùng `/attempts` với hợp đồng hiện tại.
+- [x] Sau khi hoàn tất đúng toàn bộ câu của bộ ngữ pháp, lưu ID câu đã hoàn tất trong AsyncStorage theo UID; lần sau lọc các câu đó và gợi ý luyện bài tiếp theo. Không thêm XP/huy hiệu.
+- [x] Gỡ khối Daily Practice, dữ liệu giả 85%/12 ngày và các nút/style luyện tập cũ ở Từ vựng, Thì, Loại câu; giữ route Game vì Ôn tập sử dụng.
+- [x] Jest kiểm tra tiến độ ngữ pháp theo UID; xác minh `npx.cmd tsc --noEmit` pass, Jest — 5 suites, 14 tests pass.
+- [ ] Chưa thử luồng nguồn/chế độ, bookmark ngữ pháp và chuyển bài sau khi hoàn thành trên điện thoại thật.
+
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng `firebase@11.10.0`: bản mới nhất kéo `@firebase/ai` yêu cầu Node `>=24.12.0`, trong khi môi trường hiện dùng Node 22.
 - Khởi tạo Auth với `getReactNativePersistence(AsyncStorage)`; thêm khai báo type React Native do public type entry của Firebase không khai báo hàm này, dù runtime React Native có export.
