@@ -58,13 +58,83 @@ export interface Question {
   explanationVi?: string;
   sentenceVi?: string;
   wordId?: string;
-  reviewed: boolean;
+  passageId?: string;
+  source?: "ai" | "curated";
+  reviewed?: boolean;
 }
 
 export interface PlayableQuestion extends Question {
   gameType: "multiple_choice" | "fill_blank" | "arrange_sentence";
   itemType: "word" | "question";
   itemId: string;
+  passageText?: string;
+}
+
+export type PracticeGenerateSource = "saved" | "weak" | "mixed" | "topic";
+export type PracticeGenerateGameType =
+  | "multiple_choice"
+  | "fill_blank"
+  | "arrange_sentence"
+  | "reading";
+
+export interface SavedGrammarItem {
+  kind: "tense" | "sentence";
+  id: string;
+}
+
+export interface GeneratePracticeInput {
+  source: PracticeGenerateSource;
+  savedItems?: SavedGrammarItem[];
+  lessonId?: string;
+  count: number;
+  gameTypes: PracticeGenerateGameType[];
+}
+
+export interface GeneratedPassage {
+  id: string;
+  text: string;
+  lessonId: string;
+  wordCount: number;
+}
+
+export interface GeneratePracticeResponse {
+  generatedBy: "ai" | "fallback";
+  lessonIds: string[];
+  passages: GeneratedPassage[];
+  questions: Question[];
+}
+
+export interface AttemptHistoryItem {
+  attemptId: string;
+  itemType: string;
+  itemId: string;
+  gameType: string;
+  skill: string;
+  topic: string | null;
+  correct: boolean;
+  responseTimeMs: number;
+  createdAt: string;
+  itemSource?: "curated" | "ai";
+  wordId?: string;
+  prompt?: string;
+  promptVi?: string;
+}
+
+export interface AttemptHistorySummary {
+  attemptCount: number;
+  correctCount: number;
+  correctRate: number;
+  byDay: Array<{
+    date: string;
+    attemptCount: number;
+    correctCount: number;
+  }>;
+}
+
+export interface AttemptHistoryResponse {
+  items: AttemptHistoryItem[];
+  summary: AttemptHistorySummary;
+  nextCursor: string | null;
 }
 
 export interface SubmitReviewInput {
@@ -89,9 +159,11 @@ export interface SubmitAttemptInput {
 interface ApiRequestOptions {
   method?: "GET" | "POST" | "PUT";
   body?: unknown;
+  timeoutMs?: number;
 }
 
 const API_REQUEST_TIMEOUT_MS = 15_000;
+const GENERATE_PRACTICE_TIMEOUT_MS = 45_000;
 const SESSION_EXPIRED_MESSAGE =
   strings.errors.sessionExpired;
 
@@ -173,6 +245,182 @@ const mockQuestions: Question[] = [
     reviewed: true,
   },
 ];
+
+const mockReadingPassage: GeneratedPassage = {
+  id: "mock-ai-passage-1",
+  lessonId: "mock-grammar-present-simple",
+  text: "Linh wakes up at six thirty every weekday and prepares a quick breakfast before walking to school. On the way, she listens to short English podcasts to practice pronunciation and review new words. Her classes start at half past seven and finish at noon. In the afternoon, Linh usually studies in the library for an hour because the room is quiet and bright. In the evening, she helps her parents cook dinner and reads one short story before going to sleep.",
+  wordCount: 83,
+};
+
+const mockAiQuestions: Question[] = [
+  {
+    id: "gq_mock_reading_1",
+    lessonId: "mock-grammar-present-simple",
+    skill: "grammar",
+    gameType: "multiple_choice",
+    topic: "tenses",
+    level: 1,
+    prompt: "Where does Linh usually study in the afternoon?",
+    promptVi: "Đọc đoạn văn và chọn đáp án đúng: Linh thường học ở đâu vào buổi chiều?",
+    sentenceVi: "Linh thường học ở đâu vào buổi chiều?",
+    options: ["In the library", "At a coffee shop", "At the train station", "In the park"],
+    answer: "In the library",
+    explanation: "The passage states she usually studies in the library for an hour.",
+    explanationVi: "Đoạn văn nêu rõ vào buổi chiều Linh thường học ở thư viện một tiếng.",
+    passageId: mockReadingPassage.id,
+    source: "ai",
+  },
+  {
+    id: "gq_mock_mc_1",
+    lessonId: "mock-grammar-present-simple",
+    skill: "grammar",
+    gameType: "multiple_choice",
+    topic: "tenses",
+    level: 1,
+    prompt: "My brother ___ to work by bus on Mondays.",
+    promptVi: "Chọn đáp án đúng ở thì hiện tại đơn.",
+    sentenceVi: "Anh trai tôi ___ đi làm bằng xe buýt vào các ngày thứ Hai.",
+    options: ["go", "goes", "going", "to go"],
+    answer: "goes",
+    explanation: "Singular subject 'My brother' takes -es in present simple.",
+    explanationVi: "Chủ ngữ số ít 'My brother' đi với động từ thêm -es ở thì hiện tại đơn.",
+    source: "ai",
+  },
+  {
+    id: "gq_mock_fill_1",
+    lessonId: "mock-grammar-present-simple",
+    skill: "grammar",
+    gameType: "fill_blank",
+    topic: "tenses",
+    level: 1,
+    prompt: "Water ___ at 100 degrees Celsius.",
+    promptVi: "Điền dạng đúng của động từ vào chỗ trống.",
+    sentenceVi: "Nước ___ ở 100 độ C.",
+    options: ["boils", "boil", "boiling"],
+    answer: "boils",
+    explanation: "General truths use present simple; 'water' is uncountable singular.",
+    explanationVi: "Sự thật hiển nhiên dùng hiện tại đơn; 'water' là danh từ không đếm được chia số ít.",
+    source: "ai",
+  },
+  {
+    id: "gq_mock_arrange_1",
+    lessonId: "mock-grammar-present-simple",
+    skill: "grammar",
+    gameType: "arrange_sentence",
+    topic: "tenses",
+    level: 1,
+    prompt: "Arrange the words into a correct sentence.",
+    promptVi: "Sắp xếp các từ sau thành câu hoàn chỉnh.",
+    sentenceVi: "Họ luôn uống trà vào buổi sáng.",
+    options: ["tea", "They", "in the morning.", "always", "drink"],
+    answer: "They always drink tea in the morning.",
+    explanation: "Frequency adverb 'always' comes before the main verb 'drink'.",
+    explanationVi: "Trạng từ tần suất 'always' đứng trước động từ thường 'drink'.",
+    source: "ai",
+  },
+];
+
+const mockHistoryItems: AttemptHistoryItem[] = [
+  {
+    attemptId: "mock-att-1",
+    itemType: "word",
+    itemId: "abandon_verb",
+    wordId: "abandon_verb",
+    gameType: "flashcard",
+    skill: "vocabulary",
+    topic: null,
+    correct: true,
+    responseTimeMs: 1400,
+    createdAt: new Date(Date.now() - 3_600_000).toISOString(),
+  },
+  {
+    attemptId: "mock-att-2",
+    itemType: "question",
+    itemId: "gq_mock_mc_1",
+    gameType: "multiple_choice",
+    skill: "grammar",
+    topic: "tenses",
+    correct: false,
+    responseTimeMs: 2800,
+    createdAt: new Date(Date.now() - 7_200_000).toISOString(),
+    itemSource: "ai",
+    prompt: "My brother ___ to work by bus on Mondays.",
+    promptVi: "Chọn đáp án đúng ở thì hiện tại đơn.",
+  },
+  {
+    attemptId: "mock-att-3",
+    itemType: "question",
+    itemId: "mock-grammar-present-simple-question",
+    gameType: "multiple_choice",
+    skill: "grammar",
+    topic: "tenses",
+    correct: true,
+    responseTimeMs: 1900,
+    createdAt: new Date(Date.now() - 90_000_000).toISOString(),
+    itemSource: "curated",
+    prompt: "She ___ English every day.",
+    promptVi: "Chọn dạng đúng của động từ để hoàn thành câu hiện tại đơn.",
+  },
+];
+
+const buildMockHistoryResponse = (
+  limit: number,
+  cursor?: string,
+): AttemptHistoryResponse => {
+  const startIndex = cursor
+    ? Math.max(
+        0,
+        mockHistoryItems.findIndex((item) => item.attemptId === cursor) + 1,
+      )
+    : 0;
+  const page = mockHistoryItems.slice(startIndex, startIndex + limit);
+  const nextCursor =
+    startIndex + limit < mockHistoryItems.length && page.length > 0
+      ? page[page.length - 1].attemptId
+      : null;
+
+  const byDayMap = new Map<string, { attemptCount: number; correctCount: number }>();
+  let correctCount = 0;
+  for (const item of mockHistoryItems.slice(0, 50)) {
+    correctCount += item.correct ? 1 : 0;
+    const date = item.createdAt.slice(0, 10);
+    const current = byDayMap.get(date) ?? { attemptCount: 0, correctCount: 0 };
+    current.attemptCount += 1;
+    current.correctCount += item.correct ? 1 : 0;
+    byDayMap.set(date, current);
+  }
+  const attemptCount = Math.min(mockHistoryItems.length, 50);
+  return {
+    items: page,
+    summary: {
+      attemptCount,
+      correctCount,
+      correctRate: attemptCount === 0 ? 0 : correctCount / attemptCount,
+      byDay: [...byDayMap.entries()].map(([date, counts]) => ({ date, ...counts })),
+    },
+    nextCursor,
+  };
+};
+
+const getMockGeneratedPractice = (
+  input: GeneratePracticeInput,
+): GeneratePracticeResponse => {
+  const requested = new Set(input.gameTypes);
+  const filtered = mockAiQuestions
+    .filter((question) => {
+      if (question.passageId) return requested.has("reading");
+      return requested.has(question.gameType as PracticeGenerateGameType);
+    })
+    .slice(0, input.count);
+  const hasPassage = filtered.some((question) => question.passageId === mockReadingPassage.id);
+  return {
+    generatedBy: "ai",
+    lessonIds: [input.lessonId ?? "mock-grammar-present-simple"],
+    passages: hasPassage ? [mockReadingPassage] : [],
+    questions: filtered,
+  };
+};
 
 const getMockProfile = (): UserProfile => ({ ...mockProfile });
 
@@ -258,11 +506,12 @@ const getErrorMessage = (_body: unknown, status: number): string => {
 const fetchWithTimeout = async (
   url: string,
   init: RequestInit,
+  timeoutMs = API_REQUEST_TIMEOUT_MS,
 ): Promise<Response> => {
   const controller = new AbortController();
   const timeoutId = setTimeout(
     () => controller.abort(),
-    API_REQUEST_TIMEOUT_MS,
+    timeoutMs,
   );
   try {
     return await fetch(url, { ...init, signal: controller.signal });
@@ -320,7 +569,7 @@ const request = async <T>(
       : { body: JSON.stringify(options.body) }),
   };
 
-  let response = await fetchWithTimeout(`${apiBaseUrl}${path}`, init);
+  let response = await fetchWithTimeout(`${apiBaseUrl}${path}`, init, options.timeoutMs);
   if (response.status === 401) {
     let freshToken: string;
     try {
@@ -345,7 +594,7 @@ const request = async <T>(
       ...(init.headers as Record<string, string>),
       Authorization: `Bearer ${freshToken}`,
     };
-    response = await fetchWithTimeout(`${apiBaseUrl}${path}`, init);
+    response = await fetchWithTimeout(`${apiBaseUrl}${path}`, init, options.timeoutMs);
     if (response.status === 401) {
       await endSession();
       throw new Error(SESSION_EXPIRED_MESSAGE);
@@ -394,6 +643,18 @@ export const api = {
   submitReview: async (input: SubmitReviewInput): Promise<void> => {
     if (isMockMode) {
       updateMockProgress(input.wordId, input.quality);
+      mockHistoryItems.unshift({
+        attemptId: `mock-att-${Date.now()}`,
+        itemType: "word",
+        itemId: input.wordId,
+        wordId: input.wordId,
+        gameType: "flashcard",
+        skill: "vocabulary",
+        topic: null,
+        correct: input.quality >= 3,
+        responseTimeMs: input.responseTimeMs,
+        createdAt: new Date().toISOString(),
+      });
       return;
     }
     await request<unknown>("/review/submit", {
@@ -473,9 +734,62 @@ export const api = {
       if (input.itemType === "word") {
         updateMockProgress(input.itemId, input.correct ? 4 : 1);
       }
+      const matchedQuestion =
+        input.itemType === "question"
+          ? [...mockQuestions, ...mockAiQuestions].find(
+              (item) => item.id === input.itemId,
+            )
+          : undefined;
+      mockHistoryItems.unshift({
+        attemptId: `mock-att-${Date.now()}`,
+        itemType: input.itemType,
+        itemId: input.itemId,
+        gameType: input.gameType,
+        skill: input.skill,
+        topic: input.topic ?? null,
+        correct: input.correct,
+        responseTimeMs: input.responseTimeMs,
+        createdAt: new Date().toISOString(),
+        ...(input.itemType === "word"
+          ? { wordId: input.itemId }
+          : {
+              itemSource: matchedQuestion?.source ?? "curated",
+              ...(matchedQuestion?.prompt ? { prompt: matchedQuestion.prompt } : {}),
+              ...(matchedQuestion?.promptVi
+                ? { promptVi: matchedQuestion.promptVi }
+                : {}),
+            }),
+      });
       return;
     }
     await request<unknown>("/attempts", { method: "POST", body: input });
+  },
+
+  generatePractice: async (
+    input: GeneratePracticeInput,
+  ): Promise<GeneratePracticeResponse> => {
+    if (isMockMode) {
+      return getMockGeneratedPractice(input);
+    }
+    return request<GeneratePracticeResponse>("/practice/generate", {
+      method: "POST",
+      body: input,
+      timeoutMs: GENERATE_PRACTICE_TIMEOUT_MS,
+    });
+  },
+
+  getHistory: async (
+    limit = 20,
+    cursor?: string,
+  ): Promise<AttemptHistoryResponse> => {
+    if (isMockMode) {
+      return buildMockHistoryResponse(limit, cursor);
+    }
+    const query = new URLSearchParams({ limit: String(limit) });
+    if (cursor) {
+      query.set("cursor", cursor);
+    }
+    return request<AttemptHistoryResponse>(`/history?${query.toString()}`);
   },
 
   sendChat: async (message: string): Promise<{ reply: string }> => {
