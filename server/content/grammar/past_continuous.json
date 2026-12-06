@@ -1,171 +1,193 @@
 {
-  "topic": {
-    "id": "grammar_past_continuous",
-    "skill": "grammar",
-    "title": "Past Continuous"
-  },
-  "lesson": {
-    "id": "past_continuous",
-    "skill": "grammar",
-    "topic": "grammar_past_continuous",
-    "level": 1,
-    "title": "Past Continuous",
-    "content": "Practice the form and use of Past Continuous with original examples."
-  },
-  "questions": [
-    {
-      "id": "q_fd82b034ea1049150bf1",
-      "lessonId": "past_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_past_continuous",
-      "level": 1,
-      "prompt": "Use Past Continuous to complete: I ___ on a project at 8 p.m. yesterday.",
-      "options": [
-        "working",
-        "worked",
-        "has worked",
-        "was working"
-      ],
-      "answer": "was working",
-      "explanation": "The past continuous describes an action in progress at a past time. The cue \"at 8 p.m. yesterday\" gives the time context; use \"was working\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_24bb1ddeeb6ed92b81ae",
-      "lessonId": "past_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_past_continuous",
-      "level": 1,
-      "prompt": "Use Past Continuous to complete: Maya ___ the plants when the lights went out.",
-      "options": [
-        "are watering",
-        "were watering",
-        "will water",
-        "was watering"
-      ],
-      "answer": "was watering",
-      "explanation": "The past continuous describes an action in progress at a past time. The cue \"when the lights went out\" gives the time context; use \"was watering\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_6a37bbb05b6e8b14ea12",
-      "lessonId": "past_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_past_continuous",
-      "level": 1,
-      "prompt": "Use Past Continuous to complete: Leo ___ the library while the guests were arriving.",
-      "options": [
-        "were visiting",
-        "are visiting",
-        "have visited",
-        "was visiting"
-      ],
-      "answer": "was visiting",
-      "explanation": "The past continuous describes an action in progress at a past time. The cue \"while the guests were arriving\" gives the time context; use \"was visiting\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_e0a533f0c934b673fb22",
-      "lessonId": "past_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_past_continuous",
-      "level": 1,
-      "prompt": "Use Past Continuous to complete: We ___ the kitchen at this time last night.",
-      "options": [
-        "cleans",
-        "have cleaned",
-        "clean",
-        "were cleaning"
-      ],
-      "answer": "were cleaning",
-      "explanation": "The past continuous describes an action in progress at a past time. The cue \"at this time last night\" gives the time context; use \"were cleaning\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_41d7c09766410de5411f",
-      "lessonId": "past_continuous",
-      "skill": "grammar",
-      "gameType": "fill_blank",
-      "topic": "grammar_past_continuous",
-      "level": 1,
-      "prompt": "Use Past Continuous to complete: The students ___ dinner when the phone rang.",
-      "options": [
-        "had prepared",
-        "have prepared",
-        "were preparing",
-        "are preparing"
-      ],
-      "answer": "were preparing",
-      "explanation": "The past continuous describes an action in progress at a past time. The cue \"when the phone rang\" gives the time context; use \"were preparing\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_ca98b02555f641116fda",
-      "lessonId": "past_continuous",
-      "skill": "grammar",
-      "gameType": "fill_blank",
-      "topic": "grammar_past_continuous",
-      "level": 1,
-      "prompt": "Use Past Continuous to complete: My parents ___ English during the storm.",
-      "options": [
-        "studying",
-        "is studying",
-        "were studying",
-        "are studying"
-      ],
-      "answer": "were studying",
-      "explanation": "The past continuous describes an action in progress at a past time. The cue \"during the storm\" gives the time context; use \"were studying\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_8d60624ad2c127b1412b",
-      "lessonId": "past_continuous",
-      "skill": "grammar",
-      "gameType": "arrange_sentence",
-      "topic": "grammar_past_continuous",
-      "level": 1,
-      "prompt": "Arrange the words to make a correct Past Continuous sentence.",
-      "options": [
-        "as",
-        "You",
-        "were",
-        "the",
-        "class",
-        "began",
-        "files",
-        "the",
-        "organizing"
-      ],
-      "answer": "You were organizing the files as the class began.",
-      "explanation": "The past continuous describes an action in progress at a past time. The cue \"as the class began\" gives the time context; use \"were organizing\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_e5df285b85e0458b228b",
-      "lessonId": "past_continuous",
-      "skill": "grammar",
-      "gameType": "arrange_sentence",
-      "topic": "grammar_past_continuous",
-      "level": 1,
-      "prompt": "Arrange the words to make a correct Past Continuous sentence.",
-      "options": [
-        "manager",
-        "The",
-        "the",
-        "repairing",
-        "at",
-        "noon",
-        "bicycle",
-        "yesterday",
-        "was"
-      ],
-      "answer": "The manager was repairing the bicycle at noon yesterday.",
-      "explanation": "The past continuous describes an action in progress at a past time. The cue \"at noon yesterday\" gives the time context; use \"was repairing\" for this subject.",
-      "reviewed": false
-    }
-  ]
+    "topic":  {
+                  "id":  "grammar_past_continuous",
+                  "skill":  "grammar",
+                  "title":  "Past Continuous"
+              },
+    "lesson":  {
+                   "id":  "past_continuous",
+                   "skill":  "grammar",
+                   "topic":  "grammar_past_continuous",
+                   "level":  1,
+                   "title":  "Past Continuous",
+                   "content":  "Practice the form and use of Past Continuous with original examples."
+               },
+    "questions":  [
+                      {
+                          "id":  "q_fd82b034ea1049150bf1",
+                          "lessonId":  "past_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_past_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Continuous to complete: I ___ on a project at 8 p.m. yesterday.",
+                          "options":  [
+                                          "working",
+                                          "worked",
+                                          "has worked",
+                                          "was working"
+                                      ],
+                          "answer":  "was working",
+                          "explanation":  "The past continuous describes an action in progress at a past time. The cue \"at 8 p.m. yesterday\" gives the time context; use \"was working\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Hôm qua lúc 8 giờ tối, tôi ___ trong một dự án.",
+                          "explanationVi":  "Thì quá khứ tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm hoặc khi một sự việc khác xảy ra trong quá khứ. Cụm “at 8 p.m. yesterday” cho biết mốc thời gian; với chủ ngữ “I”, dùng dạng “was working”."
+                      },
+                      {
+                          "id":  "q_24bb1ddeeb6ed92b81ae",
+                          "lessonId":  "past_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_past_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Continuous to complete: Maya ___ the plants when the lights went out.",
+                          "options":  [
+                                          "are watering",
+                                          "were watering",
+                                          "will water",
+                                          "was watering"
+                                      ],
+                          "answer":  "was watering",
+                          "explanation":  "The past continuous describes an action in progress at a past time. The cue \"when the lights went out\" gives the time context; use \"was watering\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Maya ___ cây khi đèn tắt.",
+                          "explanationVi":  "Thì quá khứ tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm hoặc khi một sự việc khác xảy ra trong quá khứ. Cụm “when the lights went out” cho biết mốc thời gian; với chủ ngữ “Maya”, dùng dạng “was watering”."
+                      },
+                      {
+                          "id":  "q_6a37bbb05b6e8b14ea12",
+                          "lessonId":  "past_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_past_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Continuous to complete: Leo ___ the library while the guests were arriving.",
+                          "options":  [
+                                          "were visiting",
+                                          "are visiting",
+                                          "have visited",
+                                          "was visiting"
+                                      ],
+                          "answer":  "was visiting",
+                          "explanation":  "The past continuous describes an action in progress at a past time. The cue \"while the guests were arriving\" gives the time context; use \"was visiting\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Leo ___ thư viện trong khi khách đang đến.",
+                          "explanationVi":  "Thì quá khứ tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm hoặc khi một sự việc khác xảy ra trong quá khứ. Cụm “while the guests were arriving” cho biết mốc thời gian; với chủ ngữ “Leo”, dùng dạng “was visiting”."
+                      },
+                      {
+                          "id":  "q_e0a533f0c934b673fb22",
+                          "lessonId":  "past_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_past_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Continuous to complete: We ___ the kitchen at this time last night.",
+                          "options":  [
+                                          "cleans",
+                                          "have cleaned",
+                                          "clean",
+                                          "were cleaning"
+                                      ],
+                          "answer":  "were cleaning",
+                          "explanation":  "The past continuous describes an action in progress at a past time. The cue \"at this time last night\" gives the time context; use \"were cleaning\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Chúng tôi ___ căn bếp vào giờ này tối qua.",
+                          "explanationVi":  "Thì quá khứ tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm hoặc khi một sự việc khác xảy ra trong quá khứ. Cụm “at this time last night” cho biết mốc thời gian; với chủ ngữ “we”, dùng dạng “were cleaning”."
+                      },
+                      {
+                          "id":  "q_41d7c09766410de5411f",
+                          "lessonId":  "past_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "fill_blank",
+                          "topic":  "grammar_past_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Continuous to complete: The students ___ dinner when the phone rang.",
+                          "options":  [
+                                          "had prepared",
+                                          "have prepared",
+                                          "were preparing",
+                                          "are preparing"
+                                      ],
+                          "answer":  "were preparing",
+                          "explanation":  "The past continuous describes an action in progress at a past time. The cue \"when the phone rang\" gives the time context; use \"were preparing\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Các học sinh ___ bữa tối khi điện thoại reo.",
+                          "explanationVi":  "Thì quá khứ tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm hoặc khi một sự việc khác xảy ra trong quá khứ. Cụm “when the phone rang” cho biết mốc thời gian; với chủ ngữ “the students”, dùng dạng “were preparing”."
+                      },
+                      {
+                          "id":  "q_ca98b02555f641116fda",
+                          "lessonId":  "past_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "fill_blank",
+                          "topic":  "grammar_past_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Continuous to complete: My parents ___ English during the storm.",
+                          "options":  [
+                                          "studying",
+                                          "is studying",
+                                          "were studying",
+                                          "are studying"
+                                      ],
+                          "answer":  "were studying",
+                          "explanation":  "The past continuous describes an action in progress at a past time. The cue \"during the storm\" gives the time context; use \"were studying\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Bố mẹ tôi ___ tiếng Anh trong cơn bão.",
+                          "explanationVi":  "Thì quá khứ tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm hoặc khi một sự việc khác xảy ra trong quá khứ. Cụm “during the storm” cho biết mốc thời gian; với chủ ngữ “my parents”, dùng dạng “were studying”."
+                      },
+                      {
+                          "id":  "q_8d60624ad2c127b1412b",
+                          "lessonId":  "past_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "arrange_sentence",
+                          "topic":  "grammar_past_continuous",
+                          "level":  1,
+                          "prompt":  "Arrange the words to make a correct Past Continuous sentence.",
+                          "options":  [
+                                          "as",
+                                          "You",
+                                          "were",
+                                          "the",
+                                          "class",
+                                          "began",
+                                          "files",
+                                          "the",
+                                          "organizing"
+                                      ],
+                          "answer":  "You were organizing the files as the class began.",
+                          "explanation":  "The past continuous describes an action in progress at a past time. The cue \"as the class began\" gives the time context; use \"were organizing\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Sắp xếp các từ sau thành một câu đúng ở thì quá khứ tiếp diễn.",
+                          "explanationVi":  "Thì quá khứ tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm hoặc khi một sự việc khác xảy ra trong quá khứ. Cụm “as the class began” cho biết mốc thời gian; với chủ ngữ “you”, dùng dạng “were organizing”."
+                      },
+                      {
+                          "id":  "q_e5df285b85e0458b228b",
+                          "lessonId":  "past_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "arrange_sentence",
+                          "topic":  "grammar_past_continuous",
+                          "level":  1,
+                          "prompt":  "Arrange the words to make a correct Past Continuous sentence.",
+                          "options":  [
+                                          "manager",
+                                          "The",
+                                          "the",
+                                          "repairing",
+                                          "at",
+                                          "noon",
+                                          "bicycle",
+                                          "yesterday",
+                                          "was"
+                                      ],
+                          "answer":  "The manager was repairing the bicycle at noon yesterday.",
+                          "explanation":  "The past continuous describes an action in progress at a past time. The cue \"at noon yesterday\" gives the time context; use \"was repairing\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Sắp xếp các từ sau thành một câu đúng ở thì quá khứ tiếp diễn.",
+                          "explanationVi":  "Thì quá khứ tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm hoặc khi một sự việc khác xảy ra trong quá khứ. Cụm “at noon yesterday” cho biết mốc thời gian; với chủ ngữ “the manager”, dùng dạng “was repairing”."
+                      }
+                  ]
 }
