@@ -85,7 +85,8 @@ Agent vừa hoàn thành một giai đoạn được cập nhật HANDOFF.md ở
     isFirstSeen (bool), deltaSeconds (giây từ lần trước gặp CHÍNH mục này; null nếu lần đầu),
     itemSeenBefore, itemCorrectBefore (theo từng mục học, trước lượt này),
     userAttemptsBefore, userAccuracyBefore (của cả user, trước lượt này),
-    srsEaseBefore, srsIntervalBefore, overdueSeconds (trễ so với lịch SRS, null nếu chưa có lịch).
+    srsEaseBefore, srsIntervalBefore, overdueSeconds (trễ so với lịch SRS, null nếu chưa có lịch),
+    itemSource (tùy chọn, "curated"|"ai", server tự suy ra khi itemType = "question").
 - users/{uid}/predictions/{autoId}: itemId, probability, modelVersion, at (khi làm /recommend thật)
 - topics, lessons, questions: nội dung ngữ pháp, server quản lý, nạp bằng script seed.
   question: id, skill, gameType (multiple_choice | fill_blank | arrange_sentence),
@@ -94,6 +95,9 @@ Agent vừa hoàn thành một giai đoạn được cập nhật HANDOFF.md ở
   `sentenceVi` (tùy chọn, nghĩa tiếng Việt của câu tiếng Anh đang được hỏi).
   id câu hỏi tất định (hash từ nội dung) để seed chạy lại không nhân đôi.
   Câu hỏi từ vựng KHÔNG nằm trong Firestore (do mobile tự sinh, xem "Nguồn nội dung học").
+- generatedQuestions/{id}, generatedPassages/{id} (Phần 3D): câu ngữ pháp/đọc hiểu do AI tạo đã qua kiểm tra
+  tự động (`id` là hash ổn định của đề + đáp án chuẩn hóa, `source: "ai"`, `lessonId`, `passageId` tùy chọn,
+  không dùng cờ `reviewed`). Đoạn đọc hiểu dài 80–150 từ. Client bị chặn đọc/ghi trực tiếp qua Rules.
 Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
 
 ## API (server cung cấp, mobile gọi), tiền tố /api, JSON
@@ -106,12 +110,18 @@ Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
       -> ghi attempt cho các game khác.
          itemType "word": itemId = wordId (chỉ kiểm tra định dạng [a-z0-9_]+); server cập nhật progress SM-2
          trong cùng transaction (đúng = quality 4, sai = quality 1).
-         itemType "question": itemId = id câu hỏi ngữ pháp (phải tồn tại, không có thì 404); chỉ ghi attempt,
-         không đụng progress từ vựng.
+         itemType "question": itemId = id câu hỏi ngữ pháp (tra cả `questions` và `generatedQuestions`, không có thì 404;
+         server tự suy ra `itemSource`: "curated"|"ai"); chỉ ghi attempt, không đụng progress từ vựng.
          KHÔNG ghi attempt hai lần cho một lượt.
 - GET  /words/progress
 - PUT  /words/:wordId/bookmark {bookmarked}
 - GET  /lessons?skill=&topic=&level=   GET /questions?lessonId=   (chỉ ngữ pháp; question có thể trả thêm `promptVi`, `explanationVi`, `sentenceVi`, đều tùy chọn)
+- POST /practice/generate {source, savedItems?, lessonId?, count, gameTypes}
+      -> (3D) sinh bộ câu ngữ pháp/đọc hiểu bằng Gemini có kiểm tra tự động, lưu `generatedQuestions`/`generatedPassages`;
+         lỗi/thiếu key/không đạt thì fallback sang câu có sẵn (`generatedBy: "fallback"`).
+- GET  /history?limit=&cursor=
+      -> (3D) trả các lượt làm bài gần nhất của chính `uid` (gồm flashcard, từ vựng, ngữ pháp, AI)
+         kèm `prompt`/`promptVi` hoặc `wordId` và tóm tắt (`attemptCount`, `correctCount`, `correctRate`, `byDay`).
 - GET  /recommend                       -> gợi ý nội dung (gọi ml-service /predict; ban đầu trả danh sách
                                            theo lịch SRS, probability null; nếu ml-service lỗi thì dùng lại cách này)
 - POST /chat {message}                  -> proxy Gemini (key chỉ ở server)

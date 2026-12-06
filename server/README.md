@@ -65,6 +65,10 @@ Các endpoint nghiệp vụ dùng tiền tố `/api` và yêu cầu Firebase ID 
 
 `GET /api/recommend` dùng `ML_SERVICE_URL` để gọi ML API (mặc định gợi ý `http://localhost:8000`). Khi ML không sẵn sàng hoặc URL không đặt, endpoint trả danh sách theo SRS với `probability: null`. Điểm model chỉ dùng xếp hạng, không phải xác suất tuyệt đối đã hiệu chỉnh.
 
+`POST /api/practice/generate` (cần token, rate limit theo `uid`, timeout Gemini 20s) sinh 1–10 câu ngữ pháp/đọc hiểu theo `source` (`saved` | `weak` | `mixed` | `topic`) và `gameTypes` (`multiple_choice`, `fill_blank`, `arrange_sentence`, `reading`). Câu hợp lệ được lưu vào `generatedQuestions/{id}` (và đoạn văn 80–150 từ vào `generatedPassages/{id}`) với `source: "ai"`, không dùng cờ `reviewed`; thiếu `GEMINI_API_KEY`, lỗi/timeout hoặc không câu nào đạt tự động fallback về câu curated (`generatedBy: "fallback"`). `POST /api/attempts` tra cả `questions` và `generatedQuestions`, tự ghi `itemSource` (`curated` | `ai`).
+
+`GET /api/history?limit=&cursor=` (cần token, `limit` tối đa 50) trả các lượt làm bài gần nhất của chính `uid` từ `users/{uid}/attempts` kèm `prompt`/`promptVi` (tra `questions`/`generatedQuestions`) hoặc `wordId` (từ vựng/flashcard) và tóm tắt (`attemptCount`, `correctCount`, `correctRate`, `byDay`).
+
 ## Nội dung ngữ pháp
 
 Từ thư mục `server/`, có thể sinh và kiểm tra nội dung rồi seed:
