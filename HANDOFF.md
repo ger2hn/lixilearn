@@ -15,7 +15,7 @@ Cập nhật lần cuối: 06/12/2026 (tuần 9/18)
 | /server | Copilot | feat/server | [x] xong | ML `/predict` đã tích hợp vào `/recommend`; 50 test Emulator pass, 0 skipped. |
 | /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Pipeline hoàn tất; không sửa `/ml-service` trong giai đoạn tích hợp này. |
 | ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng `rf_tuned_app`; xem ml-service/PROGRESS.md. |
-| Tích hợp local | Codex | feat/integration | [~] đang làm | Giai đoạn 2A–2D đã code; 2D có 104 câu song ngữ, tests Emulator pass. Chờ chủ dự án duyệt 15 mẫu dịch, thử trên điện thoại và tự seed Firebase thật sau duyệt. |
+| Tích hợp local | Codex / Antigravity | feat/integration | [x] xong | Giai đoạn 2A–3D đã code (gồm AI tạo đề `/practice/generate`, `/history`, đọc hiểu, 104 câu song ngữ); server 18 suites/72 tests Emulator pass, mobile 10 suites/26 tests Jest pass. Chờ chủ dự án duyệt 15 mẫu dịch, thử trên điện thoại với Gemini key thật và tự seed Firebase thật sau duyệt. |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
 
@@ -76,11 +76,13 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 - Giai đoạn 2D đã thêm trường tùy chọn `promptVi`, `explanationVi`, `sentenceVi` vào câu grammar và phản hồi `/questions`; câu cũ vẫn tương thích. 104 câu đã dịch, nhưng cần chủ dự án duyệt `server/content/review-vi.md` trước seed Firebase thật. Oxford (5.946 mục) và câu trả lời AI vẫn giữ tiếng Anh.
 - Ba câu nguồn grammar cần duyệt về cách dùng: `q_7274e8a10ee9df50e84a` (vị trí “just”), `q_8b87d9c28f77aac5f610` (“just now” với Present Continuous), `q_022653b05b88106231d0` (“since dawn before” trong Past Perfect Continuous). Không sửa tiếng Anh nguồn hoặc đáp án.
 - Một ngữ cảnh khác thường cần xem xét: `q_343bd4f9523626ad199b` (`present_simple.json`), học sinh chuẩn bị bữa tối trước bữa sáng; cấu trúc và đáp án chưa bị sửa.
+- (06/12/2026) Phần 3D (`POST /api/practice/generate`, `GET /api/history`, đọc hiểu, báo câu sai cục bộ) mới được kiểm thử bằng mock Gemini và Firebase Emulator; chưa kiểm chứng với `GEMINI_API_KEY` thật và chưa chạy thử trên điện thoại thật.
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|
+| 06/12/2026 | Antigravity | Hoàn thành Phần 3D (server + mobile): hoàn thiện `POST /api/practice/generate`, `GET /api/history`, kiểm tra tự động câu AI, lưu `generatedQuestions`/`generatedPassages`, `itemSource` trên `attempts`, UI "AI tạo đề" + đọc hiểu + "Báo câu sai" ở Ôn tập/Game và Lịch sử làm bài ở Profile. Server: `typecheck` pass, 18 suites/72 tests Emulator pass (0 skipped). Mobile: `tsc --noEmit` pass, 10 suites/26 tests Jest pass (0 skipped). | Chủ dự án thử trên điện thoại thật, kiểm thử với `GEMINI_API_KEY` thật, duyệt `server/content/review-vi.md` và tự chạy seed Firebase thật khi sẵn sàng. |
 | 06/12/2026 | Codex | Bổ sung 2C: nút quay lại danh sách từ đã lưu (`d19a41e`). Bổ sung 2D: ba trường bản dịch tùy chọn, 104 câu grammar, 15 mẫu duyệt, UI/mock/test; `validate:content` 13/104, typecheck pass, 13 suites/53 tests Emulator pass, seed Emulator giữ `reviewed:true` và tổng 104 questions/13 lessons. | Chủ dự án đọc `server/content/review-vi.md`, duyệt ba câu nguồn cần rà soát và tự chạy seed Firebase thật sau khi duyệt; thử app trên điện thoại. |
 | 06/12/2026 | Codex | Giai đoạn 2B: Việt hóa chuỗi giao diện tập trung, gỡ khối quảng bá và dòng consent Profile; thêm phần Việt hóa song song cho 13 thì và 8 loại câu. Các nhóm nội dung đã commit riêng, nhóm cuối `885ee29`; `npx.cmd tsc --noEmit` và Jest (3 suites, 7 tests) pass. | Chờ người dùng thử UI trên điện thoại. |
 | 05/12/2026 | Copilot | Thêm checklist thử tay trên điện thoại vào README (`df06d0b`); tách TimerScreen, thêm quyền/channel/handler, sửa weekday và LogBox (`fdaa7a3`, `67d795d`) | Chờ chủ dự án thử trên thiết bị thật |

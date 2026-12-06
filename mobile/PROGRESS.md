@@ -1,9 +1,9 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
+Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integration
 
 ## Trạng thái
-`npx tsc --noEmit` pass; `npx jest components/screens/timer/reminder-weekdays.test.ts --runInBand` pass (2/2). Chưa chạy thử trực tiếp trên điện thoại.
+`npx tsc --noEmit` pass; `npx jest --runInBand` pass (**10 suites, 26/26 tests, 0 skipped**). Chưa chạy thử trực tiếp trên điện thoại và chưa thử gọi Gemini API thật.
 
 ## Đã xong
 - [x] Giai đoạn 0 hoàn tất; ứng dụng hiện dùng Expo SDK 54.
@@ -101,6 +101,13 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 - [x] Thêm lựa chọn Sắp xếp câu ở Ôn tập. Gửi attempt theo các trường hiện có, dùng `itemType: question` cho ngữ pháp và `itemType: word`/`wordId` cho từ vựng.
 - [x] Thêm Jest cho gợi ý, so khớp câu, thứ tự sinh ổn định và trường hợp Oxford không có ví dụ; `npx.cmd tsc --noEmit` pass, Jest: 7 suites, 19 tests pass.
 - [ ] Chưa thử các chế độ mới trên điện thoại thật.
+
+## Bổ sung Giai đoạn 3D: AI tạo đề và Lịch sử làm bài (2026-12-06)
+- [x] Mở rộng `services/api.ts` (gọi `POST /api/practice/generate` timeout 45s và `GET /api/history`, cập nhật mock AI + đọc hiểu + lịch sử làm bài) và tập trung chuỗi tiếng Việt trong `constants/strings.ts` (`9afdc48`).
+- [x] Thêm nguồn **"AI tạo đề"** (đã lưu, bài yếu, kết hợp, theo bài; chọn số câu 3/5/8/10 và dạng câu gồm đọc hiểu) trong Ôn tập; hiển thị trạng thái đang tạo, lỗi, thông báo fallback, đoạn đọc hiểu trước câu hỏi, nhãn **"Câu do AI tạo"** và nút **"Báo câu sai"** lưu AsyncStorage theo UID (`f143c20`).
+- [x] Nối **"Lịch sử làm bài"** trong tab Profile với `GET /api/history`: nhóm theo ngày, tóm tắt số lượt & tỉ lệ đúng, ghép từ Oxford cục bộ cho từ vựng/flashcard, tải thêm khi cuộn, trạng thái tải/lỗi/rỗng (`eef169b`).
+- [x] Thêm Jest cho `reported-questions`, `generated-practice-session` / `parseSavedGrammarItems`, và `history-format`; `npx tsc --noEmit` pass, `npx jest --runInBand`: **10 suites, 26/26 tests pass, 0 skipped** (`cc22b70`).
+- [ ] Chưa thử trên điện thoại thật và chưa gọi Gemini API thật (chưa có `GEMINI_API_KEY` thật).
 
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng `firebase@11.10.0`: bản mới nhất kéo `@firebase/ai` yêu cầu Node `>=24.12.0`, trong khi môi trường hiện dùng Node 22.
