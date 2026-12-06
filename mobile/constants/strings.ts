@@ -167,7 +167,6 @@ export const strings = {
     unknownWord: (wordId: string) => `Không tìm thấy từ ${wordId} trong dữ liệu Oxford cục bộ.`,
     submitFailed: "Không thể lưu kết quả ôn tập.",
     practiceSourcesTitle: "Chọn nguồn luyện tập",
-    sourceDueWords: "Từ đến hạn",
     sourceSavedWords: "Từ vựng đã lưu",
     sourceSavedGrammar: "Ngữ pháp đã lưu",
     sourceGrammarLesson: "Ngữ pháp theo bài",

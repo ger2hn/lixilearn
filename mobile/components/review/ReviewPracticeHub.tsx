@@ -31,8 +31,8 @@ interface ReviewPracticeHubProps {
 export default function ReviewPracticeHub({
   onStartFlashcards,
 }: ReviewPracticeHubProps) {
-  const [source, setSource] = useState<PracticeSource>("due");
-  const [mode, setMode] = useState<PracticeMode>("flashcard");
+  const [source, setSource] = useState<PracticeSource>("random");
+  const [mode, setMode] = useState<PracticeMode>("multiple_choice");
   const [aiSource, setAiSource] = useState<PracticeGenerateSource>("weak");
   const [aiCount, setAiCount] = useState(5);
   const [aiGameTypes, setAiGameTypes] = useState<PracticeGenerateGameType[]>([
@@ -60,10 +60,10 @@ export default function ReviewPracticeHub({
     loadSources,
   } = useReviewSources();
 
-  const selectedProgress = source === "due" ? dueItems : savedWordItems;
+  const selectedProgress = source === "saved_vocabulary" ? savedWordItems : dueItems;
   const selectableLessons = source === "saved_grammar" ? savedGrammarLessons : lessons;
   const selectedLesson = selectableLessons.find((lesson) => lesson.id === selectedLessonId);
-  const flashcardSource = source === "due" || source === "saved_vocabulary";
+  const flashcardSource = source === "saved_vocabulary" || source === "random";
   const isAiMode = source === "ai_generate";
   const aiReady =
     aiGameTypes.length > 0 &&
@@ -73,10 +73,10 @@ export default function ReviewPracticeHub({
     ? aiReady
     : source === "grammar_lesson" || source === "saved_grammar"
       ? Boolean(selectedLesson)
-      : source === "due"
-        ? dueItems.length > 0
-        : source === "saved_vocabulary"
-          ? savedWordItems.length > 0
+      : source === "saved_vocabulary"
+        ? savedWordItems.length > 0
+        : mode === "flashcard"
+          ? dueItems.length > 0
           : vocabularyCount > 0;
   const canStart = !isLoading && !loadError && !isGeneratingAi && selectedSourceHasItems &&
     (isAiMode || mode !== "flashcard" || flashcardSource);
@@ -101,8 +101,6 @@ export default function ReviewPracticeHub({
           : nextLessons[0]?.id ?? "",
       );
       if (mode === "flashcard") setMode("multiple_choice");
-    } else if (mode === "flashcard" && nextSource === "random") {
-      setMode("multiple_choice");
     }
   };
 
@@ -210,9 +208,11 @@ export default function ReviewPracticeHub({
         <Text style={styles.sourceError}>{strings.review.noSavedGrammarForAi}</Text>
       ) : !selectedSourceHasItems ? (
         <Text style={styles.sourceError}>
-          {source === "saved_grammar" && grammarBookmarkIds.length > 0
-            ? strings.review.noSavedGrammarLessons
-            : strings.review.noSourceItems}
+          {source === "random" && mode === "flashcard"
+            ? strings.review.noDueWords
+            : source === "saved_grammar" && grammarBookmarkIds.length > 0
+              ? strings.review.noSavedGrammarLessons
+              : strings.review.noSourceItems}
         </Text>
       ) : !isAiMode && mode === "flashcard" && !flashcardSource ? (
         <Text style={styles.helperText}>{strings.review.flashcardVocabularyOnly}</Text>

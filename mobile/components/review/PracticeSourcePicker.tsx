@@ -9,7 +9,6 @@ import type {
 } from "@/services/api";
 
 export type PracticeSource =
-  | "due"
   | "saved_vocabulary"
   | "saved_grammar"
   | "grammar_lesson"
@@ -35,7 +34,6 @@ interface PracticeSourcePickerProps {
 }
 
 const SOURCE_OPTIONS: ReadonlyArray<{ id: PracticeSource; label: string }> = [
-  { id: "due", label: strings.review.sourceDueWords },
   { id: "saved_vocabulary", label: strings.review.sourceSavedWords },
   { id: "saved_grammar", label: strings.review.sourceSavedGrammar },
   { id: "grammar_lesson", label: strings.review.sourceGrammarLesson },
@@ -66,7 +64,7 @@ export default function PracticeSourcePicker({
   onChooseAiCount,
   onToggleAiGameType,
 }: PracticeSourcePickerProps) {
-  const flashcardSource = source === "due" || source === "saved_vocabulary";
+  const flashcardSource = source === "saved_vocabulary" || source === "random";
   return (
     <>
       <Text style={styles.hubSectionTitle}>{strings.review.practiceSourcesTitle}</Text>
