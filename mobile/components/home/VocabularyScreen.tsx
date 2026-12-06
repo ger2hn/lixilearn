@@ -119,14 +119,6 @@ export default function VocabularyScreen() {
           <>
             <TouchableOpacity
               accessibilityRole="button"
-              accessibilityLabel={strings.vocabulary.profile}
-              style={styles.headerActionButton}
-              onPress={() => router.push("/profile")}
-            >
-              <Feather name="user" size={22} color="#333" />
-            </TouchableOpacity>
-            <TouchableOpacity
-              accessibilityRole="button"
               accessibilityLabel={strings.vocabulary.savedTitle}
               style={styles.headerActionButton}
               onPress={() => setShowingBookmarks((value) => !value)}

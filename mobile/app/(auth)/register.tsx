@@ -17,6 +17,7 @@ import {
 import { router } from "expo-router";
 import { theme } from "@/constants/theme";
 import { authStyles } from "@/components/auth/authStyles";
+import AuthBrand from "@/components/auth/AuthBrand";
 import { api, isMockMode } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
 import { withAuthRequestTimeout } from "@/services/auth-request";
@@ -96,6 +97,7 @@ export default function RegisterScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={authStyles.card}>
+            <AuthBrand />
             <Text style={authStyles.title}>{strings.auth.registerTitle}</Text>
             <Text style={authStyles.subtitle}>
               {strings.auth.registerSubtitle}

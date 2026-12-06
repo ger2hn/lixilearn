@@ -14,6 +14,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { router } from "expo-router";
 import { theme } from "@/constants/theme";
 import { authStyles } from "@/components/auth/authStyles";
+import AuthBrand from "@/components/auth/AuthBrand";
 import { getFirebaseAuth } from "@/services/firebase";
 import { isMockMode } from "@/services/api";
 import { withAuthRequestTimeout } from "@/services/auth-request";
@@ -67,6 +68,7 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={authStyles.card}>
+            <AuthBrand />
             <Text style={authStyles.title}>{strings.auth.loginTitle}</Text>
             <Text style={authStyles.subtitle}>
               {strings.auth.loginSubtitle}

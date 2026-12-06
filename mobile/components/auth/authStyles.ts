@@ -14,6 +14,24 @@ export const authStyles = StyleSheet.create({
     borderRadius: theme.radius.large,
     backgroundColor: theme.colors.surface,
   },
+  brand: {
+    alignItems: "center",
+    marginBottom: theme.spacing.large,
+  },
+  brandMark: {
+    width: theme.sizes.touchTarget * 1.5,
+    height: theme.sizes.touchTarget * 1.5,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: theme.spacing.small,
+    borderRadius: theme.radius.large,
+    backgroundColor: theme.colors.primary,
+  },
+  brandName: {
+    color: theme.colors.primaryDark,
+    fontSize: theme.typography.subtitle,
+    fontWeight: "700",
+  },
   title: {
     color: theme.colors.text,
     fontSize: theme.typography.heading,
@@ -112,6 +130,17 @@ export const authStyles = StyleSheet.create({
   profileContent: {
     flex: 1,
     padding: theme.spacing.large,
+  },
+  profileScrollContent: {
+    flexGrow: 1,
+    padding: theme.spacing.large,
+  },
+  sectionTitle: {
+    marginTop: theme.spacing.xlarge,
+    marginBottom: theme.spacing.small,
+    color: theme.colors.text,
+    fontSize: theme.typography.subtitle,
+    fontWeight: "700",
   },
   center: {
     flex: 1,

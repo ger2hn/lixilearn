@@ -79,6 +79,14 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 - [x] Xác minh: `npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` — 4 suites, 12 tests pass.
 - [ ] Chưa thử trên điện thoại Android/iOS thật; cần xác minh quyền, channel và thông báo thực tế trên thiết bị.
 
+## Bổ sung Giai đoạn 3A: Profile và đăng nhập (2026-12-06)
+- [x] Chuyển Profile thành tab ngang cấp; bỏ nút mở Profile khỏi trang Từ vựng, giữ URL `/profile` qua route group tabs.
+- [x] Giữ thông tin tài khoản, sửa tên và đăng xuất; thêm đổi mật khẩu Firebase có xác thực lại bằng mật khẩu hiện tại và lỗi tiếng Việt cho phiên cần xác minh lại.
+- [x] Thêm khu Lịch sử làm bài với trạng thái rỗng chờ nối API ở 3D; không thêm Lộ trình.
+- [x] Thêm logo biểu tượng LixiLearn dùng Ionicons và bố cục thân thiện hơn cho đăng nhập/đăng ký; giữ tick đồng ý bắt buộc khi đăng ký.
+- [x] Xác minh: `npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` — 4 suites, 12 tests pass.
+- [ ] Chưa kiểm tra bố cục tab trên màn hình nhỏ và chưa thử luồng đổi mật khẩu/đăng xuất trên thiết bị thật.
+
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng `firebase@11.10.0`: bản mới nhất kéo `@firebase/ai` yêu cầu Node `>=24.12.0`, trong khi môi trường hiện dùng Node 22.
 - Khởi tạo Auth với `getReactNativePersistence(AsyncStorage)`; thêm khai báo type React Native do public type entry của Firebase không khai báo hàm này, dù runtime React Native có export.

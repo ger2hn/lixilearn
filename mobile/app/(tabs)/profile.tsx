@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   SafeAreaView,
+  ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
@@ -10,6 +11,7 @@ import {
 import { signOut, updateProfile } from "firebase/auth";
 import { router } from "expo-router";
 import Header from "@/components/ui/Header";
+import PasswordSection from "@/components/profile/PasswordSection";
 import { theme } from "@/constants/theme";
 import { authStyles } from "@/components/auth/authStyles";
 import { api, isMockMode, type UserProfile } from "@/services/api";
@@ -33,9 +35,7 @@ export default function ProfileScreen() {
       setProfile(currentProfile);
       setDisplayName(currentProfile.displayName);
     } catch (error) {
-      setErrorMessage(
-        getAuthRequestErrorMessage(error),
-      );
+      setErrorMessage(getAuthRequestErrorMessage(error));
     } finally {
       setIsLoading(false);
     }
@@ -61,33 +61,23 @@ export default function ProfileScreen() {
         consentData: profile.consentData,
       });
       const user = isMockMode ? null : getFirebaseAuth().currentUser;
-      if (user) {
-        await updateProfile(user, { displayName: normalizedName });
-      }
+      if (user) await updateProfile(user, { displayName: normalizedName });
       setProfile(updatedProfile);
       setDisplayName(updatedProfile.displayName);
       setNotice(strings.profile.saved);
     } catch (error) {
-      setErrorMessage(
-        getAuthRequestErrorMessage(error),
-      );
+      setErrorMessage(getAuthRequestErrorMessage(error));
     } finally {
       setIsSaving(false);
     }
   };
 
   const handleSignOut = async () => {
-    if (isMockMode) {
-      router.back();
-      return;
-    }
     setErrorMessage(null);
     try {
       await signOut(getFirebaseAuth());
     } catch (error) {
-      setErrorMessage(
-        getAuthRequestErrorMessage(error),
-      );
+      setErrorMessage(getAuthRequestErrorMessage(error));
     }
   };
 
@@ -97,7 +87,7 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView style={authStyles.safeArea}>
-      <Header title={strings.profile.title} />
+      <Header title={strings.profile.title} showBackButton={false} />
       {isLoading ? (
         <View style={authStyles.center}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
@@ -117,16 +107,16 @@ export default function ProfileScreen() {
           </TouchableOpacity>
         </View>
       ) : profile ? (
-        <View style={authStyles.profileContent}>
+        <ScrollView
+          contentContainerStyle={authStyles.profileScrollContent}
+          keyboardShouldPersistTaps="handled"
+        >
           {isMockMode ? (
-            <Text style={authStyles.helpText}>
-              {strings.profile.mockEnabled}
-            </Text>
+            <Text style={authStyles.helpText}>{strings.profile.mockEnabled}</Text>
           ) : null}
 
           <Text style={authStyles.label}>{strings.profile.email}</Text>
           <Text style={authStyles.readOnly}>{email}</Text>
-
           <Text style={authStyles.label}>{strings.profile.displayName}</Text>
           <TextInput
             accessibilityLabel={strings.profile.displayName}
@@ -143,13 +133,9 @@ export default function ProfileScreen() {
             </Text>
           ) : null}
           {notice ? <Text style={authStyles.notice}>{notice}</Text> : null}
-
           <TouchableOpacity
             accessibilityRole="button"
-            style={[
-              authStyles.primaryButton,
-              isSaving && authStyles.disabled,
-            ]}
+            style={[authStyles.primaryButton, isSaving && authStyles.disabled]}
             onPress={handleSave}
             disabled={isSaving}
           >
@@ -160,6 +146,20 @@ export default function ProfileScreen() {
             )}
           </TouchableOpacity>
 
+          {isMockMode ? (
+            <>
+              <Text style={authStyles.sectionTitle}>{strings.profile.securityTitle}</Text>
+              <Text style={authStyles.helpText}>
+                {strings.profile.mockPasswordUnavailable}
+              </Text>
+            </>
+          ) : (
+            <PasswordSection />
+          )}
+
+          <Text style={authStyles.sectionTitle}>{strings.profile.historyTitle}</Text>
+          <Text style={authStyles.helpText}>{strings.profile.emptyHistory}</Text>
+
           {!isMockMode ? (
             <TouchableOpacity
               accessibilityRole="button"
@@ -169,9 +169,8 @@ export default function ProfileScreen() {
               <Text style={authStyles.signOutText}>{strings.profile.signOut}</Text>
             </TouchableOpacity>
           ) : null}
-        </View>
+        </ScrollView>
       ) : null}
     </SafeAreaView>
   );
 }
-

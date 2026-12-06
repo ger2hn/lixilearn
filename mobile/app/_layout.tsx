@@ -146,10 +146,6 @@ export default function RootLayout() {
           options={{ headerShown: false, title: "Tài khoản" }}
         />
         <Stack.Screen
-          name="profile"
-          options={{ headerShown: false, title: "Hồ sơ" }}
-        />
-        <Stack.Screen
           name="game"
           options={{ headerShown: false, title: "Luyện tập" }}
         />
