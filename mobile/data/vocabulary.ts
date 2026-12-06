@@ -25,6 +25,9 @@ import x from "@/assets/json/oxford_words/x.json";
 import y from "@/assets/json/oxford_words/y.json";
 import z from "@/assets/json/oxford_words/z.json";
 import type { VocabularyWord } from "@/types/vocabulary";
+import vocabularyLevels from "@/data/vocabulary-levels.json";
+
+const levelByWordId = vocabularyLevels as Record<string, 1 | 2 | 3 | 4>;
 
 const wordsByLetter = {
   A: a,
@@ -68,7 +71,12 @@ export const getAllVocabularyData = (): {
     }
 
     jsonData.forEach((word, index) => {
-      allWords.push({ ...word, status: "Unknown", starred: false });
+      allWords.push({
+        ...word,
+        level: levelByWordId[word.id],
+        status: "Unknown",
+        starred: false,
+      });
       legacyIdToWordId.set(
         `${letter.toLowerCase()}_${word.word}_${index}`,
         word.id,

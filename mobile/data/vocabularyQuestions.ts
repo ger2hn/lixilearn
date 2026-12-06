@@ -48,7 +48,7 @@ function makeFillBlankQuestion(
     itemType: "word",
     itemId: word.id,
     topic: "Oxford",
-    level: 1,
+    level: word.level,
     prompt: example.replace(
       wholeWordPattern(word.word),
       (_match, prefix: string) => `${prefix}_____`,
@@ -109,7 +109,7 @@ function makeQuestion(
       itemType: "word",
       itemId: word.id,
       topic: "Oxford",
-      level: 1,
+      level: word.level,
       prompt: strings.game.arrangePrompt,
       options: shuffleSentenceTokens(example, `${word.id}:arrange_sentence`),
       answer: example,
@@ -145,7 +145,7 @@ function makeQuestion(
       itemType: "word",
       itemId: word.id,
       topic: "Oxford",
-      level: 1,
+      level: word.level,
       prompt: strings.game.meaningPrompt(word.word),
       options,
       answer: definition,
@@ -165,7 +165,11 @@ export function generateVocabularyQuestions(
   words: readonly VocabularyWord[],
   letter?: string,
   gameType?: PlayableQuestion["gameType"],
-  options: { seed?: string; recentlySeenIds?: ReadonlySet<string> } = {},
+  options: {
+    seed?: string;
+    recentlySeenIds?: ReadonlySet<string>;
+    level?: VocabularyWord["level"];
+  } = {},
 ): PlayableQuestion[] {
   const wordsByPartOfSpeech = new Map<string, VocabularyWord[]>();
   const wordsWithDefinitions = words
@@ -173,7 +177,9 @@ export function generateVocabularyQuestions(
     .slice()
     .sort((left, right) => left.id.localeCompare(right.id));
   const eligibleWords = wordsWithDefinitions.filter(
-    (word) => !letter || word.word.toUpperCase().startsWith(letter),
+    (word) =>
+      (!letter || word.word.toUpperCase().startsWith(letter)) &&
+      (options.level === undefined || word.level === options.level),
   );
   if (options.seed) {
     eligibleWords.sort((left, right) => {

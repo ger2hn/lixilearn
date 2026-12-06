@@ -3,6 +3,7 @@ import { generateVocabularyQuestions } from "@/data/vocabularyQuestions";
 
 const word: VocabularyWord = {
   id: "read_verb",
+  level: 1,
   word: "read",
   pos: "verb",
   phonetic: "",

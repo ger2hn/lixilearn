@@ -32,6 +32,7 @@ export type NavigationProp = any;
 
 export interface VocabularyWord {
     id: string;
+    level: 1 | 2 | 3 | 4;
     word: string;
     pos: string;
     phonetic: string;

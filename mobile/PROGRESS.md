@@ -156,3 +156,9 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Tạo bộ mới với thứ tự thay đổi theo seed và ưu tiên mục chưa thấy trong session gần đây; ID câu ổn định. Cập nhật mock và kiểm thử playback/ưu tiên từ vựng.
 - [x] Xác minh: npx.cmd tsc --noEmit pass; Jest 11 suites, 30 tests pass. Server npm.cmd run typecheck pass; với Firebase Emulator: 20 suites, 79 tests pass, 0 skipped.
 - [ ] Chưa kiểm tra giao diện và luồng làm lại/xóa trên thiết bị thật.
+
+## Phần D: Phân cấp từ vựng và lộ trình chủ đề (2026-12-07)
+- [x] Phân cấp đủ 5.946 mục theo ID ổn định thành 4 cấp tương đối dựa trên tần suất xuất hiện trong định nghĩa/ví dụ Oxford, số âm tiết ước lượng, độ dài và cấu tạo từ; phân bố lần lượt 1.487/1.486/1.487/1.486. Đây là mức nội bộ, không phải CEFR chính thức; bảng mức riêng nên không sửa nội dung Oxford gốc.
+- [x] Gắn mức vào `VocabularyWord` và câu hỏi từ vựng; test xác nhận đủ mọi từ có mức 1–4.
+- [ ] Còn lại: luồng cấp độ ở kết quả/chọn chủ đề, progress API, grammar AI level 2+, mock và test tích hợp.
+- [x] Xác minh phân cấp hiện tại: `npx.cmd tsc --noEmit` pass; Jest 12 suites/31 tests pass.
