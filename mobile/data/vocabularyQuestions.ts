@@ -1,6 +1,7 @@
 import type { VocabularyWord } from "@/types/vocabulary";
 import type { PlayableQuestion } from "@/services/api";
 import { strings } from "@/constants/strings";
+import { shuffleSentenceTokens } from "@/utils/arrange-sentence";
 
 export const LOCAL_VOCABULARY_LESSON_ID = "local_oxford_vocabulary";
 
@@ -93,8 +94,35 @@ function makeQuestion(
   definition: string,
   distractors: string[],
   example: string | undefined,
+  requestedType?: PlayableQuestion["gameType"],
 ): PlayableQuestion | undefined {
-  const useFillBlank = Boolean(example) && stableHash(word.id) % 2 === 1;
+  if (requestedType === "arrange_sentence") {
+    if (!example) return undefined;
+    return {
+      id: `local_${word.id}_arrange_sentence`,
+      lessonId: LOCAL_VOCABULARY_LESSON_ID,
+      skill: "vocabulary",
+      gameType: "arrange_sentence",
+      itemType: "word",
+      itemId: word.id,
+      topic: "Oxford",
+      level: 1,
+      prompt: strings.game.arrangePrompt,
+      options: shuffleSentenceTokens(example, `${word.id}:arrange_sentence`),
+      answer: example,
+      explanation: definition,
+      wordId: word.id,
+      reviewed: true,
+    };
+  }
+  if (requestedType === "fill_blank") {
+    return example ? makeFillBlankQuestion(word, definition, example) : undefined;
+  }
+  if (requestedType === "multiple_choice" && distractors.length !== 3) {
+    return undefined;
+  }
+  const useFillBlank = requestedType !== "multiple_choice" &&
+    Boolean(example) && stableHash(word.id) % 2 === 1;
   if (useFillBlank && example) {
     return makeFillBlankQuestion(word, definition, example);
   }
@@ -133,6 +161,7 @@ function makeQuestion(
 export function generateVocabularyQuestions(
   words: readonly VocabularyWord[],
   letter?: string,
+  gameType?: PlayableQuestion["gameType"],
 ): PlayableQuestion[] {
   const wordsByPartOfSpeech = new Map<string, VocabularyWord[]>();
   const wordsWithDefinitions = words
@@ -164,6 +193,7 @@ export function generateVocabularyQuestions(
         wordsByPartOfSpeech.get(word.pos) ?? [],
       ),
       findExample(word),
+      gameType,
     );
     if (question) {
       questions.push(question);

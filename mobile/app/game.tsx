@@ -41,9 +41,11 @@ export default function GameScreen() {
   const source = typeof sourceParam === "string" ? sourceParam : "";
   const gameType = gameTypeParam === "fill_blank"
     ? "fill_blank"
-    : gameTypeParam === "multiple_choice"
-      ? "multiple_choice"
-      : null;
+    : gameTypeParam === "arrange_sentence"
+      ? "arrange_sentence"
+      : gameTypeParam === "multiple_choice"
+        ? "multiple_choice"
+        : null;
   const skill: Skill =
     source === "saved_grammar" || source === "grammar_lesson" || skillParam === "grammar"
       ? "grammar"

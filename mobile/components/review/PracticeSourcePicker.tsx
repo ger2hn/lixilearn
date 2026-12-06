@@ -9,7 +9,7 @@ export type PracticeSource =
   | "saved_grammar"
   | "grammar_lesson"
   | "random";
-export type PracticeMode = "flashcard" | "multiple_choice" | "fill_blank";
+export type PracticeMode = "flashcard" | "multiple_choice" | "fill_blank" | "arrange_sentence";
 
 interface PracticeSourcePickerProps {
   source: PracticeSource;
@@ -34,6 +34,7 @@ const MODE_OPTIONS: ReadonlyArray<{ id: PracticeMode; label: string }> = [
   { id: "flashcard", label: strings.review.modeFlashcard },
   { id: "multiple_choice", label: strings.review.modeMultipleChoice },
   { id: "fill_blank", label: strings.review.modeFillBlank },
+  { id: "arrange_sentence", label: strings.review.modeArrangeSentence },
 ];
 
 export default function PracticeSourcePicker({

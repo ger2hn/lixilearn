@@ -27,10 +27,13 @@ export const localVocabularyLesson: Lesson = {
 const isPlayableQuestion = (
   question: Question,
   skill: Skill,
-): question is Question & { gameType: "multiple_choice" | "fill_blank" } =>
-  (question.gameType === "multiple_choice" || question.gameType === "fill_blank") &&
+): question is Question & {
+  gameType: "multiple_choice" | "fill_blank" | "arrange_sentence";
+} =>
+  (question.gameType === "multiple_choice" || question.gameType === "fill_blank" ||
+    question.gameType === "arrange_sentence") &&
   question.skill === skill &&
-  (question.gameType !== "multiple_choice" ||
+  (question.gameType === "fill_blank" ||
     (Array.isArray(question.options) && question.options.length > 0));
 
 export async function getPracticeLessons(
@@ -53,7 +56,7 @@ export async function getPracticeQuestions(
   lesson: Lesson,
   skill: Skill,
   source: string,
-  gameType: "multiple_choice" | "fill_blank" | null,
+  gameType: "multiple_choice" | "fill_blank" | "arrange_sentence" | null,
   letter: string | null,
 ): Promise<{ questions: PlayableQuestion[]; allGrammarQuestionsCompleted: boolean }> {
   let questions: PlayableQuestion[];
@@ -70,7 +73,7 @@ export async function getPracticeQuestions(
       );
       words = words.filter((word) => savedIds.has(word.id));
     }
-    questions = generateVocabularyQuestions(words, letter ?? undefined);
+    questions = generateVocabularyQuestions(words, letter ?? undefined, gameType ?? undefined);
     if (source === "random") {
       questions = questions.slice().sort(() => Math.random() - 0.5);
     }

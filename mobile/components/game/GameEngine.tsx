@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   ScrollView,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -13,7 +12,9 @@ import { gameStyles as styles } from "@/components/game/gameStyles";
 import { strings } from "@/constants/strings";
 import GameResults from "@/components/game/GameResults";
 import QuestionPrompt from "@/components/game/QuestionPrompt";
+import ArrangeSentenceAnswer from "@/components/game/ArrangeSentenceAnswer";
 import { isQuestionAnswerCorrect } from "@/utils/question-localization";
+import { isArrangedSentenceCorrect } from "@/utils/arrange-sentence";
 
 interface GameEngineProps {
   questions: PlayableQuestion[];
@@ -47,7 +48,9 @@ export default function GameEngine({
     if (!question || isAnswered || isSubmitting) return;
     const currentAnswer = pendingAnswer ?? {
       value: answer.trim(),
-      correct: isQuestionAnswerCorrect(answer, question.answer),
+      correct: question.gameType === "arrange_sentence"
+        ? isArrangedSentenceCorrect(answer, question.answer)
+        : isQuestionAnswerCorrect(answer, question.answer),
       responseTimeMs: Math.max(0, Date.now() - startedAt.current),
     };
     if (!currentAnswer.value) {
@@ -140,48 +143,24 @@ export default function GameEngine({
         {strings.game.questionProgress(currentIndex + 1, questions.length)}
       </Text>
       <View style={styles.questionCard}>
-        <Text style={styles.feedbackText}>
-          {question.gameType === "fill_blank"
-            ? strings.game.fillMissingWord
-            : strings.game.chooseAnswer}
-        </Text>
+        {question.gameType !== "arrange_sentence" ? (
+          <Text style={styles.feedbackText}>
+            {question.gameType === "fill_blank"
+              ? strings.game.fillMissingWord
+              : strings.game.chooseAnswer}
+          </Text>
+        ) : null}
         <QuestionPrompt question={question} />
-        {question.gameType === "multiple_choice" ? (
-          <View style={styles.options}>
-            {(question.options ?? []).map((option) => (
-              <TouchableOpacity
-                key={option}
-                accessibilityRole="button"
-                accessibilityState={{ selected: answer === option }}
-                style={[
-                  styles.option,
-                  answer === option && styles.optionSelected,
-                  isAnswered && option === question.answer && styles.optionCorrect,
-                  isAnswered &&
-                    answer === option &&
-                    !wasCorrect &&
-                    styles.optionIncorrect,
-                ]}
-                disabled={isAnswered || pendingAnswer !== null}
-                onPress={() => setAnswer(option)}
-              >
-                <Text style={styles.optionText}>{option}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        ) : (
-          <TextInput
-            accessibilityLabel={strings.game.answer}
-            style={styles.input}
-            value={answer}
-            onChangeText={setAnswer}
-            editable={!isAnswered && pendingAnswer === null}
-            placeholder={strings.game.answerPlaceholder}
-            autoCapitalize="none"
-            returnKeyType="done"
-            onSubmitEditing={() => void submitAnswer()}
-          />
-        )}
+        <ArrangeSentenceAnswer
+          key={question.id}
+          question={question}
+          answer={answer}
+          disabled={isAnswered || pendingAnswer !== null}
+          isAnswered={isAnswered}
+          wasCorrect={wasCorrect}
+          onChange={setAnswer}
+          onSubmit={() => void submitAnswer()}
+        />
 
         {isAnswered ? (
           <View

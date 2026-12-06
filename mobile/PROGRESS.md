@@ -95,6 +95,13 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 - [x] Jest kiểm tra tiến độ ngữ pháp theo UID; xác minh `npx.cmd tsc --noEmit` pass, Jest — 5 suites, 14 tests pass.
 - [ ] Chưa thử luồng nguồn/chế độ, bookmark ngữ pháp và chuyển bài sau khi hoàn thành trên điện thoại thật.
 
+## Bổ sung Giai đoạn 3C: Chế độ chơi mới (2026-12-06)
+- [x] Điền từ hiển thị gợi ý số ký tự bằng dấu gạch dưới; người học có thể bật gợi ý chữ cái đầu. Không thêm trường vào attempt.
+- [x] Game Engine hỗ trợ `arrange_sentence` cho câu ngữ pháp từ `/questions`; từ vựng chỉ sinh câu sắp xếp cục bộ khi Oxford có ví dụ, xáo trộn ổn định theo `wordId`.
+- [x] Thêm lựa chọn Sắp xếp câu ở Ôn tập. Gửi attempt theo các trường hiện có, dùng `itemType: question` cho ngữ pháp và `itemType: word`/`wordId` cho từ vựng.
+- [x] Thêm Jest cho gợi ý, so khớp câu, thứ tự sinh ổn định và trường hợp Oxford không có ví dụ; `npx.cmd tsc --noEmit` pass, Jest: 7 suites, 19 tests pass.
+- [ ] Chưa thử các chế độ mới trên điện thoại thật.
+
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng `firebase@11.10.0`: bản mới nhất kéo `@firebase/ai` yêu cầu Node `>=24.12.0`, trong khi môi trường hiện dùng Node 22.
 - Khởi tạo Auth với `getReactNativePersistence(AsyncStorage)`; thêm khai báo type React Native do public type entry của Firebase không khai báo hàm này, dù runtime React Native có export.

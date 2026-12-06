@@ -78,6 +78,57 @@ export const gameStyles = StyleSheet.create({
     color: theme.colors.text,
     fontSize: theme.typography.body,
   },
+  answerLengthHint: {
+    marginTop: theme.spacing.large,
+    color: theme.colors.primary,
+    fontSize: theme.typography.subtitle,
+    letterSpacing: theme.spacing.small,
+    textAlign: "center",
+  },
+  hintButton: {
+    minHeight: theme.sizes.touchTarget,
+    alignSelf: "flex-start",
+    justifyContent: "center",
+    marginTop: theme.spacing.small,
+    paddingHorizontal: theme.spacing.medium,
+  },
+  hintButtonText: {
+    color: theme.colors.primary,
+    fontSize: theme.typography.body,
+    fontWeight: "600",
+  },
+  arrangeContainer: {
+    marginTop: theme.spacing.large,
+    gap: theme.spacing.medium,
+  },
+  arrangeLabel: {
+    color: theme.colors.textMuted,
+    fontSize: theme.typography.body,
+  },
+  arrangeTokens: {
+    minHeight: theme.sizes.touchTarget,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: theme.spacing.small,
+  },
+  arrangeToken: {
+    minHeight: theme.sizes.touchTarget,
+    justifyContent: "center",
+    paddingHorizontal: theme.spacing.medium,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.surface,
+  },
+  arrangeTokenSelected: {
+    borderColor: theme.colors.primary,
+    backgroundColor: theme.colors.surfaceMuted,
+  },
+  arrangePlaceholder: {
+    color: theme.colors.textMuted,
+    fontSize: theme.typography.body,
+  },
   submitButton: {
     minHeight: theme.sizes.touchTarget,
     alignItems: "center",

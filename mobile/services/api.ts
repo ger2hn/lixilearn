@@ -62,7 +62,7 @@ export interface Question {
 }
 
 export interface PlayableQuestion extends Question {
-  gameType: "multiple_choice" | "fill_blank";
+  gameType: "multiple_choice" | "fill_blank" | "arrange_sentence";
   itemType: "word" | "question";
   itemId: string;
 }
@@ -155,6 +155,21 @@ const mockQuestions: Question[] = [
     answer: "studies",
     explanation: "Use the third-person singular form in the present simple.",
     explanationVi: "Ở thì hiện tại đơn, động từ thêm -s với chủ ngữ ngôi thứ ba số ít như “she”.",
+    reviewed: true,
+  },
+  {
+    id: "mock-grammar-present-simple-arrange",
+    lessonId: "mock-grammar-present-simple",
+    skill: "grammar",
+    gameType: "arrange_sentence",
+    topic: "tenses",
+    level: 1,
+    prompt: "Arrange these words into a correct sentence.",
+    promptVi: "Sắp xếp các từ sau thành câu đúng ở thì hiện tại đơn.",
+    options: ["every day.", "She", "English", "studies"],
+    answer: "She studies English every day.",
+    explanation: "Use the third-person singular form in the present simple.",
+    explanationVi: "Ở thì hiện tại đơn, động từ thêm -s với chủ ngữ ngôi thứ ba số ít.",
     reviewed: true,
   },
 ];
