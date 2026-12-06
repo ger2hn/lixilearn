@@ -42,8 +42,19 @@ export async function getQuestionsForLesson(
     .collection("questions")
     .where("lessonId", "==", lessonId)
     .get();
-  return snapshot.docs.map((document) => ({
-    ...document.data(),
-    id: document.id,
-  }));
+  return snapshot.docs.map((document) => {
+    const {
+      promptVi,
+      explanationVi,
+      sentenceVi,
+      ...question
+    } = document.data();
+    return {
+      ...question,
+      ...(typeof promptVi === "string" ? { promptVi } : {}),
+      ...(typeof explanationVi === "string" ? { explanationVi } : {}),
+      ...(typeof sentenceVi === "string" ? { sentenceVi } : {}),
+      id: document.id,
+    };
+  });
 }

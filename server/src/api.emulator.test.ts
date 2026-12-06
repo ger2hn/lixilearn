@@ -84,6 +84,9 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
         options: ["correct", "incorrect"],
         answer: "correct",
         explanation: "This is the test answer.",
+        promptVi: "Chọn đáp án đúng.",
+        explanationVi: "Đây là đáp án đúng.",
+        sentenceVi: "Câu này có nghĩa là một lời nhắc kiểm thử.",
         reviewed: false,
       }),
     ]);
@@ -136,6 +139,11 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
     expect(questions.status).toBe(200);
     expect(questions.body).toHaveLength(1);
     expect(questions.body[0].id).toBe(testQuestionId);
+    expect(questions.body[0]).toMatchObject({
+      promptVi: "Chọn đáp án đúng.",
+      explanationVi: "Đây là đáp án đúng.",
+      sentenceVi: "Câu này có nghĩa là một lời nhắc kiểm thử.",
+    });
 
     expect(
       (

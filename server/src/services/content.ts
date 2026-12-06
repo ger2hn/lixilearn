@@ -27,9 +27,12 @@ export interface ContentQuestion {
   topic: string;
   level: string | number;
   prompt: string;
+  promptVi?: string;
   options: string[];
   answer: string;
   explanation: string;
+  explanationVi?: string;
+  sentenceVi?: string;
   wordId?: string;
   reviewed: boolean;
 }
@@ -93,7 +96,19 @@ function isContentQuestion(value: unknown): value is ContentQuestion {
       (option) => typeof option === "string" && option.trim().length > 0,
     ) &&
     typeof value.reviewed === "boolean" &&
+    isOptionalText(value.promptVi, 500) &&
+    isOptionalText(value.explanationVi, 2_000) &&
+    isOptionalText(value.sentenceVi, 500) &&
     (value.wordId === undefined || typeof value.wordId === "string")
+  );
+}
+
+function isOptionalText(value: unknown, maxLength: number): boolean {
+  return (
+    value === undefined ||
+    (typeof value === "string" &&
+      value.trim().length > 0 &&
+      value.length <= maxLength)
   );
 }
 
