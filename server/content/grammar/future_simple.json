@@ -1,171 +1,193 @@
 {
-  "topic": {
-    "id": "grammar_future_simple",
-    "skill": "grammar",
-    "title": "Simple Future"
-  },
-  "lesson": {
-    "id": "future_simple",
-    "skill": "grammar",
-    "topic": "grammar_future_simple",
-    "level": 1,
-    "title": "Simple Future",
-    "content": "Practice the form and use of Simple Future with original examples."
-  },
-  "questions": [
-    {
-      "id": "q_4f56f6c3d8377f68960b",
-      "lessonId": "future_simple",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_future_simple",
-      "level": 1,
-      "prompt": "Use Simple Future to complete: I ___ on a project tomorrow.",
-      "options": [
-        "will work",
-        "was working",
-        "am working",
-        "working"
-      ],
-      "answer": "will work",
-      "explanation": "The future simple expresses a prediction, decision, or future action. The cue \"tomorrow\" gives the time context; use \"will work\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_5625dfb73dd3eef848c3",
-      "lessonId": "future_simple",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_future_simple",
-      "level": 1,
-      "prompt": "Use Simple Future to complete: Maya ___ the plants next Saturday.",
-      "options": [
-        "am watering",
-        "waters",
-        "have watered",
-        "will water"
-      ],
-      "answer": "will water",
-      "explanation": "The future simple expresses a prediction, decision, or future action. The cue \"next Saturday\" gives the time context; use \"will water\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_e549a8a3b03f9547ae6d",
-      "lessonId": "future_simple",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_future_simple",
-      "level": 1,
-      "prompt": "Use Simple Future to complete: Leo ___ the library later this evening.",
-      "options": [
-        "were visiting",
-        "will visit",
-        "visited",
-        "visit"
-      ],
-      "answer": "will visit",
-      "explanation": "The future simple expresses a prediction, decision, or future action. The cue \"later this evening\" gives the time context; use \"will visit\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_621121277c6b0714f5b0",
-      "lessonId": "future_simple",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_future_simple",
-      "level": 1,
-      "prompt": "Use Simple Future to complete: We ___ the kitchen in a few days.",
-      "options": [
-        "are cleaning",
-        "clean",
-        "cleans",
-        "will clean"
-      ],
-      "answer": "will clean",
-      "explanation": "The future simple expresses a prediction, decision, or future action. The cue \"in a few days\" gives the time context; use \"will clean\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_76739e4a9fcf15d2fd2f",
-      "lessonId": "future_simple",
-      "skill": "grammar",
-      "gameType": "fill_blank",
-      "topic": "grammar_future_simple",
-      "level": 1,
-      "prompt": "Use Simple Future to complete: The students ___ dinner next month.",
-      "options": [
-        "were preparing",
-        "preparing",
-        "will prepare",
-        "prepare"
-      ],
-      "answer": "will prepare",
-      "explanation": "The future simple expresses a prediction, decision, or future action. The cue \"next month\" gives the time context; use \"will prepare\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_7673071aff9f85192046",
-      "lessonId": "future_simple",
-      "skill": "grammar",
-      "gameType": "fill_blank",
-      "topic": "grammar_future_simple",
-      "level": 1,
-      "prompt": "Use Simple Future to complete: My parents ___ English soon.",
-      "options": [
-        "am studying",
-        "had studied",
-        "will study",
-        "have studied"
-      ],
-      "answer": "will study",
-      "explanation": "The future simple expresses a prediction, decision, or future action. The cue \"soon\" gives the time context; use \"will study\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_5d84f012e928f7ef5d8a",
-      "lessonId": "future_simple",
-      "skill": "grammar",
-      "gameType": "arrange_sentence",
-      "topic": "grammar_future_simple",
-      "level": 1,
-      "prompt": "Arrange the words to make a correct Simple Future sentence.",
-      "options": [
-        "the",
-        "meeting",
-        "organize",
-        "files",
-        "You",
-        "will",
-        "after",
-        "the"
-      ],
-      "answer": "You will organize the files after the meeting.",
-      "explanation": "The future simple expresses a prediction, decision, or future action. The cue \"after the meeting\" gives the time context; use \"will organize\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_cd9e3235fcaa09a8f10c",
-      "lessonId": "future_simple",
-      "skill": "grammar",
-      "gameType": "arrange_sentence",
-      "topic": "grammar_future_simple",
-      "level": 1,
-      "prompt": "Arrange the words to make a correct Simple Future sentence.",
-      "options": [
-        "manager",
-        "The",
-        "will",
-        "year",
-        "the",
-        "bicycle",
-        "next",
-        "time",
-        "this",
-        "repair"
-      ],
-      "answer": "The manager will repair the bicycle this time next year.",
-      "explanation": "The future simple expresses a prediction, decision, or future action. The cue \"this time next year\" gives the time context; use \"will repair\" for this subject.",
-      "reviewed": false
-    }
-  ]
+    "topic":  {
+                  "id":  "grammar_future_simple",
+                  "skill":  "grammar",
+                  "title":  "Simple Future"
+              },
+    "lesson":  {
+                   "id":  "future_simple",
+                   "skill":  "grammar",
+                   "topic":  "grammar_future_simple",
+                   "level":  1,
+                   "title":  "Simple Future",
+                   "content":  "Practice the form and use of Simple Future with original examples."
+               },
+    "questions":  [
+                      {
+                          "id":  "q_4f56f6c3d8377f68960b",
+                          "lessonId":  "future_simple",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_future_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Future to complete: I ___ on a project tomorrow.",
+                          "options":  [
+                                          "will work",
+                                          "was working",
+                                          "am working",
+                                          "working"
+                                      ],
+                          "answer":  "will work",
+                          "explanation":  "The future simple expresses a prediction, decision, or future action. The cue \"tomorrow\" gives the time context; use \"will work\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Ngày mai, tôi ___ trong một dự án.",
+                          "explanationVi":  "Thì tương lai đơn diễn tả dự đoán, quyết định hoặc hành động sẽ xảy ra trong tương lai. Cụm “tomorrow” cho biết thời điểm; với chủ ngữ “I”, dùng dạng “will work”."
+                      },
+                      {
+                          "id":  "q_5625dfb73dd3eef848c3",
+                          "lessonId":  "future_simple",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_future_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Future to complete: Maya ___ the plants next Saturday.",
+                          "options":  [
+                                          "am watering",
+                                          "waters",
+                                          "have watered",
+                                          "will water"
+                                      ],
+                          "answer":  "will water",
+                          "explanation":  "The future simple expresses a prediction, decision, or future action. The cue \"next Saturday\" gives the time context; use \"will water\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Maya ___ cây vào thứ Bảy tới.",
+                          "explanationVi":  "Thì tương lai đơn diễn tả dự đoán, quyết định hoặc hành động sẽ xảy ra trong tương lai. Cụm “next Saturday” cho biết thời điểm; với chủ ngữ “Maya”, dùng dạng “will water”."
+                      },
+                      {
+                          "id":  "q_e549a8a3b03f9547ae6d",
+                          "lessonId":  "future_simple",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_future_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Future to complete: Leo ___ the library later this evening.",
+                          "options":  [
+                                          "were visiting",
+                                          "will visit",
+                                          "visited",
+                                          "visit"
+                                      ],
+                          "answer":  "will visit",
+                          "explanation":  "The future simple expresses a prediction, decision, or future action. The cue \"later this evening\" gives the time context; use \"will visit\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Leo ___ thư viện vào cuối buổi tối nay.",
+                          "explanationVi":  "Thì tương lai đơn diễn tả dự đoán, quyết định hoặc hành động sẽ xảy ra trong tương lai. Cụm “later this evening” cho biết thời điểm; với chủ ngữ “Leo”, dùng dạng “will visit”."
+                      },
+                      {
+                          "id":  "q_621121277c6b0714f5b0",
+                          "lessonId":  "future_simple",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_future_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Future to complete: We ___ the kitchen in a few days.",
+                          "options":  [
+                                          "are cleaning",
+                                          "clean",
+                                          "cleans",
+                                          "will clean"
+                                      ],
+                          "answer":  "will clean",
+                          "explanation":  "The future simple expresses a prediction, decision, or future action. The cue \"in a few days\" gives the time context; use \"will clean\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Chúng tôi ___ căn bếp trong vài ngày nữa.",
+                          "explanationVi":  "Thì tương lai đơn diễn tả dự đoán, quyết định hoặc hành động sẽ xảy ra trong tương lai. Cụm “in a few days” cho biết thời điểm; với chủ ngữ “we”, dùng dạng “will clean”."
+                      },
+                      {
+                          "id":  "q_76739e4a9fcf15d2fd2f",
+                          "lessonId":  "future_simple",
+                          "skill":  "grammar",
+                          "gameType":  "fill_blank",
+                          "topic":  "grammar_future_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Future to complete: The students ___ dinner next month.",
+                          "options":  [
+                                          "were preparing",
+                                          "preparing",
+                                          "will prepare",
+                                          "prepare"
+                                      ],
+                          "answer":  "will prepare",
+                          "explanation":  "The future simple expresses a prediction, decision, or future action. The cue \"next month\" gives the time context; use \"will prepare\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Các học sinh ___ bữa tối vào tháng tới.",
+                          "explanationVi":  "Thì tương lai đơn diễn tả dự đoán, quyết định hoặc hành động sẽ xảy ra trong tương lai. Cụm “next month” cho biết thời điểm; với chủ ngữ “the students”, dùng dạng “will prepare”."
+                      },
+                      {
+                          "id":  "q_7673071aff9f85192046",
+                          "lessonId":  "future_simple",
+                          "skill":  "grammar",
+                          "gameType":  "fill_blank",
+                          "topic":  "grammar_future_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Future to complete: My parents ___ English soon.",
+                          "options":  [
+                                          "am studying",
+                                          "had studied",
+                                          "will study",
+                                          "have studied"
+                                      ],
+                          "answer":  "will study",
+                          "explanation":  "The future simple expresses a prediction, decision, or future action. The cue \"soon\" gives the time context; use \"will study\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Bố mẹ tôi ___ tiếng Anh sớm thôi.",
+                          "explanationVi":  "Thì tương lai đơn diễn tả dự đoán, quyết định hoặc hành động sẽ xảy ra trong tương lai. Cụm “soon” cho biết thời điểm; với chủ ngữ “my parents”, dùng dạng “will study”."
+                      },
+                      {
+                          "id":  "q_5d84f012e928f7ef5d8a",
+                          "lessonId":  "future_simple",
+                          "skill":  "grammar",
+                          "gameType":  "arrange_sentence",
+                          "topic":  "grammar_future_simple",
+                          "level":  1,
+                          "prompt":  "Arrange the words to make a correct Simple Future sentence.",
+                          "options":  [
+                                          "the",
+                                          "meeting",
+                                          "organize",
+                                          "files",
+                                          "You",
+                                          "will",
+                                          "after",
+                                          "the"
+                                      ],
+                          "answer":  "You will organize the files after the meeting.",
+                          "explanation":  "The future simple expresses a prediction, decision, or future action. The cue \"after the meeting\" gives the time context; use \"will organize\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Sắp xếp các từ sau thành một câu đúng ở thì tương lai đơn.",
+                          "explanationVi":  "Thì tương lai đơn diễn tả dự đoán, quyết định hoặc hành động sẽ xảy ra trong tương lai. Cụm “after the meeting” cho biết thời điểm; với chủ ngữ “you”, dùng dạng “will organize”."
+                      },
+                      {
+                          "id":  "q_cd9e3235fcaa09a8f10c",
+                          "lessonId":  "future_simple",
+                          "skill":  "grammar",
+                          "gameType":  "arrange_sentence",
+                          "topic":  "grammar_future_simple",
+                          "level":  1,
+                          "prompt":  "Arrange the words to make a correct Simple Future sentence.",
+                          "options":  [
+                                          "manager",
+                                          "The",
+                                          "will",
+                                          "year",
+                                          "the",
+                                          "bicycle",
+                                          "next",
+                                          "time",
+                                          "this",
+                                          "repair"
+                                      ],
+                          "answer":  "The manager will repair the bicycle this time next year.",
+                          "explanation":  "The future simple expresses a prediction, decision, or future action. The cue \"this time next year\" gives the time context; use \"will repair\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Sắp xếp các từ sau thành một câu đúng ở thì tương lai đơn.",
+                          "explanationVi":  "Thì tương lai đơn diễn tả dự đoán, quyết định hoặc hành động sẽ xảy ra trong tương lai. Cụm “this time next year” cho biết thời điểm; với chủ ngữ “the manager”, dùng dạng “will repair”."
+                      }
+                  ]
 }

@@ -36,8 +36,8 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 
 ## Bổ sung Giai đoạn 2D (đang thực hiện)
 - [x] Thêm validator và kiểu tùy chọn `promptVi`, `explanationVi`, `sentenceVi`; endpoint content trả các trường dịch khi có, giữ tương thích câu cũ.
-- [x] Dịch 24/104 câu trong `future_continuous.json`, `future_perfect.json`, `future_perfect_continuous.json`; trường gốc và đáp án được giữ nguyên.
-- [ ] Dịch 80 câu còn lại theo nhóm 2–3 file/commit; tạo bảng mẫu `content/review-vi.md`.
+- [x] Dịch 40/104 câu trong năm gói thì tương lai; trường gốc và đáp án được giữ nguyên.
+- [ ] Dịch 64 câu còn lại theo nhóm 2–3 file/commit; tạo bảng mẫu `content/review-vi.md`.
 - [ ] Chạy `validate:content`, typecheck, test Emulator đủ 0 skipped và seed chỉ vào Emulator.
 
 ## Quyết định kỹ thuật đã đưa ra
