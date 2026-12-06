@@ -36,8 +36,8 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 
 ## Bổ sung Giai đoạn 2D (đang thực hiện)
 - [x] Thêm validator và kiểu tùy chọn `promptVi`, `explanationVi`, `sentenceVi`; endpoint content trả các trường dịch khi có, giữ tương thích câu cũ.
-- [x] Dịch 80/104 câu trong mười gói; trường gốc và đáp án được giữ nguyên.
-- [ ] Dịch 24 câu còn lại theo nhóm 2–3 file/commit; tạo bảng mẫu `content/review-vi.md`.
+- [x] Dịch đủ 104/104 câu trong 13 gói; trường gốc, đáp án và lựa chọn được giữ nguyên.
+- [ ] Tạo bảng mẫu `content/review-vi.md`; rà các câu tiếng Anh nguồn có cách dùng chưa tự nhiên và báo chủ dự án.
 - [ ] Chạy `validate:content`, typecheck, test Emulator đủ 0 skipped và seed chỉ vào Emulator.
 
 ## Quyết định kỹ thuật đã đưa ra

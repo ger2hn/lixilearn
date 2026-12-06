@@ -1,168 +1,190 @@
 {
-  "topic": {
-    "id": "grammar_present_simple",
-    "skill": "grammar",
-    "title": "Simple Present"
-  },
-  "lesson": {
-    "id": "present_simple",
-    "skill": "grammar",
-    "topic": "grammar_present_simple",
-    "level": 1,
-    "title": "Simple Present",
-    "content": "Practice the form and use of Simple Present with original examples."
-  },
-  "questions": [
-    {
-      "id": "q_3956274a207c0da5f438",
-      "lessonId": "present_simple",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_present_simple",
-      "level": 1,
-      "prompt": "Use Simple Present to complete: I ___ on a project every morning.",
-      "options": [
-        "were working",
-        "work",
-        "are working",
-        "working"
-      ],
-      "answer": "work",
-      "explanation": "The present simple is used for habits and regular routines. The cue \"every morning\" gives the time context; use \"work\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_1911765593065844b840",
-      "lessonId": "present_simple",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_present_simple",
-      "level": 1,
-      "prompt": "Use Simple Present to complete: Maya ___ the plants on weekdays.",
-      "options": [
-        "is watering",
-        "waters",
-        "were watering",
-        "am watering"
-      ],
-      "answer": "waters",
-      "explanation": "The present simple is used for habits and regular routines. The cue \"on weekdays\" gives the time context; use \"waters\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_ad4080e0cba2baa5572c",
-      "lessonId": "present_simple",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_present_simple",
-      "level": 1,
-      "prompt": "Use Simple Present to complete: Leo ___ the library each afternoon.",
-      "options": [
-        "visiting",
-        "will visit",
-        "visits",
-        "were visiting"
-      ],
-      "answer": "visits",
-      "explanation": "The present simple is used for habits and regular routines. The cue \"each afternoon\" gives the time context; use \"visits\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_c5ac6a71fa8dd69d88ad",
-      "lessonId": "present_simple",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_present_simple",
-      "level": 1,
-      "prompt": "Use Simple Present to complete: We ___ the kitchen every Saturday.",
-      "options": [
-        "cleans",
-        "clean",
-        "has cleaned",
-        "am cleaning"
-      ],
-      "answer": "clean",
-      "explanation": "The present simple is used for habits and regular routines. The cue \"every Saturday\" gives the time context; use \"clean\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_343bd4f9523626ad199b",
-      "lessonId": "present_simple",
-      "skill": "grammar",
-      "gameType": "fill_blank",
-      "topic": "grammar_present_simple",
-      "level": 1,
-      "prompt": "Use Simple Present to complete: The students ___ dinner before breakfast.",
-      "options": [
-        "prepare",
-        "preparing",
-        "are preparing",
-        "is preparing"
-      ],
-      "answer": "prepare",
-      "explanation": "The present simple is used for habits and regular routines. The cue \"before breakfast\" gives the time context; use \"prepare\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_68e5f34f0b5c544682d6",
-      "lessonId": "present_simple",
-      "skill": "grammar",
-      "gameType": "fill_blank",
-      "topic": "grammar_present_simple",
-      "level": 1,
-      "prompt": "Use Simple Present to complete: My parents ___ English after class.",
-      "options": [
-        "was studying",
-        "study",
-        "were studying",
-        "will study"
-      ],
-      "answer": "study",
-      "explanation": "The present simple is used for habits and regular routines. The cue \"after class\" gives the time context; use \"study\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_59764219aea8114fbf8e",
-      "lessonId": "present_simple",
-      "skill": "grammar",
-      "gameType": "arrange_sentence",
-      "topic": "grammar_present_simple",
-      "level": 1,
-      "prompt": "Arrange the words to make a correct Simple Present sentence.",
-      "options": [
-        "You",
-        "week",
-        "files",
-        "once",
-        "the",
-        "a",
-        "organize"
-      ],
-      "answer": "You organize the files once a week.",
-      "explanation": "The present simple is used for habits and regular routines. The cue \"once a week\" gives the time context; use \"organize\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_072cc33387d0c40594fa",
-      "lessonId": "present_simple",
-      "skill": "grammar",
-      "gameType": "arrange_sentence",
-      "topic": "grammar_present_simple",
-      "level": 1,
-      "prompt": "Arrange the words to make a correct Simple Present sentence.",
-      "options": [
-        "the",
-        "the",
-        "The",
-        "repairs",
-        "manager",
-        "in",
-        "evening",
-        "bicycle"
-      ],
-      "answer": "The manager repairs the bicycle in the evening.",
-      "explanation": "The present simple is used for habits and regular routines. The cue \"in the evening\" gives the time context; use \"repairs\" for this subject.",
-      "reviewed": false
-    }
-  ]
+    "topic":  {
+                  "id":  "grammar_present_simple",
+                  "skill":  "grammar",
+                  "title":  "Simple Present"
+              },
+    "lesson":  {
+                   "id":  "present_simple",
+                   "skill":  "grammar",
+                   "topic":  "grammar_present_simple",
+                   "level":  1,
+                   "title":  "Simple Present",
+                   "content":  "Practice the form and use of Simple Present with original examples."
+               },
+    "questions":  [
+                      {
+                          "id":  "q_3956274a207c0da5f438",
+                          "lessonId":  "present_simple",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_present_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Present to complete: I ___ on a project every morning.",
+                          "options":  [
+                                          "were working",
+                                          "work",
+                                          "are working",
+                                          "working"
+                                      ],
+                          "answer":  "work",
+                          "explanation":  "The present simple is used for habits and regular routines. The cue \"every morning\" gives the time context; use \"work\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì hiện tại đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Tôi ___ trong một dự án vào mỗi buổi sáng.",
+                          "explanationVi":  "Thì hiện tại đơn diễn tả thói quen hoặc hoạt động lặp lại thường xuyên. Cụm “every morning” cho biết ngữ cảnh thời gian; với chủ ngữ “I”, dùng dạng “work”."
+                      },
+                      {
+                          "id":  "q_1911765593065844b840",
+                          "lessonId":  "present_simple",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_present_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Present to complete: Maya ___ the plants on weekdays.",
+                          "options":  [
+                                          "is watering",
+                                          "waters",
+                                          "were watering",
+                                          "am watering"
+                                      ],
+                          "answer":  "waters",
+                          "explanation":  "The present simple is used for habits and regular routines. The cue \"on weekdays\" gives the time context; use \"waters\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì hiện tại đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Maya ___ cây vào các ngày trong tuần.",
+                          "explanationVi":  "Thì hiện tại đơn diễn tả thói quen hoặc hoạt động lặp lại thường xuyên. Cụm “on weekdays” cho biết ngữ cảnh thời gian; với chủ ngữ “Maya”, dùng dạng “waters”."
+                      },
+                      {
+                          "id":  "q_ad4080e0cba2baa5572c",
+                          "lessonId":  "present_simple",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_present_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Present to complete: Leo ___ the library each afternoon.",
+                          "options":  [
+                                          "visiting",
+                                          "will visit",
+                                          "visits",
+                                          "were visiting"
+                                      ],
+                          "answer":  "visits",
+                          "explanation":  "The present simple is used for habits and regular routines. The cue \"each afternoon\" gives the time context; use \"visits\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì hiện tại đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Leo ___ thư viện vào mỗi buổi chiều.",
+                          "explanationVi":  "Thì hiện tại đơn diễn tả thói quen hoặc hoạt động lặp lại thường xuyên. Cụm “each afternoon” cho biết ngữ cảnh thời gian; với chủ ngữ “Leo”, dùng dạng “visits”."
+                      },
+                      {
+                          "id":  "q_c5ac6a71fa8dd69d88ad",
+                          "lessonId":  "present_simple",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_present_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Present to complete: We ___ the kitchen every Saturday.",
+                          "options":  [
+                                          "cleans",
+                                          "clean",
+                                          "has cleaned",
+                                          "am cleaning"
+                                      ],
+                          "answer":  "clean",
+                          "explanation":  "The present simple is used for habits and regular routines. The cue \"every Saturday\" gives the time context; use \"clean\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì hiện tại đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Chúng tôi ___ căn bếp vào mỗi thứ Bảy.",
+                          "explanationVi":  "Thì hiện tại đơn diễn tả thói quen hoặc hoạt động lặp lại thường xuyên. Cụm “every Saturday” cho biết ngữ cảnh thời gian; với chủ ngữ “we”, dùng dạng “clean”."
+                      },
+                      {
+                          "id":  "q_343bd4f9523626ad199b",
+                          "lessonId":  "present_simple",
+                          "skill":  "grammar",
+                          "gameType":  "fill_blank",
+                          "topic":  "grammar_present_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Present to complete: The students ___ dinner before breakfast.",
+                          "options":  [
+                                          "prepare",
+                                          "preparing",
+                                          "are preparing",
+                                          "is preparing"
+                                      ],
+                          "answer":  "prepare",
+                          "explanation":  "The present simple is used for habits and regular routines. The cue \"before breakfast\" gives the time context; use \"prepare\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì hiện tại đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Các học sinh ___ bữa tối trước bữa sáng.",
+                          "explanationVi":  "Thì hiện tại đơn diễn tả thói quen hoặc hoạt động lặp lại thường xuyên. Cụm “before breakfast” cho biết ngữ cảnh thời gian; với chủ ngữ “the students”, dùng dạng “prepare”."
+                      },
+                      {
+                          "id":  "q_68e5f34f0b5c544682d6",
+                          "lessonId":  "present_simple",
+                          "skill":  "grammar",
+                          "gameType":  "fill_blank",
+                          "topic":  "grammar_present_simple",
+                          "level":  1,
+                          "prompt":  "Use Simple Present to complete: My parents ___ English after class.",
+                          "options":  [
+                                          "was studying",
+                                          "study",
+                                          "were studying",
+                                          "will study"
+                                      ],
+                          "answer":  "study",
+                          "explanation":  "The present simple is used for habits and regular routines. The cue \"after class\" gives the time context; use \"study\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì hiện tại đơn để hoàn thành câu sau.",
+                          "sentenceVi":  "Bố mẹ tôi ___ tiếng Anh sau giờ học.",
+                          "explanationVi":  "Thì hiện tại đơn diễn tả thói quen hoặc hoạt động lặp lại thường xuyên. Cụm “after class” cho biết ngữ cảnh thời gian; với chủ ngữ “my parents”, dùng dạng “study”."
+                      },
+                      {
+                          "id":  "q_59764219aea8114fbf8e",
+                          "lessonId":  "present_simple",
+                          "skill":  "grammar",
+                          "gameType":  "arrange_sentence",
+                          "topic":  "grammar_present_simple",
+                          "level":  1,
+                          "prompt":  "Arrange the words to make a correct Simple Present sentence.",
+                          "options":  [
+                                          "You",
+                                          "week",
+                                          "files",
+                                          "once",
+                                          "the",
+                                          "a",
+                                          "organize"
+                                      ],
+                          "answer":  "You organize the files once a week.",
+                          "explanation":  "The present simple is used for habits and regular routines. The cue \"once a week\" gives the time context; use \"organize\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Sắp xếp các từ sau thành một câu đúng ở thì hiện tại đơn.",
+                          "explanationVi":  "Thì hiện tại đơn diễn tả thói quen hoặc hoạt động lặp lại thường xuyên. Cụm “once a week” cho biết ngữ cảnh thời gian; với chủ ngữ “you”, dùng dạng “organize”."
+                      },
+                      {
+                          "id":  "q_072cc33387d0c40594fa",
+                          "lessonId":  "present_simple",
+                          "skill":  "grammar",
+                          "gameType":  "arrange_sentence",
+                          "topic":  "grammar_present_simple",
+                          "level":  1,
+                          "prompt":  "Arrange the words to make a correct Simple Present sentence.",
+                          "options":  [
+                                          "the",
+                                          "the",
+                                          "The",
+                                          "repairs",
+                                          "manager",
+                                          "in",
+                                          "evening",
+                                          "bicycle"
+                                      ],
+                          "answer":  "The manager repairs the bicycle in the evening.",
+                          "explanation":  "The present simple is used for habits and regular routines. The cue \"in the evening\" gives the time context; use \"repairs\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Sắp xếp các từ sau thành một câu đúng ở thì hiện tại đơn.",
+                          "explanationVi":  "Thì hiện tại đơn diễn tả thói quen hoặc hoạt động lặp lại thường xuyên. Cụm “in the evening” cho biết ngữ cảnh thời gian; với chủ ngữ “the manager”, dùng dạng “repairs”."
+                      }
+                  ]
 }
