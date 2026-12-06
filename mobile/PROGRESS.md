@@ -1,9 +1,9 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integration
+Cập nhật lần cuối: 2026-12-07 bởi Antigravity   Nhánh: feat/integration
 
 ## Trạng thái
-`npx tsc --noEmit` pass; `npx jest --runInBand` pass (**10 suites, 26/26 tests, 0 skipped**). Chưa chạy thử trực tiếp trên điện thoại và chưa thử gọi Gemini API thật.
+`npx tsc --noEmit` pass; `npx jest --runInBand` pass (**10 suites, 26/26 tests, 0 skipped**). Đã hoàn thành Phần A (Sửa đổi sau khi thử); đang chờ duyệt để sang Phần B (sửa lỗi AI tạo đề). Chưa chạy thử trực tiếp trên điện thoại.
 
 ## Đã xong
 - [x] Giai đoạn 0 hoàn tất; ứng dụng hiện dùng Expo SDK 54.
@@ -109,6 +109,12 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - [x] Thêm Jest cho `reported-questions`, `generated-practice-session` / `parseSavedGrammarItems`, và `history-format`; `npx tsc --noEmit` pass, `npx jest --runInBand`: **10 suites, 26/26 tests pass, 0 skipped** (`cc22b70`).
 - [ ] Chưa thử trên điện thoại thật và chưa gọi Gemini API thật (chưa có `GEMINI_API_KEY` thật).
 
+## Sửa đổi sau khi thử — Phần A: Sửa nhanh mobile (2026-12-07)
+- [x] Gỡ nút **"Gửi thử thông báo"** ở `TimerScreen.tsx`, hàm `scheduleTestNotification` trong `reminder-notifications.ts` và các chuỗi liên quan trong `strings.ts`; giữ nguyên tạo/sửa/xóa nhắc nhở WEEKLY/DAILY (`71e838b`).
+- [x] Sửa hiển thị bài tập (`question-localization.ts`, `QuestionPrompt.tsx`, `gameStyles.ts`, `strings.ts`, `question-localization.test.ts`): chỉ hiển thị đề tiếng Anh, bỏ bản dịch `promptVi`/`sentenceVi` khỏi phần đề, giữ hướng dẫn chung tiếng Việt và hiển thị giải thích `explanationVi` sau khi trả lời (`44f85d3`).
+- [x] Xóa lựa chọn nguồn **"Từ đến hạn"** (`"due"`) trong `PracticeSourcePicker.tsx` và `ReviewPracticeHub.tsx`, chuyển mặc định sang **"Ngẫu nhiên"**; vẫn giữ chế độ Flashcard (dùng từ đến hạn bên trong qua `/review/submit`) và khu **"Nên ôn trước"** (`175edb0`).
+- Kiểm tra sau Phần A: `npx tsc --noEmit` pass (0 lỗi), `npx jest --runInBand` pass (**10 suites, 26/26 tests, 0 skipped**).
+
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng `firebase@11.10.0`: bản mới nhất kéo `@firebase/ai` yêu cầu Node `>=24.12.0`, trong khi môi trường hiện dùng Node 22.
 - Khởi tạo Auth với `getReactNativePersistence(AsyncStorage)`; thêm khai báo type React Native do public type entry của Firebase không khai báo hàm này, dù runtime React Native có export.
@@ -133,5 +139,6 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - Trước phiên này: `npx tsc --noEmit --noUnusedLocals --noUnusedParameters` và `npx expo start --port 8081` đã xanh theo ghi nhận cũ.
 
 ## Bước tiếp theo
-1. Chủ dự án chạy checklist trên điện thoại với tài khoản thử và Firebase thật.
-2. Khi Emulator có attempts, chạy lại exporter/train trên snapshot app để xác minh dữ liệu thật; không dùng smoke test `mock=true` làm kết quả thực nghiệm.
+1. Chờ duyệt kết quả Phần A để chuyển sang Phần B (điều tra và sửa lỗi AI tạo đề phía server/mobile), Phần C (lịch sử theo phiên + ôn lại/xóa + đề mới), Phần D (nút Chọn chủ đề khác + độ khó + tiến độ bài tập).
+2. Chủ dự án chạy checklist trên điện thoại với tài khoản thử và Firebase thật.
+3. Khi Emulator có attempts, chạy lại exporter/train trên snapshot app để xác minh dữ liệu thật; không dùng smoke test `mock=true` làm kết quả thực nghiệm.
