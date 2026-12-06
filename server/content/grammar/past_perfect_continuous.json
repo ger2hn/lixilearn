@@ -1,178 +1,200 @@
 {
-  "topic": {
-    "id": "grammar_past_perfect_continuous",
-    "skill": "grammar",
-    "title": "Past Perfect Continuous"
-  },
-  "lesson": {
-    "id": "past_perfect_continuous",
-    "skill": "grammar",
-    "topic": "grammar_past_perfect_continuous",
-    "level": 1,
-    "title": "Past Perfect Continuous",
-    "content": "Practice the form and use of Past Perfect Continuous with original examples."
-  },
-  "questions": [
-    {
-      "id": "q_97f148b81b1050e31d56",
-      "lessonId": "past_perfect_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_past_perfect_continuous",
-      "level": 1,
-      "prompt": "Use Past Perfect Continuous to complete: I ___ on a project for two hours before the meeting began.",
-      "options": [
-        "work",
-        "had been working",
-        "had worked",
-        "am working"
-      ],
-      "answer": "had been working",
-      "explanation": "The past perfect continuous emphasizes duration before a past point. The cue \"for two hours before the meeting began\" gives the time context; use \"had been working\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_991db30e244a24b65c10",
-      "lessonId": "past_perfect_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_past_perfect_continuous",
-      "level": 1,
-      "prompt": "Use Past Perfect Continuous to complete: Maya ___ the plants for a week before the guests arrived.",
-      "options": [
-        "had been watering",
-        "had watered",
-        "watering",
-        "has watered"
-      ],
-      "answer": "had been watering",
-      "explanation": "The past perfect continuous emphasizes duration before a past point. The cue \"for a week before the guests arrived\" gives the time context; use \"had been watering\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_022653b05b88106231d0",
-      "lessonId": "past_perfect_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_past_perfect_continuous",
-      "level": 1,
-      "prompt": "Use Past Perfect Continuous to complete: Leo ___ the library since dawn before the bus came.",
-      "options": [
-        "were visiting",
-        "was visiting",
-        "has visited",
-        "had been visiting"
-      ],
-      "answer": "had been visiting",
-      "explanation": "The past perfect continuous emphasizes duration before a past point. The cue \"since dawn before the bus came\" gives the time context; use \"had been visiting\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_1548d77442030b72ef09",
-      "lessonId": "past_perfect_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_past_perfect_continuous",
-      "level": 1,
-      "prompt": "Use Past Perfect Continuous to complete: We ___ the kitchen for months before the move.",
-      "options": [
-        "had cleaned",
-        "were cleaning",
-        "had been cleaning",
-        "are cleaning"
-      ],
-      "answer": "had been cleaning",
-      "explanation": "The past perfect continuous emphasizes duration before a past point. The cue \"for months before the move\" gives the time context; use \"had been cleaning\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_375bf9d107267075a92e",
-      "lessonId": "past_perfect_continuous",
-      "skill": "grammar",
-      "gameType": "fill_blank",
-      "topic": "grammar_past_perfect_continuous",
-      "level": 1,
-      "prompt": "Use Past Perfect Continuous to complete: The students ___ dinner for an hour before the phone rang.",
-      "options": [
-        "have prepared",
-        "had prepared",
-        "had been preparing",
-        "prepare"
-      ],
-      "answer": "had been preparing",
-      "explanation": "The past perfect continuous emphasizes duration before a past point. The cue \"for an hour before the phone rang\" gives the time context; use \"had been preparing\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_970b1539887d6e924040",
-      "lessonId": "past_perfect_continuous",
-      "skill": "grammar",
-      "gameType": "fill_blank",
-      "topic": "grammar_past_perfect_continuous",
-      "level": 1,
-      "prompt": "Use Past Perfect Continuous to complete: My parents ___ English all morning before lunch started.",
-      "options": [
-        "have studied",
-        "had been studying",
-        "was studying",
-        "studies"
-      ],
-      "answer": "had been studying",
-      "explanation": "The past perfect continuous emphasizes duration before a past point. The cue \"all morning before lunch started\" gives the time context; use \"had been studying\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_47af525b8988a235bd80",
-      "lessonId": "past_perfect_continuous",
-      "skill": "grammar",
-      "gameType": "arrange_sentence",
-      "topic": "grammar_past_perfect_continuous",
-      "level": 1,
-      "prompt": "Arrange the words to make a correct Past Perfect Continuous sentence.",
-      "options": [
-        "passed",
-        "organizing",
-        "had",
-        "before",
-        "deadline",
-        "for",
-        "You",
-        "days",
-        "been",
-        "the",
-        "the",
-        "files"
-      ],
-      "answer": "You had been organizing the files for days before the deadline passed.",
-      "explanation": "The past perfect continuous emphasizes duration before a past point. The cue \"for days before the deadline passed\" gives the time context; use \"had been organizing\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_6c2fd2c8185753939c85",
-      "lessonId": "past_perfect_continuous",
-      "skill": "grammar",
-      "gameType": "arrange_sentence",
-      "topic": "grammar_past_perfect_continuous",
-      "level": 1,
-      "prompt": "Arrange the words to make a correct Past Perfect Continuous sentence.",
-      "options": [
-        "office",
-        "bicycle",
-        "the",
-        "had",
-        "The",
-        "the",
-        "since",
-        "closed",
-        "repairing",
-        "manager",
-        "been",
-        "Monday",
-        "before"
-      ],
-      "answer": "The manager had been repairing the bicycle since Monday before the office closed.",
-      "explanation": "The past perfect continuous emphasizes duration before a past point. The cue \"since Monday before the office closed\" gives the time context; use \"had been repairing\" for this subject.",
-      "reviewed": false
-    }
-  ]
+    "topic":  {
+                  "id":  "grammar_past_perfect_continuous",
+                  "skill":  "grammar",
+                  "title":  "Past Perfect Continuous"
+              },
+    "lesson":  {
+                   "id":  "past_perfect_continuous",
+                   "skill":  "grammar",
+                   "topic":  "grammar_past_perfect_continuous",
+                   "level":  1,
+                   "title":  "Past Perfect Continuous",
+                   "content":  "Practice the form and use of Past Perfect Continuous with original examples."
+               },
+    "questions":  [
+                      {
+                          "id":  "q_97f148b81b1050e31d56",
+                          "lessonId":  "past_perfect_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_past_perfect_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Perfect Continuous to complete: I ___ on a project for two hours before the meeting began.",
+                          "options":  [
+                                          "work",
+                                          "had been working",
+                                          "had worked",
+                                          "am working"
+                                      ],
+                          "answer":  "had been working",
+                          "explanation":  "The past perfect continuous emphasizes duration before a past point. The cue \"for two hours before the meeting began\" gives the time context; use \"had been working\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ hoàn thành tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Trước khi cuộc họp bắt đầu, tôi ___ trong một dự án được hai tiếng.",
+                          "explanationVi":  "Thì quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động kéo dài trước một mốc trong quá khứ. Cụm “for two hours before the meeting began” cung cấp ngữ cảnh thời gian; với chủ ngữ “I”, dùng dạng “had been working”."
+                      },
+                      {
+                          "id":  "q_991db30e244a24b65c10",
+                          "lessonId":  "past_perfect_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_past_perfect_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Perfect Continuous to complete: Maya ___ the plants for a week before the guests arrived.",
+                          "options":  [
+                                          "had been watering",
+                                          "had watered",
+                                          "watering",
+                                          "has watered"
+                                      ],
+                          "answer":  "had been watering",
+                          "explanation":  "The past perfect continuous emphasizes duration before a past point. The cue \"for a week before the guests arrived\" gives the time context; use \"had been watering\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ hoàn thành tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Trước khi khách đến, Maya ___ cây suốt một tuần.",
+                          "explanationVi":  "Thì quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động kéo dài trước một mốc trong quá khứ. Cụm “for a week before the guests arrived” cung cấp ngữ cảnh thời gian; với chủ ngữ “Maya”, dùng dạng “had been watering”."
+                      },
+                      {
+                          "id":  "q_022653b05b88106231d0",
+                          "lessonId":  "past_perfect_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_past_perfect_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Perfect Continuous to complete: Leo ___ the library since dawn before the bus came.",
+                          "options":  [
+                                          "were visiting",
+                                          "was visiting",
+                                          "has visited",
+                                          "had been visiting"
+                                      ],
+                          "answer":  "had been visiting",
+                          "explanation":  "The past perfect continuous emphasizes duration before a past point. The cue \"since dawn before the bus came\" gives the time context; use \"had been visiting\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ hoàn thành tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Trước khi xe buýt đến, Leo ___ thư viện từ lúc bình minh.",
+                          "explanationVi":  "Thì quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động kéo dài trước một mốc trong quá khứ. Cụm “since dawn before the bus came” cung cấp ngữ cảnh thời gian; với chủ ngữ “Leo”, dùng dạng “had been visiting”."
+                      },
+                      {
+                          "id":  "q_1548d77442030b72ef09",
+                          "lessonId":  "past_perfect_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_past_perfect_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Perfect Continuous to complete: We ___ the kitchen for months before the move.",
+                          "options":  [
+                                          "had cleaned",
+                                          "were cleaning",
+                                          "had been cleaning",
+                                          "are cleaning"
+                                      ],
+                          "answer":  "had been cleaning",
+                          "explanation":  "The past perfect continuous emphasizes duration before a past point. The cue \"for months before the move\" gives the time context; use \"had been cleaning\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ hoàn thành tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Trước khi chuyển nhà, chúng tôi ___ căn bếp suốt nhiều tháng.",
+                          "explanationVi":  "Thì quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động kéo dài trước một mốc trong quá khứ. Cụm “for months before the move” cung cấp ngữ cảnh thời gian; với chủ ngữ “we”, dùng dạng “had been cleaning”."
+                      },
+                      {
+                          "id":  "q_375bf9d107267075a92e",
+                          "lessonId":  "past_perfect_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "fill_blank",
+                          "topic":  "grammar_past_perfect_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Perfect Continuous to complete: The students ___ dinner for an hour before the phone rang.",
+                          "options":  [
+                                          "have prepared",
+                                          "had prepared",
+                                          "had been preparing",
+                                          "prepare"
+                                      ],
+                          "answer":  "had been preparing",
+                          "explanation":  "The past perfect continuous emphasizes duration before a past point. The cue \"for an hour before the phone rang\" gives the time context; use \"had been preparing\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ hoàn thành tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Trước khi điện thoại reo, các học sinh ___ bữa tối được một tiếng.",
+                          "explanationVi":  "Thì quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động kéo dài trước một mốc trong quá khứ. Cụm “for an hour before the phone rang” cung cấp ngữ cảnh thời gian; với chủ ngữ “the students”, dùng dạng “had been preparing”."
+                      },
+                      {
+                          "id":  "q_970b1539887d6e924040",
+                          "lessonId":  "past_perfect_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "fill_blank",
+                          "topic":  "grammar_past_perfect_continuous",
+                          "level":  1,
+                          "prompt":  "Use Past Perfect Continuous to complete: My parents ___ English all morning before lunch started.",
+                          "options":  [
+                                          "have studied",
+                                          "had been studying",
+                                          "was studying",
+                                          "studies"
+                                      ],
+                          "answer":  "had been studying",
+                          "explanation":  "The past perfect continuous emphasizes duration before a past point. The cue \"all morning before lunch started\" gives the time context; use \"had been studying\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì quá khứ hoàn thành tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Trước khi bữa trưa bắt đầu, bố mẹ tôi ___ tiếng Anh suốt buổi sáng.",
+                          "explanationVi":  "Thì quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động kéo dài trước một mốc trong quá khứ. Cụm “all morning before lunch started” cung cấp ngữ cảnh thời gian; với chủ ngữ “my parents”, dùng dạng “had been studying”."
+                      },
+                      {
+                          "id":  "q_47af525b8988a235bd80",
+                          "lessonId":  "past_perfect_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "arrange_sentence",
+                          "topic":  "grammar_past_perfect_continuous",
+                          "level":  1,
+                          "prompt":  "Arrange the words to make a correct Past Perfect Continuous sentence.",
+                          "options":  [
+                                          "passed",
+                                          "organizing",
+                                          "had",
+                                          "before",
+                                          "deadline",
+                                          "for",
+                                          "You",
+                                          "days",
+                                          "been",
+                                          "the",
+                                          "the",
+                                          "files"
+                                      ],
+                          "answer":  "You had been organizing the files for days before the deadline passed.",
+                          "explanation":  "The past perfect continuous emphasizes duration before a past point. The cue \"for days before the deadline passed\" gives the time context; use \"had been organizing\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Sắp xếp các từ sau thành một câu đúng ở thì quá khứ hoàn thành tiếp diễn.",
+                          "explanationVi":  "Thì quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động kéo dài trước một mốc trong quá khứ. Cụm “for days before the deadline passed” cung cấp ngữ cảnh thời gian; với chủ ngữ “you”, dùng dạng “had been organizing”."
+                      },
+                      {
+                          "id":  "q_6c2fd2c8185753939c85",
+                          "lessonId":  "past_perfect_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "arrange_sentence",
+                          "topic":  "grammar_past_perfect_continuous",
+                          "level":  1,
+                          "prompt":  "Arrange the words to make a correct Past Perfect Continuous sentence.",
+                          "options":  [
+                                          "office",
+                                          "bicycle",
+                                          "the",
+                                          "had",
+                                          "The",
+                                          "the",
+                                          "since",
+                                          "closed",
+                                          "repairing",
+                                          "manager",
+                                          "been",
+                                          "Monday",
+                                          "before"
+                                      ],
+                          "answer":  "The manager had been repairing the bicycle since Monday before the office closed.",
+                          "explanation":  "The past perfect continuous emphasizes duration before a past point. The cue \"since Monday before the office closed\" gives the time context; use \"had been repairing\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Sắp xếp các từ sau thành một câu đúng ở thì quá khứ hoàn thành tiếp diễn.",
+                          "explanationVi":  "Thì quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động kéo dài trước một mốc trong quá khứ. Cụm “since Monday before the office closed” cung cấp ngữ cảnh thời gian; với chủ ngữ “the manager”, dùng dạng “had been repairing”."
+                      }
+                  ]
 }
