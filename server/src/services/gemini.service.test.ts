@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { generateChatReply } from "./gemini.service";
+import { GeminiCallError, generateChatReply, generatePracticeJson } from "./gemini.service";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -38,6 +38,37 @@ describe("generateChatReply", () => {
     expect(options.body).toContain("Help me study");
     expect(options.body).toContain("systemInstruction");
     expect(options.body).toContain("Chỉ hỗ trợ học tiếng Anh");
+  });
+
+  it("parses practice JSON and fails closed when Gemini times out", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [{ text: "```json\n{\"questions\":[]}\n```" }],
+              },
+            },
+          ],
+        }),
+        { status: 200 },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(generatePracticeJson("Create a question", "test-key")).resolves.toEqual({
+      questions: [],
+    });
+    const [, options] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(options.body).toContain("systemInstruction");
+    expect(options.body).toContain("responseMimeType");
+    expect(AbortSignal.timeout).toBeTypeOf("function");
+
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("timeout")));
+    await expect(generatePracticeJson("Create a question", "test-key")).rejects.toBeInstanceOf(
+      GeminiCallError,
+    );
   });
 
   it("surfaces upstream errors as a service failure", async () => {
