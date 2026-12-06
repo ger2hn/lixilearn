@@ -154,4 +154,53 @@ describe.skipIf(!emulatorTest)("attempt transactions (Firestore Emulator)", () =
     });
     expect(progress.exists).toBe(false);
   });
+
+  it("records generatedQuestions attempts with itemSource ai", async () => {
+    const uid = `test-${randomUUID()}`;
+    const itemId = `gq_test_${randomUUID().replace(/-/g, "")}`;
+    testUserIds.push(uid);
+    await db.collection("generatedQuestions").doc(itemId).set({
+      id: itemId,
+      source: "ai",
+      lessonId: "present_simple",
+      skill: "grammar",
+      gameType: "multiple_choice",
+      topic: "grammar_present_simple",
+      level: 1,
+    });
+
+    try {
+      const result = await submitAttempt(
+        uid,
+        {
+          skill: "grammar",
+          gameType: "multiple_choice",
+          itemType: "question",
+          itemId,
+          correct: true,
+          responseTimeMs: 1100,
+          tzOffsetMinutes: -420,
+        },
+        new Date("2026-01-01T10:00:00.000Z"),
+      );
+      const attempt = await db
+        .collection("users")
+        .doc(uid)
+        .collection("attempts")
+        .doc(result.attemptId)
+        .get();
+
+      expect(attempt.data()).toMatchObject({
+        itemType: "question",
+        itemId,
+        topic: "grammar_present_simple",
+        level: 1,
+        correct: true,
+        quality: 4,
+        itemSource: "ai",
+      });
+    } finally {
+      await db.collection("generatedQuestions").doc(itemId).delete();
+    }
+  });
 });
