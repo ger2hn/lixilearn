@@ -89,7 +89,9 @@ Agent vừa hoàn thành một giai đoạn được cập nhật HANDOFF.md ở
 - users/{uid}/predictions/{autoId}: itemId, probability, modelVersion, at (khi làm /recommend thật)
 - topics, lessons, questions: nội dung ngữ pháp, server quản lý, nạp bằng script seed.
   question: id, skill, gameType (multiple_choice | fill_blank | arrange_sentence),
-  topic, level, prompt, options, answer, explanation, reviewed (bool).
+  topic, level, prompt, options, answer, explanation, reviewed (bool),
+  `promptVi` (tùy chọn, đề bài tiếng Việt), `explanationVi` (tùy chọn, giải thích tiếng Việt),
+  `sentenceVi` (tùy chọn, nghĩa tiếng Việt của câu tiếng Anh đang được hỏi).
   id câu hỏi tất định (hash từ nội dung) để seed chạy lại không nhân đôi.
   Câu hỏi từ vựng KHÔNG nằm trong Firestore (do mobile tự sinh, xem "Nguồn nội dung học").
 Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
@@ -109,7 +111,7 @@ Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
          KHÔNG ghi attempt hai lần cho một lượt.
 - GET  /words/progress
 - PUT  /words/:wordId/bookmark {bookmarked}
-- GET  /lessons?skill=&topic=&level=   GET /questions?lessonId=   (chỉ ngữ pháp)
+- GET  /lessons?skill=&topic=&level=   GET /questions?lessonId=   (chỉ ngữ pháp; question có thể trả thêm `promptVi`, `explanationVi`, `sentenceVi`, đều tùy chọn)
 - GET  /recommend                       -> gợi ý nội dung (gọi ml-service /predict; ban đầu trả danh sách
                                            theo lịch SRS, probability null; nếu ml-service lỗi thì dùng lại cách này)
 - POST /chat {message}                  -> proxy Gemini (key chỉ ở server)

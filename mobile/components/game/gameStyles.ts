@@ -27,6 +27,18 @@ export const gameStyles = StyleSheet.create({
     fontWeight: "700",
     lineHeight: theme.typography.lineHeight,
   },
+  englishPrompt: {
+    color: theme.colors.textMuted,
+    fontSize: theme.typography.body,
+    lineHeight: theme.typography.lineHeight,
+    marginTop: theme.spacing.small,
+  },
+  sentenceMeaning: {
+    color: theme.colors.primary,
+    fontSize: theme.typography.body,
+    lineHeight: theme.typography.lineHeight,
+    marginTop: theme.spacing.small,
+  },
   options: {
     marginTop: theme.spacing.large,
     gap: theme.spacing.small,

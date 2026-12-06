@@ -39,9 +39,11 @@ export default function FlashcardCard({
       ) : (
         <View style={styles.front}>
           <Text style={styles.word}>{word.word}</Text>
-          <Text style={styles.partOfSpeech}>{word.pos}</Text>
+          <Text style={styles.partOfSpeech}>
+            {strings.vocabulary.partOfSpeechNames[word.pos] ?? word.pos} ({word.pos})
+          </Text>
           <Text style={styles.phonetic}>
-            UK {word.phonetic_text || "—"}  ·  US {word.phonetic_am_text || "—"}
+            {strings.review.ukPronunciation} {word.phonetic_text || "—"}  ·  {strings.review.usPronunciation} {word.phonetic_am_text || "—"}
           </Text>
           <View style={styles.revealButton}>
             <Text style={styles.revealButtonText}>{strings.review.flip}</Text>

@@ -15,6 +15,7 @@ const contentSuffix = randomUUID();
 const testLessonId = `api-lesson-${contentSuffix}`;
 const testTopicId = `api-topic-${contentSuffix}`;
 const testQuestionId = `api-question-${contentSuffix}`;
+const legacyQuestionId = `api-legacy-question-${contentSuffix}`;
 
 interface EmulatorUser {
   uid: string;
@@ -89,6 +90,19 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
         sentenceVi: "Câu này có nghĩa là một lời nhắc kiểm thử.",
         reviewed: false,
       }),
+      db.collection("questions").doc(legacyQuestionId).set({
+        id: legacyQuestionId,
+        lessonId: testLessonId,
+        skill: "grammar",
+        gameType: "multiple_choice",
+        topic: testTopicId,
+        level: 1,
+        prompt: "Choose the legacy answer.",
+        options: ["legacy correct", "legacy incorrect"],
+        answer: "legacy correct",
+        explanation: "This legacy question has no Vietnamese fields.",
+        reviewed: false,
+      }),
     ]);
   });
 
@@ -100,6 +114,7 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
         auth.deleteUser(user.uid),
         db.collection("lessons").doc(testLessonId).delete(),
         db.collection("questions").doc(testQuestionId).delete(),
+        db.collection("questions").doc(legacyQuestionId).delete(),
       ]);
     }
     if (otherUid) {
@@ -137,13 +152,25 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
       .get(`/api/questions?lessonId=${testLessonId}`)
       .set("Authorization", `Bearer ${user.idToken}`);
     expect(questions.status).toBe(200);
-    expect(questions.body).toHaveLength(1);
-    expect(questions.body[0].id).toBe(testQuestionId);
-    expect(questions.body[0]).toMatchObject({
+    expect(questions.body).toHaveLength(2);
+    const translatedQuestion = questions.body.find(
+      (question: { id: string }) => question.id === testQuestionId,
+    );
+    const legacyQuestion = questions.body.find(
+      (question: { id: string }) => question.id === legacyQuestionId,
+    );
+    expect(translatedQuestion).toMatchObject({
       promptVi: "Chọn đáp án đúng.",
       explanationVi: "Đây là đáp án đúng.",
       sentenceVi: "Câu này có nghĩa là một lời nhắc kiểm thử.",
     });
+    expect(legacyQuestion).toMatchObject({
+      prompt: "Choose the legacy answer.",
+      answer: "legacy correct",
+    });
+    expect(legacyQuestion).not.toHaveProperty("promptVi");
+    expect(legacyQuestion).not.toHaveProperty("explanationVi");
+    expect(legacyQuestion).not.toHaveProperty("sentenceVi");
 
     expect(
       (

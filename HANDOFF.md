@@ -15,7 +15,7 @@ Cập nhật lần cuối: 06/12/2026 (tuần 9/18)
 | /server | Copilot | feat/server | [x] xong | ML `/predict` đã tích hợp vào `/recommend`; 50 test Emulator pass, 0 skipped. |
 | /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Pipeline hoàn tất; không sửa `/ml-service` trong giai đoạn tích hợp này. |
 | ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng `rf_tuned_app`; xem ml-service/PROGRESS.md. |
-| Tích hợp local | Codex | feat/integration | [~] đang làm | Giai đoạn 2B UI/13 thì/8 loại câu đã hoàn tất; còn chờ quyết định bổ sung trường Việt hóa câu hỏi grammar và thử trên điện thoại. |
+| Tích hợp local | Codex | feat/integration | [~] đang làm | Giai đoạn 2A–2D đã code; 2D có 104 câu song ngữ, tests Emulator pass. Chờ chủ dự án duyệt 15 mẫu dịch, thử trên điện thoại và tự seed Firebase thật sau duyệt. |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
 
@@ -73,13 +73,15 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 - Bookmark ở màn chi tiết từ đã nối với API hiện tại trong Giai đoạn 1; mục này đã xử lý.
 - Step 5: exporter kết nối Emulator sau khi cấp ADC tạm nhưng không có attempts nên không tạo snapshot. `train_baseline.py --source app` chỉ được smoke-test trong bản sao tạm với dữ liệu `mock=true`; không có kết quả thực nghiệm và không giữ model/artifacts. `ml-service/PROGRESS.md` vẫn ghi exporter chưa chạy vì `/ml-service` được giữ chỉ đọc.
 - `ml-service/export_snapshot.py` dùng Firebase Admin ADC; cần credentials runtime để khởi tạo client ngay cả khi trỏ Emulator. Chưa kiểm thử exporter trên Firebase thật.
-- Giai đoạn 2B: 13 gói câu hỏi grammar (`server/content/grammar/*.json`) hiện không có bản tiếng Việt cho `prompt` và `explanation`; cần quyết định có thêm trường tùy chọn `promptVi`/`explanationVi` trong nội dung và mapping API hay không. Không thay đổi schema/hợp đồng trong giai đoạn này. Nội dung Oxford (5.946 mục), câu hỏi từ API và câu trả lời AI vẫn có thể hiển thị tiếng Anh do chưa có nguồn bản dịch tương ứng.
+- Giai đoạn 2D đã thêm trường tùy chọn `promptVi`, `explanationVi`, `sentenceVi` vào câu grammar và phản hồi `/questions`; câu cũ vẫn tương thích. 104 câu đã dịch, nhưng cần chủ dự án duyệt `server/content/review-vi.md` trước seed Firebase thật. Oxford (5.946 mục) và câu trả lời AI vẫn giữ tiếng Anh.
+- Ba câu nguồn grammar cần duyệt về cách dùng: `q_7274e8a10ee9df50e84a` (vị trí “just”), `q_8b87d9c28f77aac5f610` (“just now” với Present Continuous), `q_022653b05b88106231d0` (“since dawn before” trong Past Perfect Continuous). Không sửa tiếng Anh nguồn hoặc đáp án.
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|
-| 06/12/2026 | Codex | Giai đoạn 2B: Việt hóa chuỗi giao diện tập trung, gỡ khối quảng bá và dòng consent Profile; thêm phần Việt hóa song song cho 13 thì và 8 loại câu. Các nhóm nội dung đã commit riêng, nhóm cuối `885ee29`; `npx.cmd tsc --noEmit` và Jest (3 suites, 7 tests) pass. | Chờ quyết định trường Việt hóa `prompt`/`explanation` trong nội dung grammar phía server; người dùng thử UI trên điện thoại. |
+| 06/12/2026 | Codex | Bổ sung 2C: nút quay lại danh sách từ đã lưu (`d19a41e`). Bổ sung 2D: ba trường bản dịch tùy chọn, 104 câu grammar, 15 mẫu duyệt, UI/mock/test; `validate:content` 13/104, typecheck pass, 13 suites/53 tests Emulator pass, seed Emulator giữ `reviewed:true` và tổng 104 questions/13 lessons. | Chủ dự án đọc `server/content/review-vi.md`, duyệt ba câu nguồn cần rà soát và tự chạy seed Firebase thật sau khi duyệt; thử app trên điện thoại. |
+| 06/12/2026 | Codex | Giai đoạn 2B: Việt hóa chuỗi giao diện tập trung, gỡ khối quảng bá và dòng consent Profile; thêm phần Việt hóa song song cho 13 thì và 8 loại câu. Các nhóm nội dung đã commit riêng, nhóm cuối `885ee29`; `npx.cmd tsc --noEmit` và Jest (3 suites, 7 tests) pass. | Chờ người dùng thử UI trên điện thoại. |
 | 05/12/2026 | Copilot | Thêm checklist thử tay trên điện thoại vào README (`df06d0b`); tách TimerScreen, thêm quyền/channel/handler, sửa weekday và LogBox (`fdaa7a3`, `67d795d`) | Chờ chủ dự án thử trên thiết bị thật |
 | 05/12/2026 | Copilot | Thử ML Step 5: Emulator khởi động và exporter kết nối nhưng không có attempts; app training smoke chạy trong thư mục tạm với `mock=true`, không lưu artifacts vào repo | Cần dữ liệu attempts trên Emulator để export/train snapshot app thật; không sửa `/ml-service` |
 | 05/12/2026 | Copilot | Tích hợp Firebase/env, seed, CORS và LAN; thêm recommendations và script kiểm tra tích hợp (`2a18abf`, `945de22`, `a71a806`) | Các commit `feat/integration` chưa merge vào `main`; real Firebase và thiết bị chưa kiểm tra |

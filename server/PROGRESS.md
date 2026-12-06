@@ -3,7 +3,7 @@
 Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 
 ## Trạng thái
-`npm run typecheck` pass; 50/50 test pass khi Auth/Firestore Emulator bật, 0 skipped (theo lần xác minh Step 3).
+`npm run typecheck` pass; lần xác minh Giai đoạn 2D: 53/53 test pass với Auth/Firestore Emulator bật, 0 skipped.
 
 ## Đã xong
 - [x] Bước 1: khởi tạo Express + TypeScript, env, cấu hình Firebase Emulator, `/health`, Vitest và README hướng dẫn chạy (commit của bước này).
@@ -30,15 +30,23 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 
 ## Vướng mắc / cần chủ dự án quyết định
 - Chưa chạy API trên Firebase thật trong phiên này; không có `server/.env` hoặc credentials thực trên máy làm việc.
+- Node 22.22.0/`tsx` trên máy gặp `uv_os_get_passwd returned ENOMEM` khi chạy CLI `validate:content` và `seed`; hai lệnh đã chạy thành công với preload tạm chỉ thay `os.userInfo()` trong tiến trình. File preload đã xóa, không đưa vào repository.
 - Kiểm tra export ML trên Emulator không có attempts nên không tạo snapshot (xem README gốc/HANDOFF).
 - Chủ dự án đã chọn gồm Near Future (13 mục) và bỏ nội dung Oxford.
 - Một số lỗi định dạng/mô tả trong `mobile/data/tenses.ts` được giữ nguyên theo yêu cầu không sửa ngoài `/server`; nội dung luyện tập mới được viết độc lập, 0 câu bị loại.
 
-## Bổ sung Giai đoạn 2D (đang thực hiện)
+## Bổ sung Giai đoạn 2D (2026-12-06)
 - [x] Thêm validator và kiểu tùy chọn `promptVi`, `explanationVi`, `sentenceVi`; endpoint content trả các trường dịch khi có, giữ tương thích câu cũ.
 - [x] Dịch đủ 104/104 câu trong 13 gói; trường gốc, đáp án và lựa chọn được giữ nguyên.
-- [ ] Tạo bảng mẫu `content/review-vi.md`; rà các câu tiếng Anh nguồn có cách dùng chưa tự nhiên và báo chủ dự án.
-- [ ] Chạy `validate:content`, typecheck, test Emulator đủ 0 skipped và seed chỉ vào Emulator.
+- [x] Tạo 15 mẫu trong `content/review-vi.md`; giữ nguyên các câu nguồn có cách dùng chưa tự nhiên để chủ dự án duyệt.
+- [x] `npm run validate:content`: 13 gói/104 câu hợp lệ; `npm run typecheck` pass; Emulator test: 13 suites, 53 passed, 0 skipped.
+- [x] Seed Emulator hai lần; kiểm tra giữ `reviewed:true`, tổng vẫn 104 câu và 13 bài, không phát sinh document trùng.
+- [ ] Chờ chủ dự án duyệt `content/review-vi.md`; chỉ chạy seed Firebase thật sau khi được duyệt.
+
+### Câu nguồn cần chủ dự án duyệt
+- `q_7274e8a10ee9df50e84a` (`present_perfect.json`): “My parents ___ English just.” — vị trí `just` ở cuối câu không tự nhiên trong Present Perfect chuẩn.
+- `q_8b87d9c28f77aac5f610` (`present_continuous.json`): dùng “just now” với Present Continuous nghe không tự nhiên/không thống nhất với nghĩa đang diễn ra lúc nói.
+- `q_022653b05b88106231d0` (`past_perfect_continuous.json`): “had been visiting ... since dawn before the bus came” gượng về nghĩa và kết hợp mốc thời gian.
 
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng Express, TypeScript strict, Vitest và Firebase Admin SDK; cấu hình Emulator theo project `demo-lixilearn`.

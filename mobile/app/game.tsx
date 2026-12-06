@@ -32,7 +32,7 @@ const localVocabularyLesson: Lesson = {
   skill: "vocabulary",
   topic: "Oxford",
   level: 1,
-  title: "Luyện từ vựng",
+  title: strings.game.localVocabularyLesson,
 };
 
 const isPlayableQuestion = (
@@ -84,7 +84,7 @@ export default function GameScreen() {
       );
     } catch (error) {
       setLessonsError(
-        error instanceof Error ? error.message : "Không thể tải bài học.",
+        error instanceof Error ? error.message : strings.game.lessonLoadFailed,
       );
     } finally {
       setIsLoadingLessons(false);
@@ -115,8 +115,8 @@ export default function GameScreen() {
       if (playableQuestions.length === 0) {
         setQuestionsError(
           skill === "vocabulary" && letter
-            ? `Chưa có câu hỏi phù hợp với chữ ${letter} trong bài học này. Hãy chọn chủ đề khác.`
-            : "Bài học này chưa có câu hỏi trắc nghiệm hoặc điền từ.",
+            ? strings.game.noQuestionsForLetter(letter)
+            : strings.game.noPlayableQuestions,
         );
         return;
       }
@@ -124,7 +124,7 @@ export default function GameScreen() {
       setQuestions(playableQuestions);
     } catch (error) {
       setQuestionsError(
-        error instanceof Error ? error.message : "Không thể tải câu hỏi.",
+        error instanceof Error ? error.message : strings.game.questionsLoadFailed,
       );
     } finally {
       setIsLoadingQuestions(false);

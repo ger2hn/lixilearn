@@ -12,6 +12,8 @@ import { theme } from "@/constants/theme";
 import { gameStyles as styles } from "@/components/game/gameStyles";
 import { strings } from "@/constants/strings";
 import GameResults from "@/components/game/GameResults";
+import QuestionPrompt from "@/components/game/QuestionPrompt";
+import { isQuestionAnswerCorrect } from "@/utils/question-localization";
 
 interface GameEngineProps {
   questions: PlayableQuestion[];
@@ -49,9 +51,7 @@ export default function GameEngine({
 
     const currentAnswer = pendingAnswer ?? {
       value: answer.trim(),
-      correct:
-        answer.trim().toLocaleLowerCase() ===
-        question.answer.trim().toLocaleLowerCase(),
+      correct: isQuestionAnswerCorrect(answer, question.answer),
       responseTimeMs: Math.max(0, Date.now() - startedAt.current),
     };
     if (!currentAnswer.value) {
@@ -130,7 +130,7 @@ export default function GameEngine({
       keyboardShouldPersistTaps="handled"
     >
       <Text style={styles.progress}>
-        Câu {currentIndex + 1} / {questions.length}
+        {strings.game.questionProgress(currentIndex + 1, questions.length)}
       </Text>
       <View style={styles.questionCard}>
         <Text style={styles.feedbackText}>
@@ -138,7 +138,7 @@ export default function GameEngine({
             ? strings.game.fillMissingWord
             : strings.game.chooseAnswer}
         </Text>
-        <Text style={styles.prompt}>{question.prompt}</Text>
+        <QuestionPrompt question={question} />
         {question.gameType === "multiple_choice" ? (
           <View style={styles.options}>
             {(question.options ?? []).map((option) => (
@@ -196,7 +196,9 @@ export default function GameEngine({
                 {strings.game.answerLabel}: {question.answer}
               </Text>
             ) : null}
-            <Text style={styles.feedbackText}>{question.explanation}</Text>
+            <Text style={styles.feedbackText}>
+              {question.explanationVi?.trim() || question.explanation}
+            </Text>
           </View>
         ) : submitError ? (
           <Text accessibilityRole="alert" style={styles.error}>

@@ -76,3 +76,5 @@ npm run seed
 ```
 
 `npm run seed` dùng Emulator; thêm `-- --real` để seed Firebase thật. Generator ghi 13 bài học, mỗi bài tám câu `reviewed: false`; không sinh hoặc lưu dữ liệu Oxford ở server.
+
+Mỗi câu grammar giữ các trường gốc `prompt`, `options`, `answer`, `explanation` và `reviewed`. Có thể bổ sung ba trường tùy chọn: `promptVi` (đề bài/hướng dẫn tiếng Việt), `explanationVi` (giải thích tiếng Việt) và `sentenceVi` (nghĩa tiếng Việt của câu tiếng Anh đang được hỏi). Nếu có, mỗi trường phải là chuỗi không rỗng; giới hạn lần lượt là 500, 2.000 và 500 ký tự. `GET /api/questions?lessonId=...` trả các trường này khi tồn tại; nội dung cũ không có trường Việt vẫn hợp lệ. Các trường dịch không thay đổi `options`, `answer` hoặc dữ liệu ghi attempts.

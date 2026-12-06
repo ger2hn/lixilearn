@@ -51,9 +51,12 @@ export interface Question {
   topic: string;
   level: string | number;
   prompt: string;
+  promptVi?: string;
   options?: string[];
   answer: string;
   explanation: string;
+  explanationVi?: string;
+  sentenceVi?: string;
   wordId?: string;
   reviewed: boolean;
 }
@@ -141,6 +144,8 @@ const mockQuestions: Question[] = [
     topic: "tenses",
     level: 1,
     prompt: "She ___ English every day.",
+    promptVi: "Chọn dạng đúng của động từ để hoàn thành câu hiện tại đơn.",
+    sentenceVi: "Cô ấy ___ tiếng Anh mỗi ngày.",
     options: [
       "study",
       "studies",
@@ -149,6 +154,7 @@ const mockQuestions: Question[] = [
     ],
     answer: "studies",
     explanation: "Use the third-person singular form in the present simple.",
+    explanationVi: "Ở thì hiện tại đơn, động từ thêm -s với chủ ngữ ngôi thứ ba số ít như “she”.",
     reviewed: true,
   },
 ];

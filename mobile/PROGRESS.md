@@ -48,9 +48,9 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 - [x] Đủ 13 thì hiện có: mỗi thì có phần giải thích tiếng Việt và ví dụ tiếng Anh kèm nghĩa tiếng Việt.
 - [x] Đủ 8 loại câu hiện có: thêm phần giải thích tiếng Việt và ví dụ tiếng Anh kèm nghĩa tiếng Việt.
 - [x] Rà soát UI và tập trung chuỗi hiển thị trong `constants/strings.ts`; bài học dùng `data/tenses.ts` và `data/sentences.ts`.
-- [ ] Cần quyết định về nội dung câu hỏi grammar trên server: cả 13 gói JSON đều thiếu trường tiếng Việt cho `prompt` và `explanation`; chưa sửa JSON/schema.
+- [x] Được duyệt bổ sung ba trường tùy chọn cho câu grammar; đã cập nhật type phía mobile và giao diện hỗ trợ bản Việt kèm prompt tiếng Anh/nghĩa câu, fallback bản tiếng Anh khi thiếu.
 - [x] Xác minh cuối: `npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` — 3 suites, 7 tests pass.
-- [ ] Chuỗi học vẫn bằng tiếng Anh nếu không có nguồn dịch: nội dung từ vựng Oxford (5.946 mục chưa có trường bản dịch tiếng Việt), câu hỏi/giải thích grammar do server trả về, và câu trả lời do AI tạo. Không tự dịch dữ liệu Oxford hoặc thay đổi JSON/API.
+- [ ] Nội dung Oxford (5.946 mục) và câu trả lời do AI tạo vẫn giữ nguyên tiếng Anh; câu grammar cũ không có các trường Việt tùy chọn vẫn dùng được với nội dung tiếng Anh gốc.
 
 ## Bổ sung Giai đoạn 2C (2026-12-06)
 - [x] Chế độ danh sách từ vựng đã lưu hiện nút quay lại ở góc trái; gọi `router.back()` khi có lịch sử, nếu không thì quay về tab Từ vựng. Không đổi nội dung hoặc logic dữ liệu Oxford/bookmark.
@@ -62,7 +62,14 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 - Bookmark trên trang chi tiết từ đã được nối với API hiện tại trong Giai đoạn 1.
 - Tài khoản mới có thể chưa có flashcard đến hạn; cần chờ SRS hoặc dùng tài khoản thử riêng để đặt `dueAt` về quá khứ.
 - Nội dung `past_continuous` mới và các lỗi rà soát trong `mobile/data/tenses.ts` vẫn chờ chủ dự án duyệt; không thuộc nhiệm vụ này.
-- Giai đoạn 2B đã được code/kiểm tra; còn chờ quyết định về trường dịch câu hỏi grammar phía server và kiểm tra UI trên điện thoại.
+- Giai đoạn 2C và phần mobile của 2D đã hoàn tất; chờ chủ dự án duyệt nội dung tại `server/content/review-vi.md` và kiểm tra ứng dụng trên điện thoại.
+
+## Bổ sung Giai đoạn 2D (2026-12-06)
+- [x] Kiểu `Question` có `promptVi`, `explanationVi`, `sentenceVi` tùy chọn; mock có mẫu câu song ngữ.
+- [x] Game ưu tiên hướng dẫn tiếng Việt, hiển thị prompt tiếng Anh và nghĩa câu nếu có; phần giải thích dùng tiếng Việt trước, fallback tiếng Anh; đáp án/chấm điểm giữ nguyên tiếng Anh.
+- [x] Chuỗi cố định game, kết quả, ôn tập/flashcard được rà soát tiếng Việt; nghĩa, ví dụ và từ Oxford vẫn giữ tiếng Anh.
+- [x] Helper chọn bản hiển thị và kiểm tra đáp án có Jest; xác minh `npx.cmd tsc --noEmit` pass, Jest — 4 suites, 10 tests pass.
+- [ ] Chờ duyệt 15 mẫu dịch ở `server/content/review-vi.md` trước khi seed dữ liệu Firebase thật.
 
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng `firebase@11.10.0`: bản mới nhất kéo `@firebase/ai` yêu cầu Node `>=24.12.0`, trong khi môi trường hiện dùng Node 22.
