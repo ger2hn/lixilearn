@@ -11,5 +11,6 @@ describe("Oxford vocabulary difficulty levels", () => {
       counts.set(word.level, (counts.get(word.level) ?? 0) + 1);
     }
     expect([...counts.values()].reduce((sum, count) => sum + count, 0)).toBe(5946);
+    expect([...counts.values()]).toEqual([1487, 1486, 1487, 1486]);
   });
 });

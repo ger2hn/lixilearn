@@ -15,7 +15,7 @@ Cập nhật lần cuối: 07/12/2026
 | /server | Copilot | feat/server | [x] xong | ML `/predict` đã tích hợp vào `/recommend`; 50 test Emulator pass, 0 skipped. |
 | /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Pipeline hoàn tất; không sửa `/ml-service` trong giai đoạn tích hợp này. |
 | ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng `rf_tuned_app`; xem ml-service/PROGRESS.md. |
-| Tích hợp local | Codex | feat/integration | [~] Phần C đã code, chờ chủ dự án xem xét | Các phần trước C đã có; C hiện có API /sessions, UI lịch sử bộ câu hỏi và test Emulator 79/79 pass. Chưa kiểm tra trên thiết bị thật. Phần D chưa bắt đầu. |
+| Local integration | Codex | feat/integration | [x] Parts C and D implemented; awaiting owner review | D adds internal Oxford levels, session-based topic progress/unlocks, and level-based generation. Emulator: 21 suites/85 tests pass, 0 skipped. No device validation yet. |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
 
@@ -80,10 +80,14 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 
 - (07/12/2026) Phần C thêm session snapshot cho bộ câu hỏi; attempts/SRS vẫn độc lập. Kiểm chứng qua Emulator gồm Rules, UID isolation, replay và delete. UI chưa được thử trên thiết bị thật.
 
+
+- (2026-12-07) Part D assigns 5,946 Oxford words to four internal relative levels; these are heuristic rankings, not official CEFR labels. Progress/unlocks derive from sessions at an 80% threshold. Device flow and real Gemini key are unverified.
+
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|
+| 07/12/2026 | Codex | Part D implemented: four internal levels for 5,946 Oxford words, 80% progression, fresh sets by topic/level, higher-level Gemini path; mobile Jest 12 suites/32 tests, server typecheck, Emulator 21 suites/85 tests pass, 0 skipped. | Awaiting owner review/device check; vocabulary levels are heuristic, not official CEFR. |
 | 07/12/2026 | Codex | Hoàn thành code Phần C: API /sessions, lịch sử bộ câu hỏi trên tab Ôn tập, snapshot/replay/delete và ưu tiên câu mới; mobile 11 suites/30 tests, server Emulator 20 suites/79 tests đều pass, 0 skipped. | Chờ chủ dự án xem xét Phần C và kiểm tra UI trên thiết bị; chưa bắt đầu Phần D. |
 | 06/12/2026 | Antigravity | Hoàn thành Phần 3D (server + mobile): hoàn thiện `POST /api/practice/generate`, `GET /api/history`, kiểm tra tự động câu AI, lưu `generatedQuestions`/`generatedPassages`, `itemSource` trên `attempts`, UI "AI tạo đề" + đọc hiểu + "Báo câu sai" ở Ôn tập/Game và Lịch sử làm bài ở Profile. Server: `typecheck` pass, 18 suites/72 tests Emulator pass (0 skipped). Mobile: `tsc --noEmit` pass, 10 suites/26 tests Jest pass (0 skipped). | Chủ dự án thử trên điện thoại thật, kiểm thử với `GEMINI_API_KEY` thật, duyệt `server/content/review-vi.md` và tự chạy seed Firebase thật khi sẵn sàng. |
 | 06/12/2026 | Codex | Bổ sung 2C: nút quay lại danh sách từ đã lưu (`d19a41e`). Bổ sung 2D: ba trường bản dịch tùy chọn, 104 câu grammar, 15 mẫu duyệt, UI/mock/test; `validate:content` 13/104, typecheck pass, 13 suites/53 tests Emulator pass, seed Emulator giữ `reviewed:true` và tổng 104 questions/13 lessons. | Chủ dự án đọc `server/content/review-vi.md`, duyệt ba câu nguồn cần rà soát và tự chạy seed Firebase thật sau khi duyệt; thử app trên điện thoại. |

@@ -64,6 +64,9 @@ Agent vừa hoàn thành một giai đoạn được cập nhật HANDOFF.md ở
 
 ## Kiến trúc dữ liệu
 - Từ vựng Oxford nằm trong mobile/assets/json/oxford_words (theo chữ cái); server chỉ lưu `wordId`.
+  Mức từ vựng 1–4 là đánh giá tương đối nội bộ (tần suất trong định nghĩa/ví dụ Oxford, độ dài,
+  âm tiết ước lượng và cấu tạo từ), không phải CEFR chính thức. Ánh xạ theo wordId nằm riêng ở
+  `mobile/data/vocabulary-levels.json`; giữ nguyên các file Oxford nguồn.
 - **wordId phải cố định.** Giai đoạn 0 đã gán trường `id` cố định vào từng từ trong JSON bằng script:
   slug(từ)_slug(loại từ), trùng thì thêm hậu tố _2, _3 theo thứ tự xuất hiện. Chỉ gồm chữ thường, số,
   dấu gạch dưới (không có "/" vì dùng làm id Firestore). App dùng `id` trong JSON, không tạo theo chỉ số mảng.
@@ -99,8 +102,8 @@ Agent vừa hoàn thành một giai đoạn được cập nhật HANDOFF.md ở
   `sentenceVi` (tùy chọn, nghĩa tiếng Việt của câu tiếng Anh đang được hỏi).
   id câu hỏi tất định (hash từ nội dung) để seed chạy lại không nhân đôi.
   Câu hỏi từ vựng KHÔNG nằm trong Firestore (do mobile tự sinh, xem "Nguồn nội dung học").
-- generatedQuestions/{id}, generatedPassages/{id} (Phần 3D): câu ngữ pháp/đọc hiểu do AI tạo đã qua kiểm tra
-  tự động (`id` là hash ổn định của đề + đáp án chuẩn hóa, `source: "ai"`, `lessonId`, `passageId` tùy chọn,
+- generatedQuestions/{id}, generatedPassages/{id} (Phần 3D/D): câu ngữ pháp/đọc hiểu do AI tạo đã qua kiểm tra
+  tự động (`id` là hash ổn định của đề + đáp án chuẩn hóa, `source: "ai"`, `lessonId`, `passageId`, `level` tùy chọn,
   không dùng cờ `reviewed`). Đoạn đọc hiểu dài 80–150 từ. Client bị chặn đọc/ghi trực tiếp qua Rules.
 Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
 
@@ -120,9 +123,12 @@ Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
 - GET  /words/progress
 - PUT  /words/:wordId/bookmark {bookmarked}
 - GET  /lessons?skill=&topic=&level=   GET /questions?lessonId=   (chỉ ngữ pháp; question có thể trả thêm `promptVi`, `explanationVi`, `sentenceVi`, đều tùy chọn)
-- POST /practice/generate {source, savedItems?, lessonId?, count, gameTypes}
-      -> (3D) sinh bộ câu ngữ pháp/đọc hiểu bằng Gemini có kiểm tra tự động, lưu `generatedQuestions`/`generatedPassages`;
-         lỗi/thiếu key/không đạt thì fallback sang câu có sẵn (`generatedBy: "fallback"`).
+- GET  /practice/progress              -> cấp đã hoàn thành (80% trở lên), điểm tốt nhất mỗi cấp và cấp tiếp theo
+                                           theo topic/session của uid.
+- POST /practice/generate {source, savedItems?, lessonId?, level?, count, gameTypes}
+      -> sinh bộ câu ngữ pháp/đọc hiểu bằng Gemini có kiểm tra tự động, lưu `generatedQuestions`/`generatedPassages`;
+         level 1 dùng nội dung có sẵn; level 2–4 tăng độ khó và loại câu trùng cấp thấp hơn. Nếu cấp cao lỗi/thiếu key/
+         không đạt thì trả fallback rỗng để mobile báo cấp đang cập nhật, không dùng câu cấp thấp.
 - POST /sessions {source, mode, gameTypes, topic?, lessonId?, level?, title, questions}
       -> lưu snapshot một bộ câu khi hoàn tất; tối đa 20 câu, metadata và kết quả do server xác thực.
 - GET  /sessions?limit=&cursor=       -> tóm tắt session của uid, mới nhất trước, limit tối đa 30.

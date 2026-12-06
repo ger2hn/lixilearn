@@ -58,4 +58,13 @@ describe("local vocabulary questions", () => {
     );
     expect(new Set([...first, ...second].map((question) => question.id)).size).toBeGreaterThan(20);
   });
+
+  it("generates only words assigned to the selected level", () => {
+    const words = [
+      { ...word, id: "basic_verb", level: 1 as const },
+      { ...word, id: "advanced_verb", level: 4 as const },
+    ];
+    expect(generateVocabularyQuestions(words, undefined, "arrange_sentence", { level: 4 }))
+      .toMatchObject([{ itemId: "advanced_verb", level: 4 }]);
+  });
 });

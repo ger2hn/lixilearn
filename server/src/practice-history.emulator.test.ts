@@ -441,5 +441,53 @@ describe.skipIf(!emulatorTest)("Practice generation and history (Emulator)", () 
       expect(invalid.body.generatedBy).toBe("fallback");
       expect(invalid.body.fallbackReason).toBe("no_valid_questions");
     }
+
+    resetPracticeRateLimits();
+    const levelTwoInput = {
+      source: "topic",
+      lessonId: "present_simple",
+      level: 2,
+      count: 1,
+      gameTypes: ["multiple_choice"],
+    };
+    setPracticeModelForTests(async () => ({
+      questions: [{
+        gameType: "multiple_choice",
+        prompt: "She ___ to work every day.",
+        options: ["walks", "walk"],
+        answer: "walks",
+        explanation: "Third-person singular takes -s.",
+        explanationVi: "Ngôi thứ ba số ít thêm -s.",
+      }],
+    }));
+    const duplicate = await request(app)
+      .post("/api/practice/generate")
+      .set("Authorization", `Bearer ${userA.idToken}`)
+      .send(levelTwoInput);
+    expect(duplicate.body.generatedBy).toBe("fallback");
+    expect(duplicate.body.questions).toEqual([]);
+
+    setPracticeModelForTests(async () => ({
+      questions: [{
+        gameType: "multiple_choice",
+        prompt: "By noon, the team ___ the revised proposal.",
+        options: ["had completed", "has completing"],
+        answer: "had completed",
+        explanation: "Past perfect marks completion before another past time.",
+        explanationVi: "Quá khứ hoàn thành diễn tả việc đã xong trước một mốc quá khứ.",
+      }],
+    }));
+    const generatedLevelTwo = await request(app)
+      .post("/api/practice/generate")
+      .set("Authorization", `Bearer ${userA.idToken}`)
+      .send(levelTwoInput);
+    expect(generatedLevelTwo.body.generatedBy).toBe("ai");
+    expect(generatedLevelTwo.body.questions[0].level).toBe(2);
+    createdQuestionIds.push(generatedLevelTwo.body.questions[0].id);
+    const savedLevelTwo = await db
+      .collection("generatedQuestions")
+      .doc(generatedLevelTwo.body.questions[0].id)
+      .get();
+    expect(savedLevelTwo.get("level")).toBe(2);
   }, 20_000);
 });

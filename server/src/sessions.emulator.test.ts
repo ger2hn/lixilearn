@@ -149,6 +149,16 @@ describe.skipIf(!emulatorTest)("Question sessions (Auth/Firestore Emulator)", ()
     expect(secondPage.body.items).toHaveLength(1);
     expect(secondPage.body.nextCursor).toBeNull();
 
+    const progress = await request(app)
+      .get("/api/practice/progress")
+      .set("Authorization", `Bearer ${userA.idToken}`);
+    expect(progress.status).toBe(200);
+    expect(progress.body).toContainEqual(expect.objectContaining({
+      topicId: "present_simple",
+      levelsCompleted: [],
+      nextLevelAvailable: 1,
+    }));
+
     const detail = await request(app)
       .get(`/api/sessions/${id1}`)
       .set("Authorization", `Bearer ${userA.idToken}`);
@@ -209,4 +219,34 @@ describe.skipIf(!emulatorTest)("Question sessions (Auth/Firestore Emulator)", ()
       (await request(app).get(`/api/sessions/${idB}`).set("Authorization", `Bearer ${userB.idToken}`)).status,
     ).toBe(200);
   }, 30_000);
+
+  it("unlocks level two at the 80 percent threshold and isolates topic progress by uid", async () => {
+    const sessionId = `level_${randomUUID()}`;
+    const topicId = `level_topic_${randomUUID()}`;
+    const body = {
+      ...sessionBody(sessionId, "Level one result"),
+      level: 1,
+      lessonId: topicId,
+    };
+    body.questions = [body.questions[0]];
+    const create = await request(app)
+      .post("/api/sessions")
+      .set("Authorization", `Bearer ${userA.idToken}`)
+      .send(body);
+    expect(create.status).toBe(201);
+
+    const userAProgress = await request(app)
+      .get("/api/practice/progress")
+      .set("Authorization", `Bearer ${userA.idToken}`);
+    expect(userAProgress.body).toContainEqual(expect.objectContaining({
+      topicId,
+      levelsCompleted: [1],
+      nextLevelAvailable: 2,
+    }));
+    const userBProgress = await request(app)
+      .get("/api/practice/progress")
+      .set("Authorization", `Bearer ${userB.idToken}`);
+    expect(userBProgress.status).toBe(200);
+    expect(userBProgress.body).not.toContainEqual(expect.objectContaining({ topicId }));
+  });
 });

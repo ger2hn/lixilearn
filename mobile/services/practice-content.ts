@@ -58,6 +58,7 @@ export async function getPracticeQuestions(
   source: string,
   gameType: "multiple_choice" | "fill_blank" | "arrange_sentence" | null,
   letter: string | null,
+  level = 1,
 ): Promise<{ questions: PlayableQuestion[]; allGrammarQuestionsCompleted: boolean }> {
   let questions: PlayableQuestion[];
   if (skill === "vocabulary") {
@@ -73,12 +74,15 @@ export async function getPracticeQuestions(
       );
       words = words.filter((word) => savedIds.has(word.id));
     }
-    const recentIds = source === "random"
+    const recentIds = source === "random" || source === "level_path"
       ? await getRecentlyPracticedItemIds("vocab", lesson.id)
       : undefined;
     questions = generateVocabularyQuestions(words, letter ?? undefined, gameType ?? undefined, {
-      ...(source === "random" ? { seed: `${Date.now()}-${Math.random()}` } : {}),
+      ...(source === "random" || source === "level_path"
+        ? { seed: `${Date.now()}-${Math.random()}` }
+        : {}),
       ...(recentIds ? { recentlySeenIds: recentIds } : {}),
+      level: level as 1 | 2 | 3 | 4,
     });
   } else {
     const recentIds = await getRecentlyPracticedItemIds("grammar", lesson.id);
@@ -104,7 +108,9 @@ export async function getPracticeQuestions(
     return { questions: requestedTypeQuestions, allGrammarQuestionsCompleted: false };
   }
 
-  const completedIds = new Set(await getCompletedGrammarQuestionIds());
+  const completedIds = source === "level_path"
+    ? new Set<string>()
+    : new Set(await getCompletedGrammarQuestionIds());
   const availableQuestions = requestedTypeQuestions.filter(
     (question) => !completedIds.has(question.id),
   );

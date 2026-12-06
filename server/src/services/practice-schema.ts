@@ -22,6 +22,7 @@ export const practiceGenerateSchema = z
       .max(20)
       .optional(),
     lessonId: z.string().regex(/^[a-z0-9_]{1,64}$/).optional(),
+    level: z.number().int().min(1).max(4).optional(),
     count: z.number().int().min(1).max(10),
     gameTypes: z.array(z.enum(practiceGameTypes)).min(1).max(4),
   })
@@ -46,6 +47,12 @@ export const practiceGenerateSchema = z
       context.addIssue({
         code: z.ZodIssueCode.custom,
         message: "savedItems is required when source is saved",
+      });
+    }
+    if (value.level !== undefined && value.source !== "topic") {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "level is available only for a selected topic",
       });
     }
   });

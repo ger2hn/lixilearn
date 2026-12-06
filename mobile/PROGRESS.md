@@ -157,8 +157,10 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Xác minh: npx.cmd tsc --noEmit pass; Jest 11 suites, 30 tests pass. Server npm.cmd run typecheck pass; với Firebase Emulator: 20 suites, 79 tests pass, 0 skipped.
 - [ ] Chưa kiểm tra giao diện và luồng làm lại/xóa trên thiết bị thật.
 
-## Phần D: Phân cấp từ vựng và lộ trình chủ đề (2026-12-07)
-- [x] Phân cấp đủ 5.946 mục theo ID ổn định thành 4 cấp tương đối dựa trên tần suất xuất hiện trong định nghĩa/ví dụ Oxford, số âm tiết ước lượng, độ dài và cấu tạo từ; phân bố lần lượt 1.487/1.486/1.487/1.486. Đây là mức nội bộ, không phải CEFR chính thức; bảng mức riêng nên không sửa nội dung Oxford gốc.
-- [x] Gắn mức vào `VocabularyWord` và câu hỏi từ vựng; test xác nhận đủ mọi từ có mức 1–4.
-- [ ] Còn lại: luồng cấp độ ở kết quả/chọn chủ đề, progress API, grammar AI level 2+, mock và test tích hợp.
-- [x] Xác minh phân cấp hiện tại: `npx.cmd tsc --noEmit` pass; Jest 12 suites/31 tests pass.
+## Part D: vocabulary levels and topic progression (2026-12-07)
+- [x] Assigned all 5,946 stable Oxford word IDs to four relative levels using frequency in Oxford definitions/examples, estimated syllables, length, and morphology; counts are 1,487/1,486/1,487/1,486. This is an internal ranking, not official CEFR; source Oxford files remain unchanged.
+- [x] Added levels to VocabularyWord and local vocabulary questions; coverage test verifies all words.
+- [x] Added practice progress API/mock, topic/level list and 80% unlock; results can start a fresh set at the same topic/level or select another topic.
+- [x] Grammar level 1 uses curated content; levels 2-4 request Gemini, persist level to attempt/session and show an updating state instead of lower-level fallback.
+- [x] Verified: mobile tsc passes; Jest 12 suites/32 tests pass. Server typecheck passes; Firebase Emulator 21 suites/85 tests pass, 0 skipped.
+- [ ] Manual device flow and real Gemini key remain unverified.

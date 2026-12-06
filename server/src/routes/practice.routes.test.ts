@@ -4,6 +4,7 @@ import { app } from "../app";
 import { auth } from "../firebase";
 import { resetPracticeRateLimits } from "../services/practice-rate-limit";
 import { generatePracticeSet } from "../services/practice.service";
+import { getPracticeProgress } from "../services/practice-progress";
 
 vi.mock("../firebase", () => ({
   auth: { verifyIdToken: vi.fn() },
@@ -13,9 +14,13 @@ vi.mock("../firebase", () => ({
 vi.mock("../services/practice.service", () => ({
   generatePracticeSet: vi.fn(),
 }));
+vi.mock("../services/practice-progress", () => ({
+  getPracticeProgress: vi.fn(),
+}));
 
 const verifyIdToken = vi.mocked(auth.verifyIdToken);
 const generateMock = vi.mocked(generatePracticeSet);
+const progressMock = vi.mocked(getPracticeProgress);
 
 function decodedToken(uid: string) {
   return {
@@ -40,6 +45,23 @@ describe("POST /api/practice/generate validation and rate limit", () => {
       passages: [],
       questions: [],
     });
+    progressMock.mockResolvedValue([]);
+  });
+
+  it("returns only the authenticated user's topic progress", async () => {
+    verifyIdToken.mockResolvedValue(decodedToken("user-1"));
+    progressMock.mockResolvedValue([{
+      topicId: "present_simple",
+      levelsCompleted: [1],
+      bestScorePerLevel: { 1: 0.9 },
+      nextLevelAvailable: 2,
+    }]);
+    const response = await request(app)
+      .get("/api/practice/progress")
+      .set("Authorization", "Bearer valid");
+    expect(response.status).toBe(200);
+    expect(response.body[0]).toMatchObject({ topicId: "present_simple", nextLevelAvailable: 2 });
+    expect(progressMock).toHaveBeenCalledWith("user-1");
   });
 
   it("rejects unauthenticated requests", async () => {
@@ -66,6 +88,14 @@ describe("POST /api/practice/generate validation and rate limit", () => {
     ).toBe(400);
     expect(
       (await post({ source: "weak", count: 11, gameTypes: ["multiple_choice"] }))
+        .status,
+    ).toBe(400);
+    expect(
+      (await post({ source: "topic", lessonId: "present_simple", level: 5, count: 2, gameTypes: ["multiple_choice"] }))
+        .status,
+    ).toBe(400);
+    expect(
+      (await post({ source: "weak", level: 2, count: 2, gameTypes: ["multiple_choice"] }))
         .status,
     ).toBe(400);
     expect(

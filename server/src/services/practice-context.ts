@@ -184,7 +184,13 @@ export function selectPracticeContexts(
   }
 
   if (input.source === "topic") {
-    return [fromLessonId(input.lessonId ?? "")];
+    const context = fromLessonId(input.lessonId ?? "");
+    if (input.level === undefined) return [context];
+    return [{
+      ...context,
+      level: input.level,
+      ...(input.level > 1 ? { samples: [], fallbackQuestions: [] } : {}),
+    }];
   }
 
   const saved = (input.savedItems ?? []).map((item) =>

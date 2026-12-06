@@ -17,6 +17,7 @@ import type { CompletedGameAnswer } from "@/services/session-playback";
 interface GameEngineProps {
   questions: PlayableQuestion[];
   onChooseAnotherLesson: () => void;
+  onRestartNewSet?: () => void;
   onPerfectGrammarSet?: (questionIds: string[]) => Promise<boolean>;
   onComplete?: (answers: CompletedGameAnswer[]) => Promise<void> | void;
   bannerMessage?: string | null;
@@ -27,6 +28,7 @@ interface PendingAnswer { value: string; correct: boolean; responseTimeMs: numbe
 export default function GameEngine({
   questions,
   onChooseAnotherLesson,
+  onRestartNewSet,
   onPerfectGrammarSet,
   onComplete,
   bannerMessage,
@@ -36,7 +38,6 @@ export default function GameEngine({
   const [isAnswered, setIsAnswered] = useState(false);
   const [wasCorrect, setWasCorrect] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
-  const [suggestNextLesson, setSuggestNextLesson] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [pendingAnswer, setPendingAnswer] = useState<PendingAnswer | null>(
@@ -107,8 +108,7 @@ export default function GameEngine({
       correctCount === questions.length &&
       questions.every((item) => item.skill === "grammar");
     if (isPerfectGrammarSet) {
-      const saved = await onPerfectGrammarSet?.(questions.map((item) => item.id));
-      setSuggestNextLesson(saved === true);
+      await onPerfectGrammarSet?.(questions.map((item) => item.id));
     }
     if (isFinalQuestion && onComplete && !completionSentRef.current) {
       completionSentRef.current = true;
@@ -131,7 +131,6 @@ export default function GameEngine({
     setIsAnswered(false);
     setWasCorrect(false);
     setCorrectCount(0);
-    setSuggestNextLesson(false);
     setSubmitError(null);
     setPendingAnswer(null);
     setCompletedAnswers([]);
@@ -143,9 +142,8 @@ export default function GameEngine({
       <GameResults
         correctCount={correctCount}
         total={questions.length}
-        onRestart={restart}
+        onRestart={onRestartNewSet ?? restart}
         onChooseAnotherLesson={onChooseAnotherLesson}
-        suggestNextLesson={suggestNextLesson}
       />
     );
   }

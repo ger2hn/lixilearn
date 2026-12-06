@@ -119,4 +119,22 @@ describe("selectPracticeContexts", () => {
         ?.id,
     ).toBe("present_simple");
   });
+
+  it("sets the selected difficulty and removes lower-level fallbacks for AI levels", () => {
+    const levelOne = selectPracticeContexts(
+      packages,
+      sentences,
+      [],
+      input({ source: "topic", lessonId: "present_simple", level: 1 }),
+    )[0];
+    const levelThree = selectPracticeContexts(
+      packages,
+      sentences,
+      [],
+      input({ source: "topic", lessonId: "present_simple", level: 3 }),
+    )[0];
+
+    expect(levelOne).toMatchObject({ level: 1, fallbackQuestions: [expect.anything()] });
+    expect(levelThree).toMatchObject({ level: 3, samples: [], fallbackQuestions: [] });
+  });
 });

@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams, type Href } from "expo-router";
 import Header from "@/components/ui/Header";
 import GameEngine from "@/components/game/GameEngine";
 import LessonPickerList from "@/components/game/LessonPickerList";
@@ -15,6 +15,7 @@ import { theme } from "@/constants/theme";
 import { strings } from "@/constants/strings";
 import { api, type Lesson, type PlayableQuestion, type QuestionSession, type Skill } from "@/services/api";
 import { getGeneratedPracticeSession } from "@/services/generated-practice-session";
+import { toPlayableGeneratedQuestions } from "@/services/generated-practice-session";
 import {
   buildCreateSessionInput,
   buildUpdateSessionResultInput,
@@ -36,6 +37,8 @@ export default function GameScreen() {
     gameType: gameTypeParam,
     aiSessionId: aiSessionIdParam,
     replaySessionId: replaySessionIdParam,
+    level: levelParam,
+    freshSetNonce: freshSetNonceParam,
   } = useLocalSearchParams<{
     letter?: string;
     skill?: string;
@@ -44,9 +47,16 @@ export default function GameScreen() {
     gameType?: string;
     aiSessionId?: string;
     replaySessionId?: string;
+    level?: string;
+    freshSetNonce?: string;
   }>();
   const aiSessionId = typeof aiSessionIdParam === "string" ? aiSessionIdParam : "";
   const replaySessionId = typeof replaySessionIdParam === "string" ? replaySessionIdParam : "";
+  const levelValue = Number(levelParam ?? 1);
+  const level = Number.isInteger(levelValue) && levelValue >= 1 && levelValue <= 4
+    ? levelValue as 1 | 2 | 3 | 4
+    : 1;
+  const freshSetNonce = typeof freshSetNonceParam === "string" ? freshSetNonceParam : "";
   const aiSession = useMemo(
     () => (aiSessionId ? getGeneratedPracticeSession(aiSessionId) : undefined),
     [aiSessionId],
@@ -70,6 +80,7 @@ export default function GameScreen() {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [questions, setQuestions] = useState<PlayableQuestion[]>([]);
+  const [gameRunKey, setGameRunKey] = useState(0);
   const [replaySession, setReplaySession] = useState<QuestionSession | null>(null);
   const [isLoadingLessons, setIsLoadingLessons] = useState(true);
   const [isLoadingQuestions, setIsLoadingQuestions] = useState(false);
@@ -122,12 +133,39 @@ export default function GameScreen() {
   }, [loadLessons]);
 
   const loadLessonQuestions = useCallback(async (lesson: Lesson): Promise<void> => {
-    setSelectedLesson(lesson);
+    const currentLesson = { ...lesson, level };
+    setSelectedLesson(currentLesson);
     setQuestions([]);
     setQuestionsError(null);
     setIsLoadingQuestions(true);
     try {
-      const result = await getPracticeQuestions(lesson, skill, source, gameType, letter);
+      if (skill === "grammar" && level > 1) {
+        const response = await api.generatePractice({
+          source: "topic",
+          lessonId: lesson.id,
+          level,
+          count: 10,
+          gameTypes: ["multiple_choice", "fill_blank", "arrange_sentence"],
+        });
+        const generated = response.generatedBy === "ai"
+          ? toPlayableGeneratedQuestions(response)
+          : [];
+        if (generated.length === 0) {
+          setQuestionsError(strings.game.levelUpdating);
+          return;
+        }
+        setQuestions(generated.map((question) => ({ ...question, level })));
+        setGameRunKey((previous) => previous + 1);
+        return;
+      }
+      const result = await getPracticeQuestions(
+        currentLesson,
+        skill,
+        source,
+        gameType,
+        letter,
+        level,
+      );
       if (result.questions.length === 0) {
         setQuestionsError(
           result.allGrammarQuestionsCompleted
@@ -139,44 +177,42 @@ export default function GameScreen() {
         return;
       }
       setQuestions(result.questions);
+      setGameRunKey((previous) => previous + 1);
     } catch (error) {
       setQuestionsError(
-        error instanceof Error ? error.message : strings.game.questionsLoadFailed,
+        skill === "grammar" && level > 1
+          ? strings.game.levelUpdating
+          : error instanceof Error ? error.message : strings.game.questionsLoadFailed,
       );
     } finally {
       setIsLoadingQuestions(false);
     }
-  }, [gameType, letter, skill, source]);
+  }, [gameType, letter, level, skill, source]);
 
   const returnToLessons = (): void => {
-    if (aiSessionId) {
-      router.back();
-      return;
-    }
-    setSelectedLesson(null);
-    setQuestions([]);
-    setQuestionsError(null);
+    router.push("/practice/topics" as Href);
   };
 
   useEffect(() => {
     const lesson = lessons.find((item) => item.id === lessonId);
-    if (lessonId && lesson && autoLoadedLessonId.current !== lessonId) {
-      autoLoadedLessonId.current = lessonId;
+    const autoLoadKey = `${lessonId ?? ""}:${level}:${freshSetNonce}`;
+    if (lessonId && lesson && autoLoadedLessonId.current !== autoLoadKey) {
+      autoLoadedLessonId.current = autoLoadKey;
       void loadLessonQuestions(lesson);
     }
-  }, [lessonId, lessons, loadLessonQuestions]);
+  }, [freshSetNonce, lessonId, lessons, level, loadLessonQuestions]);
 
   useEffect(() => {
     if (
       skill === "vocabulary" &&
-      ["due", "saved_vocabulary", "random"].includes(source) &&
-      autoLoadedVocabularySource.current !== source &&
+      ["due", "saved_vocabulary", "random", "level_path"].includes(source) &&
+      autoLoadedVocabularySource.current !== `${source}:${level}:${freshSetNonce}` &&
       lessons.length === 1
     ) {
-      autoLoadedVocabularySource.current = source;
+      autoLoadedVocabularySource.current = `${source}:${level}:${freshSetNonce}`;
       void loadLessonQuestions(lessons[0]);
     }
-  }, [lessons, loadLessonQuestions, skill, source]);
+  }, [freshSetNonce, lessons, level, loadLessonQuestions, skill, source]);
 
   const handlePerfectGrammarSet = async (questionIds: string[]): Promise<boolean> => {
     try {
@@ -186,6 +222,30 @@ export default function GameScreen() {
       console.error(strings.review.practiceProgressSaveFailed, error);
       return false;
     }
+  };
+
+  const startFreshSet = (): void => {
+    const currentSkill = replaySession?.source === "vocab"
+      ? "vocabulary"
+      : replaySession ? "grammar" : questions[0]?.skill ?? skill;
+    const currentLessonId = replaySession?.lessonId ?? selectedLesson?.id ?? lessonId;
+    const currentLevel = Number(replaySession?.level ?? selectedLesson?.level ?? questions[0]?.level ?? level);
+    const currentLetter = replaySession?.topic && /^[A-Z]$/.test(replaySession.topic)
+      ? replaySession.topic
+      : letter;
+    setReplaySession(null);
+    router.replace({
+      pathname: "/game",
+      params: {
+        skill: currentSkill,
+        source: "level_path",
+        ...(currentLessonId ? { lessonId: currentLessonId } : {}),
+        level: String(currentLevel),
+        gameType: replaySession?.gameTypes[0] ?? gameType ?? "multiple_choice",
+        ...(currentLetter ? { letter: currentLetter } : {}),
+        freshSetNonce: String(Date.now()),
+      },
+    });
   };
 
   const handleSessionComplete = useCallback(async (
@@ -210,9 +270,11 @@ export default function GameScreen() {
         source: sessionSource,
         mode: aiSessionId ? "ai" : "practice",
         gameTypes: [...new Set(questions.map((question) => question.gameType))],
-        topic: letter ?? selectedLesson?.topic ?? questions[0]?.topic,
+        topic: skill === "vocabulary"
+          ? letter ?? "Oxford"
+          : selectedLesson?.topic ?? questions[0]?.topic,
         lessonId: selectedLesson?.id ?? questions[0]?.lessonId,
-        level: selectedLesson?.level ?? questions[0]?.level,
+        level: questions[0]?.level ?? selectedLesson?.level ?? level,
         title: aiSessionId
           ? strings.sessions.sourceAi
           : skill === "vocabulary"
@@ -234,7 +296,7 @@ export default function GameScreen() {
         // Lưu session không được chặn trang kết quả.
       }
     }
-  }, [aiSessionId, letter, questions, replaySession, selectedLesson, skill]);
+  }, [aiSessionId, letter, level, questions, replaySession, selectedLesson, skill]);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -282,9 +344,11 @@ export default function GameScreen() {
         </View>
       ) : questions.length > 0 ? (
         <GameEngine
+          key={gameRunKey}
           questions={questions}
           onChooseAnotherLesson={returnToLessons}
           onComplete={handleSessionComplete}
+          onRestartNewSet={startFreshSet}
           onPerfectGrammarSet={
             aiSession?.generatedBy === "ai" ? undefined : handlePerfectGrammarSet
           }

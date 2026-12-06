@@ -19,6 +19,7 @@ import {
   checkPassage,
   generatedPassageId,
   generatedQuestionId,
+  normalizeText,
   type CheckedPassage,
   type CheckedQuestion,
 } from "./question-check";
@@ -271,6 +272,44 @@ function dedupe(questions: PreparedQuestion[]): PreparedQuestion[] {
   return unique;
 }
 
+interface LowerLevelQuestion {
+  promptKey: string;
+  prompt: string;
+  answer: string;
+}
+
+async function loadLowerLevelQuestions(
+  contexts: PracticeLessonContext[],
+  level: number,
+): Promise<LowerLevelQuestion[]> {
+  const documents = await Promise.all(contexts.map(async (context) => {
+    const [curated, generated] = await Promise.all([
+      db.collection("questions").where("lessonId", "==", context.id).get(),
+      db.collection("generatedQuestions").where("lessonId", "==", context.id).get(),
+    ]);
+    return [...curated.docs, ...generated.docs].filter((document) => {
+      const value = document.data().level;
+      const existingLevel = typeof value === "number" ? value : Number(value ?? 1);
+      return existingLevel < level;
+    });
+  }));
+  return documents.flat().flatMap((document) => {
+    const data = document.data();
+    return typeof data.prompt === "string" && typeof data.answer === "string"
+      ? [{ promptKey: normalizeText(data.prompt), prompt: data.prompt, answer: data.answer }]
+      : [];
+  });
+}
+
+function excludeLowerLevelDuplicates(
+  questions: PreparedQuestion[],
+  lowerLevelPrompts: ReadonlySet<string>,
+): PreparedQuestion[] {
+  return questions.filter((item) =>
+    !lowerLevelPrompts.has(normalizeText(item.question.prompt)),
+  );
+}
+
 function buildSchemaExample(gameTypes: readonly string[]): string {
   const hasReading = gameTypes.includes("reading");
   const examples: Record<string, unknown>[] = [];
@@ -358,6 +397,9 @@ function buildPrompt(
       }));
       return [
         `Bài ${context.title} (${context.id}), cấp ${String(context.level)}.`,
+        typeof context.level === "number" && context.level > 1
+          ? `Độ khó cấp ${String(context.level)}: tạo câu mới khó hơn cấp trước, tăng độ dài và bẫy ngữ pháp nhẹ từ cấp 2; dùng cấu trúc phức tạp hơn ở cấp 3–4.`
+          : "",
         context.content.slice(0, 1_500),
         samples.length
           ? `Câu mẫu: ${JSON.stringify(samples)}`
@@ -558,15 +600,25 @@ export async function generatePracticeSet(
     input,
   );
   const requested = new Set(input.gameTypes);
+  const lowerLevelQuestions = input.level && input.level > 1
+    ? await loadLowerLevelQuestions(contexts, input.level)
+    : [];
+  const lowerLevelPrompts = new Set(lowerLevelQuestions.map((question) => question.promptKey));
+  const avoidPrompts = lowerLevelQuestions.map(
+    (question) => `${question.prompt} (đáp án: ${question.answer})`,
+  );
   let accepted: PreparedQuestion[] = [];
   let hadValidModelResponse = false;
   try {
     const rawFirst = await requestModel(
-      buildPrompt(contexts, input.gameTypes, input.count, []),
+      buildPrompt(contexts, input.gameTypes, input.count, avoidPrompts),
     );
     hadValidModelResponse = true;
     accepted = dedupe(
-      filterBatch(rawFirst, requested, contexts, "initial"),
+      excludeLowerLevelDuplicates(
+        filterBatch(rawFirst, requested, contexts, "initial"),
+        lowerLevelPrompts,
+      ),
     );
   } catch (error) {
     if (error instanceof HttpError) {
@@ -593,11 +645,14 @@ export async function generatePracticeSet(
           contexts,
           input.gameTypes,
           input.count - accepted.length,
-          accepted.map((item) => item.question.prompt),
+          [...avoidPrompts, ...accepted.map((item) => item.question.prompt)],
         ),
       );
       hadValidModelResponse = true;
-      const more = filterBatch(rawRetry, requested, contexts, "retry");
+      const more = excludeLowerLevelDuplicates(
+        filterBatch(rawRetry, requested, contexts, "retry"),
+        lowerLevelPrompts,
+      );
       accepted = dedupe([...accepted, ...more]);
     } catch (error) {
       if (error instanceof HttpError) {

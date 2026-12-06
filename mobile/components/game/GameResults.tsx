@@ -9,7 +9,6 @@ interface GameResultsProps {
   total: number;
   onRestart: () => void;
   onChooseAnotherLesson: () => void;
-  suggestNextLesson?: boolean;
 }
 
 export default function GameResults({
@@ -17,7 +16,6 @@ export default function GameResults({
   total,
   onRestart,
   onChooseAnotherLesson,
-  suggestNextLesson = false,
 }: GameResultsProps) {
   return (
     <View style={styles.result}>
@@ -30,22 +28,20 @@ export default function GameResults({
       <Text style={styles.resultText}>
         {strings.game.result(correctCount, total)}
       </Text>
-      {!suggestNextLesson ? (
-        <TouchableOpacity
-          accessibilityRole="button"
-          style={styles.secondaryButton}
-          onPress={onRestart}
-        >
-          <Text style={styles.secondaryButtonText}>{strings.game.restart}</Text>
-        </TouchableOpacity>
-      ) : null}
+      <TouchableOpacity
+        accessibilityRole="button"
+        style={styles.secondaryButton}
+        onPress={onRestart}
+      >
+        <Text style={styles.secondaryButtonText}>{strings.game.restart}</Text>
+      </TouchableOpacity>
       <TouchableOpacity
         accessibilityRole="button"
         style={styles.secondaryButton}
         onPress={onChooseAnotherLesson}
       >
         <Text style={styles.secondaryButtonText}>
-          {suggestNextLesson ? strings.game.nextGrammarLesson : strings.game.chooseAnother}
+          {strings.game.chooseAnotherTopic}
         </Text>
       </TouchableOpacity>
     </View>

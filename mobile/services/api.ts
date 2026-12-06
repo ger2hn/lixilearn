@@ -86,8 +86,16 @@ export interface GeneratePracticeInput {
   source: PracticeGenerateSource;
   savedItems?: SavedGrammarItem[];
   lessonId?: string;
+  level?: 1 | 2 | 3 | 4;
   count: number;
   gameTypes: PracticeGenerateGameType[];
+}
+
+export interface PracticeLevelProgress {
+  topicId: string;
+  levelsCompleted: number[];
+  bestScorePerLevel: Record<number, number>;
+  nextLevelAvailable: number | null;
 }
 
 export interface GeneratedPassage {
@@ -519,9 +527,43 @@ const getMockGeneratedPractice = (
     generatedBy: "ai",
     lessonIds: [input.lessonId ?? "mock-grammar-present-simple"],
     passages: hasPassage ? [mockReadingPassage] : [],
-    questions: filtered,
+    questions: filtered.map((question) => ({
+      ...question,
+      level: input.level ?? question.level,
+    })),
   };
 };
+
+function getMockPracticeProgress(): PracticeLevelProgress[] {
+  const grouped = new Map<string, Map<number, number>>();
+  for (const session of mockSessions) {
+    const topicId = session.source === "vocab"
+      ? "local_oxford_vocabulary"
+      : session.lessonId ?? session.topic;
+    const level = Number(session.level);
+    if (!topicId || !Number.isInteger(level) || level < 1 || level > 4 || session.total < 1) continue;
+    const byLevel = grouped.get(topicId) ?? new Map<number, number>();
+    byLevel.set(level, Math.max(byLevel.get(level) ?? 0, session.correctCount / session.total));
+    grouped.set(topicId, byLevel);
+  }
+  return [...grouped.entries()].map(([topicId, byLevel]) => {
+    const levelsCompleted = [...byLevel.entries()]
+      .filter(([, score]) => score >= 0.8)
+      .map(([level]) => level)
+      .sort((left, right) => left - right);
+    let nextLevelAvailable: number | null = 1;
+    while (nextLevelAvailable !== null && levelsCompleted.includes(nextLevelAvailable) && nextLevelAvailable < 4) {
+      nextLevelAvailable += 1;
+    }
+    if (nextLevelAvailable === 4 && levelsCompleted.includes(4)) nextLevelAvailable = null;
+    return {
+      topicId,
+      levelsCompleted,
+      bestScorePerLevel: Object.fromEntries(byLevel),
+      nextLevelAvailable,
+    };
+  });
+}
 
 const getMockProfile = (): UserProfile => ({ ...mockProfile });
 
@@ -829,6 +871,11 @@ export const api = {
     const queryString = query.toString();
     const suffix = queryString ? `?${queryString}` : "";
     return request<Lesson[]>(`/lessons${suffix}`);
+  },
+
+  getPracticeProgress: async (): Promise<PracticeLevelProgress[]> => {
+    if (isMockMode) return getMockPracticeProgress();
+    return request<PracticeLevelProgress[]>("/practice/progress");
   },
 
   getQuestions: async (lessonId: string): Promise<Question[]> => {

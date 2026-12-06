@@ -95,3 +95,10 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - [x] Giữ /history tương thích và trả header Deprecation: true; cập nhật AGENTS.md và README theo hợp đồng đã duyệt.
 - [x] Kiểm tra: npm.cmd run typecheck pass; test route/service thường quy pass; Firebase Emulator chạy toàn bộ 20 suites, 79 tests, 0 skipped, bao gồm kiểm tra Rules và cô lập UID.
 - [ ] Chưa kiểm tra tích hợp với Firebase project thật (không cần cho giai đoạn này).
+
+## Part D: topic progress and level-based generation (2026-12-07)
+- [x] Added authenticated GET /api/practice/progress; computes best score/completed/next level from sessions with an 80% constant threshold.
+- [x] POST /api/practice/generate accepts levels 1-4. Higher levels use Gemini, exclude lower-level prompt duplicates and do not fall back to curated questions on failure.
+- [x] Added unit and Emulator coverage for unlocking, no duplicates from lower levels, saved AI level, and UID isolation.
+- [x] Verified: npm run typecheck passes; unit mode 16 suites/69 tests pass (5 Emulator suites/16 tests skipped by design); full Firebase Emulator 21 suites/85 tests pass, 0 skipped.
+- [ ] Mobile device flow and real Gemini key remain unverified.
