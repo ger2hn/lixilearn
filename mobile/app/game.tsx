@@ -2,18 +2,19 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   SafeAreaView,
-  ScrollView,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import Header from "@/components/ui/Header";
 import GameEngine from "@/components/game/GameEngine";
+import LessonPickerList from "@/components/game/LessonPickerList";
 import { gameStyles as styles } from "@/components/game/gameStyles";
 import { theme } from "@/constants/theme";
 import { strings } from "@/constants/strings";
 import type { Lesson, PlayableQuestion, Skill } from "@/services/api";
+import { getGeneratedPracticeSession } from "@/services/generated-practice-session";
 import { markGrammarQuestionsCompleted } from "@/services/grammar-practice-progress";
 import {
   getPracticeLessons,
@@ -27,13 +28,20 @@ export default function GameScreen() {
     lessonId,
     source: sourceParam,
     gameType: gameTypeParam,
+    aiSessionId: aiSessionIdParam,
   } = useLocalSearchParams<{
     letter?: string;
     skill?: string;
     lessonId?: string;
     source?: string;
     gameType?: string;
+    aiSessionId?: string;
   }>();
+  const aiSessionId = typeof aiSessionIdParam === "string" ? aiSessionIdParam : "";
+  const aiSession = useMemo(
+    () => (aiSessionId ? getGeneratedPracticeSession(aiSessionId) : undefined),
+    [aiSessionId],
+  );
   const letter = useMemo(() => {
     const value = typeof letterParam === "string" ? letterParam.toUpperCase() : "";
     return /^[A-Z]$/.test(value) ? value : null;
@@ -61,6 +69,15 @@ export default function GameScreen() {
   const autoLoadedVocabularySource = useRef<string | null>(null);
 
   const loadLessons = useCallback(async (): Promise<void> => {
+    if (aiSessionId) {
+      setIsLoadingLessons(false);
+      if (!aiSession || aiSession.questions.length === 0) {
+        setQuestionsError(strings.game.noPlayableQuestions);
+        return;
+      }
+      setQuestions(aiSession.questions);
+      return;
+    }
     setIsLoadingLessons(true);
     setLessonsError(null);
     try {
@@ -72,7 +89,7 @@ export default function GameScreen() {
     } finally {
       setIsLoadingLessons(false);
     }
-  }, [skill, source]);
+  }, [aiSession, aiSessionId, skill, source]);
 
   useEffect(() => {
     void loadLessons();
@@ -106,6 +123,10 @@ export default function GameScreen() {
   }, [gameType, letter, skill, source]);
 
   const returnToLessons = (): void => {
+    if (aiSessionId) {
+      router.back();
+      return;
+    }
     setSelectedLesson(null);
     setQuestions([]);
     setQuestionsError(null);
@@ -160,17 +181,6 @@ export default function GameScreen() {
             <Text style={styles.secondaryButtonText}>{strings.game.tryAgain}</Text>
           </TouchableOpacity>
         </View>
-      ) : lessons.length === 0 ? (
-        <View style={styles.result}>
-          <Text style={styles.resultTitle}>{strings.game.noTopics}</Text>
-          <Text style={styles.resultText}>
-            {source === "saved_grammar"
-              ? strings.game.noSavedGrammar
-              : skill === "grammar"
-                ? strings.game.noGrammar
-                : strings.game.noVocabulary}
-          </Text>
-        </View>
       ) : isLoadingQuestions ? (
         <View style={styles.result}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
@@ -200,29 +210,33 @@ export default function GameScreen() {
         <GameEngine
           questions={questions}
           onChooseAnotherLesson={returnToLessons}
-          onPerfectGrammarSet={handlePerfectGrammarSet}
+          onPerfectGrammarSet={
+            aiSession?.generatedBy === "ai" ? undefined : handlePerfectGrammarSet
+          }
+          bannerMessage={
+            aiSession?.generatedBy === "fallback"
+              ? strings.game.aiFallbackNotice
+              : null
+          }
         />
-      ) : (
-        <ScrollView contentContainerStyle={styles.content}>
+      ) : lessons.length === 0 ? (
+        <View style={styles.result}>
+          <Text style={styles.resultTitle}>{strings.game.noTopics}</Text>
           <Text style={styles.resultText}>
-            {skill === "vocabulary" && letter
-              ? strings.game.chooseLetter(letter)
+            {source === "saved_grammar"
+              ? strings.game.noSavedGrammar
               : skill === "grammar"
-                ? strings.game.chooseGrammar
-                : strings.game.chooseTopic}
+                ? strings.game.noGrammar
+                : strings.game.noVocabulary}
           </Text>
-          {lessons.map((lesson) => (
-            <TouchableOpacity
-              key={lesson.id}
-              accessibilityRole="button"
-              style={styles.lessonCard}
-              onPress={() => void loadLessonQuestions(lesson)}
-            >
-              <Text style={styles.lessonTitle}>{lesson.title ?? lesson.topic}</Text>
-              <Text style={styles.resultText}>{strings.game.lessonLevel(lesson.level)}</Text>
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
+        </View>
+      ) : (
+        <LessonPickerList
+          lessons={lessons}
+          skill={skill}
+          letter={letter}
+          onSelectLesson={(lesson) => void loadLessonQuestions(lesson)}
+        />
       )}
     </SafeAreaView>
   );

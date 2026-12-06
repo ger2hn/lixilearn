@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   ScrollView,
@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { useIsFocused } from "@react-navigation/native";
 import { router } from "expo-router";
 import RecommendedReviewList from "@/components/review/RecommendedReviewList";
 import PracticeSourcePicker, {
@@ -14,11 +13,16 @@ import PracticeSourcePicker, {
   type PracticeSource,
 } from "@/components/review/PracticeSourcePicker";
 import { reviewStyles as styles } from "@/components/review/reviewStyles";
-import { getAllVocabularyData } from "@/data/vocabulary";
-import { api, type Lesson, type Recommendation, type WordProgress } from "@/services/api";
-import { getGrammarBookmarks } from "@/services/grammar-bookmarks";
-import { orderByRecommendation } from "@/services/recommendation-order";
+import { useReviewSources } from "@/hooks/useReviewSources";
+import {
+  api,
+  type PracticeGenerateGameType,
+  type PracticeGenerateSource,
+  type WordProgress,
+} from "@/services/api";
+import { saveGeneratedPracticeSession } from "@/services/generated-practice-session";
 import { strings } from "@/constants/strings";
+import { theme } from "@/constants/theme";
 
 interface ReviewPracticeHubProps {
   onStartFlashcards: (items: WordProgress[]) => void;
@@ -29,130 +33,65 @@ export default function ReviewPracticeHub({
 }: ReviewPracticeHubProps) {
   const [source, setSource] = useState<PracticeSource>("due");
   const [mode, setMode] = useState<PracticeMode>("flashcard");
-  const [dueItems, setDueItems] = useState<WordProgress[]>([]);
-  const [savedWordItems, setSavedWordItems] = useState<WordProgress[]>([]);
-  const [grammarBookmarkIds, setGrammarBookmarkIds] = useState<string[]>([]);
-  const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
-  const [recommendationError, setRecommendationError] = useState<string | null>(null);
-  const [selectedLessonId, setSelectedLessonId] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const loadRequestId = useRef(0);
-  const isFocused = useIsFocused();
-  const wordsById = useMemo(
-    () => new Map(getAllVocabularyData().allWords.map((word) => [word.id, word])),
-    [],
-  );
+  const [aiSource, setAiSource] = useState<PracticeGenerateSource>("weak");
+  const [aiCount, setAiCount] = useState(5);
+  const [aiGameTypes, setAiGameTypes] = useState<PracticeGenerateGameType[]>([
+    "multiple_choice",
+    "fill_blank",
+    "reading",
+  ]);
+  const [isGeneratingAi, setIsGeneratingAi] = useState(false);
+  const [aiGenerateError, setAiGenerateError] = useState<string | null>(null);
+  const {
+    dueItems,
+    savedWordItems,
+    grammarBookmarkIds,
+    savedGrammarItems,
+    lessons,
+    savedGrammarLessons,
+    recommendations,
+    recommendationError,
+    recommendedWords,
+    vocabularyCount,
+    selectedLessonId,
+    setSelectedLessonId,
+    isLoading,
+    loadError,
+    loadSources,
+  } = useReviewSources();
 
-  const loadSources = useCallback(async (): Promise<void> => {
-    const requestId = ++loadRequestId.current;
-    setIsLoading(true);
-    setLoadError(null);
-    try {
-      const [due, progress, bookmarks, grammarLessons] = await Promise.all([
-        api.getReviewDue(50),
-        api.getWordProgress(),
-        getGrammarBookmarks(),
-        api.getLessons({ skill: "grammar" }),
-      ]);
-      if (requestId !== loadRequestId.current) return;
-      setDueItems(due.filter((item) => wordsById.has(item.wordId)));
-      setSavedWordItems(
-        progress.filter((item) => item.bookmarked && wordsById.has(item.wordId)),
-      );
-      setGrammarBookmarkIds(bookmarks);
-      setLessons(grammarLessons);
-      setSelectedLessonId((current) =>
-        grammarLessons.some((lesson) => lesson.id === current)
-          ? current
-          : grammarLessons[0]?.id ?? "",
-      );
-
-      try {
-        setRecommendations(await api.getRecommendations());
-        setRecommendationError(null);
-      } catch (error) {
-        setRecommendations([]);
-        setRecommendationError(
-          error instanceof Error ? error.message : strings.review.practiceLoadFailed,
-        );
-      }
-    } catch (error) {
-      if (requestId !== loadRequestId.current) return;
-      setLoadError(
-        error instanceof Error ? error.message : strings.review.practiceLoadFailed,
-      );
-    } finally {
-      if (requestId === loadRequestId.current) setIsLoading(false);
-    }
-  }, [wordsById]);
-
-  useEffect(() => {
-    if (isFocused) void loadSources();
-    return () => {
-      loadRequestId.current += 1;
-    };
-  }, [isFocused, loadSources]);
-
-  const savedGrammarLessons = useMemo(() => {
-    const savedTenseIds = new Set(
-      grammarBookmarkIds
-        .filter((id) => id.startsWith("tense:"))
-        .map((id) => id.slice("tense:".length)),
-    );
-    return lessons.filter((lesson) => savedTenseIds.has(lesson.id));
-  }, [grammarBookmarkIds, lessons]);
-  const orderedDue = useMemo(
-    () => orderByRecommendation(dueItems, recommendations),
-    [dueItems, recommendations],
-  );
-  const recommendedWords = orderedDue.slice(0, 3).flatMap((progress) => {
-    const word = wordsById.get(progress.wordId);
-    return word ? [word] : [];
-  });
-  const vocabularyCount = wordsById.size;
   const selectedProgress = source === "due" ? dueItems : savedWordItems;
   const selectableLessons = source === "saved_grammar" ? savedGrammarLessons : lessons;
   const selectedLesson = selectableLessons.find((lesson) => lesson.id === selectedLessonId);
   const flashcardSource = source === "due" || source === "saved_vocabulary";
-  const sourceCount = source === "due"
-    ? dueItems.length
-    : source === "saved_vocabulary"
-      ? savedWordItems.length
-      : source === "saved_grammar"
-        ? savedGrammarLessons.length
-        : source === "grammar_lesson"
-          ? lessons.length
-          : vocabularyCount;
-  const selectedSourceHasItems = source === "grammar_lesson" || source === "saved_grammar"
-    ? Boolean(selectedLesson)
-    : sourceCount > 0;
-  const canStart = !isLoading && !loadError && selectedSourceHasItems &&
-    (mode !== "flashcard" || flashcardSource);
+  const isAiMode = source === "ai_generate";
+  const aiReady =
+    aiGameTypes.length > 0 &&
+    (aiSource !== "saved" || savedGrammarItems.length > 0) &&
+    (aiSource !== "topic" || Boolean(selectedLesson));
+  const selectedSourceHasItems = isAiMode
+    ? aiReady
+    : source === "grammar_lesson" || source === "saved_grammar"
+      ? Boolean(selectedLesson)
+      : source === "due"
+        ? dueItems.length > 0
+        : source === "saved_vocabulary"
+          ? savedWordItems.length > 0
+          : vocabularyCount > 0;
+  const canStart = !isLoading && !loadError && !isGeneratingAi && selectedSourceHasItems &&
+    (isAiMode || mode !== "flashcard" || flashcardSource);
 
-  const startPractice = (): void => {
-    if (!canStart) return;
-    if (mode === "flashcard") {
-      onStartFlashcards(selectedProgress.slice(0, 20));
-      return;
-    }
-
-    const grammarSource = source === "saved_grammar" || source === "grammar_lesson";
-    router.push({
-      pathname: "/game",
-      params: {
-        skill: grammarSource ? "grammar" : "vocabulary",
-        source,
-        gameType: mode,
-        ...((source === "grammar_lesson" || source === "saved_grammar") && selectedLesson
-          ? { lessonId: selectedLesson.id }
-          : {}),
-      },
-    });
+  const toggleAiGameType = (target: PracticeGenerateGameType): void => {
+    setAiGenerateError(null);
+    setAiGameTypes((current) =>
+      current.includes(target)
+        ? current.filter((item) => item !== target)
+        : [...current, target],
+    );
   };
 
   const chooseSource = (nextSource: PracticeSource): void => {
+    setAiGenerateError(null);
     setSource(nextSource);
     if (nextSource === "grammar_lesson" || nextSource === "saved_grammar") {
       const nextLessons = nextSource === "saved_grammar" ? savedGrammarLessons : lessons;
@@ -167,6 +106,51 @@ export default function ReviewPracticeHub({
     }
   };
 
+  const startPractice = async (): Promise<void> => {
+    if (!canStart) return;
+    if (isAiMode) {
+      setIsGeneratingAi(true);
+      setAiGenerateError(null);
+      try {
+        const result = await api.generatePractice({
+          source: aiSource,
+          ...((aiSource === "saved" || aiSource === "mixed") && savedGrammarItems.length > 0
+            ? { savedItems: savedGrammarItems }
+            : {}),
+          ...(aiSource === "topic" && selectedLesson ? { lessonId: selectedLesson.id } : {}),
+          count: aiCount,
+          gameTypes: aiGameTypes,
+        });
+        if (result.questions.length === 0) {
+          setAiGenerateError(strings.review.aiGenerateFailed);
+          return;
+        }
+        router.push({ pathname: "/game", params: { aiSessionId: saveGeneratedPracticeSession(result) } });
+      } catch (error) {
+        setAiGenerateError(
+          error instanceof Error ? error.message : strings.review.aiGenerateFailed,
+        );
+      } finally {
+        setIsGeneratingAi(false);
+      }
+      return;
+    }
+    if (mode === "flashcard") {
+      onStartFlashcards(selectedProgress.slice(0, 20));
+      return;
+    }
+    const grammarSource = source === "saved_grammar" || source === "grammar_lesson";
+    router.push({
+      pathname: "/game",
+      params: {
+        skill: grammarSource ? "grammar" : "vocabulary",
+        source,
+        gameType: mode,
+        ...(grammarSource && selectedLesson ? { lessonId: selectedLesson.id } : {}),
+      },
+    });
+  };
+
   if (isLoading) {
     return (
       <View style={styles.centered}>
@@ -175,7 +159,6 @@ export default function ReviewPracticeHub({
       </View>
     );
   }
-
   if (loadError) {
     return (
       <View style={styles.centered}>
@@ -207,22 +190,35 @@ export default function ReviewPracticeHub({
         lessons={lessons}
         savedGrammarLessons={savedGrammarLessons}
         selectedLessonId={selectedLessonId}
+        aiSource={aiSource}
+        aiCount={aiCount}
+        aiGameTypes={aiGameTypes}
         onChooseSource={chooseSource}
         onChooseMode={setMode}
         onChooseLesson={setSelectedLessonId}
+        onChooseAiSource={(next) => {
+          setAiGenerateError(null);
+          setAiSource(next);
+        }}
+        onChooseAiCount={setAiCount}
+        onToggleAiGameType={toggleAiGameType}
       />
 
-      {!selectedSourceHasItems ? (
+      {isAiMode && aiGameTypes.length === 0 ? (
+        <Text style={styles.sourceError}>{strings.review.noAiGameTypeSelected}</Text>
+      ) : isAiMode && aiSource === "saved" && savedGrammarItems.length === 0 ? (
+        <Text style={styles.sourceError}>{strings.review.noSavedGrammarForAi}</Text>
+      ) : !selectedSourceHasItems ? (
         <Text style={styles.sourceError}>
           {source === "saved_grammar" && grammarBookmarkIds.length > 0
             ? strings.review.noSavedGrammarLessons
             : strings.review.noSourceItems}
         </Text>
-      ) : mode === "flashcard" && !flashcardSource ? (
+      ) : !isAiMode && mode === "flashcard" && !flashcardSource ? (
         <Text style={styles.helperText}>{strings.review.flashcardVocabularyOnly}</Text>
       ) : null}
-      {source === "grammar_lesson" && !selectedLesson ? (
-        <Text style={styles.sourceError}>{strings.review.noSourceItems}</Text>
+      {aiGenerateError ? (
+        <Text accessibilityRole="alert" style={styles.error}>{aiGenerateError}</Text>
       ) : null}
       {recommendationError ? (
         <Text style={styles.helperText}>{strings.review.recommendationFallback}</Text>
@@ -232,9 +228,16 @@ export default function ReviewPracticeHub({
         accessibilityRole="button"
         style={[styles.actionButton, !canStart && styles.disabled]}
         disabled={!canStart}
-        onPress={startPractice}
+        onPress={() => void startPractice()}
       >
-        <Text style={styles.actionButtonText}>{strings.review.beginPractice}</Text>
+        {isGeneratingAi ? (
+          <View style={styles.generatingRow}>
+            <ActivityIndicator color={theme.colors.white} />
+            <Text style={styles.actionButtonText}>{strings.review.generatingAi}</Text>
+          </View>
+        ) : (
+          <Text style={styles.actionButtonText}>{strings.review.beginPractice}</Text>
+        )}
       </TouchableOpacity>
     </ScrollView>
   );

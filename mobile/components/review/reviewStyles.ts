@@ -215,4 +215,36 @@ export const reviewStyles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.colors.border,
   },
+  chipRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: theme.spacing.small,
+  },
+  chip: {
+    minHeight: theme.sizes.touchTarget,
+    justifyContent: "center",
+    paddingHorizontal: theme.spacing.medium,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.surface,
+  },
+  chipSelected: {
+    borderColor: theme.colors.primary,
+    backgroundColor: theme.colors.primary,
+  },
+  chipText: {
+    color: theme.colors.text,
+    fontSize: theme.typography.body,
+    fontWeight: "600",
+  },
+  chipTextSelected: {
+    color: theme.colors.white,
+  },
+  generatingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: theme.spacing.small,
+  },
 });

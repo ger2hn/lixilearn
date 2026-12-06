@@ -20,6 +20,7 @@ interface GameEngineProps {
   questions: PlayableQuestion[];
   onChooseAnotherLesson: () => void;
   onPerfectGrammarSet?: (questionIds: string[]) => Promise<boolean>;
+  bannerMessage?: string | null;
 }
 
 interface PendingAnswer { value: string; correct: boolean; responseTimeMs: number }
@@ -28,6 +29,7 @@ export default function GameEngine({
   questions,
   onChooseAnotherLesson,
   onPerfectGrammarSet,
+  bannerMessage,
 }: GameEngineProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answer, setAnswer] = useState("");
@@ -142,6 +144,11 @@ export default function GameEngine({
       <Text style={styles.progress}>
         {strings.game.questionProgress(currentIndex + 1, questions.length)}
       </Text>
+      {bannerMessage ? (
+        <View style={styles.fallbackBanner}>
+          <Text style={styles.fallbackBannerText}>{bannerMessage}</Text>
+        </View>
+      ) : null}
       <View style={styles.questionCard}>
         {question.gameType !== "arrange_sentence" ? (
           <Text style={styles.feedbackText}>

@@ -5,6 +5,20 @@ import { getFirebaseAuth } from "@/services/firebase";
 
 export type GrammarBookmarkKind = "tense" | "sentence";
 
+export function parseSavedGrammarItems(
+  bookmarkIds: string[],
+): Array<{ kind: GrammarBookmarkKind; id: string }> {
+  return bookmarkIds.flatMap((entry): Array<{ kind: GrammarBookmarkKind; id: string }> => {
+    if (entry.startsWith("tense:") && entry.length > "tense:".length) {
+      return [{ kind: "tense", id: entry.slice("tense:".length) }];
+    }
+    if (entry.startsWith("sentence:") && entry.length > "sentence:".length) {
+      return [{ kind: "sentence", id: entry.slice("sentence:".length) }];
+    }
+    return [];
+  });
+}
+
 export function createGrammarBookmarkId(
   kind: GrammarBookmarkKind,
   itemId: string,

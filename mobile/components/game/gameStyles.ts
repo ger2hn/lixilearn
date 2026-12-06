@@ -215,4 +215,66 @@ export const gameStyles = StyleSheet.create({
     fontSize: theme.typography.body,
     fontWeight: "600",
   },
+  fallbackBanner: {
+    marginBottom: theme.spacing.medium,
+    padding: theme.spacing.medium,
+    borderRadius: theme.radius.medium,
+    borderWidth: 1,
+    borderColor: theme.colors.warning,
+    backgroundColor: theme.colors.surfaceMuted,
+  },
+  fallbackBannerText: {
+    color: theme.colors.text,
+    fontSize: theme.typography.small,
+    lineHeight: theme.typography.lineHeight,
+  },
+  questionHeaderRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: theme.spacing.small,
+    gap: theme.spacing.small,
+  },
+  aiBadge: {
+    paddingHorizontal: theme.spacing.small,
+    paddingVertical: theme.spacing.xsmall,
+    borderRadius: theme.radius.small,
+    backgroundColor: theme.colors.surfaceMuted,
+  },
+  aiBadgeText: {
+    color: theme.colors.primaryDark,
+    fontSize: theme.typography.small,
+    fontWeight: "600",
+  },
+  reportButton: {
+    minHeight: theme.sizes.touchTarget,
+    justifyContent: "center",
+    paddingHorizontal: theme.spacing.small,
+  },
+  reportButtonText: {
+    color: theme.colors.error,
+    fontSize: theme.typography.small,
+    fontWeight: "600",
+  },
+  reportButtonDone: {
+    color: theme.colors.textMuted,
+  },
+  passageCard: {
+    marginBottom: theme.spacing.large,
+    padding: theme.spacing.large,
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.surfaceMuted,
+  },
+  passageTitle: {
+    marginBottom: theme.spacing.xsmall,
+    color: theme.colors.primaryDark,
+    fontSize: theme.typography.small,
+    fontWeight: "700",
+    textTransform: "uppercase",
+  },
+  passageText: {
+    color: theme.colors.text,
+    fontSize: theme.typography.body,
+    lineHeight: theme.typography.lineHeight,
+  },
 });
