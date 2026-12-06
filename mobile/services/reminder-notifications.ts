@@ -139,28 +139,6 @@ export async function scheduleReminderNotification(
   return notificationIds.join(",");
 }
 
-export async function scheduleTestNotification(): Promise<string | null> {
-  if (!(await ensureReminderPermission())) return null;
-  try {
-    return await Notifications.scheduleNotificationAsync({
-      content: {
-        title: strings.timer.testNotificationTitle,
-        body: strings.timer.testNotificationBody,
-        sound: "1.wav",
-        data: { screen: "Learning", test: true },
-      },
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-        seconds: 5,
-        channelId: REMINDER_CHANNEL_ID,
-      },
-    });
-  } catch (error) {
-    console.error("[Reminder] Không lên lịch được thông báo thử.", error);
-    throw new Error(strings.timer.testNotificationFailed);
-  }
-}
-
 export async function getScheduledReminderNotificationIds(): Promise<Set<string>> {
   try {
     const scheduled = await Notifications.getAllScheduledNotificationsAsync();

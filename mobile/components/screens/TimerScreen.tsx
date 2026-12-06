@@ -10,7 +10,6 @@ import { useTimerData } from "./timer/useTimerData";
 import {
   cancelReminderNotifications,
   getScheduledReminderNotificationIds,
-  scheduleTestNotification,
   scheduleReminderNotification,
 } from "@/services/reminder-notifications";
 import { strings } from "@/constants/strings";
@@ -119,23 +118,6 @@ export default function TimerScreen() {
       isMounted = false;
     };
   }, [reminders, remindersLoaded]);
-
-  const sendTestNotification = async (): Promise<void> => {
-    try {
-      const notificationId = await scheduleTestNotification();
-      if (!notificationId) {
-        Alert.alert(
-          strings.timer.permissionTitle,
-          strings.timer.permissionMessage,
-        );
-        return;
-      }
-      Alert.alert(strings.timer.successTitle, strings.timer.testNotificationSent);
-    } catch (error) {
-      console.error("[Reminder] Gửi thông báo thử thất bại.", error);
-      Alert.alert(strings.timer.testNotification, getErrorMessage(error));
-    }
-  };
 
   const addReminder = async (): Promise<void> => {
     const time = selectedTime.toLocaleTimeString([], {
@@ -258,15 +240,6 @@ export default function TimerScreen() {
 
       <View style={styles.remindersSection}>
         <Text style={styles.sectionTitle}>{strings.timer.reminders}</Text>
-        <TouchableOpacity
-          style={styles.completeButton}
-          onPress={sendTestNotification}
-          accessibilityRole="button"
-        >
-          <Text style={styles.completeButtonText}>
-            {strings.timer.testNotification}
-          </Text>
-        </TouchableOpacity>
         <ScrollView style={styles.remindersContainer}>
           <ReminderList
             reminders={reminders}
