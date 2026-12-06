@@ -1,174 +1,196 @@
 {
-  "topic": {
-    "id": "grammar_future_continuous",
-    "skill": "grammar",
-    "title": "Future Continuous"
-  },
-  "lesson": {
-    "id": "future_continuous",
-    "skill": "grammar",
-    "topic": "grammar_future_continuous",
-    "level": 1,
-    "title": "Future Continuous",
-    "content": "Practice the form and use of Future Continuous with original examples."
-  },
-  "questions": [
-    {
-      "id": "q_ef40737fa4a7fe9fc00b",
-      "lessonId": "future_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_future_continuous",
-      "level": 1,
-      "prompt": "Use Future Continuous to complete: I ___ on a project at 8 p.m. tomorrow.",
-      "options": [
-        "has worked",
-        "will be working",
-        "worked",
-        "is working"
-      ],
-      "answer": "will be working",
-      "explanation": "The future continuous describes an action in progress at a future time. The cue \"at 8 p.m. tomorrow\" gives the time context; use \"will be working\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_42406bab065868dae260",
-      "lessonId": "future_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_future_continuous",
-      "level": 1,
-      "prompt": "Use Future Continuous to complete: Maya ___ the plants this time next week.",
-      "options": [
-        "is watering",
-        "will be watering",
-        "waters",
-        "are watering"
-      ],
-      "answer": "will be watering",
-      "explanation": "The future continuous describes an action in progress at a future time. The cue \"this time next week\" gives the time context; use \"will be watering\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_76b9c3fe444582b76727",
-      "lessonId": "future_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_future_continuous",
-      "level": 1,
-      "prompt": "Use Future Continuous to complete: Leo ___ the library when you arrive tomorrow.",
-      "options": [
-        "visit",
-        "will be visiting",
-        "was visiting",
-        "has visited"
-      ],
-      "answer": "will be visiting",
-      "explanation": "The future continuous describes an action in progress at a future time. The cue \"when you arrive tomorrow\" gives the time context; use \"will be visiting\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_e25fa84e51de1ef47ca5",
-      "lessonId": "future_continuous",
-      "skill": "grammar",
-      "gameType": "multiple_choice",
-      "topic": "grammar_future_continuous",
-      "level": 1,
-      "prompt": "Use Future Continuous to complete: We ___ the kitchen at noon on Friday.",
-      "options": [
-        "was cleaning",
-        "am cleaning",
-        "are cleaning",
-        "will be cleaning"
-      ],
-      "answer": "will be cleaning",
-      "explanation": "The future continuous describes an action in progress at a future time. The cue \"at noon on Friday\" gives the time context; use \"will be cleaning\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_d2997219ecfb3d573625",
-      "lessonId": "future_continuous",
-      "skill": "grammar",
-      "gameType": "fill_blank",
-      "topic": "grammar_future_continuous",
-      "level": 1,
-      "prompt": "Use Future Continuous to complete: The students ___ dinner during the trip next month.",
-      "options": [
-        "will be preparing",
-        "was preparing",
-        "are preparing",
-        "prepared"
-      ],
-      "answer": "will be preparing",
-      "explanation": "The future continuous describes an action in progress at a future time. The cue \"during the trip next month\" gives the time context; use \"will be preparing\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_86c9912103accd212ac6",
-      "lessonId": "future_continuous",
-      "skill": "grammar",
-      "gameType": "fill_blank",
-      "topic": "grammar_future_continuous",
-      "level": 1,
-      "prompt": "Use Future Continuous to complete: My parents ___ English all afternoon tomorrow.",
-      "options": [
-        "was studying",
-        "will be studying",
-        "has studied",
-        "is studying"
-      ],
-      "answer": "will be studying",
-      "explanation": "The future continuous describes an action in progress at a future time. The cue \"all afternoon tomorrow\" gives the time context; use \"will be studying\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_b97491a7469677382b84",
-      "lessonId": "future_continuous",
-      "skill": "grammar",
-      "gameType": "arrange_sentence",
-      "topic": "grammar_future_continuous",
-      "level": 1,
-      "prompt": "Arrange the words to make a correct Future Continuous sentence.",
-      "options": [
-        "the",
-        "organizing",
-        "will",
-        "files",
-        "the",
-        "You",
-        "event",
-        "when",
-        "begins",
-        "be"
-      ],
-      "answer": "You will be organizing the files when the event begins.",
-      "explanation": "The future continuous describes an action in progress at a future time. The cue \"when the event begins\" gives the time context; use \"will be organizing\" for this subject.",
-      "reviewed": false
-    },
-    {
-      "id": "q_11d5c0326afb8a8653b0",
-      "lessonId": "future_continuous",
-      "skill": "grammar",
-      "gameType": "arrange_sentence",
-      "topic": "grammar_future_continuous",
-      "level": 1,
-      "prompt": "Arrange the words to make a correct Future Continuous sentence.",
-      "options": [
-        "time",
-        "will",
-        "the",
-        "tomorrow",
-        "The",
-        "repairing",
-        "manager",
-        "at",
-        "this",
-        "bicycle",
-        "be"
-      ],
-      "answer": "The manager will be repairing the bicycle at this time tomorrow.",
-      "explanation": "The future continuous describes an action in progress at a future time. The cue \"at this time tomorrow\" gives the time context; use \"will be repairing\" for this subject.",
-      "reviewed": false
-    }
-  ]
+    "topic":  {
+                  "id":  "grammar_future_continuous",
+                  "skill":  "grammar",
+                  "title":  "Future Continuous"
+              },
+    "lesson":  {
+                   "id":  "future_continuous",
+                   "skill":  "grammar",
+                   "topic":  "grammar_future_continuous",
+                   "level":  1,
+                   "title":  "Future Continuous",
+                   "content":  "Practice the form and use of Future Continuous with original examples."
+               },
+    "questions":  [
+                      {
+                          "id":  "q_ef40737fa4a7fe9fc00b",
+                          "lessonId":  "future_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_future_continuous",
+                          "level":  1,
+                          "prompt":  "Use Future Continuous to complete: I ___ on a project at 8 p.m. tomorrow.",
+                          "options":  [
+                                          "has worked",
+                                          "will be working",
+                                          "worked",
+                                          "is working"
+                                      ],
+                          "answer":  "will be working",
+                          "explanation":  "The future continuous describes an action in progress at a future time. The cue \"at 8 p.m. tomorrow\" gives the time context; use \"will be working\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Tôi ___ trong một dự án vào 8 giờ tối ngày mai.",
+                          "explanationVi":  "Thì tương lai tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm trong tương lai. Cụm “at 8 p.m. tomorrow” cho biết mốc thời gian; với chủ ngữ “I”, dùng dạng “will be working”."
+                      },
+                      {
+                          "id":  "q_42406bab065868dae260",
+                          "lessonId":  "future_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_future_continuous",
+                          "level":  1,
+                          "prompt":  "Use Future Continuous to complete: Maya ___ the plants this time next week.",
+                          "options":  [
+                                          "is watering",
+                                          "will be watering",
+                                          "waters",
+                                          "are watering"
+                                      ],
+                          "answer":  "will be watering",
+                          "explanation":  "The future continuous describes an action in progress at a future time. The cue \"this time next week\" gives the time context; use \"will be watering\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Maya ___ cây vào giờ này tuần sau.",
+                          "explanationVi":  "Thì tương lai tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm trong tương lai. Cụm “this time next week” cho biết mốc thời gian; với chủ ngữ “Maya”, dùng dạng “will be watering”."
+                      },
+                      {
+                          "id":  "q_76b9c3fe444582b76727",
+                          "lessonId":  "future_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_future_continuous",
+                          "level":  1,
+                          "prompt":  "Use Future Continuous to complete: Leo ___ the library when you arrive tomorrow.",
+                          "options":  [
+                                          "visit",
+                                          "will be visiting",
+                                          "was visiting",
+                                          "has visited"
+                                      ],
+                          "answer":  "will be visiting",
+                          "explanation":  "The future continuous describes an action in progress at a future time. The cue \"when you arrive tomorrow\" gives the time context; use \"will be visiting\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Leo ___ thư viện khi bạn đến vào ngày mai.",
+                          "explanationVi":  "Thì tương lai tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm trong tương lai. Cụm “when you arrive tomorrow” cho biết mốc thời gian; với chủ ngữ “Leo”, dùng dạng “will be visiting”."
+                      },
+                      {
+                          "id":  "q_e25fa84e51de1ef47ca5",
+                          "lessonId":  "future_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "multiple_choice",
+                          "topic":  "grammar_future_continuous",
+                          "level":  1,
+                          "prompt":  "Use Future Continuous to complete: We ___ the kitchen at noon on Friday.",
+                          "options":  [
+                                          "was cleaning",
+                                          "am cleaning",
+                                          "are cleaning",
+                                          "will be cleaning"
+                                      ],
+                          "answer":  "will be cleaning",
+                          "explanation":  "The future continuous describes an action in progress at a future time. The cue \"at noon on Friday\" gives the time context; use \"will be cleaning\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Chúng tôi ___ căn bếp vào buổi trưa thứ Sáu.",
+                          "explanationVi":  "Thì tương lai tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm trong tương lai. Cụm “at noon on Friday” cho biết mốc thời gian; với chủ ngữ “we”, dùng dạng “will be cleaning”."
+                      },
+                      {
+                          "id":  "q_d2997219ecfb3d573625",
+                          "lessonId":  "future_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "fill_blank",
+                          "topic":  "grammar_future_continuous",
+                          "level":  1,
+                          "prompt":  "Use Future Continuous to complete: The students ___ dinner during the trip next month.",
+                          "options":  [
+                                          "will be preparing",
+                                          "was preparing",
+                                          "are preparing",
+                                          "prepared"
+                                      ],
+                          "answer":  "will be preparing",
+                          "explanation":  "The future continuous describes an action in progress at a future time. The cue \"during the trip next month\" gives the time context; use \"will be preparing\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Các học sinh ___ bữa tối trong chuyến đi vào tháng tới.",
+                          "explanationVi":  "Thì tương lai tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm trong tương lai. Cụm “during the trip next month” cho biết mốc thời gian; với chủ ngữ “the students”, dùng dạng “will be preparing”."
+                      },
+                      {
+                          "id":  "q_86c9912103accd212ac6",
+                          "lessonId":  "future_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "fill_blank",
+                          "topic":  "grammar_future_continuous",
+                          "level":  1,
+                          "prompt":  "Use Future Continuous to complete: My parents ___ English all afternoon tomorrow.",
+                          "options":  [
+                                          "was studying",
+                                          "will be studying",
+                                          "has studied",
+                                          "is studying"
+                                      ],
+                          "answer":  "will be studying",
+                          "explanation":  "The future continuous describes an action in progress at a future time. The cue \"all afternoon tomorrow\" gives the time context; use \"will be studying\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Dùng thì tương lai tiếp diễn để hoàn thành câu sau.",
+                          "sentenceVi":  "Bố mẹ tôi ___ tiếng Anh suốt buổi chiều ngày mai.",
+                          "explanationVi":  "Thì tương lai tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm trong tương lai. Cụm “all afternoon tomorrow” cho biết mốc thời gian; với chủ ngữ “my parents”, dùng dạng “will be studying”."
+                      },
+                      {
+                          "id":  "q_b97491a7469677382b84",
+                          "lessonId":  "future_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "arrange_sentence",
+                          "topic":  "grammar_future_continuous",
+                          "level":  1,
+                          "prompt":  "Arrange the words to make a correct Future Continuous sentence.",
+                          "options":  [
+                                          "the",
+                                          "organizing",
+                                          "will",
+                                          "files",
+                                          "the",
+                                          "You",
+                                          "event",
+                                          "when",
+                                          "begins",
+                                          "be"
+                                      ],
+                          "answer":  "You will be organizing the files when the event begins.",
+                          "explanation":  "The future continuous describes an action in progress at a future time. The cue \"when the event begins\" gives the time context; use \"will be organizing\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Sắp xếp các từ sau thành một câu đúng ở thì tương lai tiếp diễn.",
+                          "explanationVi":  "Thì tương lai tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm trong tương lai. Cụm “when the event begins” cho biết mốc thời gian; với chủ ngữ “you”, dùng dạng “will be organizing”."
+                      },
+                      {
+                          "id":  "q_11d5c0326afb8a8653b0",
+                          "lessonId":  "future_continuous",
+                          "skill":  "grammar",
+                          "gameType":  "arrange_sentence",
+                          "topic":  "grammar_future_continuous",
+                          "level":  1,
+                          "prompt":  "Arrange the words to make a correct Future Continuous sentence.",
+                          "options":  [
+                                          "time",
+                                          "will",
+                                          "the",
+                                          "tomorrow",
+                                          "The",
+                                          "repairing",
+                                          "manager",
+                                          "at",
+                                          "this",
+                                          "bicycle",
+                                          "be"
+                                      ],
+                          "answer":  "The manager will be repairing the bicycle at this time tomorrow.",
+                          "explanation":  "The future continuous describes an action in progress at a future time. The cue \"at this time tomorrow\" gives the time context; use \"will be repairing\" for this subject.",
+                          "reviewed":  false,
+                          "promptVi":  "Sắp xếp các từ sau thành một câu đúng ở thì tương lai tiếp diễn.",
+                          "explanationVi":  "Thì tương lai tiếp diễn diễn tả hành động đang diễn ra tại một thời điểm trong tương lai. Cụm “at this time tomorrow” cho biết mốc thời gian; với chủ ngữ “the manager”, dùng dạng “will be repairing”."
+                      }
+                  ]
 }

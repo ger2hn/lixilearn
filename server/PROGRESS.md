@@ -1,6 +1,6 @@
 # PROGRESS - server
 
-Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration   Commit mới nhất của server: a71a806
+Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 
 ## Trạng thái
 `npm run typecheck` pass; 50/50 test pass khi Auth/Firestore Emulator bật, 0 skipped (theo lần xác minh Step 3).
@@ -33,6 +33,12 @@ Cập nhật lần cuối: 2026-12-05 bởi Copilot   Nhánh: feat/integration  
 - Kiểm tra export ML trên Emulator không có attempts nên không tạo snapshot (xem README gốc/HANDOFF).
 - Chủ dự án đã chọn gồm Near Future (13 mục) và bỏ nội dung Oxford.
 - Một số lỗi định dạng/mô tả trong `mobile/data/tenses.ts` được giữ nguyên theo yêu cầu không sửa ngoài `/server`; nội dung luyện tập mới được viết độc lập, 0 câu bị loại.
+
+## Bổ sung Giai đoạn 2D (đang thực hiện)
+- [x] Thêm validator và kiểu tùy chọn `promptVi`, `explanationVi`, `sentenceVi`; endpoint content trả các trường dịch khi có, giữ tương thích câu cũ.
+- [x] Dịch 24/104 câu trong `future_continuous.json`, `future_perfect.json`, `future_perfect_continuous.json`; trường gốc và đáp án được giữ nguyên.
+- [ ] Dịch 80 câu còn lại theo nhóm 2–3 file/commit; tạo bảng mẫu `content/review-vi.md`.
+- [ ] Chạy `validate:content`, typecheck, test Emulator đủ 0 skipped và seed chỉ vào Emulator.
 
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng Express, TypeScript strict, Vitest và Firebase Admin SDK; cấu hình Emulator theo project `demo-lixilearn`.
