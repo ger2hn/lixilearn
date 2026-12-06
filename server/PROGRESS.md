@@ -47,6 +47,7 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 - `q_7274e8a10ee9df50e84a` (`present_perfect.json`): “My parents ___ English just.” — vị trí `just` ở cuối câu không tự nhiên trong Present Perfect chuẩn.
 - `q_8b87d9c28f77aac5f610` (`present_continuous.json`): dùng “just now” với Present Continuous nghe không tự nhiên/không thống nhất với nghĩa đang diễn ra lúc nói.
 - `q_022653b05b88106231d0` (`past_perfect_continuous.json`): “had been visiting ... since dawn before the bus came” gượng về nghĩa và kết hợp mốc thời gian.
+- `q_343bd4f9523626ad199b` (`present_simple.json`): “The students ___ dinner before breakfast.” đúng cấu trúc nhưng bối cảnh ăn tối trước bữa sáng khác thường; cần duyệt ngữ cảnh, không sửa nguồn.
 
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng Express, TypeScript strict, Vitest và Firebase Admin SDK; cấu hình Emulator theo project `demo-lixilearn`.

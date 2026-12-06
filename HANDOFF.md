@@ -75,6 +75,7 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 - `ml-service/export_snapshot.py` dùng Firebase Admin ADC; cần credentials runtime để khởi tạo client ngay cả khi trỏ Emulator. Chưa kiểm thử exporter trên Firebase thật.
 - Giai đoạn 2D đã thêm trường tùy chọn `promptVi`, `explanationVi`, `sentenceVi` vào câu grammar và phản hồi `/questions`; câu cũ vẫn tương thích. 104 câu đã dịch, nhưng cần chủ dự án duyệt `server/content/review-vi.md` trước seed Firebase thật. Oxford (5.946 mục) và câu trả lời AI vẫn giữ tiếng Anh.
 - Ba câu nguồn grammar cần duyệt về cách dùng: `q_7274e8a10ee9df50e84a` (vị trí “just”), `q_8b87d9c28f77aac5f610` (“just now” với Present Continuous), `q_022653b05b88106231d0` (“since dawn before” trong Past Perfect Continuous). Không sửa tiếng Anh nguồn hoặc đáp án.
+- Một ngữ cảnh khác thường cần xem xét: `q_343bd4f9523626ad199b` (`present_simple.json`), học sinh chuẩn bị bữa tối trước bữa sáng; cấu trúc và đáp án chưa bị sửa.
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
