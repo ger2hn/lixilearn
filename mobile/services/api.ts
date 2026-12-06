@@ -138,6 +138,67 @@ export interface AttemptHistoryResponse {
   nextCursor: string | null;
 }
 
+export type SessionSource = "vocab" | "grammar" | "ai";
+export type SessionMode = "practice" | "ai";
+export type SessionGameType = "multiple_choice" | "fill_blank" | "arrange_sentence";
+
+export interface SessionQuestionSnapshot {
+  questionId?: string;
+  wordId?: string;
+  itemType: "word" | "question";
+  gameType: SessionGameType;
+  prompt: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+  explanationVi?: string;
+  passage?: string;
+  userAnswer: string;
+  correct: boolean;
+}
+
+export interface QuestionSessionSummary {
+  id: string;
+  source: SessionSource;
+  mode: SessionMode;
+  gameTypes: SessionGameType[];
+  topic?: string;
+  lessonId?: string;
+  level?: string | number;
+  title: string;
+  createdAt: string;
+  completedAt: string;
+  updatedAt: string;
+  attemptCount: number;
+  correctCount: number;
+  total: number;
+}
+
+export interface QuestionSession extends QuestionSessionSummary {
+  questions: SessionQuestionSnapshot[];
+}
+
+export interface CreateSessionInput {
+  sessionId?: string;
+  source: SessionSource;
+  mode: SessionMode;
+  gameTypes: SessionGameType[];
+  topic?: string;
+  lessonId?: string;
+  level?: string | number;
+  title: string;
+  questions: SessionQuestionSnapshot[];
+}
+
+export interface UpdateSessionResultInput {
+  answers: Array<{ itemId: string; userAnswer: string; correct: boolean }>;
+}
+
+export interface QuestionSessionListResponse {
+  items: QuestionSessionSummary[];
+  nextCursor: string | null;
+}
+
 export interface SubmitReviewInput {
   wordId: string;
   quality: 1 | 3 | 4 | 5;
@@ -158,7 +219,7 @@ export interface SubmitAttemptInput {
 }
 
 interface ApiRequestOptions {
-  method?: "GET" | "POST" | "PUT";
+  method?: "GET" | "POST" | "PUT" | "DELETE";
   body?: unknown;
   timeoutMs?: number;
 }
@@ -364,6 +425,45 @@ const mockHistoryItems: AttemptHistoryItem[] = [
     promptVi: "Chọn dạng đúng của động từ để hoàn thành câu hiện tại đơn.",
   },
 ];
+
+const mockSessions: QuestionSession[] = [];
+let mockSessionCounter = 0;
+
+function copySession(session: QuestionSession): QuestionSession {
+  return {
+    ...session,
+    gameTypes: [...session.gameTypes],
+    questions: session.questions.map((question) => ({
+      ...question,
+      options: [...question.options],
+    })),
+  };
+}
+
+function toSessionSummary(session: QuestionSession): QuestionSessionSummary {
+  const { questions: _questions, ...summary } = session;
+  return { ...summary, gameTypes: [...summary.gameTypes] };
+}
+
+function buildMockSessions(
+  limit: number,
+  cursor?: string,
+): QuestionSessionListResponse {
+  const sorted = [...mockSessions].sort((left, right) =>
+    right.createdAt.localeCompare(left.createdAt),
+  );
+  const startIndex = cursor
+    ? Math.max(0, sorted.findIndex((session) => session.id === cursor) + 1)
+    : 0;
+  const page = sorted.slice(startIndex, startIndex + limit);
+  return {
+    items: page.map(toSessionSummary),
+    nextCursor:
+      startIndex + limit < sorted.length && page.length > 0
+        ? page[page.length - 1].id
+        : null,
+  };
+}
 
 const buildMockHistoryResponse = (
   limit: number,
@@ -801,6 +901,93 @@ export const api = {
       query.set("cursor", cursor);
     }
     return request<AttemptHistoryResponse>(`/history?${query.toString()}`);
+  },
+
+  createSession: async (input: CreateSessionInput): Promise<QuestionSession> => {
+    if (isMockMode) {
+      const sessionId = input.sessionId ?? `mock-session-${Date.now()}-${++mockSessionCounter}`;
+      const existing = mockSessions.find((session) => session.id === sessionId);
+      if (existing) return copySession(existing);
+      const now = new Date().toISOString();
+      const session: QuestionSession = {
+        ...input,
+        id: sessionId,
+        createdAt: now,
+        completedAt: now,
+        updatedAt: now,
+        attemptCount: input.questions.length,
+        correctCount: input.questions.filter((question) => question.correct).length,
+        total: input.questions.length,
+        questions: input.questions.map((question) => ({
+          ...question,
+          options: [...question.options],
+        })),
+      };
+      mockSessions.unshift(session);
+      return copySession(session);
+    }
+    return request<QuestionSession>("/sessions", {
+      method: "POST",
+      body: input,
+    });
+  },
+
+  getSessions: async (
+    limit = 20,
+    cursor?: string,
+  ): Promise<QuestionSessionListResponse> => {
+    if (isMockMode) return buildMockSessions(limit, cursor);
+    const query = new URLSearchParams({ limit: String(limit) });
+    if (cursor) query.set("cursor", cursor);
+    return request<QuestionSessionListResponse>(`/sessions?${query.toString()}`);
+  },
+
+  getSession: async (sessionId: string): Promise<QuestionSession> => {
+    if (isMockMode) {
+      const session = mockSessions.find((item) => item.id === sessionId);
+      if (!session) throw new Error(strings.sessions.notFound);
+      return copySession(session);
+    }
+    return request<QuestionSession>(`/sessions/${encodeURIComponent(sessionId)}`);
+  },
+
+  updateSessionResult: async (
+    sessionId: string,
+    input: UpdateSessionResultInput,
+  ): Promise<QuestionSession> => {
+    if (isMockMode) {
+      const session = mockSessions.find((item) => item.id === sessionId);
+      if (!session || input.answers.length !== session.questions.length) {
+        throw new Error(strings.sessions.notFound);
+      }
+      const questions = session.questions.map((question, index) => {
+        const answer = input.answers[index];
+        const itemId = question.itemType === "word" ? question.wordId : question.questionId;
+        if (answer.itemId !== itemId) throw new Error(strings.sessions.notFound);
+        return { ...question, userAnswer: answer.userAnswer, correct: answer.correct };
+      });
+      session.questions = questions;
+      session.attemptCount = questions.length;
+      session.correctCount = questions.filter((question) => question.correct).length;
+      session.completedAt = new Date().toISOString();
+      session.updatedAt = session.completedAt;
+      return copySession(session);
+    }
+    return request<QuestionSession>(`/sessions/${encodeURIComponent(sessionId)}/result`, {
+      method: "PUT",
+      body: input,
+    });
+  },
+
+  deleteSession: async (sessionId: string): Promise<void> => {
+    if (isMockMode) {
+      const index = mockSessions.findIndex((item) => item.id === sessionId);
+      if (index >= 0) mockSessions.splice(index, 1);
+      return;
+    }
+    await request<unknown>(`/sessions/${encodeURIComponent(sessionId)}`, {
+      method: "DELETE",
+    });
   },
 
   sendChat: async (message: string): Promise<{ reply: string }> => {

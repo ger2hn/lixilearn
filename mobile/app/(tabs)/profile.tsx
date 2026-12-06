@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
   SafeAreaView,
   ScrollView,
   Text,
@@ -12,11 +10,9 @@ import {
 } from "react-native";
 import { signOut, updateProfile } from "firebase/auth";
 import Header from "@/components/ui/Header";
-import AttemptHistorySection from "@/components/profile/AttemptHistorySection";
 import PasswordSection from "@/components/profile/PasswordSection";
 import { theme } from "@/constants/theme";
 import { authStyles } from "@/components/auth/authStyles";
-import { useAttemptHistory } from "@/hooks/useAttemptHistory";
 import { api, isMockMode, type UserProfile } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
@@ -29,7 +25,6 @@ export default function ProfileScreen() {
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const history = useAttemptHistory();
 
   const loadProfile = useCallback(async () => {
     setIsLoading(true);
@@ -48,13 +43,6 @@ export default function ProfileScreen() {
   useEffect(() => {
     void loadProfile();
   }, [loadProfile]);
-
-  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const { contentOffset, layoutMeasurement, contentSize } = event.nativeEvent;
-    if (contentOffset.y + layoutMeasurement.height >= contentSize.height - 140) {
-      void history.loadMore();
-    }
-  };
 
   const handleSave = async () => {
     const normalizedName = displayName.trim();
@@ -121,8 +109,6 @@ export default function ProfileScreen() {
         <ScrollView
           contentContainerStyle={authStyles.profileScrollContent}
           keyboardShouldPersistTaps="handled"
-          onScroll={handleScroll}
-          scrollEventThrottle={200}
         >
           {isMockMode ? (
             <Text style={authStyles.helpText}>{strings.profile.mockEnabled}</Text>
@@ -169,18 +155,6 @@ export default function ProfileScreen() {
           ) : (
             <PasswordSection />
           )}
-
-          <AttemptHistorySection
-            items={history.items}
-            summary={history.summary}
-            isLoading={history.isLoading}
-            isLoadingMore={history.isLoadingMore}
-            error={history.error}
-            loadMoreError={history.loadMoreError}
-            hasMore={history.hasMore}
-            onRetry={() => void history.loadHistory()}
-            onLoadMore={() => void history.loadMore()}
-          />
 
           {!isMockMode ? (
             <TouchableOpacity

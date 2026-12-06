@@ -88,6 +88,10 @@ Agent vừa hoàn thành một giai đoạn được cập nhật HANDOFF.md ở
     srsEaseBefore, srsIntervalBefore, overdueSeconds (trễ so với lịch SRS, null nếu chưa có lịch),
     itemSource (tùy chọn, "curated"|"ai", server tự suy ra khi itemType = "question").
 - users/{uid}/predictions/{autoId}: itemId, probability, modelVersion, at (khi làm /recommend thật)
+- users/{uid}/sessions/{sessionId}: source (vocab|grammar|ai), mode, gameTypes, topic/lessonId,
+  level (tùy chọn), title, createdAt, completedAt, updatedAt, attemptCount, correctCount, total,
+  questions (snapshot tối đa 20 câu gồm item ID ổn định, đề, lựa chọn, đáp án, giải thích,
+  câu trả lời người học và đúng/sai). Flashcard không tạo session; attempts vẫn được giữ khi xóa session.
 - topics, lessons, questions: nội dung ngữ pháp, server quản lý, nạp bằng script seed.
   question: id, skill, gameType (multiple_choice | fill_blank | arrange_sentence),
   topic, level, prompt, options, answer, explanation, reviewed (bool),
@@ -119,9 +123,14 @@ Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
 - POST /practice/generate {source, savedItems?, lessonId?, count, gameTypes}
       -> (3D) sinh bộ câu ngữ pháp/đọc hiểu bằng Gemini có kiểm tra tự động, lưu `generatedQuestions`/`generatedPassages`;
          lỗi/thiếu key/không đạt thì fallback sang câu có sẵn (`generatedBy: "fallback"`).
-- GET  /history?limit=&cursor=
-      -> (3D) trả các lượt làm bài gần nhất của chính `uid` (gồm flashcard, từ vựng, ngữ pháp, AI)
-         kèm `prompt`/`promptVi` hoặc `wordId` và tóm tắt (`attemptCount`, `correctCount`, `correctRate`, `byDay`).
+- POST /sessions {source, mode, gameTypes, topic?, lessonId?, level?, title, questions}
+      -> lưu snapshot một bộ câu khi hoàn tất; tối đa 20 câu, metadata và kết quả do server xác thực.
+- GET  /sessions?limit=&cursor=       -> tóm tắt session của uid, mới nhất trước, limit tối đa 30.
+- GET  /sessions/:id                  -> chi tiết session kèm snapshot.
+- PUT  /sessions/:id/result {answers} -> ghi đè câu trả lời/kết quả mới nhất khi làm lại đúng bộ cũ.
+- DELETE /sessions/:id                -> xóa session; không xóa attempts dùng cho ML/SRS.
+- GET  /history?limit=&cursor=        -> API attempts cũ, deprecated tạm thời khi mobile chuyển sang `/sessions`.
+         Vẫn trả lịch sử attempts của uid gồm flashcard, từ vựng, ngữ pháp và AI.
 - GET  /recommend                       -> gợi ý nội dung (gọi ml-service /predict; ban đầu trả danh sách
                                            theo lịch SRS, probability null; nếu ml-service lỗi thì dùng lại cách này)
 - POST /chat {message}                  -> proxy Gemini (key chỉ ở server)

@@ -1,25 +1,24 @@
 import { useRef, useState } from "react";
 import {
-  ActivityIndicator,
   ScrollView,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { api, type PlayableQuestion } from "@/services/api";
-import { theme } from "@/constants/theme";
 import { gameStyles as styles } from "@/components/game/gameStyles";
 import { strings } from "@/constants/strings";
 import GameResults from "@/components/game/GameResults";
 import QuestionPrompt from "@/components/game/QuestionPrompt";
-import ArrangeSentenceAnswer from "@/components/game/ArrangeSentenceAnswer";
+import GameAnswerPanel from "@/components/game/GameAnswerPanel";
 import { isQuestionAnswerCorrect } from "@/utils/question-localization";
 import { isArrangedSentenceCorrect } from "@/utils/arrange-sentence";
+import type { CompletedGameAnswer } from "@/services/session-playback";
 
 interface GameEngineProps {
   questions: PlayableQuestion[];
   onChooseAnotherLesson: () => void;
   onPerfectGrammarSet?: (questionIds: string[]) => Promise<boolean>;
+  onComplete?: (answers: CompletedGameAnswer[]) => Promise<void> | void;
   bannerMessage?: string | null;
 }
 
@@ -29,6 +28,7 @@ export default function GameEngine({
   questions,
   onChooseAnotherLesson,
   onPerfectGrammarSet,
+  onComplete,
   bannerMessage,
 }: GameEngineProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -42,10 +42,13 @@ export default function GameEngine({
   const [pendingAnswer, setPendingAnswer] = useState<PendingAnswer | null>(
     null,
   );
+  const [completedAnswers, setCompletedAnswers] = useState<CompletedGameAnswer[]>([]);
   const startedAt = useRef(Date.now());
   const advancingRef = useRef(false);
+  const completionSentRef = useRef(false);
   const question = questions[currentIndex];
   const isComplete = currentIndex >= questions.length;
+
   const submitAnswer = async () => {
     if (!question || isAnswered || isSubmitting) return;
     const currentAnswer = pendingAnswer ?? {
@@ -76,6 +79,14 @@ export default function GameEngine({
       setWasCorrect(currentAnswer.correct);
       setIsAnswered(true);
       setPendingAnswer(null);
+      setCompletedAnswers((previous) => [
+        ...previous,
+        {
+          itemId: question.itemId,
+          userAnswer: currentAnswer.value,
+          correct: currentAnswer.correct,
+        },
+      ]);
       if (currentAnswer.correct) {
         setCorrectCount((count) => count + 1);
       }
@@ -99,6 +110,10 @@ export default function GameEngine({
       const saved = await onPerfectGrammarSet?.(questions.map((item) => item.id));
       setSuggestNextLesson(saved === true);
     }
+    if (isFinalQuestion && onComplete && !completionSentRef.current) {
+      completionSentRef.current = true;
+      void Promise.resolve(onComplete(completedAnswers)).catch(() => undefined);
+    }
     setCurrentIndex((index) => index + 1);
     setAnswer("");
     setIsAnswered(false);
@@ -110,6 +125,7 @@ export default function GameEngine({
   };
 
   const restart = () => {
+    completionSentRef.current = false;
     setCurrentIndex(0);
     setAnswer("");
     setIsAnswered(false);
@@ -118,6 +134,7 @@ export default function GameEngine({
     setSuggestNextLesson(false);
     setSubmitError(null);
     setPendingAnswer(null);
+    setCompletedAnswers([]);
     startedAt.current = Date.now();
   };
 
@@ -158,78 +175,20 @@ export default function GameEngine({
           </Text>
         ) : null}
         <QuestionPrompt question={question} />
-        <ArrangeSentenceAnswer
-          key={question.id}
+        <GameAnswerPanel
           question={question}
           answer={answer}
-          disabled={isAnswered || pendingAnswer !== null}
           isAnswered={isAnswered}
           wasCorrect={wasCorrect}
+          isSubmitting={isSubmitting}
+          canRetry={pendingAnswer !== null}
+          submitError={submitError}
+          currentIndex={currentIndex}
+          total={questions.length}
           onChange={setAnswer}
           onSubmit={() => void submitAnswer()}
+          onNext={() => void goToNextQuestion()}
         />
-
-        {isAnswered ? (
-          <View
-            style={[
-              styles.feedback,
-              !wasCorrect && styles.feedbackIncorrect,
-            ]}
-          >
-            <Text
-              style={[
-                styles.feedbackTitle,
-                !wasCorrect && styles.feedbackTitleIncorrect,
-              ]}
-            >
-              {wasCorrect ? strings.game.correct : strings.game.incorrect}
-            </Text>
-            {!wasCorrect ? (
-              <Text style={styles.feedbackText}>
-                {strings.game.answerLabel}: {question.answer}
-              </Text>
-            ) : null}
-            <Text style={styles.feedbackText}>
-              {question.explanationVi?.trim() || question.explanation}
-            </Text>
-          </View>
-        ) : submitError ? (
-          <Text accessibilityRole="alert" style={styles.error}>
-            {submitError}
-          </Text>
-        ) : null}
-
-        {isAnswered ? (
-          <TouchableOpacity
-            accessibilityRole="button"
-            style={styles.submitButton}
-            onPress={goToNextQuestion}
-          >
-            <Text style={styles.submitText}>
-              {currentIndex + 1 === questions.length
-                ? strings.game.seeResults
-                : strings.game.next}
-            </Text>
-          </TouchableOpacity>
-        ) : (
-          <TouchableOpacity
-            accessibilityRole="button"
-            style={[
-              styles.submitButton,
-              (!answer.trim() || isSubmitting) && styles.buttonDisabled,
-            ]}
-            onPress={() => void submitAnswer()}
-            disabled={!answer.trim() || isSubmitting}
-          >
-            {isSubmitting ? (
-              <ActivityIndicator color={theme.colors.white} />
-            ) : (
-              <Text style={styles.submitText}>
-                {pendingAnswer ? strings.game.retrySave : strings.game.check}
-              </Text>
-            )}
-          </TouchableOpacity>
-        )}
       </View>
     </ScrollView>
   );

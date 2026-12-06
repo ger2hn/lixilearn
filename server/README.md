@@ -67,7 +67,11 @@ Các endpoint nghiệp vụ dùng tiền tố `/api` và yêu cầu Firebase ID 
 
 `POST /api/practice/generate` (cần token, rate limit theo `uid`, timeout Gemini 20s) sinh 1–10 câu ngữ pháp/đọc hiểu theo `source` (`saved` | `weak` | `mixed` | `topic`) và `gameTypes` (`multiple_choice`, `fill_blank`, `arrange_sentence`, `reading`). Câu hợp lệ được lưu vào `generatedQuestions/{id}` (và đoạn văn 80–150 từ vào `generatedPassages/{id}`) với `source: "ai"`, không dùng cờ `reviewed`; thiếu `GEMINI_API_KEY`, lỗi/timeout hoặc không câu nào đạt tự động fallback về câu curated (`generatedBy: "fallback"`). `POST /api/attempts` tra cả `questions` và `generatedQuestions`, tự ghi `itemSource` (`curated` | `ai`).
 
-`GET /api/history?limit=&cursor=` (cần token, `limit` tối đa 50) trả các lượt làm bài gần nhất của chính `uid` từ `users/{uid}/attempts` kèm `prompt`/`promptVi` (tra `questions`/`generatedQuestions`) hoặc `wordId` (từ vựng/flashcard) và tóm tắt (`attemptCount`, `correctCount`, `correctRate`, `byDay`).
+`POST /api/sessions` lưu snapshot một bộ câu đã hoàn tất vào `users/{uid}/sessions/{sessionId}`. Body gồm `source` (`vocab` | `grammar` | `ai`), `mode`, `gameTypes`, `topic`/`lessonId`/`level` tùy chọn, `title`, `sessionId` tùy chọn để retry idempotent và `questions` (1–20 câu). Server tự đặt timestamps, `attemptCount`, `correctCount` và `total`. Flashcard không nằm trong sessions.
+
+`GET /api/sessions?limit=&cursor=` trả danh sách tóm tắt mới nhất trước (`limit` mặc định 20, tối đa 30), không kèm snapshot. `GET /api/sessions/:id` trả chi tiết kèm câu hỏi và kết quả. `PUT /api/sessions/:id/result` nhận `{answers:[{itemId,userAnswer,correct}]}` theo thứ tự bộ gốc và ghi đè kết quả làm lại; mobile vẫn gửi từng lượt qua `/api/attempts`. `DELETE /api/sessions/:id` chỉ xóa session, không xóa attempts. Tất cả endpoint yêu cầu token và chỉ truy cập session dưới UID đã xác thực. Rules tiếp tục chặn client ghi Firestore trực tiếp.
+
+`GET /api/history?limit=&cursor=` là API attempts cũ, đang được giữ tạm thời và đánh dấu deprecated. Nó vẫn trả các lượt gần nhất của chính `uid` từ `users/{uid}/attempts` kèm `prompt`/`promptVi` hoặc `wordId` và tóm tắt.
 
 ## Nội dung ngữ pháp
 

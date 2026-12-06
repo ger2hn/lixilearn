@@ -147,3 +147,12 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Phần A: gỡ nút gửi thử thông báo, chỉ hiển thị đề tiếng Anh trong game và bỏ nguồn “Từ đến hạn”; giữ Flashcard/SRS.
 - [x] Phần B: khóa đồng bộ để một lượt bấm chỉ gửi một request `/practice/generate`; hiển thị riêng lỗi kết nối, giới hạn 429 có thời gian chờ và lý do fallback từ server.
 - [x] Xác minh: `npx tsc --noEmit` pass; Jest 10 suites/26 tests, 0 skipped.
+
+
+## Bổ sung Phần C: Lịch sử bộ câu hỏi (2026-12-07)
+- [x] Thêm API /sessions có xác thực, phân trang, chi tiết, cập nhật kết quả khi làm lại, xóa session riêng; bảo toàn attempts và đánh dấu /history deprecated. Bổ sung schema, route tests và Emulator tests cho quyền truy cập, idempotency, phân trang, làm lại, xóa.
+- [x] Chuyển lịch sử từ Profile sang nút ở đầu tab Ôn tập; thêm danh sách nhóm theo ngày, tải thêm, chi tiết câu trả lời/giải thích, xác nhận xóa và làm lại đúng bộ cũ.
+- [x] Game lưu snapshot sau khi hoàn tất, thử gửi lại một lần nếu lỗi nhưng không chặn màn hình kết quả. Flashcard vẫn ngoài session; câu hỏi tiếp tục gửi attempt theo luồng hiện tại.
+- [x] Tạo bộ mới với thứ tự thay đổi theo seed và ưu tiên mục chưa thấy trong session gần đây; ID câu ổn định. Cập nhật mock và kiểm thử playback/ưu tiên từ vựng.
+- [x] Xác minh: npx.cmd tsc --noEmit pass; Jest 11 suites, 30 tests pass. Server npm.cmd run typecheck pass; với Firebase Emulator: 20 suites, 79 tests pass, 0 skipped.
+- [ ] Chưa kiểm tra giao diện và luồng làm lại/xóa trên thiết bị thật.

@@ -13,8 +13,14 @@ import LessonPickerList from "@/components/game/LessonPickerList";
 import { gameStyles as styles } from "@/components/game/gameStyles";
 import { theme } from "@/constants/theme";
 import { strings } from "@/constants/strings";
-import type { Lesson, PlayableQuestion, Skill } from "@/services/api";
+import { api, type Lesson, type PlayableQuestion, type QuestionSession, type Skill } from "@/services/api";
 import { getGeneratedPracticeSession } from "@/services/generated-practice-session";
+import {
+  buildCreateSessionInput,
+  buildUpdateSessionResultInput,
+  sessionToPlayableQuestions,
+  type CompletedGameAnswer,
+} from "@/services/session-playback";
 import { markGrammarQuestionsCompleted } from "@/services/grammar-practice-progress";
 import {
   getPracticeLessons,
@@ -29,6 +35,7 @@ export default function GameScreen() {
     source: sourceParam,
     gameType: gameTypeParam,
     aiSessionId: aiSessionIdParam,
+    replaySessionId: replaySessionIdParam,
   } = useLocalSearchParams<{
     letter?: string;
     skill?: string;
@@ -36,8 +43,10 @@ export default function GameScreen() {
     source?: string;
     gameType?: string;
     aiSessionId?: string;
+    replaySessionId?: string;
   }>();
   const aiSessionId = typeof aiSessionIdParam === "string" ? aiSessionIdParam : "";
+  const replaySessionId = typeof replaySessionIdParam === "string" ? replaySessionIdParam : "";
   const aiSession = useMemo(
     () => (aiSessionId ? getGeneratedPracticeSession(aiSessionId) : undefined),
     [aiSessionId],
@@ -61,6 +70,7 @@ export default function GameScreen() {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
   const [questions, setQuestions] = useState<PlayableQuestion[]>([]);
+  const [replaySession, setReplaySession] = useState<QuestionSession | null>(null);
   const [isLoadingLessons, setIsLoadingLessons] = useState(true);
   const [isLoadingQuestions, setIsLoadingQuestions] = useState(false);
   const [lessonsError, setLessonsError] = useState<string | null>(null);
@@ -69,6 +79,22 @@ export default function GameScreen() {
   const autoLoadedVocabularySource = useRef<string | null>(null);
 
   const loadLessons = useCallback(async (): Promise<void> => {
+    if (replaySessionId) {
+      setIsLoadingLessons(true);
+      setLessonsError(null);
+      try {
+        const session = await api.getSession(replaySessionId);
+        setReplaySession(session);
+        setQuestions(sessionToPlayableQuestions(session));
+      } catch (error) {
+        setLessonsError(
+          error instanceof Error ? error.message : strings.sessions.loadDetailFailed,
+        );
+      } finally {
+        setIsLoadingLessons(false);
+      }
+      return;
+    }
     if (aiSessionId) {
       setIsLoadingLessons(false);
       if (!aiSession || aiSession.questions.length === 0) {
@@ -89,7 +115,7 @@ export default function GameScreen() {
     } finally {
       setIsLoadingLessons(false);
     }
-  }, [aiSession, aiSessionId, skill, source]);
+  }, [aiSession, aiSessionId, replaySessionId, skill, source]);
 
   useEffect(() => {
     void loadLessons();
@@ -162,6 +188,54 @@ export default function GameScreen() {
     }
   };
 
+  const handleSessionComplete = useCallback(async (
+    answers: CompletedGameAnswer[],
+  ): Promise<void> => {
+    if (replaySession) {
+      const input = buildUpdateSessionResultInput(questions, answers);
+      try {
+        await api.updateSessionResult(replaySession.id, input);
+      } catch {
+        try {
+          await api.updateSessionResult(replaySession.id, input);
+        } catch {
+          // Lưu session không được chặn trang kết quả.
+        }
+      }
+      return;
+    }
+    const sessionSource = aiSessionId ? "ai" : skill === "vocabulary" ? "vocab" : "grammar";
+    const sessionInput = buildCreateSessionInput(
+      {
+        source: sessionSource,
+        mode: aiSessionId ? "ai" : "practice",
+        gameTypes: [...new Set(questions.map((question) => question.gameType))],
+        topic: letter ?? selectedLesson?.topic ?? questions[0]?.topic,
+        lessonId: selectedLesson?.id ?? questions[0]?.lessonId,
+        level: selectedLesson?.level ?? questions[0]?.level,
+        title: aiSessionId
+          ? strings.sessions.sourceAi
+          : skill === "vocabulary"
+            ? letter
+              ? strings.game.vocabularyLetterTitle(letter)
+              : strings.sessions.sourceVocabulary
+            : selectedLesson?.title ?? strings.sessions.sourceGrammar,
+      },
+      questions,
+      answers,
+      `s_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`,
+    );
+    try {
+      await api.createSession(sessionInput);
+    } catch {
+      try {
+        await api.createSession(sessionInput);
+      } catch {
+        // Lưu session không được chặn trang kết quả.
+      }
+    }
+  }, [aiSessionId, letter, questions, replaySession, selectedLesson, skill]);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <Header title={strings.game.title} />
@@ -210,6 +284,7 @@ export default function GameScreen() {
         <GameEngine
           questions={questions}
           onChooseAnotherLesson={returnToLessons}
+          onComplete={handleSessionComplete}
           onPerfectGrammarSet={
             aiSession?.generatedBy === "ai" ? undefined : handlePerfectGrammarSet
           }

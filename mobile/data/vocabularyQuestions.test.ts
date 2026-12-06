@@ -32,4 +32,29 @@ describe("local vocabulary questions", () => {
     const noExample = { ...word, senses: [{ definition: "look at written words", examples: [] }] };
     expect(generateVocabularyQuestions([noExample], undefined, "arrange_sentence")).toEqual([]);
   });
+
+  it("prioritizes unseen words and varies each fresh set while preserving IDs", () => {
+    const words = Array.from({ length: 24 }, (_, index) => ({
+      ...word,
+      id: `word_${index}`,
+      word: `word${index}`,
+      senses: [{ definition: `definition ${index}`, examples: [] }],
+    }));
+    const seen = new Set(words.slice(0, 20).map((item) => item.id));
+    const first = generateVocabularyQuestions(words, undefined, "multiple_choice", {
+      seed: "set-one",
+      recentlySeenIds: seen,
+    });
+    const second = generateVocabularyQuestions(words, undefined, "multiple_choice", {
+      seed: "set-two",
+      recentlySeenIds: seen,
+    });
+
+    expect(first).toHaveLength(20);
+    expect(first.some((question) => !seen.has(question.itemId))).toBe(true);
+    expect(first.map((question) => question.itemId)).not.toEqual(
+      second.map((question) => question.itemId),
+    );
+    expect(new Set([...first, ...second].map((question) => question.id)).size).toBeGreaterThan(20);
+  });
 });

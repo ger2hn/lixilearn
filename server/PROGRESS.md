@@ -88,3 +88,10 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 ## Bước tiếp theo đề xuất
 1. Thực hiện Bước 3 (mobile mục 10–12): nối Ôn tập với `POST /api/practice/generate` (kèm đọc hiểu và báo câu sai cục bộ) và Profile với `GET /api/history`.
 2. Chủ dự án thử trên điện thoại và kiểm tra với Gemini key thật khi sẵn sàng.
+
+
+## Phần C: API question sessions (2026-12-07)
+- [x] Thêm users/{uid}/sessions/{sessionId}, schema xác thực, route CRUD cho danh sách/chi tiết/kết quả làm lại/xóa; session chỉ chứa tối đa 20 câu và xóa không đụng attempts.
+- [x] Giữ /history tương thích và trả header Deprecation: true; cập nhật AGENTS.md và README theo hợp đồng đã duyệt.
+- [x] Kiểm tra: npm.cmd run typecheck pass; test route/service thường quy pass; Firebase Emulator chạy toàn bộ 20 suites, 79 tests, 0 skipped, bao gồm kiểm tra Rules và cô lập UID.
+- [ ] Chưa kiểm tra tích hợp với Firebase project thật (không cần cho giai đoạn này).

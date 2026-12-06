@@ -73,18 +73,28 @@ export async function getPracticeQuestions(
       );
       words = words.filter((word) => savedIds.has(word.id));
     }
-    questions = generateVocabularyQuestions(words, letter ?? undefined, gameType ?? undefined);
-    if (source === "random") {
-      questions = questions.slice().sort(() => Math.random() - 0.5);
-    }
+    const recentIds = source === "random"
+      ? await getRecentlyPracticedItemIds("vocab", lesson.id)
+      : undefined;
+    questions = generateVocabularyQuestions(words, letter ?? undefined, gameType ?? undefined, {
+      ...(source === "random" ? { seed: `${Date.now()}-${Math.random()}` } : {}),
+      ...(recentIds ? { recentlySeenIds: recentIds } : {}),
+    });
   } else {
+    const recentIds = await getRecentlyPracticedItemIds("grammar", lesson.id);
     questions = (await api.getQuestions(lesson.id))
       .filter((question) => isPlayableQuestion(question, "grammar"))
       .map((question) => ({
         ...question,
         itemType: "question" as const,
         itemId: question.id,
-      }));
+      }))
+      .map((question) => ({ question, randomKey: Math.random() }))
+      .sort((left, right) =>
+        Number(recentIds.has(left.question.id)) - Number(recentIds.has(right.question.id)) ||
+        left.randomKey - right.randomKey,
+      )
+      .map(({ question }) => question);
   }
 
   const requestedTypeQuestions = gameType
@@ -103,4 +113,24 @@ export async function getPracticeQuestions(
     allGrammarQuestionsCompleted:
       requestedTypeQuestions.length > 0 && availableQuestions.length === 0,
   };
+}
+
+async function getRecentlyPracticedItemIds(
+  source: "vocab" | "grammar",
+  lessonId: string,
+): Promise<Set<string>> {
+  try {
+    const { items } = await api.getSessions(20);
+    const matching = items
+      .filter((session) => session.source === source && (!session.lessonId || session.lessonId === lessonId))
+      .slice(0, 8);
+    const sessions = await Promise.allSettled(matching.map((item) => api.getSession(item.id)));
+    return new Set(sessions.flatMap((result) => result.status === "fulfilled"
+      ? result.value.questions.map((question) =>
+        question.itemType === "word" ? question.wordId : question.questionId,
+      ).filter((id): id is string => Boolean(id))
+      : []));
+  } catch {
+    return new Set();
+  }
 }

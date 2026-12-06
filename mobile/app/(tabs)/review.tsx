@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { router, type Href } from "expo-router";
 import {
   ActivityIndicator,
   SafeAreaView,
@@ -87,8 +88,14 @@ export default function ReviewScreen() {
       <Header
         title={strings.tabs.review}
         showBackButton={false}
-        rightIcon={isFlashcardMode ? <Ionicons name="close" size={22} color={theme.colors.primary} /> : undefined}
-        onRightPress={() => setIsFlashcardMode(false)}
+        rightIcon={
+          isFlashcardMode
+            ? <Ionicons name="close" size={22} color={theme.colors.primary} />
+            : <Ionicons name="time-outline" size={22} color={theme.colors.primary} />
+        }
+        onRightPress={() =>
+          isFlashcardMode ? setIsFlashcardMode(false) : router.push("/sessions" as Href)
+        }
       />
       {!isFlashcardMode ? (
         <ReviewPracticeHub onStartFlashcards={startFlashcards} />

@@ -14,7 +14,10 @@ function primaryDefinition(word: VocabularyWord): string | undefined {
 }
 
 function stableHash(value: string): number {
-  return [...value].reduce((hash, character) => hash + character.charCodeAt(0), 0);
+  return [...value].reduce(
+    (hash, character) => Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0,
+    2166136261,
+  );
 }
 
 function wholeWordPattern(word: string): RegExp {
@@ -162,6 +165,7 @@ export function generateVocabularyQuestions(
   words: readonly VocabularyWord[],
   letter?: string,
   gameType?: PlayableQuestion["gameType"],
+  options: { seed?: string; recentlySeenIds?: ReadonlySet<string> } = {},
 ): PlayableQuestion[] {
   const wordsByPartOfSpeech = new Map<string, VocabularyWord[]>();
   const wordsWithDefinitions = words
@@ -171,6 +175,14 @@ export function generateVocabularyQuestions(
   const eligibleWords = wordsWithDefinitions.filter(
     (word) => !letter || word.word.toUpperCase().startsWith(letter),
   );
+  if (options.seed) {
+    eligibleWords.sort((left, right) => {
+      const leftSeen = options.recentlySeenIds?.has(left.id) ? 1 : 0;
+      const rightSeen = options.recentlySeenIds?.has(right.id) ? 1 : 0;
+      return leftSeen - rightSeen ||
+        stableHash(`${options.seed}:${left.id}`) - stableHash(`${options.seed}:${right.id}`);
+    });
+  }
 
   for (const word of wordsWithDefinitions) {
     const samePartOfSpeech = wordsByPartOfSpeech.get(word.pos) ?? [];

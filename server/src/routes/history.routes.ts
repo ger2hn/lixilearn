@@ -38,6 +38,7 @@ historyRouter.get("/", async (request, response, next) => {
       parseLimit(request.query.limit),
       parseCursor(request.query.cursor),
     );
+    response.setHeader("Deprecation", "true");
     response.status(200).json(result);
   } catch (error) {
     next(error);

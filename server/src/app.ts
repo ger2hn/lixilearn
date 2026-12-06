@@ -10,6 +10,7 @@ import { meRouter } from "./routes/me.routes";
 import { practiceRouter } from "./routes/practice.routes";
 import { recommendRouter } from "./routes/recommend.routes";
 import { reviewRouter } from "./routes/review.routes";
+import { sessionsRouter } from "./routes/sessions.routes";
 import { wordsRouter } from "./routes/words.routes";
 
 export const app = express();
@@ -33,6 +34,7 @@ app.use("/api/chat", chatRouter);
 app.use("/api/recommend", recommendRouter);
 app.use("/api/practice", practiceRouter);
 app.use("/api/history", historyRouter);
+app.use("/api/sessions", sessionsRouter);
 app.use(
   (
     error: unknown,
