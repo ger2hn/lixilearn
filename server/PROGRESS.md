@@ -1,9 +1,9 @@
 # PROGRESS - server
 
-Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
+Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integration
 
 ## Trạng thái
-`npm run typecheck` pass; lần xác minh Giai đoạn 2D: 53/53 test pass với Auth/Firestore Emulator bật, 0 skipped.
+`npm run typecheck` pass; lần xác minh Giai đoạn 3D (server): **18 suites, 72/72 tests pass, 0 skipped** trên Auth/Firestore Emulator (`FIREBASE_PROJECT_ID=demo-lixilearn`, `RUN_FIRESTORE_INTEGRATION=true`, `ML_SERVICE_URL=http://127.0.0.1:59999`, `GEMINI_API_KEY=""`).
 
 ## Đã xong
 - [x] Bước 1: khởi tạo Express + TypeScript, env, cấu hình Firebase Emulator, `/health`, Vitest và README hướng dẫn chạy (commit của bước này).
@@ -49,6 +49,15 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 - `q_022653b05b88106231d0` (`past_perfect_continuous.json`): “had been visiting ... since dawn before the bus came” gượng về nghĩa và kết hợp mốc thời gian.
 - `q_343bd4f9523626ad199b` (`present_simple.json`): “The students ___ dinner before breakfast.” đúng cấu trúc nhưng bối cảnh ăn tối trước bữa sáng khác thường; cần duyệt ngữ cảnh, không sửa nguồn.
 
+## Bổ sung Giai đoạn 3D: AI tạo đề và Lịch sử làm bài (2026-12-06)
+- [x] Thêm Zod 3 (`^3.25.76`), `practice-schema.ts`, `practice-rate-limit.ts` và cập nhật `gemini.service.ts` (`PRACTICE_SYSTEM_INSTRUCTION`, timeout 20s, parse JSON) (`daa8770`).
+- [x] Hoàn thiện `practice-context.ts`, `question-check.ts` (sửa `revealsAnswer` bắt ranh giới dấu câu), `practice.service.ts` (sinh bù 1 lần, lưu `generatedQuestions`/`generatedPassages`, fallback curated) và `POST /api/practice/generate` (`fcd16e8`).
+- [x] Sửa lỗi TS `history.service.ts` (`HistoryItem[]` + phân trang `limit + 1`), thêm `GET /api/history` (chỉ đọc attempts của `uid`, `db.getAll` cho `questions`/`generatedQuestions`, tóm tắt 50 lượt gần nhất), hỗ trợ `generatedQuestions` và `itemSource` (`curated` | `ai`) trong `attempts.service.ts` (`eba1371`).
+- [x] Thêm route tests (`/api/practice/generate`, `/api/history`), test Emulator `generatedQuestions` cho `attempts` và end-to-end Emulator (`practice-history.emulator.test.ts`: mock Gemini, retry, stable id, fallback khi thiếu key/lỗi/rỗng, rate limit, isolation & cursor `/history`, `firestore.rules` chặn đọc/ghi) (`d068e4d`).
+- [x] Cập nhật `AGENTS.md` (ngoại lệ 3D) và `server/README.md` (`b800fc8`).
+- [x] Xác minh cuối Bước 2: `npm run typecheck` pass (0 lỗi); `firebase emulators:exec --only auth,firestore --project demo-lixilearn "npm test"` -> **18 files, 72 passed, 0 skipped**.
+- [ ] Chưa kiểm chứng gọi Gemini thật (thiếu `GEMINI_API_KEY` thật) và chưa nối phía mobile (Bước 3, mục 10–12).
+
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng Express, TypeScript strict, Vitest và Firebase Admin SDK; cấu hình Emulator theo project `demo-lixilearn`.
 - Các thay đổi và lệnh npm chỉ đặt trong `/server`.
@@ -70,5 +79,5 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 - Với Emulator đang chạy: đặt `RUN_FIRESTORE_INTEGRATION=true`, `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`, `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`, rồi chạy `npm test`.
 
 ## Bước tiếp theo đề xuất
-1. Chủ dự án thử các luồng trên điện thoại bằng tài khoản Firebase thử theo checklist trong README gốc.
-2. Khi sẵn sàng, xác minh API với cấu hình Firebase thật; không đưa credentials vào repository.
+1. Thực hiện Bước 3 (mobile mục 10–12): nối Ôn tập với `POST /api/practice/generate` (kèm đọc hiểu và báo câu sai cục bộ) và Profile với `GET /api/history`.
+2. Chủ dự án thử trên điện thoại và kiểm tra với Gemini key thật khi sẵn sàng.
