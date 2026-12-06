@@ -67,14 +67,6 @@ export default function QuestionPrompt({ question }: QuestionPromptProps) {
         </View>
       ) : null}
       <Text style={styles.prompt}>{presentation.prompt}</Text>
-      {presentation.englishPrompt ? (
-        <Text style={styles.englishPrompt}>{presentation.englishPrompt}</Text>
-      ) : null}
-      {presentation.sentenceVi ? (
-        <Text style={styles.sentenceMeaning}>
-          {strings.game.sentenceMeaning}: {presentation.sentenceVi}
-        </Text>
-      ) : null}
     </>
   );
 }

@@ -227,7 +227,6 @@ export const strings = {
     answerPlaceholder: "Nhập câu trả lời",
     chooseAnswer: "Chọn đáp án đúng.",
     fillMissingWord: "Điền từ thích hợp vào chỗ trống.",
-    sentenceMeaning: "Nghĩa câu",
     meaningPrompt: (word: string) => `Từ “${word}” có nghĩa là gì?`,
     correct: "Chính xác!",
     incorrect: "Chưa chính xác",
