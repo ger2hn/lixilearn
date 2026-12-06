@@ -150,6 +150,7 @@ describe.skipIf(!emulatorTest)("attempt transactions (Firestore Emulator)", () =
       userAttemptsBefore: 0,
       quality: 1,
       correct: false,
+      itemSource: "curated",
     });
     expect(progress.exists).toBe(false);
   });

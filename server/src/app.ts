@@ -5,7 +5,9 @@ import { attemptsRouter } from "./routes/attempts.routes";
 import { chatRouter } from "./routes/chat.routes";
 import { contentRouter } from "./routes/content.routes";
 import { healthRouter } from "./routes/health.routes";
+import { historyRouter } from "./routes/history.routes";
 import { meRouter } from "./routes/me.routes";
+import { practiceRouter } from "./routes/practice.routes";
 import { recommendRouter } from "./routes/recommend.routes";
 import { reviewRouter } from "./routes/review.routes";
 import { wordsRouter } from "./routes/words.routes";
@@ -29,6 +31,8 @@ app.use("/api/words", wordsRouter);
 app.use("/api", contentRouter);
 app.use("/api/chat", chatRouter);
 app.use("/api/recommend", recommendRouter);
+app.use("/api/practice", practiceRouter);
+app.use("/api/history", historyRouter);
 app.use(
   (
     error: unknown,

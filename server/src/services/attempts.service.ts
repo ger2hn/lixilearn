@@ -237,22 +237,36 @@ export async function submitAttempt(
   const attemptsRef = userRef.collection("attempts");
   const attemptRef = attemptsRef.doc();
   const questionRef = db.collection("questions").doc(submission.itemId);
+  const generatedRef = db.collection("generatedQuestions").doc(submission.itemId);
   const at = Timestamp.fromDate(now);
 
   await db.runTransaction(async (transaction) => {
-    const [historySnapshot, questionSnapshot] = await Promise.all([
-      transaction.get(attemptsRef),
-      submission.itemType === "question"
-        ? transaction.get(questionRef)
-        : Promise.resolve(null),
-    ]);
-    if (submission.itemType === "question" && !questionSnapshot?.exists) {
+    const [historySnapshot, questionSnapshot, generatedSnapshot] =
+      await Promise.all([
+        transaction.get(attemptsRef),
+        submission.itemType === "question"
+          ? transaction.get(questionRef)
+          : Promise.resolve(null),
+        submission.itemType === "question"
+          ? transaction.get(generatedRef)
+          : Promise.resolve(null),
+      ]);
+    const curatedExists = questionSnapshot?.exists === true;
+    const generatedExists = generatedSnapshot?.exists === true;
+    if (submission.itemType === "question" && !curatedExists && !generatedExists) {
       throw new HttpError(404, "Question not found");
     }
 
+    const storedSnapshot = curatedExists ? questionSnapshot : generatedSnapshot;
+    const itemSource =
+      submission.itemType === "question"
+        ? curatedExists
+          ? "curated"
+          : "ai"
+        : undefined;
     const storedMetadata =
-      questionSnapshot?.exists
-        ? readQuestionMetadata(questionSnapshot.data()!, submission)
+      storedSnapshot?.exists
+        ? readQuestionMetadata(storedSnapshot.data()!, submission)
         : null;
     const metadata = {
       skill: storedMetadata?.skill ?? submission.skill,
@@ -330,6 +344,7 @@ export async function submitAttempt(
       quality,
       responseTimeMs: submission.responseTimeMs,
       at,
+      ...(itemSource ? { itemSource } : {}),
       ...historyFields,
     });
   });
