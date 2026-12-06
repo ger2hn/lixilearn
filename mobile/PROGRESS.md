@@ -71,6 +71,14 @@ Cập nhật lần cuối: 2026-12-06 bởi Codex   Nhánh: feat/integration
 - [x] Helper chọn bản hiển thị và kiểm tra đáp án có Jest; xác minh `npx.cmd tsc --noEmit` pass, Jest — 4 suites, 10 tests pass.
 - [ ] Chờ duyệt 15 mẫu dịch ở `server/content/review-vi.md` trước khi seed dữ liệu Firebase thật.
 
+## Bổ sung Giai đoạn 3 - Phần 0: Nhắc nhở (2026-12-06)
+- [x] Đổi lịch nhắc nhở từ CALENDAR sang WEEKLY theo từng ngày; chọn đủ 7 ngày dùng DAILY. Mọi trigger có channel ID Android.
+- [x] Nếu tạo một lịch trong nhóm thất bại, hủy các lịch đã tạo dở và trả thông báo tiếng Việt. Khi mở Timer, kiểm tra ID đã lưu còn tồn tại; tự lập lại lịch đang bật nếu ID trống hoặc không hợp lệ và lưu ID mới.
+- [x] Thêm nút gửi thử, hẹn thông báo sau 5 giây; kiểm tra quyền và tạo kênh Android trước khi lên lịch.
+- [x] Jest kiểm tra ánh xạ ngày và trigger WEEKLY/DAILY; rà không còn calendar trigger.
+- [x] Xác minh: `npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` — 4 suites, 12 tests pass.
+- [ ] Chưa thử trên điện thoại Android/iOS thật; cần xác minh quyền, channel và thông báo thực tế trên thiết bị.
+
 ## Quyết định kỹ thuật đã đưa ra
 - Dùng `firebase@11.10.0`: bản mới nhất kéo `@firebase/ai` yêu cầu Node `>=24.12.0`, trong khi môi trường hiện dùng Node 22.
 - Khởi tạo Auth với `getReactNativePersistence(AsyncStorage)`; thêm khai báo type React Native do public type entry của Firebase không khai báo hàm này, dù runtime React Native có export.

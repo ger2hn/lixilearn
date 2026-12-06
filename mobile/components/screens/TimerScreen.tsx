@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Alert, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import ReminderEditorModal from "./timer/ReminderEditorModal";
 import ReminderList from "./timer/ReminderList";
@@ -9,6 +9,8 @@ import type { Reminder, ReminderDays } from "./timer/types";
 import { useTimerData } from "./timer/useTimerData";
 import {
   cancelReminderNotifications,
+  getScheduledReminderNotificationIds,
+  scheduleTestNotification,
   scheduleReminderNotification,
 } from "@/services/reminder-notifications";
 import { strings } from "@/constants/strings";
@@ -24,6 +26,7 @@ function getErrorMessage(error: unknown): string {
 export default function TimerScreen() {
   const {
     reminders,
+    remindersLoaded,
     setReminders,
     saveReminders,
     streakCount,
@@ -43,6 +46,96 @@ export default function TimerScreen() {
     sunday: true,
   });
   const [selectedCategory, setSelectedCategory] = useState<string>(categories[0]);
+  const repairingRef = useRef(false);
+
+  useEffect(() => {
+    if (!remindersLoaded || repairingRef.current) return;
+    const activeReminders = reminders.filter((reminder) => reminder.active);
+    if (activeReminders.length === 0) return;
+    repairingRef.current = true;
+    let isMounted = true;
+    const restoreSchedules = async (): Promise<void> => {
+      const updatedReminders = [...reminders];
+      let changed = false;
+      let scheduledIds: Set<string>;
+      try {
+        scheduledIds = await getScheduledReminderNotificationIds();
+      } catch (error) {
+        if (isMounted) {
+          Alert.alert(strings.timer.updateFailed, getErrorMessage(error));
+        }
+        return;
+      }
+      for (const reminder of activeReminders) {
+        const existingIds = reminder.notificationId?.split(",").filter(Boolean) ?? [];
+        if (existingIds.length > 0 && existingIds.every((id) => scheduledIds.has(id))) {
+          continue;
+        }
+        if (existingIds.length > 0) {
+          try {
+            await cancelReminderNotifications(reminder.notificationId);
+          } catch (error) {
+            console.error("[Reminder] Unable to cancel stale notification IDs.", error);
+          }
+        }
+        try {
+          const notificationId = await scheduleReminderNotification(reminder);
+          if (!notificationId) {
+            if (isMounted) {
+              Alert.alert(
+                strings.timer.permissionTitle,
+                strings.timer.permissionMessage,
+              );
+            }
+            continue;
+          }
+          if (!isMounted) {
+            await cancelReminderNotifications(notificationId);
+            return;
+          }
+          const index = updatedReminders.findIndex(
+            (item) => item.id === reminder.id,
+          );
+          if (index >= 0) {
+            updatedReminders[index] = { ...reminder, notificationId };
+            changed = true;
+          }
+        } catch (error) {
+          console.error("[Reminder] Không thể khôi phục lịch nhắc nhở.", error);
+          if (isMounted) {
+            Alert.alert(strings.timer.updateFailed, getErrorMessage(error));
+          }
+        }
+      }
+      if (changed && isMounted) {
+        setReminders(updatedReminders);
+        await saveReminders(updatedReminders);
+      }
+    };
+    void restoreSchedules().finally(() => {
+      repairingRef.current = false;
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, [reminders, remindersLoaded]);
+
+  const sendTestNotification = async (): Promise<void> => {
+    try {
+      const notificationId = await scheduleTestNotification();
+      if (!notificationId) {
+        Alert.alert(
+          strings.timer.permissionTitle,
+          strings.timer.permissionMessage,
+        );
+        return;
+      }
+      Alert.alert(strings.timer.successTitle, strings.timer.testNotificationSent);
+    } catch (error) {
+      console.error("[Reminder] Gửi thông báo thử thất bại.", error);
+      Alert.alert(strings.timer.testNotification, getErrorMessage(error));
+    }
+  };
 
   const addReminder = async (): Promise<void> => {
     const time = selectedTime.toLocaleTimeString([], {
@@ -165,6 +258,15 @@ export default function TimerScreen() {
 
       <View style={styles.remindersSection}>
         <Text style={styles.sectionTitle}>{strings.timer.reminders}</Text>
+        <TouchableOpacity
+          style={styles.completeButton}
+          onPress={sendTestNotification}
+          accessibilityRole="button"
+        >
+          <Text style={styles.completeButtonText}>
+            {strings.timer.testNotification}
+          </Text>
+        </TouchableOpacity>
         <ScrollView style={styles.remindersContainer}>
           <ReminderList
             reminders={reminders}

@@ -4,6 +4,7 @@ import type { Reminder } from "./types";
 
 export function useTimerData() {
   const [reminders, setReminders] = useState<Reminder[]>([]);
+  const [remindersLoaded, setRemindersLoaded] = useState(false);
   const [streakCount, setStreakCount] = useState(0);
   const [lastLearned, setLastLearned] = useState<string | null>(null);
   const [weeklyProgress, setWeeklyProgress] = useState<number[]>([
@@ -60,7 +61,9 @@ export function useTimerData() {
       }
     };
 
-    void loadReminders();
+    void loadReminders().finally(() => {
+      if (isMounted) setRemindersLoaded(true);
+    });
     void loadStreak();
     void loadWeeklyProgress();
     return () => {
@@ -107,6 +110,7 @@ export function useTimerData() {
 
   return {
     reminders,
+    remindersLoaded,
     setReminders,
     saveReminders,
     streakCount,
