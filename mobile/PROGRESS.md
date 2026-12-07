@@ -170,3 +170,12 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Removed static 75%/40% progress bars from the Grammar overview and deleted their unused styles. No fake progress bars exist on tense/sentence list or detail pages; the Timer weekly chart uses stored data and remains.
 - [x] Verified: `npx.cmd tsc --noEmit` pass; Jest 13 suites/34 tests pass. Firebase Emulator: 21 suites/85 tests pass, 0 skipped.
 - [ ] The full mobile confirmation flow has not been manually exercised on a device.
+
+## Part G: onboarding and placement (2026-12-07)
+- [x] Added an authenticated startup check against `GET /me`; incomplete profiles enter onboarding, completed profiles continue to the app, and Profile can reopen the goal form.
+- [x] Added swipeable introduction, required purpose/target-level selection, optional daily study time, skip-or-start choice, one-question-at-a-time placement with real 1/20 progress, reading passages, and confirmed exit.
+- [x] Connected placement start/submit, server-scored level results and Vietnamese explanations; successful placement automatically requests a roadmap draft, with save or later actions.
+- [x] Added mobile mock implementations for onboarding, placement, roadmap generation and roadmap creation. Vocabulary refs are built locally from Oxford words, grouped by letter and level (at most 104 catalog entries).
+- [x] Verified: `npx tsc --noEmit` passes; Jest 14 suites/37 tests pass, 0 skipped, including onboarding completion, vocabulary catalog and result summary logic.
+- [ ] After saving the roadmap, the app currently returns to the tab screen; opening the saved roadmap awaits the dedicated page in Part H.
+- [ ] Not tested on a physical device or with live Gemini; no mobile UI automation is configured.

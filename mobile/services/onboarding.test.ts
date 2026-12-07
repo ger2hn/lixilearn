@@ -1,0 +1,59 @@
+import type { PlacementQuestion, PlacementResult, UserProfile } from "@/services/api";
+import type { VocabularyWord } from "@/types/vocabulary";
+import { buildVocabularyTopics, isOnboardingComplete, summarizePlacementResult } from "@/services/onboarding";
+
+describe("onboarding helpers", () => {
+  it("only skips onboarding when the saved profile is completed", () => {
+    expect(isOnboardingComplete(null)).toBe(false);
+    expect(isOnboardingComplete({} as UserProfile)).toBe(false);
+    expect(isOnboardingComplete({ onboarding: { completed: false } } as UserProfile)).toBe(false);
+    expect(isOnboardingComplete({ onboarding: { completed: true } } as UserProfile)).toBe(true);
+  });
+
+  it("builds bounded vocabulary topic refs grouped by letter and assigned level", () => {
+    const words = [
+      { id: "apple_noun", word: "apple", level: 1 },
+      { id: "able_adjective", word: "able", level: 2 },
+      { id: "zebra_noun", word: "zebra", level: 1 },
+      ...Array.from({ length: 26 * 4 }, (_, index) => ({
+        id: `catalog_${index}`,
+        word: `${String.fromCharCode(97 + Math.floor(index / 4))}word${index}`,
+        level: ((index % 4) + 1) as 1 | 2 | 3 | 4,
+      })),
+    ] as VocabularyWord[];
+    const topics = buildVocabularyTopics(words);
+    expect(topics).toEqual(expect.arrayContaining([
+      { id: "vocab_a_level_1", name: "Từ vựng chữ A · cấp 1", level: 1 },
+      { id: "vocab_a_level_2", name: "Từ vựng chữ A · cấp 2", level: 2 },
+      { id: "vocab_z_level_1", name: "Từ vựng chữ Z · cấp 1", level: 1 },
+    ]));
+    expect(topics).toHaveLength(104);
+    expect(topics.length).toBeLessThanOrEqual(200);
+  });
+
+  it("formats placement scores and keeps only wrong answers with Vietnamese explanations", () => {
+    const result: PlacementResult = {
+      currentLevel: "a2",
+      scores: {
+        a1: { correct: 4, total: 4, passed: true },
+        a2: { correct: 3, total: 4, passed: true },
+        b1: { correct: 2, total: 4, passed: false },
+        b2: { correct: 0, total: 4, passed: false },
+        c1: { correct: 0, total: 4, passed: false },
+      },
+      review: [
+        { questionId: "placement_1", choice: "wrong", correctAnswer: "right", correct: false, explanationVi: "Giải thích tiếng Việt." },
+        { questionId: "placement_2", choice: "yes", correctAnswer: "yes", correct: true, explanationVi: "Đúng." },
+      ],
+    };
+    const questions = [
+      { questionId: "placement_1", prompt: "Prompt 1" },
+      { questionId: "placement_2", prompt: "Prompt 2" },
+    ] as PlacementQuestion[];
+    const summary = summarizePlacementResult(result, questions, { purpose: "daily", targetLevel: "b1" });
+    expect(summary.levelLabel).toBe("A2");
+    expect(summary.scoreRows).toHaveLength(5);
+    expect(summary.incorrect).toEqual([{ prompt: "Prompt 1", correctAnswer: "right", explanationVi: "Giải thích tiếng Việt." }]);
+    expect(summary.roadmapInput).toEqual({ purpose: "daily", targetLevel: "b1", currentLevel: "a2" });
+  });
+});

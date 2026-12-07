@@ -15,6 +15,96 @@ export interface UserProfile {
   consentData: boolean;
   consentAt: string | null;
   createdAt: string | null;
+  onboarding?: OnboardingProfile;
+}
+
+export type LearningPurpose = "daily" | "workplace" | "study_abroad" | "exam" | "travel" | "other";
+export type LearningLevel = "a1" | "a2" | "b1" | "b2" | "c1";
+export interface OnboardingProfile {
+  completed: boolean;
+  purpose: LearningPurpose;
+  purposeNote?: string | null;
+  targetLevel: Exclude<LearningLevel, "a1">;
+  dailyMinutes?: number | null;
+  placementStatus: "none" | "skipped" | "done";
+  currentLevel?: LearningLevel | null;
+  completedAt?: string | null;
+}
+export interface OnboardingInput {
+  completed: boolean;
+  purpose: LearningPurpose;
+  purposeNote?: string;
+  targetLevel: Exclude<LearningLevel, "a1">;
+  dailyMinutes?: number;
+  placementStatus: OnboardingProfile["placementStatus"];
+  currentLevel?: LearningLevel;
+}
+
+export interface PlacementQuestion {
+  questionId: string;
+  level: LearningLevel;
+  skill: "grammar" | "vocabulary" | "reading";
+  prompt: string;
+  options: string[];
+  passage?: string;
+}
+export interface PlacementReviewItem {
+  questionId: string;
+  choice: string;
+  correctAnswer: string;
+  correct: boolean;
+  explanationVi: string;
+}
+export interface PlacementResult {
+  scores: Record<LearningLevel, { correct: number; total: number; passed: boolean }>;
+  currentLevel: LearningLevel;
+  review: PlacementReviewItem[];
+}
+export interface PlacementStartResponse {
+  placementId: string;
+  questions: PlacementQuestion[];
+}
+
+export interface VocabularyTopicRef {
+  id: string;
+  name: string;
+  level?: 1 | 2 | 3 | 4;
+}
+export interface RoadmapStep {
+  id: string;
+  order: number;
+  title: string;
+  description?: string;
+  kind: "vocab_topic" | "grammar_lesson" | "practice" | "custom";
+  ref?: string;
+  level?: 1 | 2 | 3 | 4;
+  done?: boolean;
+  doneAt?: string;
+}
+export interface RoadmapDraft {
+  title: string;
+  goal: { purpose: LearningPurpose; targetLevel: Exclude<LearningLevel, "a1"> };
+  currentLevel: LearningLevel;
+  source: "placement" | "chat" | "manual";
+  steps: RoadmapStep[];
+}
+export interface RoadmapGenerateInput {
+  source: RoadmapDraft["source"];
+  currentLevel?: LearningLevel;
+  targetLevel: Exclude<LearningLevel, "a1">;
+  purpose: LearningPurpose;
+  vocabTopics: VocabularyTopicRef[];
+  userNote?: string;
+}
+export interface RoadmapDraftResponse {
+  draft: RoadmapDraft;
+  generatedBy: "ai" | "template";
+}
+export interface Roadmap extends RoadmapDraft {
+  id: string;
+  status: "active" | "archived";
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface WordProgress {
@@ -250,6 +340,29 @@ const mockProfile: UserProfile = {
   consentData: false,
   consentAt: null,
   createdAt: new Date().toISOString(),
+};
+
+let mockPlacement: { id: string; questions: Array<PlacementQuestion & { answer: string; explanationVi: string }> } | null = null;
+const mockRoadmaps: Roadmap[] = [];
+let mockRoadmapCounter = 0;
+
+const mockPlacementQuestions = (): Array<PlacementQuestion & { answer: string; explanationVi: string }> => {
+  const passage = "Mai works at a small design studio in Da Nang. Every morning, she checks messages from clients and plans her tasks with the team. Last month, the studio began working with a company abroad, so Mai has started attending online meetings in English. She writes down new expressions after each meeting and reviews them on the bus. Although she sometimes needs colleagues to repeat a point, she can now explain her ideas more clearly. Next year, Mai hopes to lead a project and speak confidently with international partners.";
+  return Array.from({ length: 20 }, (_, index) => {
+    const level = (["a1", "a2", "b1", "b2", "c1"] as LearningLevel[])[Math.floor(index / 4)];
+    const skill = index === 10 || index === 11 ? "reading" : index % 2 === 0 ? "grammar" : "vocabulary";
+    const answer = `Option ${index + 1}`;
+    return {
+      questionId: `placement_${index + 1}`,
+      level,
+      skill,
+      prompt: skill === "reading" ? "Why does Mai review new expressions on the bus?" : `Mock ${level.toUpperCase()} ${skill} question ${index + 1}`,
+      options: [answer, "Option B", "Option C", "Option D"],
+      ...(skill === "reading" ? { passage } : {}),
+      answer,
+      explanationVi: "Đây là câu minh họa trong chế độ mô phỏng.",
+    };
+  });
 };
 
 const mockProgress: WordProgress[] = [
@@ -766,6 +879,96 @@ const request = async <T>(
 export const api = {
   getMe: async (): Promise<UserProfile> =>
     isMockMode ? getMockProfile() : request<UserProfile>("/me"),
+
+  updateOnboarding: async (input: OnboardingInput): Promise<UserProfile> => {
+    if (isMockMode) {
+      mockProfile.onboarding = { ...input, completedAt: input.completed ? new Date().toISOString() : null };
+      return getMockProfile();
+    }
+    return request<UserProfile>("/me/onboarding", { method: "PUT", body: input });
+  },
+
+  startPlacement: async (): Promise<PlacementStartResponse> => {
+    if (isMockMode) {
+      const questions = mockPlacementQuestions();
+      mockPlacement = { id: `mock-placement-${Date.now()}`, questions };
+      return {
+        placementId: mockPlacement.id,
+        questions: questions.map(({ answer: _answer, explanationVi: _explanationVi, ...question }) => question),
+      };
+    }
+    return request<PlacementStartResponse>("/placement/start", {
+      method: "POST",
+      body: {},
+      timeoutMs: GENERATE_PRACTICE_TIMEOUT_MS,
+    });
+  },
+
+  submitPlacement: async (
+    placementId: string,
+    answers: Array<{ questionId: string; choice: string }>,
+  ): Promise<PlacementResult> => {
+    if (isMockMode) {
+      if (!mockPlacement || mockPlacement.id !== placementId || answers.length !== 20) {
+        throw new Error("Bài test không còn khả dụng. Hãy tạo bài test mới.");
+      }
+      const answerById = new Map(answers.map((answer) => [answer.questionId, answer.choice]));
+      const scores = Object.fromEntries((['a1', 'a2', 'b1', 'b2', 'c1'] as LearningLevel[]).map((level) => {
+        const questions = mockPlacement!.questions.filter((question) => question.level === level);
+        const correct = questions.filter((question) => answerById.get(question.questionId) === question.answer).length;
+        return [level, { correct, total: questions.length, passed: correct >= 3 }];
+      })) as PlacementResult["scores"];
+      let currentLevel: LearningLevel = "a1";
+      for (const level of ['a1', 'a2', 'b1', 'b2', 'c1'] as LearningLevel[]) {
+        if (!scores[level].passed) break;
+        currentLevel = level;
+      }
+      const review = mockPlacement.questions.map((question) => {
+        const choice = answerById.get(question.questionId) ?? "";
+        return { questionId: question.questionId, choice, correctAnswer: question.answer, correct: choice === question.answer, explanationVi: question.explanationVi };
+      });
+      if (mockProfile.onboarding) {
+        mockProfile.onboarding = { ...mockProfile.onboarding, completed: true, placementStatus: "done", currentLevel, completedAt: new Date().toISOString() };
+      }
+      mockPlacement = null;
+      return { scores, currentLevel, review };
+    }
+    return request<PlacementResult>(`/placement/${encodeURIComponent(placementId)}/submit`, {
+      method: "POST",
+      body: { answers },
+    });
+  },
+
+  generateRoadmap: async (input: RoadmapGenerateInput): Promise<RoadmapDraftResponse> => {
+    if (isMockMode) {
+      const topic = input.vocabTopics[0];
+      return {
+        generatedBy: "template",
+        draft: {
+          title: `Lộ trình ${input.currentLevel ?? "a1"} đến ${input.targetLevel}`,
+          goal: { purpose: input.purpose, targetLevel: input.targetLevel },
+          currentLevel: input.currentLevel ?? "a1",
+          source: input.source,
+          steps: [
+            ...(topic ? [{ id: "step_01", order: 1, title: topic.name, kind: "vocab_topic" as const, ref: topic.id, level: topic.level, done: false }] : []),
+            { id: topic ? "step_02" : "step_01", order: topic ? 2 : 1, title: "Luyện ngữ pháp hiện tại đơn", kind: "grammar_lesson", ref: "mock-grammar-present-simple", level: 1, done: false },
+          ],
+        },
+      };
+    }
+    return request<RoadmapDraftResponse>("/roadmap/generate", { method: "POST", body: input, timeoutMs: GENERATE_PRACTICE_TIMEOUT_MS });
+  },
+
+  createRoadmap: async (draft: RoadmapDraft): Promise<Roadmap> => {
+    if (isMockMode) {
+      mockRoadmaps.forEach((roadmap) => { if (roadmap.status === "active") roadmap.status = "archived"; });
+      const now = new Date().toISOString();
+      const roadmap: Roadmap = { ...draft, id: `mock-roadmap-${++mockRoadmapCounter}`, status: "active", createdAt: now, updatedAt: now };
+      mockRoadmaps.unshift(roadmap);
+      return { ...roadmap, steps: roadmap.steps.map((step) => ({ ...step })) };
+    }
+    return request<Roadmap>("/roadmaps", { method: "POST", body: { ...draft, status: "active" } });
+  },
 
   updateMe: async (
     input: Pick<UserProfile, "displayName" | "consentData">,

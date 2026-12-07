@@ -7,7 +7,7 @@ import { router, Stack, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as Notifications from "expo-notifications";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   LogBox,
@@ -17,7 +17,8 @@ import {
 } from "react-native";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { theme } from "@/constants/theme";
-import { isMockMode } from "@/services/api";
+import { api, isMockMode } from "@/services/api";
+import { isOnboardingComplete } from "@/services/onboarding";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
 import { getAuthRequestErrorMessage } from "@/services/auth-request";
@@ -41,6 +42,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const segments = useSegments();
   const isAuthRoute = segments[0] === "(auth)";
+  const isOnboardingRoute = segments[0] === "onboarding";
   const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
   });
@@ -48,6 +50,7 @@ export default function RootLayout() {
   const [authReady, setAuthReady] = useState(isMockMode);
   const [authError, setAuthError] = useState<string | null>(null);
   const [authRetry, setAuthRetry] = useState(0);
+  const onboardingCheckedUid = useRef<string | null>(null);
 
   useEffect(() => {
     if (loaded) {
@@ -93,6 +96,19 @@ export default function RootLayout() {
       router.replace("/(auth)/login");
     }
   }, [authReady, authUser, isAuthRoute, loaded]);
+
+  useEffect(() => {
+    if (!authUser && !isMockMode) onboardingCheckedUid.current = null;
+    if (!loaded || !authReady || isAuthRoute || isOnboardingRoute) return;
+    const uid = isMockMode ? "mock-user" : authUser?.uid;
+    if (!uid || onboardingCheckedUid.current === uid) return;
+    onboardingCheckedUid.current = uid;
+    void api.getMe().then((profile) => {
+      if (!isOnboardingComplete(profile)) router.replace("/onboarding");
+    }).catch(() => {
+      // Không chặn app nếu hồ sơ chưa tải được; Profile vẫn cho phép thử lại.
+    });
+  }, [authReady, authUser, isAuthRoute, isOnboardingRoute, loaded]);
 
   if (!loaded) {
     return null;
@@ -149,6 +165,7 @@ export default function RootLayout() {
           name="game"
           options={{ headerShown: false, title: "Luyện tập" }}
         />
+        <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="+not-found" />
         <Stack.Screen
           name="word"

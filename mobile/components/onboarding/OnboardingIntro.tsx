@@ -1,0 +1,60 @@
+import { useRef, useState } from "react";
+import { Dimensions, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { strings } from "@/constants/strings";
+import { theme } from "@/constants/theme";
+import { onboardingStyles as styles } from "@/components/onboarding/onboarding.styles";
+
+const pages = strings.onboarding.introPages;
+const pageWidth = Dimensions.get("window").width;
+const icons = ["book-outline", "school-outline", "sparkles-outline"] as const;
+
+export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) {
+  const scrollRef = useRef<ScrollView>(null);
+  const [page, setPage] = useState(0);
+
+  const advance = () => {
+    if (page === pages.length - 1) {
+      onFinish();
+      return;
+    }
+    const next = page + 1;
+    setPage(next);
+    scrollRef.current?.scrollTo({ x: pageWidth * next, animated: true });
+  };
+
+  return (
+    <View style={styles.page}>
+      <ScrollView
+        ref={scrollRef}
+        horizontal
+        style={styles.spacer}
+        contentContainerStyle={styles.introTrack}
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        onMomentumScrollEnd={(event) => setPage(Math.round(event.nativeEvent.contentOffset.x / pageWidth))}
+      >
+        {pages.map((item, index) => (
+          <View key={item.title} style={[styles.hero, { width: pageWidth - theme.spacing.large * 2 }]}>
+            <View style={styles.iconCircle}>
+              <Ionicons name={icons[index]} size={48} color={theme.colors.primary} />
+            </View>
+            <Text style={styles.title}>{item.title}</Text>
+            <Text style={styles.subtitle}>{item.body}</Text>
+          </View>
+        ))}
+      </ScrollView>
+      <View style={styles.dots}>
+        {pages.map((item, index) => <View key={item.title} style={[styles.dot, index === page && styles.activeDot]} />)}
+      </View>
+      <View style={styles.actions}>
+        <TouchableOpacity accessibilityRole="button" style={styles.button} onPress={advance}>
+          <Text style={styles.buttonText}>{strings.onboarding.continue}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity accessibilityRole="button" style={styles.secondaryButton} onPress={onFinish}>
+          <Text style={styles.secondaryText}>{strings.onboarding.skipIntro}</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { router } from "expo-router";
 import {
   ActivityIndicator,
   SafeAreaView,
@@ -132,6 +133,13 @@ export default function ProfileScreen() {
             </Text>
           ) : null}
           {notice ? <Text style={authStyles.notice}>{notice}</Text> : null}
+          <TouchableOpacity
+            accessibilityRole="button"
+            style={authStyles.secondaryButton}
+            onPress={() => router.push({ pathname: "/onboarding", params: { edit: "1" } })}
+          >
+            <Text style={authStyles.secondaryButtonText}>{strings.onboarding.updateGoals}</Text>
+          </TouchableOpacity>
           <TouchableOpacity
             accessibilityRole="button"
             style={[authStyles.primaryButton, isSaving && authStyles.disabled]}
