@@ -12,6 +12,7 @@ import Header from "@/components/ui/Header";
 import { api, type QuestionSession } from "@/services/api";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
+import { deleteSessionWithCallbacks } from "@/services/session-deletion";
 import { sessionStyles as styles } from "./sessionStyles";
 
 export default function SessionDetailScreen() {
@@ -62,10 +63,18 @@ export default function SessionDetailScreen() {
     setIsDeleting(true);
     setError(null);
     try {
-      await api.deleteSession(sessionId);
-      router.replace("/sessions" as Href);
-    } catch {
-      setError(strings.sessions.deleteFailed);
+      await deleteSessionWithCallbacks(
+        sessionId,
+        api.deleteSession,
+        () => {
+          Alert.alert(strings.sessions.deleted);
+          router.replace("/sessions" as Href);
+        },
+        () => {
+          setError(strings.sessions.deleteFailed);
+          Alert.alert(strings.sessions.deleteFailed);
+        },
+      );
     } finally {
       setIsDeleting(false);
     }

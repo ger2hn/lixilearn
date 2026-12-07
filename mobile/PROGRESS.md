@@ -164,3 +164,9 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Grammar level 1 uses curated content; levels 2-4 request Gemini, persist level to attempt/session and show an updating state instead of lower-level fallback.
 - [x] Verified: mobile tsc passes; Jest 12 suites/32 tests pass. Server typecheck passes; Firebase Emulator 21 suites/85 tests pass, 0 skipped.
 - [ ] Manual device flow and real Gemini key remain unverified.
+
+## Part E: quick mobile fixes (2026-12-07)
+- [x] Verified session deletion route and Firestore Emulator behavior: authenticated DELETE returns 204 and removes only the selected user's session. The mobile ID/path mapping is correct; the UI previously lacked a clear success confirmation, making the operation difficult to verify. Added explicit success/failure feedback and tested delete callback handling.
+- [x] Removed static 75%/40% progress bars from the Grammar overview and deleted their unused styles. No fake progress bars exist on tense/sentence list or detail pages; the Timer weekly chart uses stored data and remains.
+- [x] Verified: `npx.cmd tsc --noEmit` pass; Jest 13 suites/34 tests pass. Firebase Emulator: 21 suites/85 tests pass, 0 skipped.
+- [ ] The full mobile confirmation flow has not been manually exercised on a device.

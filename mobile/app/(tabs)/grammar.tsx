@@ -190,12 +190,6 @@ export default function Grammar(): React.ReactElement {
           <View style={styles.textContainer}>
             <Text style={styles.boxTitle}>{strings.grammar.tensesCard}</Text>
             <Text style={styles.boxSubTitle}>{strings.grammar.tensesCount}</Text>
-            <View style={styles.progressContainer}>
-              <View style={styles.progressBar}>
-                <View style={[styles.progressFill, { width: "75%" }]} />
-              </View>
-              <Text style={styles.progressText}>75%</Text>
-            </View>
           </View>
           <MaterialIcons name="keyboard-arrow-right" size={24} color="#888" />
         </TouchableOpacity>
@@ -214,12 +208,6 @@ export default function Grammar(): React.ReactElement {
           <View style={styles.textContainer}>
             <Text style={styles.boxTitle}>{strings.grammar.sentenceTypesCard}</Text>
             <Text style={styles.boxSubTitle}>{strings.grammar.sentenceTypesDescription}</Text>
-            <View style={styles.progressContainer}>
-              <View style={styles.progressBar}>
-                <View style={[styles.progressFill, { width: "40%" }]} />
-              </View>
-              <Text style={styles.progressText}>40%</Text>
-            </View>
           </View>
           <MaterialIcons name="keyboard-arrow-right" size={24} color="#888" />
         </TouchableOpacity>

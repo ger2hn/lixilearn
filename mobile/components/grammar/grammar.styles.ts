@@ -151,25 +151,4 @@ export const styles = StyleSheet.create({
     height: 28,
     tintColor: "#FFFFFF",
   },
-  progressContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  progressBar: {
-    flex: 1,
-    height: 4,
-    backgroundColor: "#F0F0F0",
-    borderRadius: 2,
-    marginRight: 8,
-  },
-  progressFill: {
-    height: 4,
-    backgroundColor: "#4B79E4",
-    borderRadius: 2,
-  },
-  progressText: {
-    fontSize: 12,
-    color: "#999",
-    width: 30,
-  },
 });
