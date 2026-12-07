@@ -18,10 +18,10 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - [x] Tích hợp bước 3: thêm `scripts/integration-check.ts` và `npm run integration:check`; mặc định Emulator, `--real` bắt buộc cho Firebase thật, test tạo tài khoản tạm và dọn dữ liệu sau chạy (commit `a71a806`).
 
 ## Đang làm (dở dang)
-- Chưa có bước nào dở dang.
+- Phần F hoàn thành code; chờ chủ dự án xem xét. Chưa kiểm tra Firebase thật hoặc Gemini key thật.
 
 ## Chưa làm
-- Không còn bước nào trong phạm vi được giao.
+- Chưa có hạng mục server nào khác ngoài phần đã giao.
 
 ## Giai đoạn 1 (2026-12-06)
 - [x] Seed đọc trạng thái câu hỏi hiện có và giữ `reviewed: true` khi nạp lại package; giá trị `reviewed: true` từ nguồn cũng được giữ.
@@ -102,3 +102,11 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - [x] Added unit and Emulator coverage for unlocking, no duplicates from lower levels, saved AI level, and UID isolation.
 - [x] Verified: npm run typecheck passes; unit mode 16 suites/69 tests pass (5 Emulator suites/16 tests skipped by design); full Firebase Emulator 21 suites/85 tests pass, 0 skipped.
 - [ ] Mobile device flow and real Gemini key remain unverified.
+
+## Phần F: onboarding, placement và roadmap (2026-12-07)
+- [x] `PUT /api/me/onboarding` validate bằng Zod, lưu vào users/{uid}; `GET /api/me` trả onboarding khi có.
+- [x] Placement 20 câu A1–C1, 4 câu/cấp, 9 grammar + 9 vocabulary + 2 reading; đáp án chỉ lưu server. Submit chấm theo ngưỡng 3/4, cập nhật onboarding và không ghi attempts/SRS; giới hạn 3 lượt/giờ/uid.
+- [x] Roadmap draft AI/template; lọc ref theo danh mục vocabulary mobile gửi và lesson grammar có thật. CRUD theo UID, tick/untick, active mới archive active cũ; draft chỉ lưu sau POST /roadmaps.
+- [x] `/api/chat` giữ luồng thường, intent roadmap trả thêm draft. Rules giữ nguyên vì đã chặn client write trên users subtree.
+- [x] Xác minh: `npm run typecheck` pass; Firebase Emulator toàn bộ 27 suites/108 tests pass, 0 skipped.
+- [ ] Chưa kiểm tra trên Firebase thật hoặc với Gemini key thật.

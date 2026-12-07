@@ -15,7 +15,7 @@ Cập nhật lần cuối: 07/12/2026
 | /server | Copilot | feat/server | [x] xong | ML `/predict` đã tích hợp vào `/recommend`; 50 test Emulator pass, 0 skipped. |
 | /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Pipeline hoàn tất; không sửa `/ml-service` trong giai đoạn tích hợp này. |
 | ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng `rf_tuned_app`; xem ml-service/PROGRESS.md. |
-| Tích hợp local | Codex | feat/integration | [x] Phần C–E đã code, chờ chủ dự án xem xét | E sửa phản hồi xóa session và bỏ hai thanh tiến trình giả ở trang Ngữ pháp. Emulator 21 suites/85 tests pass, mobile 13 suites/34 tests pass. Chưa thử luồng UI trên thiết bị thật. |
+| Tích hợp local | Codex | feat/integration | [x] Phần C–F đã code, chờ chủ dự án xem xét | F bổ sung onboarding, placement test, roadmap draft/CRUD và chat intent; Emulator 27 suites/108 tests pass, 0 skipped. Chưa kiểm tra Firebase/Gemini thật. |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
 
@@ -83,11 +83,13 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 
 - (2026-12-07) Part D assigns 5,946 Oxford words to four internal relative levels; these are heuristic rankings, not official CEFR labels. Progress/unlocks derive from sessions at an 80% threshold. Device flow and real Gemini key are unverified.
 - (2026-12-07) Part E verified session DELETE against the Firebase Emulator: the server route removes the session and returns 204. The client path and ID were correct; the reported failure could not be reproduced in a device UI, and missing success confirmation was the verifiable UX issue. Removed the two static Grammar percentages; the Timer chart is real data and remains.
+- (2026-12-07) Part F stores onboarding and placement answers under the authenticated user's document tree; placement scores stay outside attempts/SRS. Roadmap refs are checked against supplied vocabulary topics and Firestore grammar lessons; rules still deny client writes. Emulator passed 27 suites/108 tests. No Firebase-real or live-Gemini verification.
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|
+| 07/12/2026 | Codex | Part F: onboarding, private placement assessment, AI/template roadmap draft and CRUD, and chat roadmap intent. `npm run typecheck` pass; Firebase Emulator 27 suites/108 tests pass, 0 skipped. | Awaiting owner review; no Firebase-real/live-Gemini test. |
 | 07/12/2026 | Codex | Part E committed: added tested session-delete result handling and Vietnamese feedback; removed fake Grammar progress bars/styles. `npx tsc --noEmit`, mobile Jest 13 suites/34 tests, Firebase Emulator 21 suites/85 tests pass, 0 skipped. | No device-level repro; review the confirmation flow on a device. |
 | 07/12/2026 | Codex | Part D implemented: four internal levels for 5,946 Oxford words, 80% progression, fresh sets by topic/level, higher-level Gemini path; mobile Jest 12 suites/32 tests, server typecheck, Emulator 21 suites/85 tests pass, 0 skipped. | Awaiting owner review/device check; vocabulary levels are heuristic, not official CEFR. |
 | 07/12/2026 | Codex | Hoàn thành code Phần C: API /sessions, lịch sử bộ câu hỏi trên tab Ôn tập, snapshot/replay/delete và ưu tiên câu mới; mobile 11 suites/30 tests, server Emulator 20 suites/79 tests đều pass, 0 skipped. | Chờ chủ dự án xem xét Phần C và kiểm tra UI trên thiết bị; chưa bắt đầu Phần D. |

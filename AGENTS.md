@@ -75,7 +75,9 @@ Agent vừa hoàn thành một giai đoạn được cập nhật HANDOFF.md ở
 - Mọi dữ liệu học tập đi qua server; mobile KHÔNG ghi Firestore trực tiếp (chỉ dùng Auth).
 
 ## Firestore (do server sở hữu)
-- users/{uid}: displayName, role ("user"|"admin"), consentData (bool), consentAt, createdAt
+- users/{uid}: displayName, role ("user"|"admin"), consentData (bool), consentAt, createdAt,
+  onboarding {completed, purpose, purposeNote?, targetLevel, dailyMinutes?, placementStatus,
+  currentLevel?, completedAt?}.
 - users/{uid}/progress/{wordId}: ease, intervalDays, repetitions, dueAt, lastReviewedAt,
   seenCount, correctCount, bookmarked, status
 - users/{uid}/attempts/{autoId} (nguồn dữ liệu cho ML):
@@ -95,6 +97,10 @@ Agent vừa hoàn thành một giai đoạn được cập nhật HANDOFF.md ở
   level (tùy chọn), title, createdAt, completedAt, updatedAt, attemptCount, correctCount, total,
   questions (snapshot tối đa 20 câu gồm item ID ổn định, đề, lựa chọn, đáp án, giải thích,
   câu trả lời người học và đúng/sai). Flashcard không tạo session; attempts vẫn được giữ khi xóa session.
+- users/{uid}/placements/{placementId}: status, câu hỏi placement và đáp án chuẩn do server giữ,
+  kết quả theo cấp và currentLevel; bài test không tạo attempts hoặc cập nhật progress/SRS.
+- users/{uid}/roadmaps/{roadmapId}: title, goal, currentLevel, source, status, createdAt, updatedAt,
+  steps (tối đa 40; tick/untick do server cập nhật). Client chỉ đọc dữ liệu của chính mình, mọi ghi đi qua API.
 - topics, lessons, questions: nội dung ngữ pháp, server quản lý, nạp bằng script seed.
   question: id, skill, gameType (multiple_choice | fill_blank | arrange_sentence),
   topic, level, prompt, options, answer, explanation, reviewed (bool),
@@ -109,7 +115,7 @@ Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
 
 ## API (server cung cấp, mobile gọi), tiền tố /api, JSON
 - GET  /health                          (không cần token)
-- GET  /me    PUT /me {displayName, consentData}
+- GET  /me    PUT /me {displayName, consentData}    PUT /me/onboarding {...}
 - GET  /review/due?limit=20
 - POST /review/submit {wordId, quality, responseTimeMs, tzOffsetMinutes}
       -> cập nhật progress (SRS) + ghi attempt. Dùng cho FLASHCARD (gameType "flashcard").
@@ -135,11 +141,22 @@ Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
 - GET  /sessions/:id                  -> chi tiết session kèm snapshot.
 - PUT  /sessions/:id/result {answers} -> ghi đè câu trả lời/kết quả mới nhất khi làm lại đúng bộ cũ.
 - DELETE /sessions/:id                -> xóa session; không xóa attempts dùng cho ML/SRS.
+- POST /placement/start               -> tạo 20 câu placement, không trả đáp án; giới hạn 3 lượt/giờ/uid.
+- POST /placement/:id/submit {answers} -> server chấm theo cấp, lưu currentLevel vào onboarding,
+                                           trả điểm từng cấp và lời giải; không ghi attempts/SRS.
+- POST /roadmap/generate {source, currentLevel?, targetLevel, purpose, vocabTopics, userNote?}
+                                         -> trả draft AI hoặc template; chỉ dùng ref topic mobile gửi lên
+                                            hoặc lesson grammar có thật, không lưu draft.
+- POST /roadmaps {draft}               -> lưu và kích hoạt roadmap; roadmap active trước đó được archive.
+- GET  /roadmaps                       -> danh sách của uid; GET /roadmaps/:id -> chi tiết.
+- PUT  /roadmaps/:id/steps/:stepId {done} -> tick/untick; PUT /roadmaps/:id {title?, status?};
+                                             DELETE /roadmaps/:id.
 - GET  /history?limit=&cursor=        -> API attempts cũ, deprecated tạm thời khi mobile chuyển sang `/sessions`.
          Vẫn trả lịch sử attempts của uid gồm flashcard, từ vựng, ngữ pháp và AI.
 - GET  /recommend                       -> gợi ý nội dung (gọi ml-service /predict; ban đầu trả danh sách
                                            theo lịch SRS, probability null; nếu ml-service lỗi thì dùng lại cách này)
-- POST /chat {message}                  -> proxy Gemini (key chỉ ở server)
+- POST /chat {message, intent?: "roadmap", ...} -> chat học tiếng Anh; intent roadmap trả thêm roadmapDraft.
+                                                   Không intent giữ response chat hiện tại; key chỉ ở server.
 - GET  /stats                           (P1) thống kê từ attempts
 Thay đổi hợp đồng API/schema phải hỏi tôi trước.
 

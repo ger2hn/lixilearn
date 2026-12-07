@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GeminiCallError, generateChatReply, generatePracticeJson } from "./gemini.service";
+import { GeminiCallError, generateChatReply, generatePlacementJson, generatePracticeJson, generateRoadmapJson } from "./gemini.service";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -103,5 +103,21 @@ describe("generateChatReply", () => {
     await expect(generateChatReply("Help me study", "server-key")).rejects.toMatchObject({
       statusCode: 502,
     });
+  });
+
+  it("uses the structured JSON client for placement and roadmap with task-specific instructions", async () => {
+    const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(
+      new Response(JSON.stringify({
+        candidates: [{ content: { parts: [{ text: "```json\n{\"ok\":true}\n```" }] } }],
+      }), { status: 200 }),
+    ));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(generatePlacementJson("assessment", "test-key")).resolves.toEqual({ ok: true });
+    const placementBody = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body));
+    expect(placementBody.systemInstruction.parts[0].text).toContain("placement assessments");
+    await expect(generateRoadmapJson("roadmap", "test-key")).resolves.toEqual({ ok: true });
+    const roadmapBody = JSON.parse(String((fetchMock.mock.calls[1] as [string, RequestInit])[1].body));
+    expect(roadmapBody.systemInstruction.parts[0].text).toContain("learning roadmaps");
   });
 });

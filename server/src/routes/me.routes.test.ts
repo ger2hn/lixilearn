@@ -2,7 +2,7 @@ import request from "supertest";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { auth } from "../firebase";
 import { app } from "../app";
-import { getOrCreateMe, updateMe } from "../services/me.service";
+import { getOrCreateMe, updateMe, updateOnboarding } from "../services/me.service";
 
 vi.mock("../firebase", () => ({
   auth: { verifyIdToken: vi.fn() },
@@ -12,11 +12,13 @@ vi.mock("../firebase", () => ({
 vi.mock("../services/me.service", () => ({
   getOrCreateMe: vi.fn(),
   updateMe: vi.fn(),
+  updateOnboarding: vi.fn(),
 }));
 
 const verifyIdToken = vi.mocked(auth.verifyIdToken);
 const getMe = vi.mocked(getOrCreateMe);
 const putMe = vi.mocked(updateMe);
+const putOnboarding = vi.mocked(updateOnboarding);
 
 function decodedToken(uid: string, name?: string) {
   return {
@@ -93,5 +95,42 @@ describe("/api/me authentication and profile", () => {
       displayName: "Learner",
       consentData: true,
     });
+  });
+
+  it("validates and stores onboarding under the authenticated uid", async () => {
+    verifyIdToken.mockResolvedValueOnce(decodedToken("user-1"));
+    putOnboarding.mockResolvedValueOnce({
+      uid: "user-1",
+      onboarding: { completed: false, purpose: "workplace", targetLevel: "b2" },
+    });
+    const input = {
+      completed: false,
+      purpose: "workplace",
+      targetLevel: "b2",
+      placementStatus: "none",
+    };
+    const response = await request(app)
+      .put("/api/me/onboarding")
+      .set("Authorization", "Bearer valid")
+      .send(input);
+
+    expect(response.status).toBe(200);
+    expect(putOnboarding).toHaveBeenCalledWith("user-1", input);
+  });
+
+  it("rejects completed onboarding without a placement result or skip", async () => {
+    verifyIdToken.mockResolvedValueOnce(decodedToken("user-1"));
+    const response = await request(app)
+      .put("/api/me/onboarding")
+      .set("Authorization", "Bearer valid")
+      .send({
+        completed: true,
+        purpose: "daily",
+        targetLevel: "b1",
+        placementStatus: "none",
+      });
+
+    expect(response.status).toBe(400);
+    expect(putOnboarding).not.toHaveBeenCalled();
   });
 });

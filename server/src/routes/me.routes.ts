@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { requireAuth } from "../middleware/auth.middleware";
-import { getOrCreateMe, updateMe } from "../services/me.service";
+import { getOrCreateMe, updateMe, updateOnboarding } from "../services/me.service";
+import { onboardingSchema } from "../services/me-schema";
 
 export const meRouter = Router();
 
@@ -39,6 +40,20 @@ meRouter.put("/", async (request, response, next) => {
       displayName: body.displayName.trim(),
       consentData: body.consentData,
     });
+    response.status(200).json(user);
+  } catch (error) {
+    next(error);
+  }
+});
+
+meRouter.put("/onboarding", async (request, response, next) => {
+  const parsed = onboardingSchema.safeParse(request.body);
+  if (!parsed.success) {
+    response.status(400).json({ error: "Invalid onboarding data" });
+    return;
+  }
+  try {
+    const user = await updateOnboarding(request.authUser!.uid, parsed.data);
     response.status(200).json(user);
   } catch (error) {
     next(error);

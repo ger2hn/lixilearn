@@ -11,6 +11,8 @@ import { practiceRouter } from "./routes/practice.routes";
 import { recommendRouter } from "./routes/recommend.routes";
 import { reviewRouter } from "./routes/review.routes";
 import { sessionsRouter } from "./routes/sessions.routes";
+import { placementRouter } from "./routes/placement.routes";
+import { roadmapDraftRouter, roadmapsRouter } from "./routes/roadmaps.routes";
 import { wordsRouter } from "./routes/words.routes";
 
 export const app = express();
@@ -35,6 +37,9 @@ app.use("/api/recommend", recommendRouter);
 app.use("/api/practice", practiceRouter);
 app.use("/api/history", historyRouter);
 app.use("/api/sessions", sessionsRouter);
+app.use("/api/placement", placementRouter);
+app.use("/api/roadmaps", roadmapsRouter);
+app.use("/api/roadmap", roadmapDraftRouter);
 app.use(
   (
     error: unknown,

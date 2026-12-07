@@ -73,6 +73,12 @@ Các endpoint nghiệp vụ dùng tiền tố `/api` và yêu cầu Firebase ID 
 
 `GET /api/history?limit=&cursor=` là API attempts cũ, đang được giữ tạm thời và đánh dấu deprecated. Nó vẫn trả các lượt gần nhất của chính `uid` từ `users/{uid}/attempts` kèm `prompt`/`promptVi` hoặc `wordId` và tóm tắt.
 
+`PUT /api/me/onboarding` lưu hồ sơ mục tiêu đã validate; `GET /api/me` trả thêm `onboarding` nếu người dùng đã bắt đầu. `POST /api/placement/start` giới hạn 3 lượt/giờ/uid, sinh 20 câu A1–C1 bằng Gemini và chỉ trả đề/lựa chọn, không trả đáp án. `POST /api/placement/:id/submit` nhận đủ câu trả lời, server chấm theo từng cấp và cập nhật `users/{uid}.onboarding`; placement không tạo `attempts` hoặc sửa SRS.
+
+`POST /api/roadmap/generate` nhận mục tiêu cùng danh mục topic từ mobile và trả `{draft, generatedBy}` mà chưa lưu. AI chỉ được dùng ref vocabulary có trong payload hoặc grammar lesson tồn tại; ref không hợp lệ bị loại. Khi Gemini lỗi/thiếu key/đầu ra sai, endpoint trả roadmap mẫu. `POST /api/roadmaps` lưu draft và đặt active; roadmap active cũ được archive trong cùng transaction. `GET /api/roadmaps`, `GET /api/roadmaps/:id`, `PUT /api/roadmaps/:id/steps/:stepId`, `PUT /api/roadmaps/:id` và `DELETE /api/roadmaps/:id` chỉ thao tác dữ liệu của uid đã xác thực. Chỉ có tối đa một roadmap active cho mỗi uid. Firestore Rules tiếp tục chặn client write trực tiếp.
+
+`POST /api/chat` vẫn nhận `{message}` như trước. Với `intent: "roadmap"`, request kèm mục tiêu và danh sách topic sẽ trả thêm `roadmapDraft`; draft chỉ lưu khi client gọi `POST /api/roadmaps`.
+
 ## Nội dung ngữ pháp
 
 Từ thư mục `server/`, có thể sinh và kiểm tra nội dung rồi seed:
