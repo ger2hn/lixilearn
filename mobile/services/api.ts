@@ -198,6 +198,7 @@ export interface GeneratedPassage {
 }
 
 export interface GeneratePracticeResponse {
+  practiceSetId?: string;
   generatedBy: "ai" | "fallback";
   fallbackReason?: "ai_unavailable" | "no_valid_questions";
   lessonIds: string[];
@@ -346,6 +347,12 @@ const mockProfile: UserProfile = {
 
 let mockPlacement: { id: string; questions: Array<PlacementQuestion & { answer: string; explanationVi: string }> } | null = null;
 const mockRoadmaps: Roadmap[] = [];
+const mockGrammarBookmarks = new Set<string>();
+const mockReports = new Set<string>();
+const mockGrammarCompleted = new Set<string>();
+let mockReminderSettings: Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }> = [];
+const mockChatMessages: Array<{ id: string; role: "user" | "assistant"; text: string; createdAt: string; roadmapDraft?: RoadmapDraftResponse }> = [];
+const mockPracticeSets = new Map<string, GeneratePracticeResponse>();
 let mockRoadmapCounter = 0;
 
 const copyRoadmap = (roadmap: Roadmap): Roadmap => ({
@@ -889,6 +896,17 @@ const request = async <T>(
 };
 
 export const api = {
+  getGrammarBookmarks: async (): Promise<Array<{ kind: "tense" | "sentence"; id: string }>> => isMockMode ? [...mockGrammarBookmarks].map((entry) => { const [kind, ...parts] = entry.split(":"); return { kind: kind as "tense" | "sentence", id: parts.join(":") }; }) : request("/bookmarks/grammar"),
+  setGrammarBookmark: async (kind: "tense" | "sentence", id: string, saved: boolean): Promise<void> => { if (isMockMode) { const key = `${kind}:${id}`; saved ? mockGrammarBookmarks.add(key) : mockGrammarBookmarks.delete(key); } else await request(`/bookmarks/grammar/${kind}/${encodeURIComponent(id)}`, { method: "PUT", body: { saved } }); },
+  getReportedQuestions: async (): Promise<string[]> => isMockMode ? [...mockReports] : request("/reports/questions"),
+  reportQuestion: async (questionId: string, source: "ai" | "curated" = "ai", reason?: string): Promise<void> => { if (isMockMode) mockReports.add(questionId); else await request("/reports/question", { method: "POST", body: { questionId, source, ...(reason ? { reason } : {}) } }); },
+  getGrammarCompletedQuestionIds: async (): Promise<string[]> => isMockMode ? [...mockGrammarCompleted] : (await request<{ completedIds: string[] }>("/practice/progress/questions")).completedIds,
+  saveGrammarCompletedQuestionIds: async (completedIds: string[]): Promise<string[]> => { if (isMockMode) { completedIds.forEach((id) => mockGrammarCompleted.add(id)); return [...mockGrammarCompleted]; } return (await request<{ completedIds: string[] }>("/practice/progress/questions", { method: "PUT", body: { completedIds } })).completedIds; },
+  getReminderSettings: async (): Promise<{ reminders: Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }> }> => isMockMode ? { reminders: [...mockReminderSettings] } : request("/settings/reminders"),
+  saveReminderSettings: async (reminders: Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }>): Promise<void> => { if (isMockMode) mockReminderSettings = [...reminders]; else await request("/settings/reminders", { method: "PUT", body: { reminders } }); },
+  getServerChatHistory: async (): Promise<Array<{ id: string; role: "user" | "assistant"; text: string; createdAt: string; roadmapDraft?: RoadmapDraftResponse }>> => isMockMode ? [...mockChatMessages] : (await request<{ messages: Array<{ id: string; role: "user" | "assistant"; text: string; createdAt: string; roadmapDraft?: RoadmapDraftResponse }> }>("/chat/history?limit=50")).messages,
+  importChatHistory: async (messages: Array<{ id?: string; role: "user" | "assistant"; text: string; createdAt: string; roadmapDraft?: RoadmapDraftResponse }>): Promise<void> => { if (isMockMode) { messages.forEach((message) => mockChatMessages.push({ ...message, id: message.id ?? `mock-chat-${mockChatMessages.length + 1}` })); } else await request("/chat/history/import", { method: "POST", body: { messages } }); },
+  deleteChatHistory: async (): Promise<void> => { if (isMockMode) mockChatMessages.splice(0); else await request("/chat/history", { method: "DELETE" }); },
   getMe: async (): Promise<UserProfile> =>
     isMockMode ? getMockProfile() : request<UserProfile>("/me"),
 
@@ -1200,7 +1218,10 @@ export const api = {
     input: GeneratePracticeInput,
   ): Promise<GeneratePracticeResponse> => {
     if (isMockMode) {
-      return getMockGeneratedPractice(input);
+      const result = getMockGeneratedPractice(input);
+      const practiceSetId = `mock-practice-${Date.now()}-${mockPracticeSets.size}`;
+      mockPracticeSets.set(practiceSetId, result);
+      return { ...result, practiceSetId };
     }
     return request<GeneratePracticeResponse>("/practice/generate", {
       method: "POST",
@@ -1208,6 +1229,7 @@ export const api = {
       timeoutMs: GENERATE_PRACTICE_TIMEOUT_MS,
     });
   },
+  getPracticeSet: async (setId: string): Promise<GeneratePracticeResponse> => isMockMode ? mockPracticeSets.get(setId) ?? Promise.reject(new Error(strings.game.noPlayableQuestions)) : request<GeneratePracticeResponse>(`/practice/sets/${encodeURIComponent(setId)}`),
 
   getHistory: async (
     limit = 20,
@@ -1315,10 +1337,14 @@ export const api = {
     roadmap?: ChatRoadmapInput,
   ): Promise<{ reply: string; roadmapDraft?: RoadmapDraftResponse }> => {
     if (isMockMode) {
+      const createdAt = new Date().toISOString();
+      mockChatMessages.push({ id: `mock-chat-${mockChatMessages.length + 1}`, role: "user", text: message, createdAt });
       if (roadmap) {
         const roadmapDraft = await api.generateRoadmap({ ...roadmap, source: "chat" });
+        mockChatMessages.push({ id: `mock-chat-${mockChatMessages.length + 1}`, role: "assistant", text: strings.chat.mockRoadmapReply, createdAt: new Date().toISOString(), roadmapDraft });
         return { reply: strings.chat.mockRoadmapReply, roadmapDraft };
       }
+      mockChatMessages.push({ id: `mock-chat-${mockChatMessages.length + 1}`, role: "assistant", text: strings.chat.mockReply, createdAt: new Date().toISOString() });
       return {
         reply:
           strings.chat.mockReply,

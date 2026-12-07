@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { isMockMode } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
+import { api } from "@/services/api";
 
 function getStorageKey(): string {
   const uid = isMockMode ? "mock" : getFirebaseAuth().currentUser?.uid;
@@ -27,8 +28,17 @@ export function parseReportedQuestionIds(serialized: string | null): string[] {
 }
 
 export async function getReportedQuestionIds(): Promise<string[]> {
-  const raw = await AsyncStorage.getItem(getStorageKey());
-  return parseReportedQuestionIds(raw);
+  const key = getStorageKey();
+  const raw = await AsyncStorage.getItem(key);
+  const legacy = parseReportedQuestionIds(raw);
+  let remote: string[];
+  try { remote = await api.getReportedQuestions(); } catch { return legacy; }
+  if (legacy.length) {
+    for (const id of legacy) if (!remote.includes(id)) await api.reportQuestion(id, "ai");
+    await AsyncStorage.removeItem(key);
+    return [...new Set([...remote, ...legacy])];
+  }
+  return remote;
 }
 
 export async function markQuestionReported(questionId: string): Promise<string[]> {
@@ -38,5 +48,6 @@ export async function markQuestionReported(questionId: string): Promise<string[]
     ? current
     : [...current, questionId];
   await AsyncStorage.setItem(storageKey, JSON.stringify(updated));
+  await api.reportQuestion(questionId, "ai");
   return updated;
 }

@@ -107,12 +107,14 @@ export default function GameScreen() {
       return;
     }
     if (aiSessionId) {
-      setIsLoadingLessons(false);
-      if (!aiSession || aiSession.questions.length === 0) {
-        setQuestionsError(strings.game.noPlayableQuestions);
-        return;
-      }
-      setQuestions(aiSession.questions);
+      setIsLoadingLessons(true);
+      try {
+        const generated = aiSession ? aiSession : await api.getPracticeSet(aiSessionId).then((result) => ({ generatedBy: result.generatedBy, questions: toPlayableGeneratedQuestions(result) }));
+        if (generated.questions.length === 0) setQuestionsError(strings.game.noPlayableQuestions);
+        else setQuestions(generated.questions);
+      } catch (error) {
+        setQuestionsError(error instanceof Error ? error.message : strings.game.noPlayableQuestions);
+      } finally { setIsLoadingLessons(false); }
       return;
     }
     setIsLoadingLessons(true);

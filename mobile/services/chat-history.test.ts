@@ -11,6 +11,7 @@ import {
 jest.mock("@react-native-async-storage/async-storage", () =>
   require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
+jest.mock("@/services/api", () => ({ isMockMode: false, api: { getServerChatHistory: jest.fn().mockResolvedValue([]), importChatHistory: jest.fn().mockResolvedValue(undefined), deleteChatHistory: jest.fn().mockResolvedValue(undefined) } }));
 
 describe("chat history local cache", () => {
   beforeEach(async () => {

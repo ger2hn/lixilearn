@@ -5,7 +5,15 @@ import { auth } from "../firebase";
 import { generateChatReply } from "../services/gemini.service";
 import { generateRoadmapDraft } from "../services/roadmaps.service";
 
-vi.mock("../firebase", () => ({ auth: { verifyIdToken: vi.fn() }, db: {} }));
+vi.mock("../firebase", () => {
+  const messages = { doc: () => ({ set: vi.fn() }) };
+  const chats = { doc: () => ({ collection: () => messages }) };
+  const db = {
+    collection: () => ({ doc: () => ({ collection: () => chats }) }),
+    batch: () => ({ set: vi.fn(), commit: vi.fn().mockResolvedValue(undefined) }),
+  };
+  return { auth: { verifyIdToken: vi.fn() }, db };
+});
 vi.mock("../services/gemini.service", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../services/gemini.service")>()),
   generateChatReply: vi.fn(),

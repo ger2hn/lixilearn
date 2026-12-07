@@ -1,10 +1,17 @@
 import { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { Reminder } from "./types";
+import { api } from "@/services/api";
+import { isMockMode } from "@/services/api";
+import { getFirebaseAuth } from "@/services/firebase";
+
+const reminderCacheKey = (): string => `englishReminders:${isMockMode ? "mock" : getFirebaseAuth().currentUser?.uid ?? "signed-out"}`;
+const reminderPendingKey = (): string => `${reminderCacheKey()}:pending`;
 
 export function useTimerData() {
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [remindersLoaded, setRemindersLoaded] = useState(false);
+  const [remindersSynced, setRemindersSynced] = useState(true);
   const [streakCount, setStreakCount] = useState(0);
   const [lastLearned, setLastLearned] = useState<string | null>(null);
   const [weeklyProgress, setWeeklyProgress] = useState<number[]>([
@@ -16,11 +23,29 @@ export function useTimerData() {
 
     const loadReminders = async (): Promise<void> => {
       try {
-        const savedReminders = await AsyncStorage.getItem("englishReminders");
-        if (isMounted && savedReminders) {
-          setReminders(JSON.parse(savedReminders));
+        const remote = await api.getReminderSettings();
+        const key = reminderCacheKey();
+        const cached = await AsyncStorage.getItem(key);
+        const pending = await AsyncStorage.getItem(reminderPendingKey());
+        if (pending === "true" && cached) {
+          const queued = JSON.parse(cached) as Reminder[];
+          await api.saveReminderSettings(queued.map(({ id, time, active, days, category }) => ({ id, time, active, days, category })) as unknown as Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }>);
+          await AsyncStorage.removeItem(reminderPendingKey());
+          if (isMounted) setRemindersSynced(true);
+          if (isMounted) setReminders(queued);
+        } else if (!remote.reminders.length && cached) {
+          const pending = JSON.parse(cached) as Reminder[];
+          await api.saveReminderSettings(pending.map(({ id, time, active, days, category }) => ({ id, time, active, days, category })) as unknown as Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }>);
+          if (isMounted) setRemindersSynced(true);
+          if (isMounted) setReminders(pending);
+        } else {
+          if (isMounted) setReminders(remote.reminders as unknown as Reminder[]);
+          await AsyncStorage.setItem(key, JSON.stringify(remote.reminders));
         }
       } catch (error) {
+        if (isMounted) setRemindersSynced(false);
+        const cached = await AsyncStorage.getItem(reminderCacheKey());
+        if (isMounted && cached) setReminders(JSON.parse(cached));
         if (isMounted) console.error("Lỗi khi tải reminders:", error);
       }
     };
@@ -73,11 +98,14 @@ export function useTimerData() {
 
   const saveReminders = async (updatedReminders: Reminder[]): Promise<void> => {
     try {
-      await AsyncStorage.setItem(
-        "englishReminders",
-        JSON.stringify(updatedReminders),
-      );
+      const settings = updatedReminders.map(({ id, time, active, days, category }) => ({ id, time, active, days, category }));
+      await AsyncStorage.setItem(reminderCacheKey(), JSON.stringify(settings));
+      await api.saveReminderSettings(settings as unknown as Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }>);
+      await AsyncStorage.removeItem(reminderPendingKey());
+      setRemindersSynced(true);
     } catch (error) {
+      setRemindersSynced(false);
+      await AsyncStorage.setItem(reminderPendingKey(), "true");
       console.error("Lỗi khi lưu reminders:", error);
     }
   };
@@ -111,6 +139,7 @@ export function useTimerData() {
   return {
     reminders,
     remindersLoaded,
+    remindersSynced,
     setReminders,
     saveReminders,
     streakCount,

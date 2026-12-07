@@ -60,6 +60,7 @@ async function ensureReminderPermission(): Promise<boolean> {
 export async function scheduleReminderNotification(
   reminder: Reminder,
 ): Promise<string | null> {
+  if (Platform.OS === "web") return null;
   const [hours, minutes] = reminder.time.split(":").map(Number);
   if (
     !Number.isInteger(hours) ||
@@ -140,6 +141,7 @@ export async function scheduleReminderNotification(
 }
 
 export async function getScheduledReminderNotificationIds(): Promise<Set<string>> {
+  if (Platform.OS === "web") return new Set();
   try {
     const scheduled = await Notifications.getAllScheduledNotificationsAsync();
     return new Set(scheduled.map(({ identifier }) => identifier));
@@ -152,6 +154,7 @@ export async function getScheduledReminderNotificationIds(): Promise<Set<string>
 export async function cancelReminderNotifications(
   notificationIds: string | undefined,
 ): Promise<void> {
+  if (Platform.OS === "web") return;
   const ids = notificationIds?.split(",").filter(Boolean) ?? [];
   const failures: unknown[] = [];
   for (const id of ids) {

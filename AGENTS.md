@@ -151,6 +151,14 @@ Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
 - GET  /roadmaps                       -> danh sách của uid; GET /roadmaps/:id -> chi tiết.
 - PUT  /roadmaps/:id/steps/:stepId {done} -> tick/untick; PUT /roadmaps/:id {title?, status?};
                                              DELETE /roadmaps/:id.
+- Dữ liệu đồng bộ K (đều dưới UID; client chỉ đọc qua API, server ghi):
+  - `users/{uid}/grammarBookmarks/{kind_id}`: GET `/bookmarks/grammar`, PUT `/bookmarks/grammar/:kind/:id {saved}`.
+  - `users/{uid}/reports/{questionId}`: POST `/reports/question {questionId, source, reason?}`, GET `/reports/questions`.
+  - `users/{uid}/chats/{chatId}/messages/{messageId}`: GET `/chat/history?limit<=50&cursor=`, POST `/chat` lưu cả user và assistant, POST `/chat/history/import` merge idempotent theo message ID, DELETE `/chat/history`.
+  - `users/{uid}/settings/reminders`: GET/PUT `/settings/reminders`; chỉ đồng bộ giờ/ngày/trạng thái, notification ID vẫn theo thiết bị.
+  - `users/{uid}/settings/grammarPractice`: GET/PUT `/practice/progress/questions` với `completedIds`.
+  - `users/{uid}/practiceSets/{setId}`: POST `/practice/generate` tạo snapshot và trả `practiceSetId`; GET `/practice/sets/:setId` kiểm tra UID.
+  - Request mới validate bằng Zod; Firestore Rules chặn client ghi trực tiếp. `WEB_ORIGINS` là origin phân tách bằng dấu phẩy; localhost:8081 được cho phép trong development.
 - GET  /history?limit=&cursor=        -> API attempts cũ, deprecated tạm thời khi mobile chuyển sang `/sessions`.
          Vẫn trả lịch sử attempts của uid gồm flashcard, từ vựng, ngữ pháp và AI.
 - GET  /recommend                       -> gợi ý nội dung (gọi ml-service /predict; ban đầu trả danh sách

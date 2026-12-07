@@ -2,6 +2,21 @@ import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
 
 export const chatStyles = StyleSheet.create({
+  deleteHistoryButton: {
+    alignSelf: "flex-end",
+    padding: theme.spacing.small,
+    minHeight: theme.sizes.touchTarget,
+    justifyContent: "center",
+  },
+  deleteHistoryText: {
+    color: theme.colors.error,
+    fontSize: theme.typography.body,
+  },
+  chatSyncStatus: {
+    color: theme.colors.textMuted,
+    fontSize: theme.typography.small,
+    paddingHorizontal: theme.spacing.large,
+  },
   safeArea: {
     flex: 1,
     backgroundColor: "#f9fafb",

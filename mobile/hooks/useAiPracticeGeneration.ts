@@ -31,7 +31,7 @@ export function useAiPracticeGeneration() {
       const openPractice = () =>
         router.push({
           pathname: "/game",
-          params: { aiSessionId: saveGeneratedPracticeSession(result) },
+          params: { aiSessionId: result.practiceSetId ?? saveGeneratedPracticeSession(result) },
         });
       if (result.generatedBy === "fallback") {
         Alert.alert(

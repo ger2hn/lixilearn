@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { strings } from "@/constants/strings";
 import { isMockMode } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
+import { api } from "@/services/api";
 
 function getProgressKey(): string {
   const uid = isMockMode ? "mock" : getFirebaseAuth().currentUser?.uid;
@@ -27,7 +28,17 @@ function parseCompletedIds(value: string | null): string[] {
 
 export async function getCompletedGrammarQuestionIds(): Promise<string[]> {
   try {
-    return parseCompletedIds(await AsyncStorage.getItem(getProgressKey()));
+    const key = getProgressKey();
+    const legacy = parseCompletedIds(await AsyncStorage.getItem(key));
+    let remote: string[];
+    try { remote = await api.getGrammarCompletedQuestionIds(); } catch { return legacy; }
+    if (legacy.length) {
+      const merged = [...new Set([...remote, ...legacy])];
+      const migrated = await api.saveGrammarCompletedQuestionIds(merged);
+      await AsyncStorage.removeItem(key);
+      return migrated;
+    }
+    return remote;
   } catch (error) {
     console.error(strings.review.practiceProgressReadFailed, error);
     throw new Error(strings.review.practiceProgressReadFailed);
@@ -39,9 +50,14 @@ export async function markGrammarQuestionsCompleted(
 ): Promise<void> {
   try {
     const key = getProgressKey();
-    const existingIds = parseCompletedIds(await AsyncStorage.getItem(key));
+    let existingIds: string[];
+    try { existingIds = await api.getGrammarCompletedQuestionIds(); }
+    catch { existingIds = parseCompletedIds(await AsyncStorage.getItem(getProgressKey())); }
+    if (!existingIds.length) existingIds = parseCompletedIds(await AsyncStorage.getItem(getProgressKey()));
     const completedIds = [...new Set([...existingIds, ...questionIds])];
     await AsyncStorage.setItem(key, JSON.stringify(completedIds));
+    const saved = await api.saveGrammarCompletedQuestionIds(completedIds);
+    await AsyncStorage.setItem(key, JSON.stringify(saved));
   } catch (error) {
     console.error(strings.review.practiceProgressSaveFailed, error);
     throw new Error(strings.review.practiceProgressSaveFailed);

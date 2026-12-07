@@ -12,6 +12,7 @@ import {
   Image,
   SafeAreaView,
   StatusBar,
+  Alert,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";
@@ -24,7 +25,7 @@ import { getAllVocabularyData } from "@/data/vocabulary";
 import { buildVocabularyTopics } from "@/services/onboarding";
 import { strings } from "@/constants/strings";
 import { getFirebaseAuth } from "@/services/firebase";
-import { createWelcomeMessage, getCachedChatHistory, loadChatHistory, saveChatHistory, type ChatHistoryMessage } from "@/services/chat-history";
+import { clearChatHistory, createWelcomeMessage, getCachedChatHistory, isChatHistorySynced, loadChatHistory, saveChatHistory, setChatHistorySynced, type ChatHistoryMessage } from "@/services/chat-history";
 
 type MessageType = ChatHistoryMessage;
 
@@ -36,6 +37,7 @@ export default function ChatScreen() {
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
+  const [chatSynced, setChatSynced] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [savingMessageId, setSavingMessageId] = useState<string | null>(null);
   const flatListRef = useRef<FlatList>(null);
@@ -50,7 +52,9 @@ export default function ChatScreen() {
     void loadChatHistory(chatUid).then((history) => {
       if (mounted) {
         setMessages(history);
+        setChatSynced(isChatHistorySynced(chatUid));
         historyOwnerRef.current = chatUid;
+        setChatSynced(false);
         setHistoryReady(true);
       }
     }).catch(() => {
@@ -89,7 +93,17 @@ export default function ChatScreen() {
           id: generateId(), text: reply, isUser: false, timestamp: new Date(), roadmapDraft,
         }]);
       }
+      try {
+        const history = await api.getServerChatHistory();
+        if (history.length) setMessages(history.map((item) => ({ id: item.id, text: item.text, isUser: item.role === "user", timestamp: new Date(item.createdAt), ...(item.roadmapDraft ? { roadmapDraft: item.roadmapDraft } : {}) })));
+        setChatHistorySynced(chatUid, true);
+        setChatSynced(true);
+      } catch {
+        // Keep the local conversation when history refresh cannot reach the server.
+      }
     } catch (error) {
+      setChatHistorySynced(chatUid, false);
+      setChatSynced(false);
       setSendError(error instanceof Error ? error.message : strings.chat.sendFailedFallback);
     } finally {
       setIsLoading(false);
@@ -101,6 +115,34 @@ export default function ChatScreen() {
     const userInput = inputText;
     setInputText("");
     await sendToMentor(userInput);
+  };
+
+  const confirmDeleteHistory = () => {
+    const remove = async () => {
+      await clearChatHistory(chatUid);
+      setChatSynced(true);
+      const welcome = [createWelcomeMessage()];
+      setMessages(welcome);
+      await saveChatHistory(chatUid, welcome);
+    };
+    if (Platform.OS === "web") {
+      if (globalThis.confirm("Xóa toàn bộ lịch sử trò chuyện?")) void remove();
+    } else {
+      Alert.alert("Xóa lịch sử?", "Lịch sử trò chuyện sẽ bị xóa trên các thiết bị.", [
+        { text: "Hủy", style: "cancel" },
+        { text: "Xóa", style: "destructive", onPress: () => void remove() },
+      ]);
+    }
+  };
+
+  const retryChatSync = async () => {
+    try {
+      const history = await loadChatHistory(chatUid);
+      setMessages(history);
+      setChatSynced(isChatHistorySynced(chatUid));
+    } catch {
+      setChatSynced(false);
+    }
   };
 
   const saveRoadmapDraft = async (message: MessageType) => {
@@ -179,6 +221,10 @@ export default function ChatScreen() {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
       <Header title={strings.tabs.chat} />
+      {!chatSynced ? <TouchableOpacity accessibilityRole="button" onPress={() => void retryChatSync()} style={styles.deleteHistoryButton}><Text style={styles.chatSyncStatus}>Chưa đồng bộ · Thử lại</Text></TouchableOpacity> : null}
+      <TouchableOpacity accessibilityRole="button" onPress={confirmDeleteHistory} style={styles.deleteHistoryButton}>
+        <Text style={styles.deleteHistoryText}>Xóa lịch sử</Text>
+      </TouchableOpacity>
 
       <View style={styles.container}>
         <FlatList

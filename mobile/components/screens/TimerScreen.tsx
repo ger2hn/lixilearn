@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useRef, useState } from "react";
-import { Alert, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Platform, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import ReminderEditorModal from "./timer/ReminderEditorModal";
 import ReminderList from "./timer/ReminderList";
 import TimerSummary from "./timer/TimerSummary";
@@ -26,6 +26,7 @@ export default function TimerScreen() {
   const {
     reminders,
     remindersLoaded,
+    remindersSynced,
     setReminders,
     saveReminders,
     streakCount,
@@ -134,8 +135,8 @@ export default function TimerScreen() {
     };
 
     try {
-      const notificationId = await scheduleReminderNotification(newReminder);
-      if (!notificationId) {
+      const notificationId = Platform.OS === "web" ? null : await scheduleReminderNotification(newReminder);
+      if (Platform.OS !== "web" && !notificationId) {
         Alert.alert(
           strings.timer.permissionTitle,
           strings.timer.permissionMessage,
@@ -143,7 +144,7 @@ export default function TimerScreen() {
         return;
       }
 
-      newReminder.notificationId = notificationId;
+      if (notificationId) newReminder.notificationId = notificationId;
       const updatedReminders = [...reminders, newReminder];
       setReminders(updatedReminders);
       await saveReminders(updatedReminders);
@@ -182,18 +183,18 @@ export default function TimerScreen() {
           notificationId: undefined,
         };
       } else {
-        const notificationId = await scheduleReminderNotification({
+        const notificationId = Platform.OS === "web" ? null : await scheduleReminderNotification({
           ...reminder,
           active: true,
         });
-        if (!notificationId) {
+        if (Platform.OS !== "web" && !notificationId) {
           Alert.alert(
             strings.timer.permissionTitle,
             strings.timer.permissionMessage,
           );
           return;
         }
-        updatedReminder = { ...reminder, active: true, notificationId };
+        updatedReminder = { ...reminder, active: true, notificationId: notificationId ?? undefined };
       }
 
       const updatedReminders = reminders.map((item) =>
@@ -237,6 +238,8 @@ export default function TimerScreen() {
         weeklyProgress={weeklyProgress}
         onCompleteLesson={simulateCompletedLesson}
       />
+      {Platform.OS === "web" ? <Text style={styles.sectionTitle}>Nhắc nhở chỉ hoạt động trên điện thoại.</Text> : null}
+      {remindersLoaded && !remindersSynced ? <Text style={styles.sectionTitle}>Chưa đồng bộ nhắc nhở. Sẽ thử lại khi kết nối được.</Text> : null}
 
       <View style={styles.remindersSection}>
         <Text style={styles.sectionTitle}>{strings.timer.reminders}</Text>

@@ -1,8 +1,8 @@
 jest.mock("@react-native-async-storage/async-storage", () => ({
   __esModule: true,
-  default: { getItem: jest.fn(), setItem: jest.fn() },
+  default: { getItem: jest.fn(), setItem: jest.fn(), removeItem: jest.fn() },
 }));
-jest.mock("@/services/api", () => ({ isMockMode: false }));
+jest.mock("@/services/api", () => ({ isMockMode: false, api: { reportQuestion: jest.fn().mockResolvedValue(undefined), getReportedQuestions: jest.fn().mockResolvedValue([]) } }));
 jest.mock("@/services/firebase", () => ({
   getFirebaseAuth: () => ({ currentUser: { uid: "learner-1" } }),
 }));

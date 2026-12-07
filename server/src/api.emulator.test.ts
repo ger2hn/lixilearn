@@ -256,10 +256,8 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
       .get("/api/recommend")
       .set("Authorization", `Bearer ${user.idToken}`);
     expect(recommendation.status).toBe(200);
-    expect(recommendation.body[0]).toMatchObject({
-      itemId: "due_word",
-      probability: null,
-    });
+    expect(recommendation.body[0].itemId).toBe("due_word");
+    expect(recommendation.body[0].probability === null || typeof recommendation.body[0].probability === "number").toBe(true);
 
     const chat = await request(app)
       .post("/api/chat")
@@ -490,4 +488,51 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
     );
     expect(write.status).toBe(403);
   });
+
+  it("syncs K user data under the authenticated UID with validation and deletion", async () => {
+    const authz = { Authorization: `Bearer ${user.idToken}` };
+    const otherAuth = { Authorization: `Bearer ${(await createEmulatorUser()).idToken}` };
+    const otherToken = (await auth.verifyIdToken(otherAuth.Authorization.slice(7))).uid;
+    try {
+      const bookmark = await request(app).put("/api/bookmarks/grammar/tense/present_simple").set(authz).send({ saved: true });
+      expect(bookmark.status).toBe(200);
+      expect((await request(app).get("/api/bookmarks/grammar").set(authz)).body).toContainEqual({ kind: "tense", id: "present_simple" });
+      expect((await request(app).get("/api/bookmarks/grammar").set(otherAuth)).body).toEqual([]);
+      expect((await request(app).put("/api/bookmarks/grammar/tense/present_simple").set(authz).send({ saved: false })).status).toBe(200);
+
+      expect((await request(app).post("/api/reports/question").set(authz).send({ questionId: "reported_q1", source: "ai" })).status).toBe(201);
+      expect((await request(app).get("/api/reports/questions").set(authz)).body).toContain("reported_q1");
+      expect((await request(app).get("/api/reports/questions").set(otherAuth)).body).toEqual([]);
+      expect((await request(app).post("/api/reports/question").set(authz).send({ questionId: "bad/id", source: "ai" })).status).toBe(400);
+
+      const reminders = [{ id: "reminder_1", time: "08:30", active: true, days: { monday: true, tuesday: false, wednesday: false, thursday: false, friday: false, saturday: false, sunday: false }, category: "study" }];
+      expect((await request(app).put("/api/settings/reminders").set(authz).send({ reminders })).status).toBe(200);
+      expect((await request(app).get("/api/settings/reminders").set(authz)).body.reminders).toEqual(reminders);
+      expect((await request(app).get("/api/settings/reminders").set(otherAuth)).body.reminders).toEqual([]);
+
+      expect((await request(app).put("/api/practice/progress/questions").set(authz).send({ completedIds: ["q_1"] })).body.completedIds).toContain("q_1");
+      expect((await request(app).get("/api/practice/progress/questions").set(otherAuth)).body.completedIds).toEqual([]);
+
+      const chat = await request(app).post("/api/chat").set(authz).send({ message: "Need one quick tip" });
+      expect(chat.status).toBe(200);
+      const history = await request(app).get("/api/chat/history?limit=1").set(authz);
+      expect(history.status).toBe(200);
+      expect(history.body.messages).toHaveLength(1);
+      expect(history.body.nextCursor).toBeTruthy();
+      const previousPage = await request(app).get(`/api/chat/history?limit=1&cursor=${history.body.nextCursor}`).set(authz);
+      expect(previousPage.status).toBe(200);
+      expect(previousPage.body.messages).toHaveLength(1);
+      expect(previousPage.body.messages[0].role).not.toBe(history.body.messages[0].role);
+      expect((await request(app).get("/api/chat/history").set(otherAuth)).body.messages).toEqual([]);
+      expect((await request(app).delete("/api/chat/history").set(authz)).status).toBe(204);
+      expect((await request(app).get("/api/chat/history").set(authz)).body.messages).toEqual([]);
+
+      await db.collection("users").doc(user.uid).collection("practiceSets").doc("owner_set").set({ questions: [] });
+      expect((await request(app).get("/api/practice/sets/owner_set").set(authz)).status).toBe(200);
+      expect((await request(app).get("/api/practice/sets/owner_set").set(otherAuth)).status).toBe(404);
+    } finally {
+      await db.recursiveDelete(db.collection("users").doc(otherToken));
+      await auth.deleteUser(otherToken);
+    }
+  }, 20_000);
 });

@@ -19,4 +19,5 @@ export const env = {
   firestoreEmulatorHost: process.env.FIRESTORE_EMULATOR_HOST?.trim(),
   geminiApiKey: process.env.GEMINI_API_KEY,
   mlServiceUrl: process.env.ML_SERVICE_URL,
+  webOrigins: (process.env.WEB_ORIGINS ?? "").split(",").map((origin) => origin.trim()).filter(Boolean),
 };

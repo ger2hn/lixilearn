@@ -18,7 +18,7 @@ import { api, isMockMode, type UserProfile } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
 import { getAuthRequestErrorMessage } from "@/services/auth-request";
-import { clearChatHistory } from "@/services/chat-history";
+import { clearLocalChatHistory } from "@/services/chat-history";
 
 export default function ProfileScreen() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -77,7 +77,7 @@ export default function ProfileScreen() {
     setErrorMessage(null);
     try {
       const userId = isMockMode ? "mock-user" : getFirebaseAuth().currentUser?.uid;
-      if (userId) await clearChatHistory(userId);
+      if (userId) await clearLocalChatHistory(userId);
       await signOut(getFirebaseAuth());
     } catch (error) {
       setErrorMessage(getAuthRequestErrorMessage(error));

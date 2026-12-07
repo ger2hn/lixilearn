@@ -14,6 +14,8 @@ import { sessionsRouter } from "./routes/sessions.routes";
 import { placementRouter } from "./routes/placement.routes";
 import { roadmapDraftRouter, roadmapsRouter } from "./routes/roadmaps.routes";
 import { wordsRouter } from "./routes/words.routes";
+import { userDataRouter } from "./routes/user-data.routes";
+import { env } from "./config/env";
 
 export const app = express();
 
@@ -21,7 +23,7 @@ if (process.env.NODE_ENV !== "production") {
   app.use(
     cors({
       origin: (origin, callback) =>
-        callback(null, origin === "http://localhost:8081"),
+        callback(null, Boolean(origin && ["http://localhost:8081", ...env.webOrigins].includes(origin))),
     }),
   );
 }
@@ -40,6 +42,7 @@ app.use("/api/sessions", sessionsRouter);
 app.use("/api/placement", placementRouter);
 app.use("/api/roadmaps", roadmapsRouter);
 app.use("/api/roadmap", roadmapDraftRouter);
+app.use("/api", userDataRouter);
 app.use(
   (
     error: unknown,

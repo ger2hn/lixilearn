@@ -8,7 +8,9 @@ import { getPracticeProgress } from "../services/practice-progress";
 
 vi.mock("../firebase", () => ({
   auth: { verifyIdToken: vi.fn() },
-  db: {},
+  db: {
+    collection: () => ({ doc: () => ({ collection: () => ({ doc: () => ({ set: vi.fn().mockResolvedValue(undefined) }) }) }) }),
+  },
 }));
 
 vi.mock("../services/practice.service", () => ({

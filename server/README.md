@@ -1,5 +1,13 @@
 # LixiLearn server
 
+## Web development CORS
+
+Trong development, `http://localhost:8081` được cho phép mặc định. Để thêm origin web khác, đặt `WEB_ORIGINS` thành danh sách phân tách bằng dấu phẩy, ví dụ `WEB_ORIGINS=https://web.example.test,http://192.168.1.20:8081`. Không đưa dấu `/` cuối origin.
+
+## Dữ liệu người dùng đồng bộ
+
+Bookmark ngữ pháp, báo câu sai, lịch sử chat, cấu hình nhắc nhở, tiến độ câu ngữ pháp và snapshot bộ luyện AI được lưu dưới `users/{uid}`. Client chỉ gọi API đã xác thực; Firestore Rules không cho client ghi trực tiếp. Khi migrate chat cũ, server chỉ nhận import nếu UID đó chưa có lịch sử. Cấu hình nhắc nhở đồng bộ giữa thiết bị; lịch notification ID được tạo riêng trên từng điện thoại.
+
 ## Yêu cầu
 
 - Node.js 20+ và npm.

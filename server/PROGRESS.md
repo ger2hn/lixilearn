@@ -117,3 +117,8 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - [x] Mobile phân biệt lỗi tạo bởi AI, hết lượt placement và lỗi lưu; lỗi mạng/timeout dùng thông báo kết nối tương ứng.
 - [x] Xác minh: server typecheck pass; Emulator toàn bộ 27 suites/112 tests pass, 0 skipped; mobile `npx tsc --noEmit` pass, Jest 15 suites/41 tests pass.
 - [ ] Chưa xác minh trên điện thoại; live Gemini cho thấy HTTP 503 nhất thời ở B1 khi chạy đồng thời, nhưng gọi B1 riêng thành công.
+
+## Part K: shared user-owned data
+- [x] Added UID-scoped APIs and Firestore storage for grammar bookmarks, question reports, chat turns/history import/pagination/delete, reminders, grammar completion flags and AI practice set snapshots. Added Zod validation, configurable development CORS via WEB_ORIGINS, schema docs, README and scrubbed example API key values.
+- [x] Added Emulator coverage for create/read/delete, validation, UID isolation, chat persistence/pagination and practice set ownership. Verified typecheck and full Emulator suite: 27 suites, 114 tests, 0 skipped.
+- [ ] Real Firebase, live Gemini and client device/browser verification remain outstanding.

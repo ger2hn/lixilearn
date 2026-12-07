@@ -8,6 +8,17 @@ import { onboardingPurposeValues } from "../services/me-schema";
 import { roadmapGenerateSchema } from "../services/roadmap-schema";
 import { generateRoadmapDraft } from "../services/roadmaps.service";
 import { z } from "zod";
+import { db } from "../firebase";
+import { Timestamp } from "firebase-admin/firestore";
+
+async function saveChatTurn(uid: string, userText: string, reply: string, roadmapDraft?: unknown): Promise<void> {
+  const collection = db.collection("users").doc(uid).collection("chats").doc("default").collection("messages");
+  const batch = db.batch();
+  const now = Date.now();
+  batch.set(collection.doc(), { role: "user", text: userText, createdAt: Timestamp.fromMillis(now) });
+  batch.set(collection.doc(), { role: "assistant", text: reply, ...(roadmapDraft ? { roadmapDraft } : {}), createdAt: Timestamp.fromMillis(now + 1) });
+  await batch.commit();
+}
 
 const MAX_MESSAGE_LENGTH = 4_000;
 const chatRequestSchema = z.object({
@@ -66,14 +77,17 @@ chatRouter.post(
           userNote: parsed.data.userNote,
         }) satisfies RoadmapGenerateInput;
         const roadmapDraft = await generateRoadmapDraft(roadmapInput);
+        const reply = "Mình đã chuẩn bị bản nháp lộ trình tiếng Anh cho bạn.";
+        await saveChatTurn(request.authUser!.uid, parsed.data.message, reply, roadmapDraft);
         response.status(200).json({
-          reply: "Mình đã chuẩn bị bản nháp lộ trình tiếng Anh cho bạn.",
+          reply,
           roadmapDraft,
         });
         return;
       }
       const message: string = parsed.data.message;
       const reply = await generateChatReply(message, env.geminiApiKey);
+      await saveChatTurn(request.authUser!.uid, message, reply);
       response.status(200).json({ reply });
     } catch (error) {
       next(error);

@@ -16,12 +16,15 @@ Cập nhật lần cuối: 07/12/2026
 | /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Pipeline hoàn tất; không sửa `/ml-service` trong giai đoạn tích hợp này. |
 | ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng `rf_tuned_app`; xem ml-service/PROGRESS.md. |
 | Tích hợp local | Codex | feat/integration | [~] Phần I–J xong, dừng chờ chủ dự án | I sửa placement (server Emulator 27 suites/112 tests); J sửa route roadmap, refresh khi focus, chat cache theo UID (mobile Jest 17 suites/45 tests). Mobile tsc pass; chưa thử thiết bị. |
+| K: shared user data | Codex | feat/integration | [x] implementation complete, owner review pending | UID-scoped Firestore APIs, mobile sync/cache and Emulator verification: 27 suites, 114 tests, 0 skipped. Device/browser and real Firebase/Gemini not tested. |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
 
 Ký hiệu: [ ] chưa làm, [~] đang làm, [x] xong.
 
 Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các commit tích hợp sau mốc đó chưa được merge.
+
+
 
 ## 2. Quyết định đã chốt (không đổi nếu chưa hỏi chủ dự án)
 
@@ -90,7 +93,11 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 - (2026-12-07) Part F stores onboarding and placement answers under the authenticated user's document tree; placement scores stay outside attempts/SRS. Roadmap refs are checked against supplied vocabulary topics and Firestore grammar lessons; rules still deny client writes. Emulator passed 27 suites/108 tests. No Firebase-real or live-Gemini verification.
 - (2026-12-07) Part G connects the F endpoints to mobile onboarding, server-scored placement, Vietnamese result explanations and roadmap draft/save. Vocabulary refs are grouped locally by letter and level; Jest covers the onboarding gate, vocabulary catalog and result summary. Device and live-Gemini flows remain unverified.
 
+- (07/12/2026) Part K moves user chat, grammar bookmarks, reports, reminder settings, grammar completion flags and generated practice snapshots under users/{uid}. Emulator verified UID isolation, validation, chat persistence/pagination/delete; global legacy reminder and vocabulary keys were not migrated because they do not identify an owner.
+
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
+
+- (07/12/2026) Part K completed pending owner review. Server typecheck; Emulator 27 suites/114 tests, 0 skipped; mobile tsc and Jest 17 suites/45 tests. Web/device and live service checks remain outstanding.
 
 | 07/12/2026 | Codex | Phần J: sửa `/roadmaps/index` sang route canonical `/roadmaps`, tải lại roadmaps khi focus/kéo refresh, lưu chat cục bộ theo UID và xóa khi đăng xuất. Mobile TypeScript pass; Jest 17 suites/45 tests pass. | Dừng chờ chủ dự án duyệt rồi mới làm Phần K. Chat còn lưu local đến khi chuyển Firebase ở K. |
 | 07/12/2026 | Codex | Phần I: sửa placement theo generation từng cấp, retry bù, nhận 15–20 câu với tối thiểu 3/cấp; lỗi AI/Firestore có mã riêng. Live: 4 cấp pass, B1 503 hai lần trong batch rồi riêng lẻ thành công. Server Emulator 27 suites/112 tests, mobile Jest 15 suites/41 tests, 0 skipped. | Dừng chờ chủ dự án duyệt rồi mới làm Phần J. |

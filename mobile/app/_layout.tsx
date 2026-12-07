@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   LogBox,
+  Platform,
   Text,
   TouchableOpacity,
   View,
@@ -28,7 +29,7 @@ LogBox.ignoreLogs([
   /^expo-notifications: (?:Android )?Push notifications \(remote notifications\) functionality provided by expo-notifications was removed from Expo Go/,
 ]);
 
-Notifications.setNotificationHandler({
+if (Platform.OS !== "web") Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowBanner: true,
     shouldShowList: true,

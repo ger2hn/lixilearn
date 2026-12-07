@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { strings } from "@/constants/strings";
 import { isMockMode } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
+import { api } from "@/services/api";
 
 export type GrammarBookmarkKind = "tense" | "sentence";
 
@@ -54,8 +55,19 @@ function parseBookmarkIds(serializedIds: string | null): string[] {
 
 export async function getGrammarBookmarks(): Promise<string[]> {
   const storageKey = getBookmarkStorageKey();
-  const serializedIds = await AsyncStorage.getItem(storageKey);
-  return parseBookmarkIds(serializedIds);
+  const existing = await AsyncStorage.getItem(storageKey);
+  let remote: Array<{ kind: GrammarBookmarkKind; id: string }>;
+  try { remote = await api.getGrammarBookmarks(); } catch { return parseBookmarkIds(existing); }
+  if (existing) {
+    const legacy = parseBookmarkIds(existing);
+    for (const entry of legacy) {
+      const [kind, ...parts] = entry.split(":");
+      if ((kind === "tense" || kind === "sentence") && parts.length && !remote.some((item) => item.kind === kind && item.id === parts.join(":"))) await api.setGrammarBookmark(kind, parts.join(":"), true);
+    }
+    await AsyncStorage.removeItem(storageKey);
+    return [...new Set([...remote.map(({ kind, id }) => createGrammarBookmarkId(kind, id)), ...legacy])];
+  }
+  return remote.map(({ kind, id }) => createGrammarBookmarkId(kind, id));
 }
 
 export async function setGrammarBookmark(
@@ -63,10 +75,11 @@ export async function setGrammarBookmark(
   isSaved: boolean,
 ): Promise<string[]> {
   const storageKey = getBookmarkStorageKey();
-  const currentIds = parseBookmarkIds(await AsyncStorage.getItem(storageKey));
-  const updatedIds = isSaved
-    ? [...new Set([...currentIds, bookmarkId])]
-    : currentIds.filter((item) => item !== bookmarkId);
+  const [kind, ...parts] = bookmarkId.split(":");
+  if ((kind !== "tense" && kind !== "sentence") || !parts.length) throw new Error(strings.grammarBookmarks.loadError);
+  const currentIds = await getGrammarBookmarks();
+  const updatedIds = isSaved ? [...new Set([...currentIds, bookmarkId])] : currentIds.filter((item) => item !== bookmarkId);
   await AsyncStorage.setItem(storageKey, JSON.stringify(updatedIds));
+  await api.setGrammarBookmark(kind, parts.join(":"), isSaved);
   return updatedIds;
 }

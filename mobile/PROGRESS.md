@@ -200,3 +200,9 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Chat history có cache AsyncStorage theo UID, khôi phục sau unmount/app restart, và xóa khi đăng xuất. Kiểm tra UID để không hiển thị nhầm lịch sử trong lúc đổi tài khoản.
 - [x] Test save roadmap rồi đọc lại; test khôi phục chat, dữ liệu sai định dạng và xóa riêng theo UID. Xác minh `npx tsc --noEmit`; Jest 17 suites/45 tests pass.
 - [ ] Chưa kiểm tra thao tác điều hướng/pull-to-refresh trên thiết bị; chat vẫn lưu cục bộ tạm thời đến Phần K.
+
+## Part K: cross-device user data
+- [x] Synced grammar bookmarks, reported questions, grammar completion flags, chat history, reminders and generated practice snapshots through authenticated API/Firestore scoped by UID. Existing chat local history migrates only into an empty server history; UID-scoped caches remain available offline.
+- [x] Added chat history delete confirmation, platform guard for Expo Notifications on web and web reminder note. Onboarding, sessions, roadmaps and vocabulary review state were already server-backed; streak and weekly timer state stay local.
+- [x] Mock API updated. Verified mobile TypeScript and Jest: 17 suites, 45 tests, 0 skipped.
+- [ ] Real device/browser and network-offline UI verification remain outstanding.
