@@ -119,7 +119,7 @@ export default function RootLayout() {
     return (
       <View style={styles.statusScreen}>
         <ActivityIndicator size="large" color={theme.colors.primary} />
-        <Text style={styles.statusText}>{strings.common.authChecking}</Text>
+        <Text style={styles.statusText}>{strings.common.loading}</Text>
       </View>
     );
   }
@@ -242,3 +242,4 @@ const styles = {
     fontWeight: "600" as const,
   },
 };
+

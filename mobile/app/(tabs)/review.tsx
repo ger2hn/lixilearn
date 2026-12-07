@@ -158,7 +158,7 @@ export default function ReviewScreen() {
       ) : (
         <View style={styles.centered}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={styles.message}>{strings.review.loading}</Text>
+          <Text style={styles.message}>{strings.common.loading}</Text>
         </View>
       )}
     </SafeAreaView>

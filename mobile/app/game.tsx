@@ -306,7 +306,7 @@ export default function GameScreen() {
       {isLoadingLessons ? (
         <View style={styles.result}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={styles.resultText}>{strings.game.loadingTopics}</Text>
+          <Text style={styles.resultText}>{strings.common.loading}</Text>
         </View>
       ) : lessonsError ? (
         <View style={styles.result}>
@@ -322,7 +322,7 @@ export default function GameScreen() {
       ) : isLoadingQuestions ? (
         <View style={styles.result}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={styles.resultText}>{strings.game.loadingQuestions}</Text>
+          <Text style={styles.resultText}>{strings.common.loading}</Text>
         </View>
       ) : questionsError ? (
         <View style={styles.result}>

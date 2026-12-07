@@ -211,3 +211,9 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Placement question content now scrolls independently from a fixed safe-area footer containing progress and next/submit; long onboarding choices, intro, goals form, game questions/results, chat, profile, roadmap/chat modals, and timer content adapt to short screens and the keyboard.
 - [x] Reviewed onboarding, target form, placement result, roadmap draft/list/detail, review, session list/detail, game/question/result, topic/level picker, profile/history/password, chat, timer/reminder, tense/sentence detail/list, saved vocabulary, login and registration scroll/modal structures. No same-direction FlatList-in-ScrollView nesting introduced.
 - [ ] Browser/phone gesture and keyboard verification remain pending.
+
+## Part L2: shared loading label (2026-12-07)
+- [x] All visible data/generation/pagination wait labels now use strings.common.loading, whose exact text is �ang t?i; removed task-specific loading copy.
+- [x] Searched /mobile for Vietnamese wait phrases and English Loading labels; remaining matches are state variable names, a code comment, and historical PROGRESS notes, not user-facing wait text.
+- [x] Verified 
+px.cmd tsc --noEmit and Jest after this step.

@@ -97,7 +97,7 @@ export default function ProfileScreen() {
       {isLoading ? (
         <View style={authStyles.center}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={authStyles.helpText}>{strings.profile.loading}</Text>
+          <Text style={authStyles.helpText}>{strings.common.loading}</Text>
         </View>
       ) : errorMessage && !profile ? (
         <View style={authStyles.center}>

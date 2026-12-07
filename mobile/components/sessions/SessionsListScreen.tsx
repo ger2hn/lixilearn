@@ -55,7 +55,7 @@ export default function SessionsListScreen() {
       {sessions.isLoading && sessions.items.length === 0 ? (
         <View style={styles.state}>
           <ActivityIndicator color={theme.colors.primary} />
-          <Text style={styles.stateText}>{strings.sessions.loading}</Text>
+          <Text style={styles.stateText}>{strings.common.loading}</Text>
         </View>
       ) : sessions.error && sessions.items.length === 0 ? (
         <View style={styles.state}>
@@ -100,7 +100,7 @@ export default function SessionsListScreen() {
             sessions.isLoadingMore ? (
               <View style={styles.state}>
                 <ActivityIndicator color={theme.colors.primary} />
-                <Text style={styles.stateText}>{strings.sessions.loadingMore}</Text>
+                <Text style={styles.stateText}>{strings.common.loading}</Text>
               </View>
             ) : sessions.loadMoreError ? (
               <TouchableOpacity style={styles.action} onPress={() => void sessions.loadMore()}>

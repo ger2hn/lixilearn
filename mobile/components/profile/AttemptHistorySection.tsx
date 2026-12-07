@@ -53,7 +53,7 @@ export default function AttemptHistorySection({
       {isLoading && items.length === 0 ? (
         <View style={styles.stateBox}>
           <ActivityIndicator color={theme.colors.primary} />
-          <Text style={styles.stateText}>{strings.profile.historyLoading}</Text>
+          <Text style={styles.stateText}>{strings.common.loading}</Text>
         </View>
       ) : error && items.length === 0 ? (
         <View style={styles.stateBox}>
@@ -139,7 +139,7 @@ export default function AttemptHistorySection({
             <View style={styles.stateBox}>
               <ActivityIndicator color={theme.colors.primary} />
               <Text style={styles.stateText}>
-                {strings.profile.historyLoadingMore}
+                {strings.common.loading}
               </Text>
             </View>
           ) : loadMoreError ? (

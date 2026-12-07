@@ -42,7 +42,7 @@ export default function VocabularyResults({
       {isLoading ? (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="#4B79E4" />
-          <Text style={styles.loadingText}>{strings.vocabulary.loading}</Text>
+          <Text style={styles.loadingText}>{strings.common.loading}</Text>
         </View>
       ) : loadError ? (
         <View style={styles.loadErrorContainer}>

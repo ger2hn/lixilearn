@@ -110,7 +110,7 @@ export default function RoadmapsScreen() {
     <View style={styles.screen}>
       <Header title={strings.roadmaps.title} />
       {isLoading ? (
-        <View style={styles.centered}><ActivityIndicator size="large" color={theme.colors.primary} /><Text style={styles.body}>{strings.roadmaps.loading}</Text></View>
+        <View style={styles.centered}><ActivityIndicator size="large" color={theme.colors.primary} /><Text style={styles.body}>{strings.common.loading}</Text></View>
       ) : error && roadmaps.length === 0 ? (
         <ScrollView contentContainerStyle={styles.centered} refreshControl={refreshControl}><Text accessibilityRole="alert" style={styles.error}>{error}</Text><TouchableOpacity style={styles.button} onPress={() => void load()}><Text style={styles.buttonText}>{strings.roadmaps.retry}</Text></TouchableOpacity></ScrollView>
       ) : mode === "create" ? (

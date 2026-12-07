@@ -45,7 +45,7 @@ export default function PlacementResultsView({
       ) : null}
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
       {isGeneratingRoadmap ? (
-        <Text style={styles.muted}>{strings.onboarding.preparingRoadmap}</Text>
+        <Text style={styles.muted}>{strings.common.loading}</Text>
       ) : (
         <>
           <TouchableOpacity accessibilityRole="button" style={styles.button} onPress={onCreateRoadmap}>

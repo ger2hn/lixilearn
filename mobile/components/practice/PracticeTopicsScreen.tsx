@@ -92,7 +92,7 @@ export default function PracticeTopicsScreen() {
       {isLoading ? (
         <View style={styles.state}>
           <ActivityIndicator color={theme.colors.primary} />
-          <Text style={styles.stateText}>{strings.practiceLevels.loading}</Text>
+          <Text style={styles.stateText}>{strings.common.loading}</Text>
         </View>
       ) : error ? (
         <View style={styles.state}>

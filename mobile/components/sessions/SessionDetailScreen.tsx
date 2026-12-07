@@ -86,7 +86,7 @@ export default function SessionDetailScreen() {
       {isLoading ? (
         <View style={styles.state}>
           <ActivityIndicator color={theme.colors.primary} />
-          <Text style={styles.stateText}>{strings.sessions.loading}</Text>
+          <Text style={styles.stateText}>{strings.common.loading}</Text>
         </View>
       ) : error && !session ? (
         <View style={styles.state}>

@@ -141,7 +141,7 @@ export default function ReviewPracticeHub({
     return (
       <View style={styles.centered}>
         <ActivityIndicator size="large" />
-        <Text style={styles.message}>{strings.review.loading}</Text>
+        <Text style={styles.message}>{strings.common.loading}</Text>
       </View>
     );
   }
@@ -221,7 +221,7 @@ export default function ReviewPracticeHub({
         {isGeneratingAi ? (
           <View style={styles.generatingRow}>
             <ActivityIndicator color={theme.colors.white} />
-            <Text style={styles.actionButtonText}>{strings.review.generatingAi}</Text>
+            <Text style={styles.actionButtonText}>{strings.common.loading}</Text>
           </View>
         ) : (
           <Text style={styles.actionButtonText}>{strings.review.beginPractice}</Text>
