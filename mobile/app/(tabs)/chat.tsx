@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
-import { router, type Href } from "expo-router";
+import { router } from "expo-router";
 import {
   View,
   Text,
@@ -16,34 +16,23 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";
 import { chatStyles as styles } from "@/components/chat/chatStyles";
-import { api } from "@/services/api";
-import type { ChatRoadmapInput, RoadmapDraftResponse, UserProfile } from "@/services/api";
+import { api, isMockMode } from "@/services/api";
+import type { ChatRoadmapInput, UserProfile } from "@/services/api";
 import RoadmapChatTools from "@/components/chat/RoadmapChatTools";
 import RoadmapChatDraftCard from "@/components/chat/RoadmapChatDraftCard";
 import { getAllVocabularyData } from "@/data/vocabulary";
 import { buildVocabularyTopics } from "@/services/onboarding";
 import { strings } from "@/constants/strings";
+import { getFirebaseAuth } from "@/services/firebase";
+import { createWelcomeMessage, getCachedChatHistory, loadChatHistory, saveChatHistory, type ChatHistoryMessage } from "@/services/chat-history";
 
-// Message types
-type MessageType = {
-  id: string;
-  text: string;
-  isUser: boolean;
-  timestamp: Date;
-  roadmapDraft?: RoadmapDraftResponse;
-  roadmapSaved?: boolean;
-  roadmapError?: string;
-};
+type MessageType = ChatHistoryMessage;
 
 export default function ChatScreen() {
-  const [messages, setMessages] = useState<MessageType[]>([
-    {
-      id: "1",
-      text: strings.chat.welcome,
-      isUser: false,
-      timestamp: new Date(),
-    },
-  ]);
+  const chatUid = isMockMode ? "mock-user" : getFirebaseAuth().currentUser?.uid ?? "signed-out";
+  const [messages, setMessages] = useState<MessageType[]>(() => getCachedChatHistory(chatUid) ?? [createWelcomeMessage()]);
+  const [historyReady, setHistoryReady] = useState(false);
+  const historyOwnerRef = useRef<string | null>(null);
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
@@ -51,8 +40,33 @@ export default function ChatScreen() {
   const [savingMessageId, setSavingMessageId] = useState<string | null>(null);
   const flatListRef = useRef<FlatList>(null);
   const vocabTopics = useMemo(() => buildVocabularyTopics(getAllVocabularyData().allWords), []);
+  const visibleMessages = historyOwnerRef.current === chatUid ? messages : [createWelcomeMessage()];
 
-  useEffect(() => { void api.getMe().then(setProfile).catch(() => setProfile(null)); }, []);
+  useEffect(() => {
+    let mounted = true;
+    historyOwnerRef.current = null;
+    setHistoryReady(false);
+    setMessages(getCachedChatHistory(chatUid) ?? [createWelcomeMessage()]);
+    void loadChatHistory(chatUid).then((history) => {
+      if (mounted) {
+        setMessages(history);
+        historyOwnerRef.current = chatUid;
+        setHistoryReady(true);
+      }
+    }).catch(() => {
+      if (mounted) {
+        historyOwnerRef.current = chatUid;
+        setHistoryReady(true);
+      }
+    });
+    return () => { mounted = false; };
+  }, [chatUid]);
+
+  useEffect(() => {
+    if (historyReady && historyOwnerRef.current === chatUid) void saveChatHistory(chatUid, messages).catch(() => undefined);
+  }, [chatUid, historyReady, messages]);
+
+  useEffect(() => { void api.getMe().then(setProfile).catch(() => setProfile(null)); }, [chatUid]);
 
   // Function to generate a unique ID
   const generateId = () => Math.random().toString(36).substring(2, 9);
@@ -95,8 +109,8 @@ export default function ChatScreen() {
     try {
       await api.createRoadmap(message.roadmapDraft.draft);
       setMessages((current) => current.map((item) => item.id === message.id ? { ...item, roadmapSaved: true, roadmapError: undefined } : item));
-    } catch (error) {
-      setMessages((current) => current.map((item) => item.id === message.id ? { ...item, roadmapError: error instanceof Error ? error.message : strings.chat.roadmapSaveFailed } : item));
+    } catch {
+      setMessages((current) => current.map((item) => item.id === message.id ? { ...item, roadmapError: strings.chat.roadmapSaveFailed } : item));
     } finally { setSavingMessageId(null); }
   };
 
@@ -146,7 +160,7 @@ export default function ChatScreen() {
             isSaving={savingMessageId === item.id}
             error={item.roadmapError}
             onSave={() => { void saveRoadmapDraft(item); }}
-            onOpen={() => router.push("/roadmaps/index" as Href)}
+            onOpen={() => router.push("/roadmaps")}
           />
         ) : null}
         <Text
@@ -169,7 +183,7 @@ export default function ChatScreen() {
       <View style={styles.container}>
         <FlatList
           ref={flatListRef}
-          data={messages}
+          data={visibleMessages}
           renderItem={renderMessage}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.messagesList}

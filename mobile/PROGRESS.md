@@ -193,3 +193,10 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Onboarding chấp nhận bài test 15–20 câu (tối thiểu 3 câu/cấp); UI hiển thị đúng lỗi AI không tạo được, đã hết lượt hoặc lỗi lưu. Lỗi mạng và timeout giữ thông báo kết nối riêng.
 - [x] Xác minh `npx tsc --noEmit`; Jest 15 suites/41 tests pass.
 - [ ] Chưa thử trên điện thoại thật; B1 từng nhận Gemini HTTP 503 khi chạy song song rồi thành công khi gọi riêng.
+
+## Phần J: sửa điều hướng lộ trình và giữ chat (2026-12-07)
+- [x] Nguyên nhân route: Expo Router tạo URL `/roadmaps` cho `app/roadmaps/index.tsx`; menu Ôn tập, chat và onboarding lại đẩy `/roadmaps/index` dưới `as Href`, che lỗi route. Đổi các link sang `/roadmaps`; rà các `router.push/replace` còn lại với route types.
+- [x] Lộ trình tải lại mỗi lần focus và hỗ trợ kéo để làm mới; trạng thái rỗng đã có hai nút theo yêu cầu. Luồng lưu từ chat báo lỗi tiếng Việt và đổi nút sang “Thử lại”.
+- [x] Chat history có cache AsyncStorage theo UID, khôi phục sau unmount/app restart, và xóa khi đăng xuất. Kiểm tra UID để không hiển thị nhầm lịch sử trong lúc đổi tài khoản.
+- [x] Test save roadmap rồi đọc lại; test khôi phục chat, dữ liệu sai định dạng và xóa riêng theo UID. Xác minh `npx tsc --noEmit`; Jest 17 suites/45 tests pass.
+- [ ] Chưa kiểm tra thao tác điều hướng/pull-to-refresh trên thiết bị; chat vẫn lưu cục bộ tạm thời đến Phần K.

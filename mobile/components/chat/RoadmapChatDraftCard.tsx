@@ -37,7 +37,7 @@ export default function RoadmapChatDraftCard({
         </TouchableOpacity>
       ) : (
         <TouchableOpacity accessibilityRole="button" disabled={isSaving} style={styles.roadmapCardAction} onPress={onSave}>
-          {isSaving ? <ActivityIndicator color={theme.colors.white} /> : <Text style={styles.roadmapCardActionText}>{strings.chat.roadmapSave}</Text>}
+          {isSaving ? <ActivityIndicator color={theme.colors.white} /> : <Text style={styles.roadmapCardActionText}>{error ? strings.common.retry : strings.chat.roadmapSave}</Text>}
         </TouchableOpacity>
       )}
     </View>

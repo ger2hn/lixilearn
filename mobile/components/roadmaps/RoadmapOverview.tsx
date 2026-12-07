@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Modal, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, Modal, RefreshControl, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { Roadmap, RoadmapStep } from "@/services/api";
 import { strings } from "@/constants/strings";
@@ -10,6 +10,8 @@ import RoadmapStepItem from "@/components/roadmaps/RoadmapStepItem";
 export default function RoadmapOverview({
   roadmaps,
   pendingStepKey,
+  refreshing,
+  onRefresh,
   onCreate,
   onToggleStep,
   onOpenStep,
@@ -20,6 +22,8 @@ export default function RoadmapOverview({
 }: {
   roadmaps: Roadmap[];
   pendingStepKey: string | null;
+  refreshing: boolean;
+  onRefresh: () => void;
   onCreate: () => void;
   onToggleStep: (roadmap: Roadmap, step: RoadmapStep, done: boolean) => void;
   onOpenStep: (step: RoadmapStep) => void;
@@ -55,7 +59,7 @@ export default function RoadmapOverview({
 
   return (
     <>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={theme.colors.primary} colors={[theme.colors.primary]} />}>
         <TouchableOpacity accessibilityRole="button" style={styles.button} onPress={onCreate}>
           <Text style={styles.buttonText}>{strings.roadmaps.create}</Text>
         </TouchableOpacity>

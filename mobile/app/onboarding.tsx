@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert, BackHandler, SafeAreaView, ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
-import { router, useLocalSearchParams, type Href } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import Header from "@/components/ui/Header";
 import OnboardingIntro from "@/components/onboarding/OnboardingIntro";
 import OnboardingGoalsForm from "@/components/onboarding/OnboardingGoalsForm";
@@ -63,7 +63,7 @@ export default function OnboardingScreen() {
   }), [goal]);
 
   const openApp = () => router.replace("/(tabs)");
-  const openRoadmaps = () => router.replace("/roadmaps/index" as Href);
+  const openRoadmaps = () => router.replace("/roadmaps");
 
   const validateGoal = (): boolean => {
     setError(null);

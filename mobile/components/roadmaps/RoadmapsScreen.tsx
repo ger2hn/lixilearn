@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from "react-native";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { ActivityIndicator, Alert, RefreshControl, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { router, type Href } from "expo-router";
+import { useFocusEffect } from "expo-router";
 import Header from "@/components/ui/Header";
 import RoadmapOverview from "@/components/roadmaps/RoadmapOverview";
 import RoadmapDraftForm from "@/components/roadmaps/RoadmapDraftForm";
@@ -18,13 +19,18 @@ export default function RoadmapsScreen() {
   const [roadmaps, setRoadmaps] = useState<Roadmap[]>([]);
   const [mode, setMode] = useState<ScreenMode>("overview");
   const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pendingStepKey, setPendingStepKey] = useState<string | null>(null);
   const [profileGoal, setProfileGoal] = useState({ purpose: "daily" as LearningPurpose, current: "a1" as LearningLevel, target: "a2" as Exclude<LearningLevel, "a1"> });
+  const loadedOnce = useRef(false);
   const vocabTopics = useMemo(() => buildVocabularyTopics(getAllVocabularyData().allWords), []);
 
   const load = useCallback(async () => {
-    setIsLoading(true); setError(null);
+    const refreshing = loadedOnce.current;
+    if (refreshing) setIsRefreshing(true);
+    else setIsLoading(true);
+    setError(null);
     try {
       setRoadmaps(await api.getRoadmaps());
       try {
@@ -33,10 +39,14 @@ export default function RoadmapsScreen() {
       } catch { /* Mục tiêu có thể nhập ở biểu mẫu tạo lộ trình. */ }
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : strings.roadmaps.loadFailed);
-    } finally { setIsLoading(false); }
+    } finally {
+      loadedOnce.current = true;
+      setIsLoading(false);
+      setIsRefreshing(false);
+    }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useFocusEffect(useCallback(() => { void load(); }, [load]));
 
   const replaceRoadmap = (updated: Roadmap) => setRoadmaps((items) => items.map((item) => item.id === updated.id ? updated : item));
 
@@ -94,6 +104,7 @@ export default function RoadmapsScreen() {
   };
 
   const openPlacement = () => router.push({ pathname: "/onboarding", params: { edit: "1", retake: "1" } });
+  const refreshControl = <RefreshControl refreshing={isRefreshing} onRefresh={() => void load()} tintColor={theme.colors.primary} colors={[theme.colors.primary]} />;
 
   return (
     <View style={styles.screen}>
@@ -101,21 +112,22 @@ export default function RoadmapsScreen() {
       {isLoading ? (
         <View style={styles.centered}><ActivityIndicator size="large" color={theme.colors.primary} /><Text style={styles.body}>{strings.roadmaps.loading}</Text></View>
       ) : error && roadmaps.length === 0 ? (
-        <View style={styles.centered}><Text accessibilityRole="alert" style={styles.error}>{error}</Text><TouchableOpacity style={styles.button} onPress={() => void load()}><Text style={styles.buttonText}>{strings.roadmaps.retry}</Text></TouchableOpacity></View>
+        <ScrollView contentContainerStyle={styles.centered} refreshControl={refreshControl}><Text accessibilityRole="alert" style={styles.error}>{error}</Text><TouchableOpacity style={styles.button} onPress={() => void load()}><Text style={styles.buttonText}>{strings.roadmaps.retry}</Text></TouchableOpacity></ScrollView>
       ) : mode === "create" ? (
         <RoadmapDraftForm initialPurpose={profileGoal.purpose} initialCurrentLevel={profileGoal.current} initialTargetLevel={profileGoal.target} vocabTopics={vocabTopics} onCancel={() => setMode("overview")} onSave={saveDraft} />
       ) : roadmaps.length === 0 ? (
-        <View style={styles.centered}>
+        <ScrollView contentContainerStyle={styles.centered} refreshControl={refreshControl}>
           <Text style={styles.title}>{strings.roadmaps.emptyTitle}</Text>
           <Text style={styles.body}>{strings.roadmaps.emptyBody}</Text>
           <TouchableOpacity style={styles.button} onPress={openPlacement}><Text style={styles.buttonText}>{strings.roadmaps.takePlacement}</Text></TouchableOpacity>
           <TouchableOpacity style={styles.secondaryButton} onPress={() => setMode("create")}><Text style={styles.secondaryText}>{strings.roadmaps.createWithAi}</Text></TouchableOpacity>
-        </View>
+        </ScrollView>
       ) : (
         <>
           {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
           <RoadmapOverview
             roadmaps={roadmaps} pendingStepKey={pendingStepKey}
+            refreshing={isRefreshing} onRefresh={() => void load()}
             onCreate={() => setMode("create")}
             onToggleStep={(roadmap, step, done) => void toggleStep(roadmap, step, done)}
             onOpenStep={openStep}

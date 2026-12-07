@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { router, type Href } from "expo-router";
+import { router } from "expo-router";
 import {
   ActivityIndicator,
   Modal,
@@ -103,10 +103,10 @@ export default function ReviewScreen() {
           <Pressable style={styles.menuBackdrop} onPress={() => setIsMenuVisible(false)} />
           <View style={styles.menuCard}>
             <Text style={styles.menuTitle}>{strings.review.menuTitle}</Text>
-            <TouchableOpacity accessibilityRole="button" style={styles.menuOption} onPress={() => { setIsMenuVisible(false); router.push("/roadmaps/index" as Href); }}>
+            <TouchableOpacity accessibilityRole="button" style={styles.menuOption} onPress={() => { setIsMenuVisible(false); router.push("/roadmaps"); }}>
               <Text style={styles.menuOptionText}>{strings.roadmaps.menuTitle}</Text>
             </TouchableOpacity>
-            <TouchableOpacity accessibilityRole="button" style={styles.menuOption} onPress={() => { setIsMenuVisible(false); router.push("/sessions" as Href); }}>
+            <TouchableOpacity accessibilityRole="button" style={styles.menuOption} onPress={() => { setIsMenuVisible(false); router.push("/sessions"); }}>
               <Text style={styles.menuOptionText}>{strings.sessions.title}</Text>
             </TouchableOpacity>
           </View>

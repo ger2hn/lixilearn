@@ -15,7 +15,7 @@ Cập nhật lần cuối: 07/12/2026
 | /server | Copilot | feat/server | [x] xong | ML `/predict` đã tích hợp vào `/recommend`; 50 test Emulator pass, 0 skipped. |
 | /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Pipeline hoàn tất; không sửa `/ml-service` trong giai đoạn tích hợp này. |
 | ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng `rf_tuned_app`; xem ml-service/PROGRESS.md. |
-| Tích hợp local | Codex | feat/integration | [~] Phần I xong, dừng chờ chủ dự án | I sửa placement: Gemini gọi theo cấp; 15–20 câu nếu mỗi cấp ≥3; phân loại lỗi. Server Emulator 27 suites/112 tests và mobile Jest 15 suites/41 tests, đều 0 skipped; chưa thử điện thoại. |
+| Tích hợp local | Codex | feat/integration | [~] Phần I–J xong, dừng chờ chủ dự án | I sửa placement (server Emulator 27 suites/112 tests); J sửa route roadmap, refresh khi focus, chat cache theo UID (mobile Jest 17 suites/45 tests). Mobile tsc pass; chưa thử thiết bị. |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
 
@@ -65,6 +65,7 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 ## 5. Vấn đề mở và rủi ro
 
 - (07/12/2026) Live Gemini placement: 4 cấp sinh đủ; hai lượt B1 trong batch song song trả HTTP 503 upstream. Gọi riêng B1 sau đó sinh được 4 câu. Cần theo dõi độ ổn định Gemini khi chạy đồng thời; app hiện báo mã AI unavailable thay vì lỗi server chung.
+- (07/12/2026) Expo Router khai báo `/roadmaps` là URL cho `app/roadmaps/index.tsx`; các link `/roadmaps/index` bị ép `as Href`, nên không được compiler bắt. Chat history hiện có cache cục bộ theo UID; Phần K cần chuyển lịch sử thành nguồn Firebase dùng chung web/điện thoại.
 
 - Ít người dùng thử thì dữ liệu app nghèo: đã có Duolingo bổ sung, đánh giá GroupKFold, báo cáo riêng `source = app`.
 - (04/12/2026) Kết quả ML dùng nhãn proxy `p_recall >= 0.8`, không phải đúng/sai quan sát trực tiếp; lớp dương lệch khoảng 85%. Nền chỉ có 3 đặc trưng thô (`delta`, `history_seen`, `history_correct`) cùng các biến dẫn xuất; E3 tìm kiếm trên mẫu train con 10.000 dòng theo average precision. Mỗi mô hình chỉ có một seed. F1 lớp âm thấp, nhất là E3/Logistic Regression/XGBoost tại ngưỡng 0.5; so sánh paired bootstrap chưa phân biệt E3 và XGBoost ổn định.
@@ -91,6 +92,7 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
+| 07/12/2026 | Codex | Phần J: sửa `/roadmaps/index` sang route canonical `/roadmaps`, tải lại roadmaps khi focus/kéo refresh, lưu chat cục bộ theo UID và xóa khi đăng xuất. Mobile TypeScript pass; Jest 17 suites/45 tests pass. | Dừng chờ chủ dự án duyệt rồi mới làm Phần K. Chat còn lưu local đến khi chuyển Firebase ở K. |
 | 07/12/2026 | Codex | Phần I: sửa placement theo generation từng cấp, retry bù, nhận 15–20 câu với tối thiểu 3/cấp; lỗi AI/Firestore có mã riêng. Live: 4 cấp pass, B1 503 hai lần trong batch rồi riêng lẻ thành công. Server Emulator 27 suites/112 tests, mobile Jest 15 suites/41 tests, 0 skipped. | Dừng chờ chủ dự án duyệt rồi mới làm Phần J. |
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
