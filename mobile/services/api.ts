@@ -748,6 +748,10 @@ const getErrorMessage = (body: unknown, status: number): string => {
   if (status === 401) {
     return SESSION_EXPIRED_MESSAGE;
   }
+  const code = typeof body === "object" && body !== null && "code" in body && typeof body.code === "string" ? body.code : undefined;
+  if (code === "PLACEMENT_GENERATION_UNAVAILABLE") return strings.onboarding.placementUnavailable;
+  if (code === "PLACEMENT_RATE_LIMITED") return strings.onboarding.placementRateLimited;
+  if (code === "PLACEMENT_STORAGE_FAILED") return strings.onboarding.placementStorageFailed;
   switch (status) {
     case 400:
     case 422:

@@ -15,7 +15,7 @@ Cập nhật lần cuối: 07/12/2026
 | /server | Copilot | feat/server | [x] xong | ML `/predict` đã tích hợp vào `/recommend`; 50 test Emulator pass, 0 skipped. |
 | /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Pipeline hoàn tất; không sửa `/ml-service` trong giai đoạn tích hợp này. |
 | ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng `rf_tuned_app`; xem ml-service/PROGRESS.md. |
-| Tích hợp local | Codex | feat/integration | [~] Phần C–H đã code, chờ chủ dự án duyệt | F bổ sung onboarding/placement/roadmap API (Emulator 27 suites/108 tests); G–H nối mobile onboarding, placement, roadmap draft và trang quản lý lộ trình. H: mobile tsc + Jest 15 suites/41 tests, server Emulator 27 suites/108 tests; đều 0 skipped. Chưa kiểm tra thiết bị thật hoặc Gemini thật. |
+| Tích hợp local | Codex | feat/integration | [~] Phần I xong, dừng chờ chủ dự án | I sửa placement: Gemini gọi theo cấp; 15–20 câu nếu mỗi cấp ≥3; phân loại lỗi. Server Emulator 27 suites/112 tests và mobile Jest 15 suites/41 tests, đều 0 skipped; chưa thử điện thoại. |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
 
@@ -64,6 +64,8 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 
 ## 5. Vấn đề mở và rủi ro
 
+- (07/12/2026) Live Gemini placement: 4 cấp sinh đủ; hai lượt B1 trong batch song song trả HTTP 503 upstream. Gọi riêng B1 sau đó sinh được 4 câu. Cần theo dõi độ ổn định Gemini khi chạy đồng thời; app hiện báo mã AI unavailable thay vì lỗi server chung.
+
 - Ít người dùng thử thì dữ liệu app nghèo: đã có Duolingo bổ sung, đánh giá GroupKFold, báo cáo riêng `source = app`.
 - (04/12/2026) Kết quả ML dùng nhãn proxy `p_recall >= 0.8`, không phải đúng/sai quan sát trực tiếp; lớp dương lệch khoảng 85%. Nền chỉ có 3 đặc trưng thô (`delta`, `history_seen`, `history_correct`) cùng các biến dẫn xuất; E3 tìm kiếm trên mẫu train con 10.000 dòng theo average precision. Mỗi mô hình chỉ có một seed. F1 lớp âm thấp, nhất là E3/Logistic Regression/XGBoost tại ngưỡng 0.5; so sánh paired bootstrap chưa phân biệt E3 và XGBoost ổn định.
 - Mô hình được huấn luyện từ người dùng Duolingo; xác suất chưa hiệu chỉnh cho người dùng app. ROC-AUC khoảng 0.61 và F1 lớp âm rất thấp, nên chỉ dùng xác suất để xếp hạng nội dung.
@@ -88,6 +90,8 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 - (2026-12-07) Part G connects the F endpoints to mobile onboarding, server-scored placement, Vietnamese result explanations and roadmap draft/save. Vocabulary refs are grouped locally by letter and level; Jest covers the onboarding gate, vocabulary catalog and result summary. Device and live-Gemini flows remain unverified.
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
+
+| 07/12/2026 | Codex | Phần I: sửa placement theo generation từng cấp, retry bù, nhận 15–20 câu với tối thiểu 3/cấp; lỗi AI/Firestore có mã riêng. Live: 4 cấp pass, B1 503 hai lần trong batch rồi riêng lẻ thành công. Server Emulator 27 suites/112 tests, mobile Jest 15 suites/41 tests, 0 skipped. | Dừng chờ chủ dự án duyệt rồi mới làm Phần J. |
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|

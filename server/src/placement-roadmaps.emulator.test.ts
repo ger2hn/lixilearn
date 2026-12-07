@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import request from "supertest";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { app } from "./app";
 import { env } from "./config/env";
 import { auth, db } from "./firebase";
@@ -177,7 +177,66 @@ describe.skipIf(!emulatorTest)("Placement and roadmaps (Auth/Firestore Emulator)
     expect(denied.status).toBe(404);
   }, 30_000);
 
+  it("accepts a 15-question placement when every level has at least three valid questions", async () => {
+    const passage = placementPassage;
+    setPlacementGeneratorForTests(async (prompt) => {
+      const level = (prompt.match(/level (a1|a2|b1|b2|c1) only/)?.[1] ?? "a1") as "a1" | "a2" | "b1" | "b2" | "c1";
+      const questions = Array.from({ length: 3 }, (_, index) => {
+        const isReading = level === "b1" && index < 2;
+        return {
+          level,
+          skill: isReading ? "reading" : index === 2 ? "vocabulary" : "grammar",
+          gameType: "multiple_choice",
+          prompt: `Choose the correct form ${level}-${index}: ___`,
+          options: ["A", "B", "C", "D"],
+          answer: "A",
+          explanation: "The first option fits.",
+          explanationVi: "Lựa chọn đầu tiên phù hợp.",
+        };
+      });
+      return { passage, questions };
+    });
+    resetPlacementRateLimits();
+    const response = await request(app).post("/api/placement/start").set(authHeader(owner)).send({});
+    expect(response.status).toBe(201);
+    expect(response.body.questions).toHaveLength(15);
+    for (const level of ["a1", "a2", "b1", "b2", "c1"]) {
+      expect(response.body.questions.filter((question: { level: string }) => question.level === level)).toHaveLength(3);
+    }
+    expect(response.body.questions.every((question: Record<string, unknown>) => !("answer" in question))).toBe(true);
+    const counts = new Map<string, number>();
+    const answers = response.body.questions.map((question: { questionId: string; level: string }) => {
+      counts.set(question.level, (counts.get(question.level) ?? 0) + 1);
+      return { questionId: question.questionId, choice: "A" };
+    });
+    const submitted = await request(app).post(`/api/placement/${response.body.placementId}/submit`).set(authHeader(owner)).send({ answers });
+    expect(submitted.status).toBe(200);
+    expect(submitted.body.scores.a1.total).toBe(3);
+    expect(submitted.body.scores.a1.passed).toBe(true);
+  }, 30_000);
+
+  it("returns a clear retryable error when the AI response cannot be parsed or generated", async () => {
+    resetPlacementRateLimits();
+    setPlacementGeneratorForTests(async () => { throw new Error("mock malformed or timed out response"); });
+    const response = await request(app).post("/api/placement/start").set(authHeader(owner)).send({});
+    expect(response.status).toBe(503);
+    expect(response.body.code).toBe("PLACEMENT_GENERATION_UNAVAILABLE");
+  });
+
+  it("returns a storage-specific code when Firestore rejects the placement document", async () => {
+    resetPlacementRateLimits();
+    setPlacementGeneratorForTests(async () => modelPlacement());
+    const reference = db.collection("users").doc(owner.uid).collection("placements").doc();
+    const setSpy = vi.spyOn(Object.getPrototypeOf(reference), "set")
+      .mockRejectedValueOnce(Object.assign(new Error("emulated document write failure"), { code: 8 }));
+    const response = await request(app).post("/api/placement/start").set(authHeader(owner)).send({});
+    expect(response.status).toBe(503);
+    expect(response.body.code).toBe("PLACEMENT_STORAGE_FAILED");
+    setSpy.mockRestore();
+  });
+
   it("returns the lowest level when A1 is below threshold and enforces three starts per hour", async () => {
+    setPlacementGeneratorForTests(async () => modelPlacement());
     resetPlacementRateLimits();
     const starts = await Promise.all(Array.from({ length: 3 }, () =>
       request(app).post("/api/placement/start").set(authHeader(other)).send({}),

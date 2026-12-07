@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GeminiCallError, generateChatReply, generatePlacementJson, generatePracticeJson, generateRoadmapJson } from "./gemini.service";
+import { GeminiCallError, generateChatReply, generatePlacementJson, generatePlacementLevelJson, generatePracticeJson, generateRoadmapJson } from "./gemini.service";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -119,5 +119,17 @@ describe("generateChatReply", () => {
     await expect(generateRoadmapJson("roadmap", "test-key")).resolves.toEqual({ ok: true });
     const roadmapBody = JSON.parse(String((fetchMock.mock.calls[1] as [string, RequestInit])[1].body));
     expect(roadmapBody.systemInstruction.parts[0].text).toContain("learning roadmaps");
+  });
+
+  it("uses a 20-second per-level request and classifies a Gemini 503 without logging content", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("unavailable", { status: 503 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(generatePlacementLevelJson("level prompt", "test-key")).rejects.toMatchObject({
+      reasonCode: "upstream_unavailable",
+    });
+    const [, options] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(options.body).toContain("level prompt");
+    expect(JSON.parse(String(options.body))).toMatchObject({ generationConfig: { maxOutputTokens: 4_096 } });
+    expect(options.signal).toBeInstanceOf(AbortSignal);
   });
 });

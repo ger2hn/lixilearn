@@ -105,7 +105,7 @@ export default function OnboardingScreen() {
     try {
       await api.updateOnboarding(buildInput(false, "none"));
       const response = await api.startPlacement();
-      if (response.questions.length !== 20) throw new Error(strings.onboarding.placementUnavailable);
+      if (response.questions.length < 15 || response.questions.length > 20) throw new Error(strings.onboarding.placementUnavailable);
       setQuestions(response.questions); setPlacementId(response.placementId); setAnswers({}); setIndex(0); setStage("quiz");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : strings.onboarding.placementUnavailable);

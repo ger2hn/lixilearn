@@ -110,3 +110,10 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - [x] `/api/chat` giữ luồng thường, intent roadmap trả thêm draft. Rules giữ nguyên vì đã chặn client write trên users subtree.
 - [x] Xác minh: `npm run typecheck` pass; Firebase Emulator toàn bộ 27 suites/108 tests pass, 0 skipped.
 - [ ] Chưa kiểm tra trên Firebase thật hoặc với Gemini key thật.
+
+## Phần I: sửa lỗi khởi tạo placement (2026-12-07)
+- [x] Điều tra `POST /placement/start`: trước đây một lần Gemini cần trả đủ 20 câu đúng schema trong 25 giây; mọi lỗi parse/timeout bị đổi cùng mã 503. Live Gemini thử theo cấp: A1/A2/B2/C1 tạo đủ; cả hai lượt B1 trả HTTP 503; gọi kiểm tra B1 riêng sau đó tạo được 4 câu. Log không chứa key hoặc nội dung câu hỏi.
+- [x] Tách generation theo cấp, song song 5 cấp, timeout mỗi lời gọi 20 giây, tối đa 4.096 output tokens/cấp, retry bù một lần khi thiếu hoặc upstream rate-limit/unavailable. Chấp nhận 3–4 câu/cấp; chấm theo tỷ lệ 75%; lỗi AI không đủ câu và lỗi Firestore có mã riêng.
+- [x] Mobile phân biệt lỗi tạo bởi AI, hết lượt placement và lỗi lưu; lỗi mạng/timeout dùng thông báo kết nối tương ứng.
+- [x] Xác minh: server typecheck pass; Emulator toàn bộ 27 suites/112 tests pass, 0 skipped; mobile `npx tsc --noEmit` pass, Jest 15 suites/41 tests pass.
+- [ ] Chưa xác minh trên điện thoại; live Gemini cho thấy HTTP 503 nhất thời ở B1 khi chạy đồng thời, nhưng gọi B1 riêng thành công.

@@ -188,3 +188,8 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Placement completion now offers a direct route to the saved roadmap; empty roadmap state offers placement retake and roadmap creation.
 - [x] Added focused roadmap interaction tests. Verified `npx.cmd tsc --noEmit`; Jest 15 suites/41 tests pass, 0 skipped. Server typecheck and Firebase Emulator 27 suites/108 tests (0 skipped) were verified during Part H; no server files changed.
 - [ ] Physical-device and live Gemini flows remain unverified.
+
+## Phần I: lỗi tạo bài test năng lực (2026-12-07)
+- [x] Onboarding chấp nhận bài test 15–20 câu (tối thiểu 3 câu/cấp); UI hiển thị đúng lỗi AI không tạo được, đã hết lượt hoặc lỗi lưu. Lỗi mạng và timeout giữ thông báo kết nối riêng.
+- [x] Xác minh `npx tsc --noEmit`; Jest 15 suites/41 tests pass.
+- [ ] Chưa thử trên điện thoại thật; B1 từng nhận Gemini HTTP 503 khi chạy song song rồi thành công khi gọi riêng.

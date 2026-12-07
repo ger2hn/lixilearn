@@ -7,7 +7,7 @@ export const placementAnswersSchema = z.object({
   answers: z.array(z.object({
     questionId: z.string().regex(/^placement_\d{1,2}$/),
     choice: z.string().trim().min(1).max(500),
-  }).strict()).length(20),
+  }).strict()).min(15).max(20),
 }).strict().superRefine(({ answers }, context) => {
   if (new Set(answers.map((answer) => answer.questionId)).size !== answers.length) {
     context.addIssue({

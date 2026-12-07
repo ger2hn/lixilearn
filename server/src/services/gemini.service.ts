@@ -18,6 +18,9 @@ export type GeminiErrorCode =
   | "gemini_unconfigured"
   | "network_error"
   | "http_error"
+  | "upstream_unavailable"
+  | "rate_limited"
+  | "timeout"
   | "empty_response"
   | "json_invalid";
 
@@ -251,6 +254,72 @@ export async function generateStructuredJson(
   try {
     return parseModelJson(text.text);
   } catch {
+    throw new GeminiCallError("Gemini returned invalid JSON", "json_invalid");
+  }
+}
+
+export async function generatePlacementLevelJson(prompt: string, apiKey: string): Promise<unknown> {
+  return fetchStructuredJson(prompt, apiKey, PLACEMENT_SYSTEM_INSTRUCTION, 20_000, 4_096);
+}
+
+async function fetchStructuredJson(
+  prompt: string,
+  apiKey: string,
+  systemInstruction: string,
+  timeoutMs: number,
+  maxOutputTokens: number,
+): Promise<unknown> {
+  return generateStructuredJsonWithOptions(prompt, apiKey, systemInstruction, timeoutMs, maxOutputTokens);
+}
+
+async function generateStructuredJsonWithOptions(
+  prompt: string,
+  apiKey: string,
+  systemInstruction: string,
+  timeoutMs: number,
+  maxOutputTokens: number,
+): Promise<unknown> {
+  let response: Response;
+  try {
+    response = await fetch(GEMINI_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0.35, maxOutputTokens },
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch (error) {
+    const reasonCode = error instanceof Error && error.name === "TimeoutError" ? "timeout" : "network_error";
+    console.warn("[placement-ai] gemini_request_failed", { reasonCode, errorName: error instanceof Error ? error.name : "unknown" });
+    throw new GeminiCallError("Gemini request failed", reasonCode);
+  }
+  if (!response.ok) {
+    const reasonCode = response.status === 503 ? "upstream_unavailable" : response.status === 429 ? "rate_limited" : "http_error";
+    console.warn("[placement-ai] gemini_http_error", { reasonCode, status: response.status });
+    throw new GeminiCallError("Gemini request failed", reasonCode);
+  }
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    console.warn("[placement-ai] gemini_payload_invalid", { reasonCode: "json_invalid" });
+    throw new GeminiCallError("Gemini returned an invalid response", "json_invalid");
+  }
+  const candidate = isRecord(payload) && Array.isArray(payload.candidates) ? payload.candidates[0] : undefined;
+  const finishReason = isRecord(candidate) && typeof candidate.finishReason === "string" ? candidate.finishReason : undefined;
+  const parts = isRecord(candidate) && isRecord(candidate.content) ? candidate.content.parts : undefined;
+  const text = Array.isArray(parts) ? parts.find((part) => isRecord(part) && typeof part.text === "string") : undefined;
+  if (!isRecord(text) || typeof text.text !== "string" || !text.text.trim()) {
+    console.warn("[placement-ai] gemini_text_empty", { reasonCode: "empty_response", finishReason });
+    throw new GeminiCallError("Gemini returned an empty response", "empty_response");
+  }
+  try {
+    return parseModelJson(text.text);
+  } catch {
+    console.warn("[placement-ai] gemini_json_invalid", { reasonCode: "json_invalid", finishReason, textLength: text.text.length });
     throw new GeminiCallError("Gemini returned invalid JSON", "json_invalid");
   }
 }
