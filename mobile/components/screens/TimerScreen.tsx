@@ -13,6 +13,7 @@ import {
   scheduleReminderNotification,
 } from "@/services/reminder-notifications";
 import { strings } from "@/constants/strings";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
 const categories = [...strings.timer.categories];
 
@@ -36,6 +37,8 @@ export default function TimerScreen() {
   const [selectedTime, setSelectedTime] = useState(new Date());
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [showLessonComplete, setShowLessonComplete] = useState(false);
+  const [operationNotice, setOperationNotice] = useState<string | null>(null);
   const [selectedDays, setSelectedDays] = useState<ReminderDays>({
     monday: true,
     tuesday: true,
@@ -157,13 +160,17 @@ export default function TimerScreen() {
   };
 
   const deleteReminder = async (id: string): Promise<void> => {
+    const previous = reminders;
     const reminder = reminders.find((item) => item.id === id);
     try {
       await cancelReminderNotifications(reminder?.notificationId);
       const updatedReminders = reminders.filter((item) => item.id !== id);
       setReminders(updatedReminders);
       await saveReminders(updatedReminders);
+      setOperationNotice(strings.common.deleteSucceeded);
     } catch (error) {
+      setReminders(previous);
+      setOperationNotice(strings.timer.deleteFailed);
       console.error("[Reminder] Xóa nhắc nhở thất bại.", error);
       Alert.alert(strings.timer.deleteFailed, getErrorMessage(error));
     }
@@ -224,11 +231,7 @@ export default function TimerScreen() {
 
   const simulateCompletedLesson = async (): Promise<void> => {
     await updateStreak();
-    Alert.alert(
-      strings.timer.lessonCompleted,
-      strings.timer.streakMessage(streakCount),
-      [{ text: strings.timer.great }],
-    );
+    setShowLessonComplete(true);
   };
 
   return (
@@ -241,6 +244,7 @@ export default function TimerScreen() {
         />
         {Platform.OS === "web" ? <Text style={styles.sectionTitle}>{strings.timer.webNote}</Text> : null}
         {remindersLoaded && !remindersSynced ? <Text style={styles.sectionTitle}>{strings.timer.remindersUnsynced}</Text> : null}
+        {operationNotice ? <Text style={styles.sectionTitle}>{operationNotice}</Text> : null}
 
         <View style={styles.remindersSection}>
           <Text style={styles.sectionTitle}>{strings.timer.reminders}</Text>
@@ -272,6 +276,15 @@ export default function TimerScreen() {
         onToggleDay={toggleDay}
         onCategorySelect={setSelectedCategory}
         onSave={addReminder}
+      />
+      <ConfirmDialog
+        visible={showLessonComplete}
+        title={strings.timer.lessonCompleted}
+        message={strings.timer.streakMessage(streakCount)}
+        confirmLabel={strings.timer.great}
+        hideCancel
+        onCancel={() => setShowLessonComplete(false)}
+        onConfirm={() => setShowLessonComplete(false)}
       />
     </View>
   );

@@ -213,13 +213,17 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [ ] Browser/phone gesture and keyboard verification remain pending.
 
 ## Part L2: shared loading label (2026-12-07)
-- [x] All visible data/generation/pagination wait labels now use strings.common.loading, whose exact text is �ang t?i; removed task-specific loading copy.
+- [x] All visible data/generation/pagination wait labels now use strings.common.loading, whose exact text is the shared Vietnamese label; removed task-specific loading copy.
 - [x] Searched /mobile for Vietnamese wait phrases and English Loading labels; remaining matches are state variable names, a code comment, and historical PROGRESS notes, not user-facing wait text.
-- [x] Verified 
-px.cmd tsc --noEmit and Jest after this step.
+- [x] Verified TypeScript and Jest after this step.
 
 ## Part L3: onboarding route gate (2026-12-07)
 - [x] Startup now holds protected screens until GET /me resolves; completed users continue to tabs, incomplete/new users route to onboarding, and profile-load errors show retry UI.
 - [x] Registration now navigates directly to onboarding after account/profile creation. Added decision-helper tests for registered, complete, incomplete, loading and error states.
-- [x] Verified 
-px.cmd tsc --noEmit and Jest after this step.
+- [x] Verified TypeScript and Jest after this step.
+
+## Part L4: web-safe action confirmations (2026-12-07)
+- [x] Added a shared Modal confirmation dialog for native and web, with no browser confirm API. Replaced action alerts for deleting roadmaps/sessions/chat history, signing out, placement exit, onboarding completion actions, AI fallback continuation and timer completion acknowledgement.
+- [x] Roadmap, chat and session deletes update the visible state immediately or return directly to the refreshed list; success/failure feedback is shown in Vietnamese, with rollback for roadmap/chat failures.
+- [x] Added confirmation action tests. Verified TypeScript and Jest after this step.
+- [ ] Manual web and native dialog/deletion verification remains pending.

@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { Alert } from "react-native";
 import { router } from "expo-router";
 import { strings } from "@/constants/strings";
 import { api, type GeneratePracticeInput } from "@/services/api";
@@ -8,6 +7,7 @@ import { saveGeneratedPracticeSession } from "@/services/generated-practice-sess
 export function useAiPracticeGeneration() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fallbackPrompt, setFallbackPrompt] = useState<{ message: string; action: () => void } | null>(null);
   const generationLock = useRef(false);
 
   const clearError = () => setError(null);
@@ -34,13 +34,12 @@ export function useAiPracticeGeneration() {
           params: { aiSessionId: result.practiceSetId ?? saveGeneratedPracticeSession(result) },
         });
       if (result.generatedBy === "fallback") {
-        Alert.alert(
-          strings.review.aiFallbackTitle,
-          result.fallbackReason === "no_valid_questions"
+        setFallbackPrompt({
+          message: result.fallbackReason === "no_valid_questions"
             ? strings.review.aiFallbackNoValidQuestions
             : strings.review.aiFallbackUnavailable,
-          [{ text: strings.review.continueToPractice, onPress: openPractice }],
-        );
+          action: openPractice,
+        });
       } else {
         openPractice();
       }
@@ -60,5 +59,5 @@ export function useAiPracticeGeneration() {
     }
   };
 
-  return { isGenerating, error, generate, clearError };
+  return { isGenerating, error, generate, clearError, fallbackPrompt, closeFallback: () => setFallbackPrompt(null) };
 }

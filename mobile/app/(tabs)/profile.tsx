@@ -19,6 +19,7 @@ import { authStyles } from "@/components/auth/authStyles";
 import { api, isMockMode, type UserProfile } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { getAuthRequestErrorMessage } from "@/services/auth-request";
 import { clearLocalChatHistory } from "@/services/chat-history";
 
@@ -26,6 +27,7 @@ export default function ProfileScreen() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [displayName, setDisplayName] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+  const [confirmingSignOut, setConfirmingSignOut] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -174,7 +176,7 @@ export default function ProfileScreen() {
             <TouchableOpacity
               accessibilityRole="button"
               style={authStyles.signOutButton}
-              onPress={handleSignOut}
+              onPress={() => setConfirmingSignOut(true)}
             >
               <Text style={authStyles.signOutText}>{strings.profile.signOut}</Text>
             </TouchableOpacity>
@@ -182,6 +184,15 @@ export default function ProfileScreen() {
         </ScrollView>
       ) : null}
       </KeyboardAvoidingView>
+      <ConfirmDialog
+        visible={confirmingSignOut}
+        title={strings.profile.confirmSignOutTitle}
+        message={strings.profile.confirmSignOutMessage}
+        confirmLabel={strings.profile.signOut}
+        cancelLabel={strings.common.cancel}
+        onCancel={() => setConfirmingSignOut(false)}
+        onConfirm={() => { setConfirmingSignOut(false); void handleSignOut(); }}
+      />
     </SafeAreaView>
   );
 }

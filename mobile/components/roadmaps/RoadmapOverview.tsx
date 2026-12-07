@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Alert, KeyboardAvoidingView, Modal, Platform, RefreshControl, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, RefreshControl, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { Roadmap, RoadmapStep } from "@/services/api";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
 import { roadmapStyles as styles } from "@/components/roadmaps/roadmapStyles";
 import RoadmapStepItem from "@/components/roadmaps/RoadmapStepItem";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
 export default function RoadmapOverview({
   roadmaps,
@@ -34,18 +35,12 @@ export default function RoadmapOverview({
 }) {
   const [renameTarget, setRenameTarget] = useState<Roadmap | null>(null);
   const [title, setTitle] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState<Roadmap | null>(null);
   const active = roadmaps.find((roadmap) => roadmap.status === "active");
   const archived = roadmaps.filter((roadmap) => roadmap.status === "archived");
   const purposeName = (roadmap: Roadmap) => strings.onboarding.purposes[roadmap.goal.purpose];
 
-  const askDelete = (roadmap: Roadmap) => Alert.alert(
-    strings.roadmaps.confirmDeleteTitle,
-    strings.roadmaps.confirmDeleteBody,
-    [
-      { text: strings.common.cancel, style: "cancel" },
-      { text: strings.roadmaps.delete, style: "destructive", onPress: () => onDelete(roadmap) },
-    ],
-  );
+  const askDelete = (roadmap: Roadmap) => setDeleteTarget(roadmap);
 
   const renderRoadmapSteps = (roadmap: Roadmap) => roadmap.steps.map((step) => (
     <RoadmapStepItem
@@ -137,6 +132,19 @@ export default function RoadmapOverview({
           </View>
         </KeyboardAvoidingView>
       </Modal>
+      <ConfirmDialog
+        visible={Boolean(deleteTarget)}
+        title={strings.roadmaps.confirmDeleteTitle}
+        message={strings.roadmaps.confirmDeleteBody}
+        confirmLabel={strings.roadmaps.delete}
+        cancelLabel={strings.common.cancel}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          const target = deleteTarget;
+          setDeleteTarget(null);
+          if (target) onDelete(target);
+        }}
+      />
     </>
   );
 }

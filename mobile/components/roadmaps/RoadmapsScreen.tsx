@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Alert, RefreshControl, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, RefreshControl, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { router, type Href } from "expo-router";
 import { useFocusEffect } from "expo-router";
 import Header from "@/components/ui/Header";
@@ -21,6 +21,7 @@ export default function RoadmapsScreen() {
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [pendingStepKey, setPendingStepKey] = useState<string | null>(null);
   const [profileGoal, setProfileGoal] = useState({ purpose: "daily" as LearningPurpose, current: "a1" as LearningLevel, target: "a2" as Exclude<LearningLevel, "a1"> });
   const loadedOnce = useRef(false);
@@ -84,11 +85,17 @@ export default function RoadmapsScreen() {
   };
 
   const deleteRoadmap = async (roadmap: Roadmap) => {
+    const previous = roadmaps;
+    setRoadmaps((items) => items.filter((item) => item.id !== roadmap.id));
+    setNotice(null);
     try {
       await api.deleteRoadmap(roadmap.id);
-      setRoadmaps((items) => items.filter((item) => item.id !== roadmap.id));
       setError(null);
-    } catch (reason) { setError(reason instanceof Error ? reason.message : strings.roadmaps.deleteFailed); }
+      setNotice(strings.common.deleteSucceeded);
+    } catch (reason) {
+      setRoadmaps(previous);
+      setError(strings.common.deleteFailed);
+    }
   };
 
   const saveDraft = async (draft: Parameters<typeof api.createRoadmap>[0]) => {
@@ -99,7 +106,7 @@ export default function RoadmapsScreen() {
 
   const openStep = (step: RoadmapStep) => {
     const destination = roadmapStepDestination(step);
-    if (!destination) Alert.alert(strings.roadmaps.customStep, step.description || strings.roadmaps.customStepDescription);
+    if (!destination) setNotice(step.description || strings.roadmaps.customStepDescription);
     else router.push(destination as Href);
   };
 
@@ -117,6 +124,7 @@ export default function RoadmapsScreen() {
         <RoadmapDraftForm initialPurpose={profileGoal.purpose} initialCurrentLevel={profileGoal.current} initialTargetLevel={profileGoal.target} vocabTopics={vocabTopics} onCancel={() => setMode("overview")} onSave={saveDraft} />
       ) : roadmaps.length === 0 ? (
         <ScrollView contentContainerStyle={styles.centered} refreshControl={refreshControl}>
+          {notice ? <Text style={styles.body}>{notice}</Text> : null}
           <Text style={styles.title}>{strings.roadmaps.emptyTitle}</Text>
           <Text style={styles.body}>{strings.roadmaps.emptyBody}</Text>
           <TouchableOpacity style={styles.button} onPress={openPlacement}><Text style={styles.buttonText}>{strings.roadmaps.takePlacement}</Text></TouchableOpacity>
@@ -125,6 +133,7 @@ export default function RoadmapsScreen() {
       ) : (
         <>
           {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
+          {notice ? <Text style={styles.body}>{notice}</Text> : null}
           <RoadmapOverview
             roadmaps={roadmaps} pendingStepKey={pendingStepKey}
             refreshing={isRefreshing} onRefresh={() => void load()}

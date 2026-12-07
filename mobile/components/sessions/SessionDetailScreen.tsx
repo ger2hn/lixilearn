@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
-  Alert,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -14,6 +13,7 @@ import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
 import { deleteSessionWithCallbacks } from "@/services/session-deletion";
 import { sessionStyles as styles } from "./sessionStyles";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
 export default function SessionDetailScreen() {
   const params = useLocalSearchParams<{ sessionId?: string }>();
@@ -22,6 +22,7 @@ export default function SessionDetailScreen() {
   const [isLoading, setIsLoading] = useState(true);
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   const load = useCallback(async () => {
     if (!sessionId) {
@@ -44,21 +45,6 @@ export default function SessionDetailScreen() {
     void load();
   }, [load]);
 
-  const confirmDelete = (): void => {
-    Alert.alert(
-      strings.sessions.confirmDeleteTitle,
-      strings.sessions.confirmDeleteMessage,
-      [
-        { text: strings.common.cancel, style: "cancel" },
-        {
-          text: strings.sessions.confirmDelete,
-          style: "destructive",
-          onPress: () => void deleteSession(),
-        },
-      ],
-    );
-  };
-
   const deleteSession = async (): Promise<void> => {
     setIsDeleting(true);
     setError(null);
@@ -66,13 +52,9 @@ export default function SessionDetailScreen() {
       await deleteSessionWithCallbacks(
         sessionId,
         api.deleteSession,
-        () => {
-          Alert.alert(strings.sessions.deleted);
-          router.replace("/sessions" as Href);
-        },
+        () => router.replace({ pathname: "/sessions", params: { notice: "deleted" } } as Href),
         () => {
           setError(strings.sessions.deleteFailed);
-          Alert.alert(strings.sessions.deleteFailed);
         },
       );
     } finally {
@@ -141,7 +123,7 @@ export default function SessionDetailScreen() {
             <TouchableOpacity
               accessibilityRole="button"
               style={styles.secondaryAction}
-              onPress={confirmDelete}
+              onPress={() => setConfirmingDelete(true)}
               disabled={isDeleting}
             >
               {isDeleting ? (
@@ -157,6 +139,15 @@ export default function SessionDetailScreen() {
           <Text style={styles.stateText}>{strings.sessions.notFound}</Text>
         </View>
       )}
+      <ConfirmDialog
+        visible={confirmingDelete}
+        title={strings.sessions.confirmDeleteTitle}
+        message={strings.sessions.confirmDeleteMessage}
+        confirmLabel={strings.sessions.confirmDelete}
+        cancelLabel={strings.common.cancel}
+        onCancel={() => setConfirmingDelete(false)}
+        onConfirm={() => { setConfirmingDelete(false); void deleteSession(); }}
+      />
     </View>
   );
 }

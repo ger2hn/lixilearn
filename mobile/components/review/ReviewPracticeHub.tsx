@@ -21,6 +21,7 @@ import type {
 } from "@/services/api";
 import { useAiPracticeGeneration } from "@/hooks/useAiPracticeGeneration";
 import { strings } from "@/constants/strings";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { theme } from "@/constants/theme";
 
 interface ReviewPracticeHubProps {
@@ -44,6 +45,8 @@ export default function ReviewPracticeHub({
     error: aiGenerateError,
     generate: generateAiPractice,
     clearError: clearAiGenerateError,
+    fallbackPrompt,
+    closeFallback,
   } = useAiPracticeGeneration();
   const {
     dueItems,
@@ -227,6 +230,15 @@ export default function ReviewPracticeHub({
           <Text style={styles.actionButtonText}>{strings.review.beginPractice}</Text>
         )}
       </TouchableOpacity>
+      <ConfirmDialog
+        visible={Boolean(fallbackPrompt)}
+        title={strings.review.aiFallbackTitle}
+        message={fallbackPrompt?.message ?? ""}
+        confirmLabel={strings.review.continueToPractice}
+        hideCancel
+        onCancel={closeFallback}
+        onConfirm={() => { const action = fallbackPrompt?.action; closeFallback(); action?.(); }}
+      />
     </ScrollView>
   );
 }

@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import Header from "@/components/ui/Header";
 import { useQuestionSessions } from "@/hooks/useQuestionSessions";
 import { strings } from "@/constants/strings";
@@ -36,6 +36,7 @@ function sourceLabel(source: QuestionSessionSummary["source"]): string {
 }
 
 export default function SessionsListScreen() {
+  const params = useLocalSearchParams<{ notice?: string }>();
   const sessions = useQuestionSessions();
   const sections = useMemo<SessionDay[]>(() => {
     const groups = new Map<string, QuestionSessionSummary[]>();
@@ -52,6 +53,7 @@ export default function SessionsListScreen() {
   return (
     <View style={styles.screen}>
       <Header title={strings.sessions.title} />
+      {params.notice === "deleted" ? <Text style={styles.stateText}>{strings.sessions.deleteSuccessNotice}</Text> : null}
       {sessions.isLoading && sessions.items.length === 0 ? (
         <View style={styles.state}>
           <ActivityIndicator color={theme.colors.primary} />

@@ -10,6 +10,8 @@ export const strings = {
     chooseAnotherTopic: "Chọn chủ đề khác",
     headerDefault: "LixiLearn",
     authCheckFailed: "Không thể kiểm tra đăng nhập",
+    deleteSucceeded: "Đã xóa thành công.",
+    deleteFailed: "Không thể xóa. Vui lòng thử lại.",
   },
   tabs: {
     vocabulary: "Từ vựng",
@@ -109,6 +111,8 @@ export const strings = {
     loadFailed: "Không thể tải hồ sơ. Hãy thử lại.",
   },
   profile: {
+    confirmSignOutTitle: "Đăng xuất?",
+    confirmSignOutMessage: "Bạn muốn đăng xuất khỏi tài khoản này?",
     title: "Hồ sơ",
     mockEnabled: "Chế độ mô phỏng đang bật; không cần tài khoản.",
     mockEmail: "Đã bỏ qua đăng nhập (mô phỏng)",
@@ -149,6 +153,7 @@ export const strings = {
     updateGoals: "Cập nhật mục tiêu",
   },
   sessions: {
+    deleteSuccessNotice: "Đã xóa bộ câu hỏi.",
     title: "Lịch sử làm bài",
     loadMore: "Tải thêm",
     loadFailed: "Không thể tải lịch sử làm bài.",
@@ -451,6 +456,11 @@ export const strings = {
     vocabularyStep: (letter: string, level: number) => `Từ vựng chữ ${letter} · cấp ${level}`,
   },
   chat: {
+    deleteHistoryAction: "Xóa lịch sử",
+    deleteHistoryTitle: "Xóa lịch sử trò chuyện?",
+    deleteHistoryMessage: "Lịch sử trò chuyện sẽ bị xóa trên các thiết bị.",
+    deleteHistorySucceeded: "Đã xóa lịch sử trò chuyện.",
+    deleteHistoryFailed: "Không thể xóa lịch sử trò chuyện. Vui lòng thử lại.",
     welcome: "Xin chào! Mình là LixiLearn AI Mentor, trợ lý đồng hành cùng bạn học tiếng Anh. Bạn có thể hỏi mình về từ vựng, ngữ pháp hoặc luyện viết câu nhé!",
     keyMissing: "Lixi AI chưa được cấu hình khóa dịch vụ. Bạn vẫn có thể tiếp tục học trong ứng dụng.",
     typing: "Lixi AI đang nhập...",

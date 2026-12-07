@@ -12,7 +12,6 @@ import {
   Image,
   SafeAreaView,
   StatusBar,
-  Alert,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";
@@ -26,6 +25,7 @@ import { buildVocabularyTopics } from "@/services/onboarding";
 import { strings } from "@/constants/strings";
 import { getFirebaseAuth } from "@/services/firebase";
 import { clearChatHistory, createWelcomeMessage, getCachedChatHistory, isChatHistorySynced, loadChatHistory, saveChatHistory, setChatHistorySynced, type ChatHistoryMessage } from "@/services/chat-history";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
 type MessageType = ChatHistoryMessage;
 
@@ -38,6 +38,9 @@ export default function ChatScreen() {
   const [isLoading, setIsLoading] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [chatSynced, setChatSynced] = useState(false);
+  const [confirmingClear, setConfirmingClear] = useState(false);
+  const [pendingClear, setPendingClear] = useState<(() => Promise<void>) | null>(null);
+  const [historyNotice, setHistoryNotice] = useState<string | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [savingMessageId, setSavingMessageId] = useState<string | null>(null);
   const flatListRef = useRef<FlatList>(null);
@@ -119,20 +122,25 @@ export default function ChatScreen() {
 
   const confirmDeleteHistory = () => {
     const remove = async () => {
-      await clearChatHistory(chatUid);
-      setChatSynced(true);
+      const previous = messages;
       const welcome = [createWelcomeMessage()];
       setMessages(welcome);
-      await saveChatHistory(chatUid, welcome);
+      setHistoryNotice(null);
+      try {
+        await clearChatHistory(chatUid);
+        setChatSynced(true);
+        await saveChatHistory(chatUid, welcome);
+        setHistoryNotice(strings.chat.deleteHistorySucceeded);
+      } catch {
+        setMessages(previous);
+        setChatSynced(false);
+        setChatHistorySynced(chatUid, false);
+        await saveChatHistory(chatUid, previous);
+        setHistoryNotice(strings.chat.deleteHistoryFailed);
+      }
     };
-    if (Platform.OS === "web") {
-      if (globalThis.confirm("Xóa toàn bộ lịch sử trò chuyện?")) void remove();
-    } else {
-      Alert.alert("Xóa lịch sử?", "Lịch sử trò chuyện sẽ bị xóa trên các thiết bị.", [
-        { text: "Hủy", style: "cancel" },
-        { text: "Xóa", style: "destructive", onPress: () => void remove() },
-      ]);
-    }
+    setPendingClear(() => remove);
+    setConfirmingClear(true);
   };
 
   const retryChatSync = async () => {
@@ -226,6 +234,7 @@ export default function ChatScreen() {
         <Text style={styles.deleteHistoryText}>Xóa lịch sử</Text>
       </TouchableOpacity>
 
+      {historyNotice ? <Text style={styles.chatSyncStatus}>{historyNotice}</Text> : null}
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         keyboardVerticalOffset={100}
@@ -284,6 +293,20 @@ export default function ChatScreen() {
           </View>
         </View>
       </KeyboardAvoidingView>
+      <ConfirmDialog
+        visible={confirmingClear}
+        title={strings.chat.deleteHistoryTitle}
+        message={strings.chat.deleteHistoryMessage}
+        confirmLabel={strings.roadmaps.delete}
+        cancelLabel={strings.common.cancel}
+        onCancel={() => { setConfirmingClear(false); setPendingClear(null); }}
+        onConfirm={() => {
+          const action = pendingClear;
+          setConfirmingClear(false);
+          setPendingClear(null);
+          if (action) void action();
+        }}
+      />
     </SafeAreaView>
   );
 }
