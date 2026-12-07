@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Alert, BackHandler, SafeAreaView, ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
+import { Alert, BackHandler, SafeAreaView, ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import Header from "@/components/ui/Header";
 import OnboardingIntro from "@/components/onboarding/OnboardingIntro";
@@ -185,7 +185,7 @@ export default function OnboardingScreen() {
       {stage === "intro" ? <OnboardingIntro onFinish={() => { setError(null); setStage("goals"); }} /> : null}
       {stage === "goals" ? <OnboardingGoalsForm value={goal} onChange={setGoal} onContinue={isEditing && !isRetakingPlacement ? saveGoals : () => { if (validateGoal()) setStage("choice"); }} continueLabel={isEditing && !isRetakingPlacement ? strings.onboarding.saveGoals : strings.onboarding.continueToPlacement} error={error} /> : null}
       {stage === "choice" ? (
-        <View style={styles.centered}>
+        <ScrollView contentContainerStyle={[styles.scrollContent, styles.choiceContent]} keyboardShouldPersistTaps="handled">
           <Text style={styles.title}>{strings.onboarding.placementChoiceTitle}</Text>
           <Text style={styles.subtitle}>{strings.onboarding.placementChoiceBody}</Text>
           {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
@@ -198,7 +198,7 @@ export default function OnboardingScreen() {
               <Text style={styles.secondaryText}>{strings.onboarding.skipPlacement}</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </ScrollView>
       ) : null}
       {stage === "quiz" && currentQuestion ? (
         <PlacementQuestionCard

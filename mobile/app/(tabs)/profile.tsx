@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { router } from "expo-router";
 import {
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
   SafeAreaView,
   ScrollView,
   Text,
@@ -91,6 +93,7 @@ export default function ProfileScreen() {
   return (
     <SafeAreaView style={authStyles.safeArea}>
       <Header title={strings.profile.title} showBackButton={false} />
+      <KeyboardAvoidingView style={authStyles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       {isLoading ? (
         <View style={authStyles.center}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
@@ -178,6 +181,7 @@ export default function ProfileScreen() {
           ) : null}
         </ScrollView>
       ) : null}
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

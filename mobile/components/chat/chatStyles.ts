@@ -159,6 +159,11 @@ export const chatStyles = StyleSheet.create({
     padding: theme.spacing.large,
     backgroundColor: theme.colors.overlay,
   },
+  roadmapFormScroll: {
+    flexGrow: 1,
+    justifyContent: "center",
+    paddingVertical: theme.spacing.large,
+  },
   roadmapFormCard: {
     padding: theme.spacing.large,
     borderRadius: theme.radius.large,

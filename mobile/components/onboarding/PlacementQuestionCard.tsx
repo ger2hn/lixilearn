@@ -24,11 +24,8 @@ export default function PlacementQuestionCard({
 }) {
   const progress = ((index + 1) / 20) * 100;
   return (
-    <ScrollView contentContainerStyle={[styles.page, styles.quizContent]} keyboardShouldPersistTaps="handled">
-      <Text style={styles.muted}>{strings.onboarding.questionProgress(index + 1, 20)}</Text>
-      <View style={styles.progressTrack}>
-        <View style={[styles.progressFill, { width: `${progress}%` }]} />
-      </View>
+    <View style={styles.quizScreen}>
+      <ScrollView style={styles.quizScroll} contentContainerStyle={styles.quizQuestionContent} keyboardShouldPersistTaps="handled">
       {question.passage ? <Text style={styles.card}>{question.passage}</Text> : null}
       <Text style={[styles.title, styles.questionTitle]}>{question.prompt}</Text>
       <View style={styles.questionOptions}>
@@ -47,7 +44,13 @@ export default function PlacementQuestionCard({
           );
         })}
       </View>
-      {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
+      </ScrollView>
+      <View style={styles.quizFooter}>
+        <Text style={styles.muted}>{strings.onboarding.questionProgress(index + 1, 20)}</Text>
+        <View style={styles.progressTrack}>
+          <View style={[styles.progressFill, { width: `${progress}%` }]} />
+        </View>
+        {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
       <TouchableOpacity
         accessibilityRole="button"
         accessibilityState={{ disabled: !choice || busy }}
@@ -57,6 +60,7 @@ export default function PlacementQuestionCard({
       >
         <Text style={styles.buttonText}>{isLast ? strings.onboarding.submitPlacement : strings.onboarding.nextQuestion}</Text>
       </TouchableOpacity>
-    </ScrollView>
+      </View>
+    </View>
   );
 }

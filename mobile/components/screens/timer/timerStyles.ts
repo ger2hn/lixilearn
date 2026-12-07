@@ -1,7 +1,10 @@
 import { Platform, StyleSheet, type ImageStyle, type TextStyle, type ViewStyle } from "react-native";
+import { theme } from "@/constants/theme";
 
 interface StylesProps {
   container: ViewStyle;
+  screenScroll: ViewStyle;
+  screenScrollContent: ViewStyle;
   header: ViewStyle;
   title: TextStyle;
   mascot: ImageStyle;
@@ -66,6 +69,8 @@ const styles = StyleSheet.create<StylesProps>({
     backgroundColor: "#F9F9F9",
     paddingTop: Platform.OS === "ios" ? 60 : 30,
   },
+  screenScroll: { flex: 1 },
+  screenScrollContent: { paddingBottom: theme.spacing.xxlarge },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -169,8 +174,7 @@ const styles = StyleSheet.create<StylesProps>({
     marginTop: 6,
   },
   remindersSection: {
-    flex: 1,
-    padding: 16,
+    padding: theme.spacing.large,
   },
   remindersContainer: {
     flex: 1,

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Modal, Text, TouchableOpacity, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import type { ChatRoadmapInput, LearningLevel, LearningPurpose, UserProfile, VocabularyTopicRef } from "@/services/api";
 import { strings } from "@/constants/strings";
 import { chatStyles as styles } from "@/components/chat/chatStyles";
@@ -75,7 +75,8 @@ export default function RoadmapChatTools({
         <Text style={styles.roadmapQuickText}>{strings.chat.createRoadmapPrompt}</Text>
       </TouchableOpacity>
       <Modal visible={visible} transparent animationType="fade" onRequestClose={() => setVisible(false)}>
-        <View style={styles.roadmapFormShade}>
+        <KeyboardAvoidingView style={styles.roadmapFormShade} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <ScrollView contentContainerStyle={styles.roadmapFormScroll} keyboardShouldPersistTaps="handled">
           <View style={styles.roadmapFormCard}>
             <Text style={styles.roadmapFormTitle}>{strings.chat.roadmapFormTitle}</Text>
             <Text style={styles.roadmapFormLabel}>{strings.chat.roadmapPurpose}</Text>
@@ -91,7 +92,8 @@ export default function RoadmapChatTools({
               <Text style={styles.roadmapCardSecondary}>{strings.common.cancel}</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </ScrollView>
+        </KeyboardAvoidingView>
       </Modal>
     </>
   );

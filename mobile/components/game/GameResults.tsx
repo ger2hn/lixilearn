@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { theme } from "@/constants/theme";
 import { gameStyles as styles } from "@/components/game/gameStyles";
@@ -18,7 +18,7 @@ export default function GameResults({
   onChooseAnotherLesson,
 }: GameResultsProps) {
   return (
-    <View style={styles.result}>
+    <ScrollView contentContainerStyle={styles.result} keyboardShouldPersistTaps="handled">
       <Ionicons
         name="trophy-outline"
         size={56}
@@ -44,6 +44,6 @@ export default function GameResults({
           {strings.game.chooseAnotherTopic}
         </Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }

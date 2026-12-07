@@ -226,7 +226,11 @@ export default function ChatScreen() {
         <Text style={styles.deleteHistoryText}>Xóa lịch sử</Text>
       </TouchableOpacity>
 
-      <View style={styles.container}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={100}
+        style={styles.container}
+      >
         <FlatList
           ref={flatListRef}
           data={visibleMessages}
@@ -249,11 +253,7 @@ export default function ChatScreen() {
         ) : null}
 
         {/* Input area */}
-        <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
-          keyboardVerticalOffset={100}
-          style={styles.inputContainer}
-        >
+        <View style={styles.inputContainer}>
           <RoadmapChatTools profile={profile} vocabTopics={vocabTopics} isBusy={isLoading} onGenerate={(input) => { void sendToMentor(strings.chat.createRoadmapPrompt, input); }} />
           <View style={styles.inputWrapper}>
             <TextInput
@@ -282,8 +282,8 @@ export default function ChatScreen() {
               />
             </TouchableOpacity>
           </View>
-        </KeyboardAvoidingView>
-      </View>
+        </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

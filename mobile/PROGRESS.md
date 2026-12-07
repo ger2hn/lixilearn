@@ -206,3 +206,8 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Added chat history delete confirmation, platform guard for Expo Notifications on web and web reminder note. Onboarding, sessions, roadmaps and vocabulary review state were already server-backed; streak and weekly timer state stay local.
 - [x] Mock API updated. Verified mobile TypeScript and Jest: 17 suites, 45 tests, 0 skipped.
 - [ ] Real device/browser and network-offline UI verification remain outstanding.
+
+## Part L1: screen scrolling audit (2026-12-07)
+- [x] Placement question content now scrolls independently from a fixed safe-area footer containing progress and next/submit; long onboarding choices, intro, goals form, game questions/results, chat, profile, roadmap/chat modals, and timer content adapt to short screens and the keyboard.
+- [x] Reviewed onboarding, target form, placement result, roadmap draft/list/detail, review, session list/detail, game/question/result, topic/level picker, profile/history/password, chat, timer/reminder, tense/sentence detail/list, saved vocabulary, login and registration scroll/modal structures. No same-direction FlatList-in-ScrollView nesting introduced.
+- [ ] Browser/phone gesture and keyboard verification remain pending.

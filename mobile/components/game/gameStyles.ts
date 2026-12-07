@@ -2,6 +2,7 @@ import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
 
 export const gameStyles = StyleSheet.create({
+  engine: { flex: 1 },
   safeArea: {
     flex: 1,
     backgroundColor: theme.colors.background,

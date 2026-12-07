@@ -35,13 +35,13 @@ export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) 
         onMomentumScrollEnd={(event) => setPage(Math.round(event.nativeEvent.contentOffset.x / pageWidth))}
       >
         {pages.map((item, index) => (
-          <View key={item.title} style={[styles.hero, { width: pageWidth - theme.spacing.large * 2 }]}>
+          <ScrollView key={item.title} style={{ width: pageWidth - theme.spacing.large * 2 }} contentContainerStyle={styles.hero} keyboardShouldPersistTaps="handled">
             <View style={styles.iconCircle}>
               <Ionicons name={icons[index]} size={48} color={theme.colors.primary} />
             </View>
             <Text style={styles.title}>{item.title}</Text>
             <Text style={styles.subtitle}>{item.body}</Text>
-          </View>
+          </ScrollView>
         ))}
       </ScrollView>
       <View style={styles.dots}>

@@ -233,24 +233,24 @@ export default function TimerScreen() {
 
   return (
     <View style={styles.container}>
-      <TimerSummary
-        streakCount={streakCount}
-        weeklyProgress={weeklyProgress}
-        onCompleteLesson={simulateCompletedLesson}
-      />
-      {Platform.OS === "web" ? <Text style={styles.sectionTitle}>Nhắc nhở chỉ hoạt động trên điện thoại.</Text> : null}
-      {remindersLoaded && !remindersSynced ? <Text style={styles.sectionTitle}>Chưa đồng bộ nhắc nhở. Sẽ thử lại khi kết nối được.</Text> : null}
+      <ScrollView style={styles.screenScroll} contentContainerStyle={styles.screenScrollContent} keyboardShouldPersistTaps="handled">
+        <TimerSummary
+          streakCount={streakCount}
+          weeklyProgress={weeklyProgress}
+          onCompleteLesson={simulateCompletedLesson}
+        />
+        {Platform.OS === "web" ? <Text style={styles.sectionTitle}>{strings.timer.webNote}</Text> : null}
+        {remindersLoaded && !remindersSynced ? <Text style={styles.sectionTitle}>{strings.timer.remindersUnsynced}</Text> : null}
 
-      <View style={styles.remindersSection}>
-        <Text style={styles.sectionTitle}>{strings.timer.reminders}</Text>
-        <ScrollView style={styles.remindersContainer}>
+        <View style={styles.remindersSection}>
+          <Text style={styles.sectionTitle}>{strings.timer.reminders}</Text>
           <ReminderList
             reminders={reminders}
             onToggle={toggleReminder}
             onDelete={deleteReminder}
           />
-        </ScrollView>
-      </View>
+        </View>
+      </ScrollView>
 
       <TouchableOpacity
         style={styles.addButton}

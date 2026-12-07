@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Modal, RefreshControl, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, KeyboardAvoidingView, Modal, Platform, RefreshControl, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { Roadmap, RoadmapStep } from "@/services/api";
 import { strings } from "@/constants/strings";
@@ -118,7 +118,7 @@ export default function RoadmapOverview({
       </ScrollView>
 
       <Modal visible={Boolean(renameTarget)} transparent animationType="fade" onRequestClose={() => setRenameTarget(null)}>
-        <View style={styles.modalShade}>
+        <KeyboardAvoidingView style={styles.modalShade} behavior={Platform.OS === "ios" ? "padding" : undefined}>
           <View style={styles.modalCard}>
             <Text style={styles.cardTitle}>{strings.roadmaps.renameTitle}</Text>
             <TextInput accessibilityLabel={strings.roadmaps.titleLabel} style={[styles.input, { marginTop: theme.spacing.large }]} value={title} onChangeText={setTitle} maxLength={100} />
@@ -135,7 +135,7 @@ export default function RoadmapOverview({
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </>
   );

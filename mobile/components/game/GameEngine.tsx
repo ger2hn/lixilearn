@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import {
   ScrollView,
+  KeyboardAvoidingView,
+  Platform,
   Text,
   View,
 } from "react-native";
@@ -152,6 +154,7 @@ export default function GameEngine({
   }
 
   return (
+    <KeyboardAvoidingView style={styles.engine} behavior={Platform.OS === "ios" ? "padding" : undefined}>
     <ScrollView
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
@@ -189,5 +192,6 @@ export default function GameEngine({
         />
       </View>
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

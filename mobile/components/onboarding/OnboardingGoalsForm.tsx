@@ -1,4 +1,4 @@
-import { ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { strings } from "@/constants/strings";
 import type { LearningLevel, LearningPurpose } from "@/services/api";
 import { onboardingStyles as styles } from "@/components/onboarding/onboarding.styles";
@@ -22,6 +22,7 @@ export default function OnboardingGoalsForm({
   error?: string | null;
 }) {
   return (
+    <KeyboardAvoidingView style={styles.spacer} behavior={Platform.OS === "ios" ? "padding" : undefined}>
     <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>{strings.onboarding.goalsTitle}</Text>
       <Text style={styles.label}>{strings.onboarding.purposeLabel}</Text>
@@ -87,5 +88,6 @@ export default function OnboardingGoalsForm({
         <Text style={styles.buttonText}>{continueLabel}</Text>
       </TouchableOpacity>
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

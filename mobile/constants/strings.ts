@@ -372,6 +372,8 @@ export const strings = {
     noTopics: "Chưa có chủ đề để luyện tập.",
   },
   timer: {
+    webNote: "Nhắc nhở chỉ hoạt động trên điện thoại.",
+    remindersUnsynced: "Chưa đồng bộ nhắc nhở. Sẽ thử lại khi kết nối được.",
     title: "Lịch học tiếng Anh",
     completeLesson: "Hoàn thành bài học hôm nay",
     weeklyProgress: "Tiến độ tuần này",
