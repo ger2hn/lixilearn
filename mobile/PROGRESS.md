@@ -217,3 +217,9 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Searched /mobile for Vietnamese wait phrases and English Loading labels; remaining matches are state variable names, a code comment, and historical PROGRESS notes, not user-facing wait text.
 - [x] Verified 
 px.cmd tsc --noEmit and Jest after this step.
+
+## Part L3: onboarding route gate (2026-12-07)
+- [x] Startup now holds protected screens until GET /me resolves; completed users continue to tabs, incomplete/new users route to onboarding, and profile-load errors show retry UI.
+- [x] Registration now navigates directly to onboarding after account/profile creation. Added decision-helper tests for registered, complete, incomplete, loading and error states.
+- [x] Verified 
+px.cmd tsc --noEmit and Jest after this step.

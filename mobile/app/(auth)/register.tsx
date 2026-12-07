@@ -74,7 +74,7 @@ export default function RegisterScreen() {
           });
         }
       });
-      router.replace("/(tabs)");
+      router.replace("/onboarding");
     } catch (error) {
       setErrorMessage(
         error instanceof Error

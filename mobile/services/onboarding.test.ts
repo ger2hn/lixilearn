@@ -1,8 +1,17 @@
 import type { PlacementQuestion, PlacementResult, UserProfile } from "@/services/api";
 import type { VocabularyWord } from "@/types/vocabulary";
-import { buildVocabularyTopics, isOnboardingComplete, summarizePlacementResult } from "@/services/onboarding";
+import { buildVocabularyTopics, isOnboardingComplete, resolveOnboardingDestination, summarizePlacementResult } from "@/services/onboarding";
 
 describe("onboarding helpers", () => {
+  it.each([
+    ["registered", "/onboarding"],
+    ["complete", "/(tabs)"],
+    ["incomplete", "/onboarding"],
+    ["loading", "loading"],
+    ["error", "retry"],
+  ] as const)("resolves %s to %s", (state, destination) => {
+    expect(resolveOnboardingDestination(state)).toBe(destination);
+  });
   it("only skips onboarding when the saved profile is completed", () => {
     expect(isOnboardingComplete(null)).toBe(false);
     expect(isOnboardingComplete({} as UserProfile)).toBe(false);

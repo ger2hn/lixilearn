@@ -5,6 +5,16 @@ import type { VocabularyWord } from "@/types/vocabulary";
 export const isOnboardingComplete = (profile: UserProfile | null | undefined): boolean =>
   profile?.onboarding?.completed === true;
 
+export type OnboardingGateState = "registered" | "loading" | "error" | "complete" | "incomplete";
+export type OnboardingDestination = "loading" | "retry" | "/onboarding" | "/(tabs)";
+
+export function resolveOnboardingDestination(state: OnboardingGateState): OnboardingDestination {
+  if (state === "loading") return "loading";
+  if (state === "error") return "retry";
+  if (state === "registered" || state === "incomplete") return "/onboarding";
+  return "/(tabs)";
+}
+
 export function buildVocabularyTopics(words: readonly VocabularyWord[]): VocabularyTopicRef[] {
   const groups = new Map<string, { letter: string; level: 1 | 2 | 3 | 4 }>();
   for (const word of words) {

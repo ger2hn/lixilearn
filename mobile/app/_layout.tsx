@@ -7,7 +7,7 @@ import { router, Stack, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as Notifications from "expo-notifications";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   LogBox,
@@ -19,7 +19,7 @@ import {
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { theme } from "@/constants/theme";
 import { api, isMockMode } from "@/services/api";
-import { isOnboardingComplete } from "@/services/onboarding";
+import { isOnboardingComplete, resolveOnboardingDestination, type OnboardingGateState } from "@/services/onboarding";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
 import { getAuthRequestErrorMessage } from "@/services/auth-request";
@@ -51,7 +51,9 @@ export default function RootLayout() {
   const [authReady, setAuthReady] = useState(isMockMode);
   const [authError, setAuthError] = useState<string | null>(null);
   const [authRetry, setAuthRetry] = useState(0);
-  const onboardingCheckedUid = useRef<string | null>(null);
+  const [onboardingState, setOnboardingState] = useState<OnboardingGateState>("loading");
+  const [onboardingUid, setOnboardingUid] = useState<string | null>(null);
+  const [onboardingRetry, setOnboardingRetry] = useState(0);
 
   useEffect(() => {
     if (loaded) {
@@ -99,17 +101,25 @@ export default function RootLayout() {
   }, [authReady, authUser, isAuthRoute, loaded]);
 
   useEffect(() => {
-    if (!authUser && !isMockMode) onboardingCheckedUid.current = null;
     if (!loaded || !authReady || isAuthRoute || isOnboardingRoute) return;
     const uid = isMockMode ? "mock-user" : authUser?.uid;
-    if (!uid || onboardingCheckedUid.current === uid) return;
-    onboardingCheckedUid.current = uid;
+    if (!uid) {
+      setOnboardingUid(null);
+      return;
+    }
+    let active = true;
+    setOnboardingUid(uid);
+    setOnboardingState("loading");
     void api.getMe().then((profile) => {
-      if (!isOnboardingComplete(profile)) router.replace("/onboarding");
+      if (!active) return;
+      const next = isOnboardingComplete(profile) ? "complete" : "incomplete";
+      setOnboardingState(next);
+      if (resolveOnboardingDestination(next) === "/onboarding") router.replace("/onboarding");
     }).catch(() => {
-      // Không chặn app nếu hồ sơ chưa tải được; Profile vẫn cho phép thử lại.
+      if (active) setOnboardingState("error");
     });
-  }, [authReady, authUser, isAuthRoute, isOnboardingRoute, loaded]);
+    return () => { active = false; };
+  }, [authReady, authUser, isAuthRoute, isOnboardingRoute, loaded, onboardingRetry]);
 
   if (!loaded) {
     return null;
@@ -149,6 +159,28 @@ export default function RootLayout() {
     (!isMockMode && !authUser && !isAuthRoute)
   ) {
     return null;
+  }
+
+  const currentUid = isMockMode ? "mock-user" : authUser?.uid ?? null;
+  const destination = resolveOnboardingDestination(onboardingUid !== currentUid ? "loading" : onboardingState);
+  if (!isAuthRoute && !isOnboardingRoute && currentUid && destination !== "/(tabs)") {
+    if (destination === "retry") {
+      return (
+        <View style={styles.statusScreen}>
+          <Text style={styles.errorTitle}>{strings.common.authCheckFailed}</Text>
+          <Text style={styles.statusText}>{strings.onboarding.loadFailed}</Text>
+          <TouchableOpacity accessibilityRole="button" style={styles.retryButton} onPress={() => setOnboardingRetry((value) => value + 1)}>
+            <Text style={styles.retryText}>{strings.common.retry}</Text>
+          </TouchableOpacity>
+        </View>
+      );
+    }
+    return (
+      <View style={styles.statusScreen}>
+        <ActivityIndicator size="large" color={theme.colors.primary} />
+        <Text style={styles.statusText}>{strings.common.loading}</Text>
+      </View>
+    );
   }
 
   return (
