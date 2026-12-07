@@ -166,6 +166,7 @@ export default function RootLayout() {
           options={{ headerShown: false, title: "Luyện tập" }}
         />
         <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="roadmaps/index" options={{ headerShown: false }} />
         <Stack.Screen name="+not-found" />
         <Stack.Screen
           name="word"

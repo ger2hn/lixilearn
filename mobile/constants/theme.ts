@@ -32,6 +32,7 @@ export const theme = {
     warning: "#F2C94C",
     white: "#FFFFFF",
     black: "#000000",
+    overlay: "rgba(0, 0, 0, 0.35)",
     wordPartsOfSpeech: {
       verb: { light: "#F8E2DD", main: "#E35F34", dark: "#C5502C" },
       noun: { light: "#F3ECD8", main: "#DBC174", dark: "#BA9F54" },

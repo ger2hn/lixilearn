@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert, BackHandler, SafeAreaView, ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams, type Href } from "expo-router";
 import Header from "@/components/ui/Header";
 import OnboardingIntro from "@/components/onboarding/OnboardingIntro";
 import OnboardingGoalsForm from "@/components/onboarding/OnboardingGoalsForm";
@@ -19,8 +19,9 @@ type Stage = "loading" | "intro" | "goals" | "choice" | "quiz" | "results" | "ro
 const defaultGoal: GoalValues = {};
 
 export default function OnboardingScreen() {
-  const { edit } = useLocalSearchParams<{ edit?: string }>();
+  const { edit, retake } = useLocalSearchParams<{ edit?: string; retake?: string }>();
   const isEditing = edit === "1";
+  const isRetakingPlacement = retake === "1";
   const [stage, setStage] = useState<Stage>("loading");
   const [goal, setGoal] = useState<GoalValues>(defaultGoal);
   const [profileOnboarding, setProfileOnboarding] = useState<OnboardingProfile | undefined>();
@@ -62,6 +63,7 @@ export default function OnboardingScreen() {
   }), [goal]);
 
   const openApp = () => router.replace("/(tabs)");
+  const openRoadmaps = () => router.replace("/roadmaps/index" as Href);
 
   const validateGoal = (): boolean => {
     setError(null);
@@ -89,7 +91,7 @@ export default function OnboardingScreen() {
   const skipPlacement = async () => {
     setBusy(true);
     try {
-      const updated = await api.updateOnboarding(buildInput(true, "skipped"));
+      const updated = await api.updateOnboarding(buildInput(true, "skipped", profileOnboarding?.currentLevel ?? undefined));
       setProfileOnboarding(updated.onboarding);
       Alert.alert(strings.onboarding.skipPlacement, strings.onboarding.skippedHint, [{ text: strings.onboarding.openApp, onPress: openApp }]);
     } catch (reason) {
@@ -143,9 +145,10 @@ export default function OnboardingScreen() {
   }, [skipPlacement]);
 
   useEffect(() => {
-    if (stage === "loading" || isEditing) return;
+    if (stage === "loading" || (isEditing && stage !== "quiz")) return;
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
       if (stage === "quiz") confirmExitPlacement();
+      else if (isEditing) router.back();
       else if (stage === "goals") setStage("intro");
       else if (stage === "choice") setStage("goals");
       else if (stage === "results" || stage === "roadmap") openApp();
@@ -159,7 +162,7 @@ export default function OnboardingScreen() {
     setBusy(true); setError(null);
     try {
       await api.createRoadmap(roadmapResponse.draft);
-      Alert.alert(strings.onboarding.saveRoadmap, strings.onboarding.roadmapSaved, [{ text: strings.onboarding.openApp, onPress: openApp }]);
+      Alert.alert(strings.onboarding.saveRoadmap, strings.onboarding.roadmapSaved, [{ text: strings.onboarding.openRoadmap, onPress: openRoadmaps }]);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : strings.onboarding.roadmapUnavailable);
     } finally { setBusy(false); }
@@ -180,7 +183,7 @@ export default function OnboardingScreen() {
       <Header title={strings.onboarding.title} showBackButton={isEditing || stage === "goals" || stage === "choice" || stage === "quiz"} onBack={goBack} />
       {stage === "loading" ? <View style={styles.centered}><ActivityIndicator size="large" color={theme.colors.primary} /></View> : null}
       {stage === "intro" ? <OnboardingIntro onFinish={() => { setError(null); setStage("goals"); }} /> : null}
-      {stage === "goals" ? <OnboardingGoalsForm value={goal} onChange={setGoal} onContinue={isEditing ? saveGoals : () => { if (validateGoal()) setStage("choice"); }} continueLabel={isEditing ? strings.onboarding.saveGoals : strings.onboarding.continueToPlacement} error={error} /> : null}
+      {stage === "goals" ? <OnboardingGoalsForm value={goal} onChange={setGoal} onContinue={isEditing && !isRetakingPlacement ? saveGoals : () => { if (validateGoal()) setStage("choice"); }} continueLabel={isEditing && !isRetakingPlacement ? strings.onboarding.saveGoals : strings.onboarding.continueToPlacement} error={error} /> : null}
       {stage === "choice" ? (
         <View style={styles.centered}>
           <Text style={styles.title}>{strings.onboarding.placementChoiceTitle}</Text>

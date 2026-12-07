@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { router, type Href } from "expo-router";
 import {
   ActivityIndicator,
+  Modal,
+  Pressable,
   SafeAreaView,
   ScrollView,
   Text,
@@ -32,6 +34,7 @@ export default function ReviewScreen() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isFlashcardMode, setIsFlashcardMode] = useState(false);
+  const [isMenuVisible, setIsMenuVisible] = useState(false);
   const startedAt = useRef(Date.now());
 
   const startFlashcards = (progressItems: WordProgress[]): void => {
@@ -91,12 +94,24 @@ export default function ReviewScreen() {
         rightIcon={
           isFlashcardMode
             ? <Ionicons name="close" size={22} color={theme.colors.primary} />
-            : <Ionicons name="time-outline" size={22} color={theme.colors.primary} />
+            : <Ionicons name="ellipsis-horizontal" size={22} color={theme.colors.primary} />
         }
-        onRightPress={() =>
-          isFlashcardMode ? setIsFlashcardMode(false) : router.push("/sessions" as Href)
-        }
+        onRightPress={() => isFlashcardMode ? setIsFlashcardMode(false) : setIsMenuVisible(true)}
       />
+      <Modal visible={isMenuVisible} transparent animationType="fade" onRequestClose={() => setIsMenuVisible(false)}>
+        <View style={styles.menuOverlay}>
+          <Pressable style={styles.menuBackdrop} onPress={() => setIsMenuVisible(false)} />
+          <View style={styles.menuCard}>
+            <Text style={styles.menuTitle}>{strings.review.menuTitle}</Text>
+            <TouchableOpacity accessibilityRole="button" style={styles.menuOption} onPress={() => { setIsMenuVisible(false); router.push("/roadmaps/index" as Href); }}>
+              <Text style={styles.menuOptionText}>{strings.roadmaps.menuTitle}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity accessibilityRole="button" style={styles.menuOption} onPress={() => { setIsMenuVisible(false); router.push("/sessions" as Href); }}>
+              <Text style={styles.menuOptionText}>{strings.sessions.title}</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
       {!isFlashcardMode ? (
         <ReviewPracticeHub onStartFlashcards={startFlashcards} />
       ) : completed ? (

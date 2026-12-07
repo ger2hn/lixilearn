@@ -15,7 +15,7 @@ Cập nhật lần cuối: 07/12/2026
 | /server | Copilot | feat/server | [x] xong | ML `/predict` đã tích hợp vào `/recommend`; 50 test Emulator pass, 0 skipped. |
 | /ml-service (E1, E2, E3, E3b + so sánh mô hình) | Copilot | feat/ml | [x] xong | Pipeline hoàn tất; không sửa `/ml-service` trong giai đoạn tích hợp này. |
 | ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng `rf_tuned_app`; xem ml-service/PROGRESS.md. |
-| Tích hợp local | Codex | feat/integration | [~] Phần C–G đã code; roadmap page chờ Phần H | F bổ sung onboarding/placement/roadmap API (Emulator 27 suites/108 tests); G nối mobile onboarding, placement và roadmap draft (tsc + Jest 14 suites/37 tests). Sau lưu hiện trở về tab; G chưa mở trang roadmap vì trang thuộc H. Chưa kiểm tra thiết bị thật hoặc Gemini thật. |
+| Tích hợp local | Codex | feat/integration | [~] Phần C–H đã code, chờ chủ dự án duyệt | F bổ sung onboarding/placement/roadmap API (Emulator 27 suites/108 tests); G–H nối mobile onboarding, placement, roadmap draft và trang quản lý lộ trình. H: mobile tsc + Jest 15 suites/41 tests, server Emulator 27 suites/108 tests; đều 0 skipped. Chưa kiểm tra thiết bị thật hoặc Gemini thật. |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
 
@@ -79,20 +79,20 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 - (06/12/2026) Phần 3D (`POST /api/practice/generate`, `GET /api/history`, đọc hiểu, báo câu sai cục bộ) mới được kiểm thử bằng mock Gemini và Firebase Emulator; chưa kiểm chứng với `GEMINI_API_KEY` thật và chưa chạy thử trên điện thoại thật.
 
 - (07/12/2026) Phần C thêm session snapshot cho bộ câu hỏi; attempts/SRS vẫn độc lập. Kiểm chứng qua Emulator gồm Rules, UID isolation, replay và delete. UI chưa được thử trên thiết bị thật.
-- (07/12/2026) Phần G mobile đã qua tsc/Jest nhưng chưa chạy trên thiết bị/Gemini thật. Sau khi lưu roadmap, luồng trở về tab; cần nối sang trang roadmap khi Phần H được chủ dự án duyệt.
+- (07/12/2026) Phần G mobile đã qua tsc/Jest nhưng chưa chạy trên thiết bị/Gemini thật. Phần H bổ sung trang quản lý/mở lộ trình sau placement; thiết bị thật và Gemini thật vẫn chưa được kiểm chứng.
 
 
 - (2026-12-07) Part D assigns 5,946 Oxford words to four internal relative levels; these are heuristic rankings, not official CEFR labels. Progress/unlocks derive from sessions at an 80% threshold. Device flow and real Gemini key are unverified.
 - (2026-12-07) Part E verified session DELETE against the Firebase Emulator: the server route removes the session and returns 204. The client path and ID were correct; the reported failure could not be reproduced in a device UI, and missing success confirmation was the verifiable UX issue. Removed the two static Grammar percentages; the Timer chart is real data and remains.
 - (2026-12-07) Part F stores onboarding and placement answers under the authenticated user's document tree; placement scores stay outside attempts/SRS. Roadmap refs are checked against supplied vocabulary topics and Firestore grammar lessons; rules still deny client writes. Emulator passed 27 suites/108 tests. No Firebase-real or live-Gemini verification.
 - (2026-12-07) Part G connects the F endpoints to mobile onboarding, server-scored placement, Vietnamese result explanations and roadmap draft/save. Vocabulary refs are grouped locally by letter and level; Jest covers the onboarding gate, vocabulary catalog and result summary. Device and live-Gemini flows remain unverified.
-- (2026-12-07) Part G currently returns to the tab screen after saving a roadmap; opening the saved roadmap is deferred to the dedicated Part H page, which has not started.
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
 | Ngày | Agent/AI | Việc đã làm | Việc còn dở / bước tiếp |
 |---|---|---|---|
-| 07/12/2026 | Codex | Part G: mobile onboarding intro/goals, placement test and result flow, local Oxford topic catalog, roadmap draft/save, API mocks; `npx tsc --noEmit` pass and Jest 14 suites/37 tests pass, 0 skipped. | After save, opening the dedicated roadmap page remains in Part H; device/Gemini verification also pending. |
+| 07/12/2026 | Codex | Part H: roadmap overview and archived plans, step completion with rollback, activation/rename/archive/delete, navigation to vocabulary/grammar practice, creation from AI/template, Review menu entry and Chat roadmap save/open; mobile tsc and Jest 15 suites/41 tests pass; server Emulator 27 suites/108 tests pass, all 0 skipped. | Awaiting owner review; physical-device and live-Gemini flows remain unverified. |
+| 07/12/2026 | Codex | Part G: mobile onboarding intro/goals, placement test and result flow, local Oxford topic catalog, roadmap draft/save, API mocks; `npx tsc --noEmit` pass and Jest 14 suites/37 tests pass, 0 skipped. | Part H now opens saved roadmaps; device/Gemini verification remains pending. |
 | 07/12/2026 | Codex | Part F: onboarding, private placement assessment, AI/template roadmap draft and CRUD, and chat roadmap intent. `npm run typecheck` pass; Firebase Emulator 27 suites/108 tests pass, 0 skipped. | Awaiting owner review; no Firebase-real/live-Gemini test. |
 | 07/12/2026 | Codex | Part E committed: added tested session-delete result handling and Vietnamese feedback; removed fake Grammar progress bars/styles. `npx tsc --noEmit`, mobile Jest 13 suites/34 tests, Firebase Emulator 21 suites/85 tests pass, 0 skipped. | No device-level repro; review the confirmation flow on a device. |
 | 07/12/2026 | Codex | Part D implemented: four internal levels for 5,946 Oxford words, 80% progression, fresh sets by topic/level, higher-level Gemini path; mobile Jest 12 suites/32 tests, server typecheck, Emulator 21 suites/85 tests pass, 0 skipped. | Awaiting owner review/device check; vocabulary levels are heuristic, not official CEFR. |

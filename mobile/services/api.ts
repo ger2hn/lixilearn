@@ -107,6 +107,8 @@ export interface Roadmap extends RoadmapDraft {
   updatedAt: string;
 }
 
+export type ChatRoadmapInput = Omit<RoadmapGenerateInput, "source">;
+
 export interface WordProgress {
   wordId: string;
   ease: number;
@@ -345,6 +347,12 @@ const mockProfile: UserProfile = {
 let mockPlacement: { id: string; questions: Array<PlacementQuestion & { answer: string; explanationVi: string }> } | null = null;
 const mockRoadmaps: Roadmap[] = [];
 let mockRoadmapCounter = 0;
+
+const copyRoadmap = (roadmap: Roadmap): Roadmap => ({
+  ...roadmap,
+  goal: { ...roadmap.goal },
+  steps: roadmap.steps.map((step) => ({ ...step })),
+});
 
 const mockPlacementQuestions = (): Array<PlacementQuestion & { answer: string; explanationVi: string }> => {
   const passage = "Mai works at a small design studio in Da Nang. Every morning, she checks messages from clients and plans her tasks with the team. Last month, the studio began working with a company abroad, so Mai has started attending online meetings in English. She writes down new expressions after each meeting and reviews them on the bus. Although she sometimes needs colleagues to repeat a point, she can now explain her ideas more clearly. Next year, Mai hopes to lead a project and speak confidently with international partners.";
@@ -961,13 +969,71 @@ export const api = {
 
   createRoadmap: async (draft: RoadmapDraft): Promise<Roadmap> => {
     if (isMockMode) {
-      mockRoadmaps.forEach((roadmap) => { if (roadmap.status === "active") roadmap.status = "archived"; });
       const now = new Date().toISOString();
+      mockRoadmaps.forEach((roadmap) => {
+        if (roadmap.status === "active") Object.assign(roadmap, { status: "archived", updatedAt: now });
+      });
       const roadmap: Roadmap = { ...draft, id: `mock-roadmap-${++mockRoadmapCounter}`, status: "active", createdAt: now, updatedAt: now };
       mockRoadmaps.unshift(roadmap);
       return { ...roadmap, steps: roadmap.steps.map((step) => ({ ...step })) };
     }
     return request<Roadmap>("/roadmaps", { method: "POST", body: { ...draft, status: "active" } });
+  },
+
+  getRoadmaps: async (): Promise<Roadmap[]> => {
+    if (isMockMode) return mockRoadmaps.map(copyRoadmap).sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
+    return request<Roadmap[]>("/roadmaps");
+  },
+
+  getRoadmap: async (roadmapId: string): Promise<Roadmap> => {
+    if (isMockMode) {
+      const roadmap = mockRoadmaps.find((item) => item.id === roadmapId);
+      if (!roadmap) throw new Error(strings.roadmaps.notFound);
+      return copyRoadmap(roadmap);
+    }
+    return request<Roadmap>(`/roadmaps/${encodeURIComponent(roadmapId)}`);
+  },
+
+  updateRoadmapStep: async (roadmapId: string, stepId: string, done: boolean): Promise<Roadmap> => {
+    if (isMockMode) {
+      const roadmap = mockRoadmaps.find((item) => item.id === roadmapId);
+      if (!roadmap || !roadmap.steps.some((step) => step.id === stepId)) throw new Error(strings.roadmaps.notFound);
+      const updatedAt = new Date().toISOString();
+      roadmap.steps = roadmap.steps.map((step) => {
+        if (step.id !== stepId) return step;
+        const { doneAt: _oldDoneAt, ...rest } = step;
+        return { ...rest, done, ...(done ? { doneAt: updatedAt } : {}) };
+      });
+      roadmap.updatedAt = updatedAt;
+      return copyRoadmap(roadmap);
+    }
+    return request<Roadmap>(`/roadmaps/${encodeURIComponent(roadmapId)}/steps/${encodeURIComponent(stepId)}`, {
+      method: "PUT", body: { done },
+    });
+  },
+
+  updateRoadmap: async (roadmapId: string, input: { title?: string; status?: Roadmap["status"] }): Promise<Roadmap> => {
+    if (isMockMode) {
+      const roadmap = mockRoadmaps.find((item) => item.id === roadmapId);
+      if (!roadmap) throw new Error(strings.roadmaps.notFound);
+      const updatedAt = new Date().toISOString();
+      if (input.status === "active") mockRoadmaps.forEach((item) => {
+        if (item.id !== roadmapId && item.status === "active") Object.assign(item, { status: "archived", updatedAt });
+      });
+      Object.assign(roadmap, input, { updatedAt });
+      return copyRoadmap(roadmap);
+    }
+    return request<Roadmap>(`/roadmaps/${encodeURIComponent(roadmapId)}`, { method: "PUT", body: input });
+  },
+
+  deleteRoadmap: async (roadmapId: string): Promise<void> => {
+    if (isMockMode) {
+      const index = mockRoadmaps.findIndex((item) => item.id === roadmapId);
+      if (index < 0) throw new Error(strings.roadmaps.notFound);
+      mockRoadmaps.splice(index, 1);
+      return;
+    }
+    await request<unknown>(`/roadmaps/${encodeURIComponent(roadmapId)}`, { method: "DELETE" });
   },
 
   updateMe: async (
@@ -1240,16 +1306,25 @@ export const api = {
     });
   },
 
-  sendChat: async (message: string): Promise<{ reply: string }> => {
+  sendChat: async (
+    message: string,
+    roadmap?: ChatRoadmapInput,
+  ): Promise<{ reply: string; roadmapDraft?: RoadmapDraftResponse }> => {
     if (isMockMode) {
+      if (roadmap) {
+        const roadmapDraft = await api.generateRoadmap({ ...roadmap, source: "chat" });
+        return { reply: strings.chat.mockRoadmapReply, roadmapDraft };
+      }
       return {
         reply:
-          "Chế độ mock đang bật. Hãy kết nối server để sử dụng Lixi AI.",
+          strings.chat.mockReply,
       };
     }
-    return request<{ reply: string }>("/chat", {
+    return request<{ reply: string; roadmapDraft?: RoadmapDraftResponse }>("/chat", {
       method: "POST",
-      body: { message },
+      body: roadmap
+        ? { message, intent: "roadmap", ...roadmap }
+        : { message },
     });
   },
 };

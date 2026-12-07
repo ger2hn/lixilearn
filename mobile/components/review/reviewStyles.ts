@@ -247,4 +247,36 @@ export const reviewStyles = StyleSheet.create({
     justifyContent: "center",
     gap: theme.spacing.small,
   },
+  menuOverlay: {
+    flex: 1,
+    justifyContent: "flex-start",
+    alignItems: "flex-end",
+    paddingTop: theme.spacing.xxlarge + theme.spacing.large,
+    paddingHorizontal: theme.spacing.medium,
+    backgroundColor: theme.colors.overlay,
+  },
+  menuBackdrop: StyleSheet.absoluteFillObject,
+  menuCard: {
+    width: "80%",
+    maxWidth: 320,
+    padding: theme.spacing.medium,
+    borderRadius: theme.radius.large,
+    backgroundColor: theme.colors.surface,
+  },
+  menuTitle: {
+    color: theme.colors.text,
+    fontSize: theme.typography.subtitle,
+    fontWeight: "700",
+    padding: theme.spacing.medium,
+  },
+  menuOption: {
+    minHeight: theme.sizes.touchTarget,
+    justifyContent: "center",
+    paddingHorizontal: theme.spacing.medium,
+    borderRadius: theme.radius.medium,
+  },
+  menuOptionText: {
+    color: theme.colors.text,
+    fontSize: theme.typography.body,
+  },
 });

@@ -177,5 +177,14 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Connected placement start/submit, server-scored level results and Vietnamese explanations; successful placement automatically requests a roadmap draft, with save or later actions.
 - [x] Added mobile mock implementations for onboarding, placement, roadmap generation and roadmap creation. Vocabulary refs are built locally from Oxford words, grouped by letter and level (at most 104 catalog entries).
 - [x] Verified: `npx tsc --noEmit` passes; Jest 14 suites/37 tests pass, 0 skipped, including onboarding completion, vocabulary catalog and result summary logic.
-- [ ] After saving the roadmap, the app currently returns to the tab screen; opening the saved roadmap awaits the dedicated page in Part H.
+- [x] Part H now opens the saved roadmap after placement, and adds roadmap list/detail actions and step navigation.
 - [ ] Not tested on a physical device or with live Gemini; no mobile UI automation is configured.
+
+## Part H: roadmap experience (2026-12-07)
+- [x] Added a roadmap screen with active and archived plans, real step completion counts, optimistic step updates with rollback, activate/archive, rename and delete actions.
+- [x] Added step navigation to Oxford vocabulary or grammar practice; custom steps explain that their content is not available in the app.
+- [x] Added AI and local-template creation from the roadmap screen, including preview and save-and-activate flow.
+- [x] Added a Roadmaps action to the Review menu; AI Mentor can request a roadmap using saved onboarding goals or a short goal form, preview it, save it and open it.
+- [x] Placement completion now offers a direct route to the saved roadmap; empty roadmap state offers placement retake and roadmap creation.
+- [x] Added focused roadmap interaction tests. Verified `npx.cmd tsc --noEmit`; Jest 15 suites/41 tests pass, 0 skipped. Server typecheck and Firebase Emulator 27 suites/108 tests (0 skipped) were verified during Part H; no server files changed.
+- [ ] Physical-device and live Gemini flows remain unverified.

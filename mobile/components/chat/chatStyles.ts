@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { theme } from "@/constants/theme";
 
 export const chatStyles = StyleSheet.create({
   safeArea: {
@@ -121,4 +122,91 @@ export const chatStyles = StyleSheet.create({
   sendButtonDisabled: {
     backgroundColor: "#e5e7eb",
   },
+  roadmapQuickAction: {
+    minHeight: theme.sizes.touchTarget,
+    alignSelf: "flex-start",
+    justifyContent: "center",
+    marginBottom: theme.spacing.small,
+    paddingHorizontal: theme.spacing.medium,
+    borderRadius: theme.radius.round,
+    borderWidth: 1,
+    borderColor: theme.colors.primary,
+    backgroundColor: theme.colors.surface,
+  },
+  roadmapQuickText: {
+    color: theme.colors.primary,
+    fontSize: theme.typography.body,
+    fontWeight: "600",
+  },
+  roadmapFormShade: {
+    flex: 1,
+    justifyContent: "center",
+    padding: theme.spacing.large,
+    backgroundColor: theme.colors.overlay,
+  },
+  roadmapFormCard: {
+    padding: theme.spacing.large,
+    borderRadius: theme.radius.large,
+    backgroundColor: theme.colors.surface,
+  },
+  roadmapFormTitle: {
+    color: theme.colors.text,
+    fontSize: theme.typography.subtitle,
+    fontWeight: "700",
+    marginBottom: theme.spacing.medium,
+  },
+  roadmapFormLabel: {
+    color: theme.colors.text,
+    fontSize: theme.typography.body,
+    fontWeight: "600",
+    marginTop: theme.spacing.medium,
+    marginBottom: theme.spacing.small,
+  },
+  roadmapOptionRow: { flexDirection: "row", flexWrap: "wrap", gap: theme.spacing.small },
+  roadmapOption: {
+    minHeight: theme.sizes.touchTarget,
+    justifyContent: "center",
+    paddingHorizontal: theme.spacing.medium,
+    borderRadius: theme.radius.medium,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+  },
+  roadmapOptionSelected: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary },
+  roadmapOptionText: { color: theme.colors.text, fontSize: theme.typography.body },
+  roadmapOptionTextSelected: { color: theme.colors.white, fontWeight: "700" },
+  roadmapFormButton: {
+    minHeight: theme.sizes.touchTarget,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: theme.spacing.large,
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.primary,
+  },
+  roadmapFormButtonText: { color: theme.colors.white, fontSize: theme.typography.body, fontWeight: "700" },
+  roadmapFormCancel: { minHeight: theme.sizes.touchTarget, justifyContent: "center", alignItems: "center", marginTop: theme.spacing.small },
+  roadmapCard: {
+    width: "100%",
+    marginTop: theme.spacing.medium,
+    padding: theme.spacing.medium,
+    borderRadius: theme.radius.medium,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    backgroundColor: theme.colors.surface,
+  },
+  roadmapCardTitle: { color: theme.colors.text, fontSize: theme.typography.body, fontWeight: "700" },
+  roadmapCardStep: { flexDirection: "row", alignItems: "flex-start", gap: theme.spacing.small, marginTop: theme.spacing.small },
+  roadmapCheck: { color: theme.colors.success, fontSize: theme.typography.body },
+  roadmapStepText: { flex: 1, color: theme.colors.textMuted, fontSize: theme.typography.small, lineHeight: theme.typography.lineHeight },
+  roadmapCardAction: {
+    minHeight: theme.sizes.touchTarget,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: theme.spacing.medium,
+    borderRadius: theme.radius.medium,
+    backgroundColor: theme.colors.primary,
+  },
+  roadmapCardActionText: { color: theme.colors.white, fontSize: theme.typography.body, fontWeight: "700" },
+  roadmapCardSecondary: { color: theme.colors.primary, fontSize: theme.typography.body, fontWeight: "600", textAlign: "center", marginTop: theme.spacing.medium },
+  roadmapBadge: { color: theme.colors.warning, fontSize: theme.typography.small, fontWeight: "700", marginTop: theme.spacing.xsmall },
+  roadmapError: { color: theme.colors.error, fontSize: theme.typography.small, marginTop: theme.spacing.small },
 });
