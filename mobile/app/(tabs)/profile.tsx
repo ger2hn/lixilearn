@@ -32,6 +32,7 @@ export default function ProfileScreen() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [recentPlacement, setRecentPlacement] = useState<PlacementDetail | null>(null);
+  const [placementHistoryError, setPlacementHistoryError] = useState(false);
 
   const loadProfile = useCallback(async () => {
     setIsLoading(true);
@@ -43,8 +44,10 @@ export default function ProfileScreen() {
       try {
         const history = await api.getPlacementHistory(1);
         setRecentPlacement(history.items[0] ? await api.getPlacement(history.items[0].id) : null);
+        setPlacementHistoryError(false);
       } catch {
         setRecentPlacement(null);
+        setPlacementHistoryError(true);
       }
     } catch (error) {
       setErrorMessage(getAuthRequestErrorMessage(error));
@@ -170,7 +173,7 @@ export default function ProfileScreen() {
                 </View>
               ))}
             </View>
-          ) : <Text style={authStyles.helpText}>{strings.profile.noPlacementHistory}</Text>}
+          ) : <Text style={placementHistoryError ? authStyles.error : authStyles.helpText}>{placementHistoryError ? strings.profile.placementHistoryLoadFailed : strings.profile.noPlacementHistory}</Text>}
           <TouchableOpacity
             accessibilityRole="button"
             style={[authStyles.primaryButton, isSaving && authStyles.disabled]}

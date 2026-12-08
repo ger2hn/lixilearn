@@ -153,6 +153,7 @@ export const strings = {
     updateGoals: "Cập nhật mục tiêu",
     recentPlacement: "Bài test năng lực gần nhất",
     noPlacementHistory: "Bạn chưa làm bài test năng lực nào.",
+    placementHistoryLoadFailed: "Không thể tải lịch sử bài test năng lực.",
     yourAnswer: "Bạn chọn",
     correctAnswer: "Đáp án đúng",
   },
