@@ -54,6 +54,8 @@ export default function RootLayout() {
   const [onboardingState, setOnboardingState] = useState<OnboardingGateState>("loading");
   const [onboardingUid, setOnboardingUid] = useState<string | null>(null);
   const [onboardingRetry, setOnboardingRetry] = useState(0);
+  const hasAuthUser = Boolean(authUser);
+  const currentUid = isMockMode ? "mock-user" : authUser?.uid ?? null;
   const lastAuthRedirect = useRef<string | null>(null);
   const lastOnboardingRedirect = useRef<string | null>(null);
   const currentRoute = segments.join("/");
@@ -106,7 +108,7 @@ export default function RootLayout() {
         lastAuthRedirect.current = "(tabs)";
         router.replace("/(tabs)");
       }
-    } else if (!isMockMode && !authUser && !isAuthRoute) {
+    } else if (!isMockMode && !hasAuthUser && !isAuthRoute) {
       if (shouldRunRouteRedirect(currentRoute, "(auth)/login", lastAuthRedirect.current)) {
         lastAuthRedirect.current = "(auth)/login";
         router.replace("/(auth)/login");
@@ -114,11 +116,11 @@ export default function RootLayout() {
     } else {
       lastAuthRedirect.current = null;
     }
-  }, [authReady, authUser, currentRoute, isAuthRoute, loaded]);
+  }, [authReady, currentRoute, hasAuthUser, isAuthRoute, loaded]);
 
   useEffect(() => {
     if (!loaded || !authReady || isAuthRoute || isOnboardingRoute) return;
-    const uid = isMockMode ? "mock-user" : authUser?.uid;
+    const uid = currentUid;
     if (!uid) {
       setOnboardingUid(null);
       return;
@@ -139,7 +141,7 @@ export default function RootLayout() {
       if (active) setOnboardingState("error");
     });
     return () => { active = false; };
-  }, [authReady, authUser, currentRoute, isAuthRoute, isOnboardingRoute, loaded, onboardingRetry]);
+  }, [authReady, currentRoute, currentUid, isAuthRoute, isOnboardingRoute, loaded, onboardingRetry]);
 
   if (!loaded) {
     return null;
@@ -181,7 +183,6 @@ export default function RootLayout() {
     return null;
   }
 
-  const currentUid = isMockMode ? "mock-user" : authUser?.uid ?? null;
   const destination = resolveOnboardingDestination(onboardingUid !== currentUid ? "loading" : onboardingState);
   if (!isAuthRoute && !isOnboardingRoute && currentUid && destination !== "/(tabs)") {
     if (destination === "retry") {

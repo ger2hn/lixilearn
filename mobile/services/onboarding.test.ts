@@ -1,6 +1,6 @@
 import type { PlacementQuestion, PlacementResult, UserProfile } from "@/services/api";
 import type { VocabularyWord } from "@/types/vocabulary";
-import { buildVocabularyTopics, isOnboardingComplete, resolveOnboardingDestination, shouldRunRouteRedirect, summarizePlacementResult } from "@/services/onboarding";
+import { buildVocabularyTopics, getPlacementStartErrorMessage, isOnboardingComplete, isPlacementQuestionCountValid, resolveOnboardingDestination, shouldRunRouteRedirect, summarizePlacementResult } from "@/services/onboarding";
 
 describe("onboarding helpers", () => {
   it.each([
@@ -24,6 +24,21 @@ describe("onboarding helpers", () => {
     expect(shouldRunRouteRedirect("(tabs)", "onboarding", "onboarding")).toBe(false);
     expect(shouldRunRouteRedirect("onboarding", "onboarding", null)).toBe(false);
     expect(shouldRunRouteRedirect("onboarding", "(tabs)", "onboarding")).toBe(true);
+  });
+  it("keeps skip and completed placement navigation one-way and accepts only the 20-question bank", () => {
+    let pendingRedirect: string | null = null;
+    expect(shouldRunRouteRedirect("(tabs)", "onboarding", pendingRedirect)).toBe(true);
+    pendingRedirect = "onboarding";
+    expect(shouldRunRouteRedirect("(tabs)", "onboarding", pendingRedirect)).toBe(false);
+    expect(shouldRunRouteRedirect("onboarding", "(tabs)", pendingRedirect)).toBe(true);
+    expect(isPlacementQuestionCountValid(20)).toBe(true);
+    expect(isPlacementQuestionCountValid(19)).toBe(false);
+  });
+  it("shows Vietnamese bank, rate-limit, and storage errors without mentioning AI generation", () => {
+    expect(getPlacementStartErrorMessage("PLACEMENT_BANK_UNAVAILABLE")).toContain("Ngân hàng");
+    expect(getPlacementStartErrorMessage("PLACEMENT_RATE_LIMITED")).toContain("lượt");
+    expect(getPlacementStartErrorMessage("PLACEMENT_STORAGE_FAILED")).toContain("lưu");
+    expect(getPlacementStartErrorMessage("UNKNOWN")).toBeUndefined();
   });
 
   it("builds bounded vocabulary topic refs grouped by letter and assigned level", () => {
@@ -58,13 +73,13 @@ describe("onboarding helpers", () => {
         c1: { correct: 0, total: 4, passed: false },
       },
       review: [
-        { questionId: "placement_1", choice: "wrong", correctAnswer: "right", correct: false, explanationVi: "Giải thích tiếng Việt." },
-        { questionId: "placement_2", choice: "yes", correctAnswer: "yes", correct: true, explanationVi: "Đúng." },
+        { questionId: "pb_a1_01", choice: "wrong", correctAnswer: "right", correct: false, explanationVi: "Giải thích tiếng Việt." },
+        { questionId: "pb_a1_02", choice: "yes", correctAnswer: "yes", correct: true, explanationVi: "Đúng." },
       ],
     };
     const questions = [
-      { questionId: "placement_1", prompt: "Prompt 1" },
-      { questionId: "placement_2", prompt: "Prompt 2" },
+      { questionId: "pb_a1_01", prompt: "Prompt 1" },
+      { questionId: "pb_a1_02", prompt: "Prompt 2" },
     ] as PlacementQuestion[];
     const summary = summarizePlacementResult(result, questions, { purpose: "daily", targetLevel: "b1" });
     expect(summary.levelLabel).toBe("A2");

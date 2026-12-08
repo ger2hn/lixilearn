@@ -16,6 +16,17 @@ export function shouldRunRouteRedirect(
   return currentRoute !== targetRoute && lastRedirect !== targetRoute;
 }
 
+export function isPlacementQuestionCountValid(count: number): boolean {
+  return count === 20;
+}
+
+export function getPlacementStartErrorMessage(code?: string): string | undefined {
+  if (code === "PLACEMENT_BANK_UNAVAILABLE") return strings.onboarding.placementUnavailable;
+  if (code === "PLACEMENT_RATE_LIMITED") return strings.onboarding.placementRateLimited;
+  if (code === "PLACEMENT_STORAGE_FAILED") return strings.onboarding.placementStorageFailed;
+  return undefined;
+}
+
 export function resolveOnboardingDestination(state: OnboardingGateState): OnboardingDestination {
   if (state === "loading") return "loading";
   if (state === "error") return "retry";

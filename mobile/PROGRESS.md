@@ -229,6 +229,8 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [ ] Manual web and native dialog/deletion verification remains pending.
 
 ## Part M: stop onboarding route redirect loops (2026-12-08)
-- [x] Added route-redirect decision helper and refs so auth/onboarding effects only request a redirect once until the route changes; added helper tests.
-- [ ] Verify skip-placement and completed-placement navigation on a device/log; run mobile TypeScript and Jest.
-- [ ] Investigate/update any additional effect-driven navigation risk found during audit.
+- [x] Root cause addressed in `app/_layout.tsx`: route effects could request the same redirect again on rerender and depended on the Firebase User object. Redirects are now guarded by route target refs and effects depend on primitive route/UID/auth state.
+- [x] Audited every `router.replace`/`router.push`; only the auth/onboarding redirects occur in effects. Other navigation calls are user actions or async completion callbacks.
+- [x] Added tests for idempotent redirect decisions, the skip/completed route transition, exact placement question count and Vietnamese bank/rate-limit/storage errors.
+- [x] Verified `npx tsc --noEmit` and Jest: 18 suites, 54 tests pass.
+- [ ] Phone runtime logs for skip and completed-placement flows remain unverified; no physical device is attached to this session.
