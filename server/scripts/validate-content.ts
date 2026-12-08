@@ -2,8 +2,8 @@ import path from "node:path";
 import { loadContentPackages } from "../src/services/content-files";
 
 async function main(): Promise<void> {
-  const contentDirectory = path.resolve(__dirname, "../content");
-  const packages = await loadContentPackages(contentDirectory);
+  const grammarDirectory = path.resolve(__dirname, "../content/grammar");
+  const packages = await loadContentPackages(grammarDirectory);
   const questionCount = packages.reduce(
     (total, contentPackage) => total + contentPackage.questions.length,
     0,

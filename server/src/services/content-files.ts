@@ -5,26 +5,20 @@ import {
   type ContentPackage,
 } from "./content";
 
-async function findJsonFiles(directory: string): Promise<string[]> {
-  const entries = await readdir(directory, { withFileTypes: true });
-  const nested = await Promise.all(
-    entries.map(async (entry) => {
-      const entryPath = path.join(directory, entry.name);
-      if (entry.isDirectory()) {
-        return findJsonFiles(entryPath);
-      }
-      return entry.isFile() && entry.name.endsWith(".json") ? [entryPath] : [];
-    }),
-  );
-  return nested.flat().sort();
+async function findGrammarJsonFiles(grammarDirectory: string): Promise<string[]> {
+  const entries = await readdir(grammarDirectory, { withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+    .map((entry) => path.join(grammarDirectory, entry.name))
+    .sort();
 }
 
 export async function loadContentPackages(
-  contentDirectory: string,
+  grammarDirectory: string,
 ): Promise<ContentPackage[]> {
-  const files = await findJsonFiles(contentDirectory);
+  const files = await findGrammarJsonFiles(grammarDirectory);
   if (files.length === 0) {
-    throw new Error(`No content JSON files found in ${contentDirectory}`);
+    throw new Error(`No grammar content JSON files found in ${grammarDirectory}`);
   }
 
   const packages: unknown[] = [];
@@ -33,11 +27,27 @@ export async function loadContentPackages(
     try {
       parsed = JSON.parse(await readFile(file, "utf8"));
     } catch (error) {
-      throw new Error(`Could not parse content file ${file}`, { cause: error });
+      throw new Error(`Could not parse grammar content file ${path.basename(file)}`, {
+        cause: error,
+      });
     }
     packages.push(parsed);
   }
 
-  validateContentPackages(packages);
+  try {
+    validateContentPackages(packages);
+  } catch (error) {
+    const packageIndex = error instanceof Error
+      ? error.message.match(/^Content package (\d+)\b/)?.[1]
+      : undefined;
+    const file = packageIndex === undefined ? undefined : files[Number(packageIndex)];
+    if (file && error instanceof Error) {
+      throw new Error(
+        `Invalid grammar content file ${path.basename(file)}: ${error.message}`,
+        { cause: error },
+      );
+    }
+    throw error;
+  }
   return packages;
 }

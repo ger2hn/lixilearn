@@ -34,8 +34,8 @@ function configureFirebaseMode(): void {
 
 async function main(): Promise<void> {
   configureFirebaseMode();
-  const contentDirectory = path.resolve(__dirname, "../content");
-  const packages = await loadContentPackages(contentDirectory);
+  const grammarDirectory = path.resolve(__dirname, "../content/grammar");
+  const packages = await loadContentPackages(grammarDirectory);
   const { seedContentPackages } = await import(
     "../src/services/seed.service.js"
   );

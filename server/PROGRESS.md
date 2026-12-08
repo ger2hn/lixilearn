@@ -130,3 +130,9 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - [x] Kept 3/hour rate limit and grading thresholds; added UID-scoped GET list/detail with cursor pagination and answer review after submission. Mock mobile uses a small local sample bank and Profile exposes the latest review.
 - [x] `npm run validate:placement` passes (160 questions/40 passages); `npm run typecheck` passes; full Firebase Emulator suite passes: 27 suites, 113 tests, 0 skipped, including missing-bank 503, seed idempotency, same-passage pairing, privacy, repeat avoidance, scoring, history pagination/UID isolation, and no attempts/SRS.
 - [ ] Real-device profile review and Firebase-real seed remain unverified; seed was run only against Emulator.
+
+## Fix: scope grammar content loading to grammar files (2026-12-08)
+- [x] Root cause: `seed.ts` passed the `content` root to a recursive loader. It read 13 grammar JSON files first, then `placement/a1.json` as zero-based package 13; the placement schema is not a grammar package. `simple_past.json` is valid.
+- [x] Loader now accepts the grammar directory and reads only direct `*.json` files. Seed and grammar validation pass `content/grammar`; practice already uses that directory. Parse/package validation errors include the grammar filename.
+- [x] Added tests proving placement JSON and nested JSON are excluded and malformed grammar package errors name their file.
+- [x] Verified typecheck; `validate:content` (13 packages/104 questions); `validate:placement` (160 questions/40 passages); Emulator test suite (28 suites/115 tests/0 skipped); `npm run seed` on Emulator (13 lessons, 104 grammar questions, 160 placement questions).
