@@ -1,172 +1,91 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { HttpError } from "../errors/http-error";
 import { db } from "../firebase";
-import { env } from "../config/env";
-import { generatePlacementLevelJson } from "./gemini.service";
-import { checkGeneratedQuestion, countWords } from "./question-check";
 import { consumePlacementStart } from "./placement-rate-limit";
+import { selectPlacementQuestions, type PlacementBankFile, type PlacementBankQuestion } from "./placement-bank";
 import { placementLevels, type PlacementAnswerInput, type PlacementLevel } from "./placement-schema";
 
-type PlacementSkill = "grammar" | "vocabulary" | "reading";
-
+type PlacementSkill = "grammar" | "vocab" | "reading";
 export interface PlacementQuestion {
-  questionId: string;
-  level: PlacementLevel;
-  skill: PlacementSkill;
-  prompt: string;
-  options: string[];
-  answer: string;
-  explanation: string;
-  explanationVi: string;
-  passage?: string;
+  questionId: string; level: PlacementLevel; skill: PlacementSkill; tags: string[]; prompt: string;
+  options: string[]; answer: string; explanationVi: string; passageId?: string; passage?: string;
 }
-
-interface PlacementModelQuestion {
-  level: PlacementLevel;
-  skill: PlacementSkill;
-  question: unknown;
-}
-
 const LEVEL_CORRECT_THRESHOLD = 3;
-const PASSAGE_MIN_WORDS = 40;
-const PASSAGE_MAX_WORDS = 120;
-const MIN_QUESTIONS_PER_LEVEL = 3;
-type PlacementGenerator = (prompt: string, apiKey: string) => Promise<unknown>;
-let placementGenerator: PlacementGenerator = generatePlacementLevelJson;
-
-export function setPlacementGeneratorForTests(generator?: PlacementGenerator): void {
-  placementGenerator = generator ?? generatePlacementLevelJson;
-}
-
+const MIN_QUESTIONS_PER_LEVEL = 4;
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-
-function classifyFirestoreError(error: unknown): string {
-  const message = error instanceof Error ? error.message.toLowerCase() : "";
-  if (message.includes("undefined")) return "firestore_undefined_field";
-  if (message.includes("size") && (message.includes("maximum") || message.includes("limit") || message.includes("large"))) {
-    return "firestore_document_too_large";
-  }
-  return "firestore_write_error";
+function purposeTag(purpose: unknown): string {
+  if (purpose === "study_abroad") return "study";
+  return ["daily", "workplace", "travel", "exam"].includes(String(purpose)) ? String(purpose) : "general";
 }
-
-function buildPlacementPrompt(level: PlacementLevel): string {
-  const reading = level === "b1";
-  return [
-    `Create up to 4 original placement questions for level ${level} only. JSON shape: {"passage":"${reading ? "40-120 word English passage" : ""}","questions":[...]}.`,
-    reading ? "Return exactly 1 grammar, 1 vocabulary, and 2 reading questions, all referencing that passage where relevant." : "Return exactly 2 grammar and 2 vocabulary questions. Do not include passage or reading questions.",
-    `Each question must include level "${level}", skill, gameType "multiple_choice", prompt, four unique options, answer, explanation and explanationVi.`,
-    "Every question has four unique options and exactly one answer that is one of those options. Do not reveal the answer in the prompt.",
-    "Do not add fields beyond the requested shape.",
-  ].join("\n");
+function shuffled<T>(items: readonly T[]): T[] {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const target = Math.floor(Math.random() * (index + 1));
+    [result[index], result[target]] = [result[target], result[index]];
+  }
+  return result;
 }
-
-function validateLevelOutput(value: unknown, level: PlacementLevel): PlacementModelQuestion[] {
-  if (!isRecord(value) || !Array.isArray(value.questions)) throw new Error("invalid-shape");
-  const passage = typeof value.passage === "string" ? value.passage.trim() : "";
-  const passageWords = countWords(passage);
-  const validPassage = passageWords >= PASSAGE_MIN_WORDS && passageWords <= PASSAGE_MAX_WORDS;
-  const accepted: PlacementModelQuestion[] = [];
-  const rejected: Record<string, number> = {};
-  for (const raw of value.questions) {
-    let reason = "invalid-shape";
-    if (isRecord(raw)) {
-      if (raw.level !== level) reason = "wrong-level";
-      else if (raw.skill !== "grammar" && raw.skill !== "vocabulary" && raw.skill !== "reading") reason = "invalid-skill";
-      else if (raw.skill === "reading" && (level !== "b1" || !validPassage)) reason = "invalid-passage";
-      else {
-        const checked = checkGeneratedQuestion(raw);
-        if (!checked.ok) reason = checked.reason;
-        else if (checked.value.gameType !== "multiple_choice") reason = "invalid-game-type";
-        else if (accepted.some((item) => isRecord(item.question) && item.question.prompt === checked.value.prompt)) reason = "duplicate";
-        else {
-          accepted.push({ level, skill: raw.skill, question: { ...checked.value, ...(raw.skill === "reading" ? { passage } : {}) } });
-          continue;
-        }
-      }
-    }
-    rejected[reason] = (rejected[reason] ?? 0) + 1;
-  }
-  console.info("[placement-ai] level_validation", { level, raw: value.questions.length, accepted: accepted.length, rejected });
-  return accepted;
-}
-
-async function requestPlacementQuestions(): Promise<PlacementModelQuestion[]> {
-  if (!env.geminiApiKey) {
-    throw new HttpError(503, "Placement test is temporarily unavailable", "PLACEMENT_GENERATION_UNAVAILABLE");
-  }
-  const results = await Promise.all(placementLevels.map(async (level) => {
-    let accepted: PlacementModelQuestion[] = [];
-    for (let attempt = 1; attempt <= 2 && accepted.length < MIN_QUESTIONS_PER_LEVEL; attempt += 1) {
-      try {
-        const candidate = validateLevelOutput(await placementGenerator(buildPlacementPrompt(level), env.geminiApiKey!), level);
-        for (const question of candidate) {
-          if (!accepted.some((item) => isRecord(item.question) && isRecord(question.question) && item.question.prompt === question.question.prompt)) accepted.push(question);
-        }
-        accepted = accepted.slice(0, 4);
-      } catch (error) {
-        console.warn("[placement-ai] level_generation_failed", { level, attempt, reasonCode: error instanceof Error && "reasonCode" in error ? String(error.reasonCode) : "invalid_or_unavailable", errorName: error instanceof Error ? error.name : "unknown" });
-        if (attempt < 2 && error instanceof Error && "reasonCode" in error && ["upstream_unavailable", "rate_limited"].includes(String(error.reasonCode))) {
-          await new Promise((resolve) => setTimeout(resolve, 500));
-        }
-      }
-    }
-    console.info("[placement-ai] level_complete", { level, accepted: accepted.length, minimum: MIN_QUESTIONS_PER_LEVEL });
-    return accepted;
-  }));
-  if (results.some((items) => items.length < MIN_QUESTIONS_PER_LEVEL)) {
-    throw new HttpError(503, "AI could not create enough placement questions", "PLACEMENT_GENERATION_UNAVAILABLE");
-  }
-  const questions = results.flat();
-  if (questions.filter((item) => item.skill === "reading").length !== 2) {
-    throw new HttpError(503, "AI could not create enough placement questions", "PLACEMENT_GENERATION_UNAVAILABLE");
-  }
-  return questions;
+function toIso(value: unknown): string | null {
+  if (value && typeof value === "object" && "toDate" in value && typeof value.toDate === "function") return (value.toDate() as Date).toISOString();
+  return typeof value === "string" ? value : null;
 }
 
 export async function startPlacement(uid: string): Promise<{
   placementId: string;
-  questions: Array<Omit<PlacementQuestion, "answer" | "explanation" | "explanationVi">>;
+  questions: Array<Omit<PlacementQuestion, "answer" | "explanationVi">>;
 }> {
   consumePlacementStart(uid);
-  const generated = await requestPlacementQuestions();
-  const placementRef = db.collection("users").doc(uid).collection("placements").doc();
-  const storedQuestions: PlacementQuestion[] = generated.map((item, index) => {
-    if (!isRecord(item.question)) throw new Error("Validated placement question was not an object");
-    return {
-      questionId: `placement_${index + 1}`,
-      level: item.level,
-      skill: item.skill,
-      prompt: String(item.question.prompt),
-      options: item.question.options as string[],
-      answer: String(item.question.answer),
-      explanation: String(item.question.explanation),
-      explanationVi: String(item.question.explanationVi),
-      ...(item.skill === "reading" && typeof item.question.passage === "string" ? { passage: item.question.passage } : {}),
-    };
+  const userRef = db.collection("users").doc(uid);
+  const userSnapshot = await userRef.get();
+  const onboarding = isRecord(userSnapshot.data()?.onboarding) ? userSnapshot.data()!.onboarding as Record<string, unknown> : {};
+  const purpose = typeof onboarding.purpose === "string" ? onboarding.purpose : "daily";
+  const targetLevel = typeof onboarding.targetLevel === "string" ? onboarding.targetLevel : "b1";
+  const history = await userRef.collection("placements").get();
+  const seen = new Set<string>();
+  history.docs.forEach((document) => {
+    const prior = document.data();
+    if (Array.isArray(prior.questions)) prior.questions.forEach((question: unknown) => {
+      if (isRecord(question) && typeof question.questionId === "string") seen.add(question.questionId);
+    });
   });
-  const payload = {
-    status: "in_progress",
-    questions: storedQuestions,
-    createdAt: FieldValue.serverTimestamp(),
-  };
-  const estimatedBytes = Buffer.byteLength(JSON.stringify({ ...payload, createdAt: new Date().toISOString() }));
-  console.info("[placement] firestore_write_start", { uid, questionCount: storedQuestions.length, estimatedBytes });
-  if (estimatedBytes > 900_000) {
-    console.error("[placement] firestore_document_too_large", { uid, questionCount: storedQuestions.length, estimatedBytes });
-    throw new HttpError(503, "Could not save placement test", "PLACEMENT_STORAGE_FAILED");
-  }
+  let bankSnapshot;
   try {
-    await placementRef.set(payload);
-  } catch (error) {
-    console.error("[placement] firestore_write_failed", { uid, questionCount: storedQuestions.length, estimatedBytes, reasonCode: classifyFirestoreError(error), firestoreCode: isRecord(error) && typeof error.code === "string" ? error.code : "unknown", errorName: error instanceof Error ? error.name : "unknown" });
+    bankSnapshot = await db.collection("placementBank").get();
+  } catch {
+    throw new HttpError(503, "Placement question bank is unavailable", "PLACEMENT_BANK_UNAVAILABLE");
+  }
+  const bankFiles: PlacementBankFile[] = placementLevels.map((level) => {
+    const questions = bankSnapshot.docs.map((document) => ({ id: document.id, ...document.data() } as PlacementBankQuestion & { passage?: string }))
+      .filter((question) => question.level === level);
+    const passages = [...new Map(questions.filter((question) => question.passageId && question.passage).map((question) => [question.passageId!, { id: question.passageId!, level, text: question.passage! }])).values()];
+    return { level, questions, passages };
+  });
+  const completeBank = bankFiles.every((file) => {
+    const readings = new Set(file.questions.filter((question) => question.skill === "reading" && typeof question.passageId === "string" && typeof question.passage === "string").map((question) => question.passageId));
+    return file.questions.some((question) => question.skill === "grammar") &&
+      file.questions.some((question) => question.skill === "vocab") &&
+      [...readings].some((passageId) => file.questions.filter((question) => question.skill === "reading" && question.passageId === passageId).length >= 2);
+  });
+  if (!completeBank) throw new HttpError(503, "Placement question bank is incomplete", "PLACEMENT_BANK_UNAVAILABLE");
+  const selected = selectPlacementQuestions(bankFiles, purposeTag(purpose), seen);
+  if (selected.length !== 20 || placementLevels.some((level) => selected.filter((question) => question.level === level).length !== 4)) {
+    throw new HttpError(503, "Placement question bank is incomplete", "PLACEMENT_BANK_UNAVAILABLE");
+  }
+  const stored: PlacementQuestion[] = selected.map((question) => ({
+    questionId: question.id, level: question.level, skill: question.skill, tags: question.tags,
+    prompt: question.prompt, options: shuffled(question.options), answer: question.answer,
+    explanationVi: question.explanationVi,
+    ...(question.passageId && question.passage ? { passageId: question.passageId, passage: question.passage } : {}),
+  }));
+  const placementRef = userRef.collection("placements").doc();
+  try {
+    await placementRef.set({ placementId: placementRef.id, status: "in_progress", source: "bank", purpose, targetLevel, questions: stored, createdAt: FieldValue.serverTimestamp() });
+  } catch {
     throw new HttpError(503, "Could not save placement test", "PLACEMENT_STORAGE_FAILED");
   }
-  return {
-    placementId: placementRef.id,
-    questions: storedQuestions.map(({ answer: _answer, explanation: _explanation, explanationVi: _explanationVi, ...question }) => question),
-  };
+  return { placementId: placementRef.id, questions: stored.map(({ answer: _answer, explanationVi: _explanationVi, ...question }) => question) };
 }
 
 export function scorePlacementQuestions(
@@ -266,4 +185,43 @@ export async function submitPlacement(
     return { scores, currentLevel, review };
   });
   return result;
+}
+
+export async function listPlacements(uid: string, limit = 20, cursor?: string): Promise<{ items: Array<Record<string, unknown>>; nextCursor: string | null }> {
+  const collection = db.collection("users").doc(uid).collection("placements");
+  let query = collection.orderBy("createdAt", "desc").limit(limit + 1);
+  if (cursor) {
+    const cursorSnapshot = await collection.doc(cursor).get();
+    if (!cursorSnapshot.exists) throw new HttpError(400, "Invalid placement cursor", "PLACEMENT_INVALID_CURSOR");
+    query = collection.orderBy("createdAt", "desc").startAfter(cursorSnapshot).limit(limit + 1);
+  }
+  const snapshot = await query.get();
+  const docs = snapshot.docs.slice(0, limit);
+  return {
+    items: docs.map((document) => {
+      const data = document.data();
+      return { id: document.id, createdAt: toIso(data.createdAt), currentLevel: data.currentLevel ?? null, scores: data.scores ?? null, status: data.status };
+    }),
+    nextCursor: snapshot.docs.length > limit ? docs[docs.length - 1].id : null,
+  };
+}
+
+export async function getPlacement(uid: string, placementId: string): Promise<Record<string, unknown>> {
+  const snapshot = await db.collection("users").doc(uid).collection("placements").doc(placementId).get();
+  if (!snapshot.exists) throw new HttpError(404, "Placement test not found", "PLACEMENT_NOT_FOUND");
+  const data = snapshot.data()!;
+  const questions = Array.isArray(data.questions) ? data.questions as PlacementQuestion[] : [];
+  const answers = new Map<string, { choice: string; correct: boolean; correctAnswer: string; explanationVi: string }>();
+  if (Array.isArray(data.review)) data.review.forEach((entry: unknown) => {
+    if (isRecord(entry) && typeof entry.questionId === "string") answers.set(entry.questionId, entry as { choice: string; correct: boolean; correctAnswer: string; explanationVi: string });
+  });
+  return {
+    id: snapshot.id, createdAt: toIso(data.createdAt), completedAt: toIso(data.completedAt),
+    currentLevel: data.currentLevel ?? null, scores: data.scores ?? null,
+    questions: questions.map((question) => {
+      const answer = answers.get(question.questionId);
+      const { answer: _privateAnswer, ...publicQuestion } = question;
+      return { ...publicQuestion, ...(answer ? { userAnswer: answer.choice, correctAnswer: answer.correctAnswer, correct: answer.correct, explanationVi: answer.explanationVi } : {}) };
+    }),
+  };
 }

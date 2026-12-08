@@ -2,11 +2,10 @@ import { randomUUID } from "node:crypto";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { app } from "./app";
-import { env } from "./config/env";
 import { auth, db } from "./firebase";
 import { resetPlacementRateLimits } from "./services/placement-rate-limit";
-import { setPlacementGeneratorForTests } from "./services/placement.service";
 import { setRoadmapGeneratorForTests } from "./services/roadmaps.service";
+import { seedPlacementBank } from "./services/placement-bank";
 
 const emulatorTest = process.env.RUN_FIRESTORE_INTEGRATION === "true";
 const projectId = process.env.FIREBASE_PROJECT_ID ?? "demo-lixilearn";
@@ -45,33 +44,6 @@ function documentUrl(path: string): string {
   return `http://${firestoreHost}/v1/projects/${projectId}/databases/(default)/documents/${path}`;
 }
 
-const placementPassage = Array.from({ length: 60 }, (_, index) => `reading${index}`).join(" ");
-
-function modelPlacement() {
-  const levels = ["a1", "a2", "b1", "b2", "c1"] as const;
-  let nonReadingIndex = 0;
-  const questions = levels.flatMap((level, levelIndex) =>
-    Array.from({ length: 4 }, (_, withinLevel) => {
-      const isReading = level === "b1" && withinLevel < 2;
-      const skill = isReading
-        ? "reading"
-        : nonReadingIndex++ < 9 ? "grammar" : "vocabulary";
-      const index = levelIndex * 4 + withinLevel + 1;
-      return {
-        level,
-        skill,
-        gameType: "multiple_choice",
-        prompt: `Choose the correct form for question ${index}: ___`,
-        options: ["A", "B", "C", "D"],
-        answer: "A",
-        explanation: "The first option follows the sentence pattern.",
-        explanationVi: "Lựa chọn đầu tiên phù hợp với cấu trúc câu.",
-      };
-    }),
-  );
-  return { passage: placementPassage, questions };
-}
-
 const roadmapRequest = {
   source: "manual",
   currentLevel: "a1",
@@ -83,14 +55,11 @@ const roadmapRequest = {
 describe.skipIf(!emulatorTest)("Placement and roadmaps (Auth/Firestore Emulator)", () => {
   let owner: EmulatorUser;
   let other: EmulatorUser;
-  let originalGeminiApiKey: string | undefined;
   const lessonId = `roadmap_grammar_${randomUUID().replaceAll("-", "_")}`;
 
   beforeAll(async () => {
-    originalGeminiApiKey = env.geminiApiKey;
-    env.geminiApiKey = "emulator-test-key";
     [owner, other] = await Promise.all([createUser(), createUser()]);
-    setPlacementGeneratorForTests(async () => modelPlacement());
+    await seedPlacementBank();
     await db.collection("lessons").doc(lessonId).set({
       id: lessonId,
       skill: "grammar",
@@ -100,8 +69,6 @@ describe.skipIf(!emulatorTest)("Placement and roadmaps (Auth/Firestore Emulator)
   });
 
   afterAll(() => {
-    env.geminiApiKey = originalGeminiApiKey;
-    setPlacementGeneratorForTests();
     setRoadmapGeneratorForTests();
     resetPlacementRateLimits();
   });
@@ -123,155 +90,87 @@ describe.skipIf(!emulatorTest)("Placement and roadmaps (Auth/Firestore Emulator)
     expect(profile.body.onboarding.completedAt).toBeNull();
   });
 
-  it("keeps placement answers private, grades by level, and never writes attempts or SRS", async () => {
+  it("seeds the bank idempotently and serves balanced private questions with review history", async () => {
+    expect(await seedPlacementBank()).toBe(160);
+    expect(await seedPlacementBank()).toBe(160);
+    expect((await db.collection("placementBank").get()).size).toBe(160);
+    const saved = await request(app).put("/api/me/onboarding").set(authHeader(owner)).send({
+      completed: false, purpose: "travel", targetLevel: "b2", placementStatus: "none",
+    });
+    expect(saved.status).toBe(200);
+
     const started = await request(app).post("/api/placement/start").set(authHeader(owner)).send({});
     expect(started.status).toBe(201);
     expect(started.body.questions).toHaveLength(20);
-    const countByLevel = new Map<string, number>();
-    for (const question of started.body.questions as Array<{ level: string }>) {
-      countByLevel.set(question.level, (countByLevel.get(question.level) ?? 0) + 1);
-    }
-    expect([...countByLevel.values()]).toEqual([4, 4, 4, 4, 4]);
     expect(started.body.questions.every((question: Record<string, unknown>) =>
-      !("answer" in question) && !("explanation" in question) && !("explanationVi" in question),
+      !("answer" in question) && !("explanationVi" in question),
     )).toBe(true);
-    expect(started.body.questions.filter((question: { skill: string }) => question.skill === "reading"))
-      .toHaveLength(2);
-    expect(started.body.questions.find((question: { skill: string }) => question.skill === "reading")?.passage)
-      .toBe(placementPassage);
-
-    const placementRef = db.collection("users").doc(owner.uid)
-      .collection("placements").doc(started.body.placementId);
-    const privatePlacement = await placementRef.get();
-    expect(privatePlacement.data()?.questions[0]).toHaveProperty("answer", "A");
-    expect((await db.collection("users").doc(owner.uid).collection("attempts").get()).size).toBe(0);
-    expect((await db.collection("users").doc(owner.uid).collection("progress").get()).size).toBe(0);
-
-    const counts = new Map<string, number>();
-    const answers = started.body.questions.map((question: { questionId: string; level: string; options: string[] }) => {
-      const withinLevel = counts.get(question.level) ?? 0;
-      counts.set(question.level, withinLevel + 1);
-      const correctCounts: Record<string, number> = { a1: 4, a2: 3, b1: 2, b2: 4, c1: 0 };
-      return { questionId: question.questionId, choice: withinLevel < correctCounts[question.level] ? "A" : "B" };
-    });
-    const submitted = await request(app)
-      .post(`/api/placement/${started.body.placementId}/submit`)
-      .set(authHeader(owner))
-      .send({ answers });
-    expect(submitted.status).toBe(200);
-    expect(submitted.body.currentLevel).toBe("a2");
-    expect(submitted.body.scores).toMatchObject({
-      a1: { correct: 4, total: 4, passed: true },
-      a2: { correct: 3, total: 4, passed: true },
-      b1: { correct: 2, total: 4, passed: false },
-    });
-    expect(submitted.body.review).toHaveLength(20);
-    expect(submitted.body.review[0]).toMatchObject({ correctAnswer: "A", explanationVi: expect.any(String) });
-    expect((await request(app).get("/api/me").set(authHeader(owner))).body.onboarding)
-      .toMatchObject({ completed: true, placementStatus: "done", currentLevel: "a2" });
-    expect((await db.collection("users").doc(owner.uid).collection("attempts").get()).size).toBe(0);
-    expect((await db.collection("users").doc(owner.uid).collection("progress").get()).size).toBe(0);
-
-    const denied = await request(app).post(`/api/placement/${started.body.placementId}/submit`)
-      .set(authHeader(other)).send({ answers });
-    expect(denied.status).toBe(404);
-  }, 30_000);
-
-  it("accepts a 15-question placement when every level has at least three valid questions", async () => {
-    const passage = placementPassage;
-    setPlacementGeneratorForTests(async (prompt) => {
-      const level = (prompt.match(/level (a1|a2|b1|b2|c1) only/)?.[1] ?? "a1") as "a1" | "a2" | "b1" | "b2" | "c1";
-      const questions = Array.from({ length: 3 }, (_, index) => {
-        const isReading = level === "b1" && index < 2;
-        return {
-          level,
-          skill: isReading ? "reading" : index === 2 ? "vocabulary" : "grammar",
-          gameType: "multiple_choice",
-          prompt: `Choose the correct form ${level}-${index}: ___`,
-          options: ["A", "B", "C", "D"],
-          answer: "A",
-          explanation: "The first option fits.",
-          explanationVi: "Lựa chọn đầu tiên phù hợp.",
-        };
-      });
-      return { passage, questions };
-    });
-    resetPlacementRateLimits();
-    const response = await request(app).post("/api/placement/start").set(authHeader(owner)).send({});
-    expect(response.status).toBe(201);
-    expect(response.body.questions).toHaveLength(15);
     for (const level of ["a1", "a2", "b1", "b2", "c1"]) {
-      expect(response.body.questions.filter((question: { level: string }) => question.level === level)).toHaveLength(3);
+      const levelQuestions = started.body.questions.filter((question: { level: string }) => question.level === level);
+      expect(levelQuestions).toHaveLength(4);
+      expect(levelQuestions.filter((question: { skill: string }) => question.skill === "grammar")).toHaveLength(1);
+      expect(levelQuestions.filter((question: { skill: string }) => question.skill === "vocab")).toHaveLength(1);
+      const reading = levelQuestions.filter((question: { skill: string }) => question.skill === "reading");
+      expect(reading).toHaveLength(2);
+      expect(reading[0].passageId).toBe(reading[1].passageId);
+      expect(reading[0].passage).toBe(reading[1].passage);
     }
-    expect(response.body.questions.every((question: Record<string, unknown>) => !("answer" in question))).toBe(true);
-    const counts = new Map<string, number>();
-    const answers = response.body.questions.map((question: { questionId: string; level: string }) => {
-      counts.set(question.level, (counts.get(question.level) ?? 0) + 1);
-      return { questionId: question.questionId, choice: "A" };
-    });
-    const submitted = await request(app).post(`/api/placement/${response.body.placementId}/submit`).set(authHeader(owner)).send({ answers });
+    const privateRef = db.collection("users").doc(owner.uid).collection("placements").doc(started.body.placementId);
+    const privateDoc = await privateRef.get();
+    expect(privateDoc.data()).toMatchObject({ source: "bank", purpose: "travel", targetLevel: "b2" });
+    expect(privateDoc.data()?.questions[0]).toHaveProperty("answer");
+    expect((await db.collection("users").doc(owner.uid).collection("attempts").get()).size).toBe(0);
+    expect((await db.collection("users").doc(owner.uid).collection("progress").get()).size).toBe(0);
+
+    const answers = (privateDoc.data()!.questions as Array<{ questionId: string; answer: string }>).map((question) => ({ questionId: question.questionId, choice: question.answer }));
+    const submitted = await request(app).post(`/api/placement/${started.body.placementId}/submit`).set(authHeader(owner)).send({ answers });
     expect(submitted.status).toBe(200);
-    expect(submitted.body.scores.a1.total).toBe(3);
-    expect(submitted.body.scores.a1.passed).toBe(true);
+    expect(submitted.body.currentLevel).toBe("c1");
+    expect((await request(app).post("/api/placement/start").set(authHeader(owner)).send({})).status).toBe(201);
+    const page = await request(app).get("/api/placement?limit=1").set(authHeader(owner));
+    expect(page.status).toBe(200);
+    expect(page.body.items).toHaveLength(1);
+    expect(page.body.nextCursor).toBeTruthy();
+    const nextPage = await request(app).get(`/api/placement?limit=1&cursor=${page.body.nextCursor}`).set(authHeader(owner));
+    expect(nextPage.body.items).toHaveLength(1);
+    const detail = await request(app).get(`/api/placement/${started.body.placementId}`).set(authHeader(owner));
+    expect(detail.status).toBe(200);
+    expect(detail.body.questions).toHaveLength(20);
+    expect(detail.body.questions[0]).toHaveProperty("userAnswer");
+    expect(detail.body.questions[0]).toHaveProperty("correctAnswer");
+    expect((await request(app).get(`/api/placement/${started.body.placementId}`).set(authHeader(other))).status).toBe(404);
+    expect((await request(app).get("/api/placement").set(authHeader(other))).body.items).toHaveLength(0);
+    expect((await db.collection("users").doc(owner.uid).collection("attempts").get()).size).toBe(0);
   }, 30_000);
 
-  it("returns a clear retryable error when the AI response cannot be parsed or generated", async () => {
+  it("returns a clear service error when a required bank skill is missing", async () => {
     resetPlacementRateLimits();
-    setPlacementGeneratorForTests(async () => { throw new Error("mock malformed or timed out response"); });
-    const response = await request(app).post("/api/placement/start").set(authHeader(owner)).send({});
-    expect(response.status).toBe(503);
-    expect(response.body.code).toBe("PLACEMENT_GENERATION_UNAVAILABLE");
-  });
-
-  it("returns a storage-specific code when Firestore rejects the placement document", async () => {
-    resetPlacementRateLimits();
-    setPlacementGeneratorForTests(async () => modelPlacement());
-    const reference = db.collection("users").doc(owner.uid).collection("placements").doc();
-    const setSpy = vi.spyOn(Object.getPrototypeOf(reference), "set")
-      .mockRejectedValueOnce(Object.assign(new Error("emulated document write failure"), { code: 8 }));
-    const response = await request(app).post("/api/placement/start").set(authHeader(owner)).send({});
-    expect(response.status).toBe(503);
-    expect(response.body.code).toBe("PLACEMENT_STORAGE_FAILED");
-    setSpy.mockRestore();
-  });
-
-  it("returns the lowest level when A1 is below threshold and enforces three starts per hour", async () => {
-    setPlacementGeneratorForTests(async () => modelPlacement());
-    resetPlacementRateLimits();
-    const starts = await Promise.all(Array.from({ length: 3 }, () =>
-      request(app).post("/api/placement/start").set(authHeader(other)).send({}),
-    ));
-    expect(starts.every((response) => response.status === 201)).toBe(true);
-    const fourth = await request(app).post("/api/placement/start").set(authHeader(other)).send({});
-    expect(fourth.status).toBe(429);
-    expect(fourth.body.code).toBe("PLACEMENT_RATE_LIMITED");
-    expect(fourth.headers["retry-after"]).toBeDefined();
-
-    const secondPlacement = starts[0].body;
-    const counts = new Map<string, number>();
-    const answers = secondPlacement.questions.map((question: { questionId: string; level: string }) => {
-      const withinLevel = counts.get(question.level) ?? 0;
-      counts.set(question.level, withinLevel + 1);
-      return { questionId: question.questionId, choice: question.level === "a1" && withinLevel < 2 ? "A" : "B" };
-    });
-    const result = await request(app).post(`/api/placement/${secondPlacement.placementId}/submit`)
-      .set(authHeader(other)).send({ answers });
-    expect(result.status).toBe(200);
-    expect(result.body.currentLevel).toBe("a1");
-  }, 30_000);
-
-  it("returns a retryable code when Gemini is not configured", async () => {
-    const previousKey = env.geminiApiKey;
-    resetPlacementRateLimits();
-    env.geminiApiKey = undefined;
+    const bank = await db.collection("placementBank").get();
+    const grammar = bank.docs.filter((document) => document.data().level === "a1" && document.data().skill === "grammar");
+    const batch = db.batch();
+    grammar.forEach((document) => batch.delete(document.ref));
+    await batch.commit();
     try {
-      const response = await request(app).post("/api/placement/start").set(authHeader(owner)).send({});
+      const response = await request(app).post("/api/placement/start").set(authHeader(other)).send({});
       expect(response.status).toBe(503);
-      expect(response.body.code).toBe("PLACEMENT_GENERATION_UNAVAILABLE");
+      expect(response.body.code).toBe("PLACEMENT_BANK_UNAVAILABLE");
     } finally {
-      env.geminiApiKey = previousKey;
+      await seedPlacementBank();
     }
-  });
+  }, 30_000);
+
+  it("avoids questions from earlier tests while unseen bank items remain and keeps the hourly limit", async () => {
+    resetPlacementRateLimits();
+    const first = await request(app).post("/api/placement/start").set(authHeader(other)).send({});
+    const second = await request(app).post("/api/placement/start").set(authHeader(other)).send({});
+    expect(first.status).toBe(201);
+    expect(second.status).toBe(201);
+    const firstIds = new Set(first.body.questions.map((question: { questionId: string }) => question.questionId));
+    expect(second.body.questions.some((question: { questionId: string }) => firstIds.has(question.questionId))).toBe(false);
+    const third = await request(app).post("/api/placement/start").set(authHeader(other)).send({});
+    expect(third.status).toBe(201);
+    expect((await request(app).post("/api/placement/start").set(authHeader(other)).send({})).status).toBe(429);
+  }, 30_000);
 
   it("filters invalid AI refs and returns a template draft when Gemini fails", async () => {
     const invalidRefModel = {

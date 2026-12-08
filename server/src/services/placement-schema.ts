@@ -5,7 +5,7 @@ export type PlacementLevel = (typeof placementLevels)[number];
 
 export const placementAnswersSchema = z.object({
   answers: z.array(z.object({
-    questionId: z.string().regex(/^placement_\d{1,2}$/),
+    questionId: z.string().regex(/^pb_(a1|a2|b1|b2|c1)_\d{2}$/),
     choice: z.string().trim().min(1).max(500),
   }).strict()).min(15).max(20),
 }).strict().superRefine(({ answers }, context) => {

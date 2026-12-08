@@ -12,6 +12,10 @@ service cloud.firestore {
       }
     }
 
+    match /placementBank/{questionId} {
+      allow read, write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
