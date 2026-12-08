@@ -247,3 +247,9 @@ Cập nhật lần cuối: 2026-12-08 bởi Codex   Nhánh: feat/integration
 - [x] Thêm test cho quyết định block/redirect, tài khoản mới, onboarding hoàn tất, skip, placement hoàn tất, lỗi `/me`, đăng xuất và đổi UID.
 - [x] Xác minh `npx.cmd tsc --noEmit`; Jest 18 suites, 61 tests, 0 skipped. Expo web bundle hoàn thành 1.584 modules và HTTP 200 (`EXPO_OFFLINE=1`).
 - [ ] Không tái hiện chính xác lỗi Maximum update depth trên renderer Jest hoặc Expo Go trong phiên này; test xác nhận luồng gây tháo navigator đã được loại bỏ. Chưa thử trên điện thoại thật.
+
+## Part O: chuyển điều hướng đăng nhập về root layout (2026-12-08)
+- [x] Luồng lỗi có bằng chứng: Login thay route sang tabs ngay sau `signIn`; do root bỏ qua kiểm tra `/me` trong nhóm auth, lần kiểm tra UID mới bắt đầu sau khi vào tabs và thay Stack bằng màn loading. Register đi thẳng onboarding nên tránh lần chuyển route đó.
+- [x] Login không tự điều hướng sau sign-in. Root chờ `/me` và chọn một đích; Register giữ chuyển thẳng onboarding nhưng dùng cùng `getPostAuthDestination`. Redirect guard và trạng thái/ref theo dõi được reset khi UID thay đổi, gồm đăng xuất.
+- [x] Test mô phỏng đăng xuất, tài khoản mới, tài khoản cũ hoàn tất onboarding và tài khoản chưa hoàn tất; mỗi luồng có đúng một quyết định điều hướng. `npx.cmd tsc --noEmit` pass; test onboarding 22/22 pass.
+- [ ] Chưa chạy trên điện thoại thật; crash nội bộ React Navigation chưa tái hiện trực tiếp trong Jest.

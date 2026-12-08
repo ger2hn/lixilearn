@@ -45,7 +45,6 @@ export default function LoginScreen() {
           ),
         );
       }
-      router.replace("/(tabs)");
     } catch (error) {
       setErrorMessage(
         error instanceof Error

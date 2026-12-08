@@ -22,6 +22,7 @@ import { api, isMockMode } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
 import { withAuthRequestTimeout } from "@/services/auth-request";
 import { strings } from "@/constants/strings";
+import { getPostAuthDestination } from "@/services/onboarding";
 
 export default function RegisterScreen() {
   const [displayName, setDisplayName] = useState("");
@@ -49,9 +50,9 @@ export default function RegisterScreen() {
     setIsSubmitting(true);
     setErrorMessage(null);
     try {
-      await withAuthRequestTimeout(async () => {
+      const updatedProfile = await withAuthRequestTimeout(async () => {
         if (isMockMode) {
-          await api.updateMe({ displayName: normalizedName, consentData: true });
+          return api.updateMe({ displayName: normalizedName, consentData: true });
         } else {
           const auth = getFirebaseAuth();
           const user = auth.currentUser;
@@ -68,13 +69,13 @@ export default function RegisterScreen() {
               displayName: normalizedName,
             });
           }
-          await api.updateMe({
+          return api.updateMe({
             displayName: normalizedName,
             consentData: true,
           });
         }
       });
-      router.replace("/onboarding");
+      router.replace(getPostAuthDestination(updatedProfile));
     } catch (error) {
       setErrorMessage(
         error instanceof Error

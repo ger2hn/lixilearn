@@ -1,6 +1,6 @@
 import type { PlacementQuestion, PlacementResult, UserProfile } from "@/services/api";
 import type { VocabularyWord } from "@/types/vocabulary";
-import { buildVocabularyTopics, getPlacementStartErrorMessage, isOnboardingComplete, isPlacementQuestionCountValid, resolveOnboardingDestination, shouldBlockProtectedNavigator, shouldRunRouteRedirect, shouldStartOnboardingCheck, summarizePlacementResult } from "@/services/onboarding";
+import { buildVocabularyTopics, getPostAuthDestination, getPlacementStartErrorMessage, isOnboardingComplete, isPlacementQuestionCountValid, resolveAuthRouteRedirect, resolveOnboardingDestination, shouldBlockProtectedNavigator, shouldRunRouteRedirect, shouldStartOnboardingCheck, summarizePlacementResult } from "@/services/onboarding";
 
 describe("onboarding helpers", () => {
   it.each([
@@ -65,6 +65,44 @@ describe("onboarding helpers", () => {
     expect(shouldStartOnboardingCheck("same-user", "same-user")).toBe(false);
     expect(shouldStartOnboardingCheck("second-user", "same-user")).toBe(true);
     expect(shouldStartOnboardingCheck("same-user", null)).toBe(true);
+  });
+  it.each([
+    ["new account", false, "/onboarding", "onboarding"],
+    ["existing completed account", true, "/(tabs)", "(tabs)"],
+    ["existing incomplete account", false, "/onboarding", "onboarding"],
+  ] as const)("routes %s exactly once after /me resolves", (_name, completed, target, targetRoute) => {
+    expect(getPostAuthDestination({ onboarding: { completed } } as UserProfile)).toBe(target);
+    let route = "(auth)/login";
+    let lastTarget: string | null = null;
+    let navigationCount = 0;
+    for (let render = 0; render < 3; render += 1) {
+      if (shouldRunRouteRedirect(route, targetRoute, lastTarget)) {
+        navigationCount += 1;
+        lastTarget = targetRoute;
+        route = targetRoute;
+      }
+    }
+    expect(navigationCount).toBe(1);
+  });
+  it("routes signed-out users to login once and signed-in auth routes through the profile resolver", () => {
+    expect(resolveAuthRouteRedirect(false, false, false)).toBe("/(auth)/login");
+    expect(resolveAuthRouteRedirect(false, true, true)).toBeNull();
+    expect(resolveAuthRouteRedirect(false, true, false)).toBeNull();
+    expect(resolveAuthRouteRedirect(true, false, true)).toBe("/(tabs)");
+
+    let route = "(tabs)";
+    let lastTarget: string | null = null;
+    let navigationCount = 0;
+    const signOutTarget = resolveAuthRouteRedirect(false, false, false);
+    for (let render = 0; render < 3; render += 1) {
+      if (signOutTarget && shouldRunRouteRedirect(route, signOutTarget.slice(1), lastTarget)) {
+        navigationCount += 1;
+        lastTarget = signOutTarget.slice(1);
+        route = lastTarget;
+      }
+    }
+    expect(navigationCount).toBe(1);
+    expect(route).toBe("(auth)/login");
   });
   it("keeps skip and completed placement navigation one-way and accepts only the 20-question bank", () => {
     let pendingRedirect: string | null = null;

@@ -7,6 +7,21 @@ export const isOnboardingComplete = (profile: UserProfile | null | undefined): b
 
 export type OnboardingGateState = "registered" | "loading" | "error" | "complete" | "incomplete";
 export type OnboardingDestination = "loading" | "retry" | "/onboarding" | "/(tabs)";
+export type PostAuthDestination = "/onboarding" | "/(tabs)";
+
+export function getPostAuthDestination(profile: UserProfile | null | undefined): PostAuthDestination {
+  return isOnboardingComplete(profile) ? "/(tabs)" : "/onboarding";
+}
+
+export function resolveAuthRouteRedirect(
+  isMockMode: boolean,
+  hasAuthUser: boolean,
+  isAuthRoute: boolean,
+): "/(tabs)" | "/(auth)/login" | null {
+  if (isMockMode && isAuthRoute) return "/(tabs)";
+  if (!isMockMode && !hasAuthUser && !isAuthRoute) return "/(auth)/login";
+  return null;
+}
 
 export function shouldRunRouteRedirect(
   currentRoute: string,

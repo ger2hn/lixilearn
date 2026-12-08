@@ -19,7 +19,7 @@ import {
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { theme } from "@/constants/theme";
 import { api, isMockMode } from "@/services/api";
-import { isOnboardingComplete, resolveOnboardingDestination, shouldBlockProtectedNavigator, shouldRunRouteRedirect, shouldStartOnboardingCheck, type OnboardingGateState } from "@/services/onboarding";
+import { getPostAuthDestination, resolveAuthRouteRedirect, resolveOnboardingDestination, shouldBlockProtectedNavigator, shouldRunRouteRedirect, shouldStartOnboardingCheck, type OnboardingGateState } from "@/services/onboarding";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
 import { getAuthRequestErrorMessage } from "@/services/auth-request";
@@ -43,6 +43,8 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const segments = useSegments();
   const isAuthRoute = segments[0] === "(auth)";
+  const isLoginRoute = isAuthRoute && segments[1] === "login";
+  const isRegisterRoute = isAuthRoute && segments[1] === "register";
   const isOnboardingRoute = segments[0] === "onboarding";
   const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
@@ -59,12 +61,23 @@ export default function RootLayout() {
   const lastAuthRedirect = useRef<string | null>(null);
   const lastOnboardingRedirect = useRef<string | null>(null);
   const onboardingUidRef = useRef<string | null>(null);
+  const activeUidRef = useRef<string | null>(null);
   const currentRoute = segments.join("/");
 
   useEffect(() => {
     if (currentRoute === lastAuthRedirect.current) lastAuthRedirect.current = null;
     if (currentRoute === "onboarding") lastOnboardingRedirect.current = null;
   }, [currentRoute]);
+
+  useEffect(() => {
+    if (activeUidRef.current === currentUid) return;
+    activeUidRef.current = currentUid;
+    lastAuthRedirect.current = null;
+    lastOnboardingRedirect.current = null;
+    onboardingUidRef.current = null;
+    setOnboardingUid(null);
+    setOnboardingState("loading");
+  }, [currentUid]);
 
   useEffect(() => {
     if (loaded) {
@@ -104,23 +117,18 @@ export default function RootLayout() {
       return;
     }
 
-    if (isMockMode && isAuthRoute) {
-      if (shouldRunRouteRedirect(currentRoute, "(tabs)", lastAuthRedirect.current)) {
-        lastAuthRedirect.current = "(tabs)";
-        router.replace("/(tabs)");
-      }
-    } else if (!isMockMode && !hasAuthUser && !isAuthRoute) {
-      if (shouldRunRouteRedirect(currentRoute, "(auth)/login", lastAuthRedirect.current)) {
-        lastAuthRedirect.current = "(auth)/login";
-        router.replace("/(auth)/login");
-      }
-    } else {
+    const target = resolveAuthRouteRedirect(isMockMode, hasAuthUser, isAuthRoute);
+    const targetRoute = target?.slice(1) ?? null;
+    if (target && targetRoute && shouldRunRouteRedirect(currentRoute, targetRoute, lastAuthRedirect.current)) {
+      lastAuthRedirect.current = targetRoute;
+      router.replace(target);
+    } else if (!target) {
       lastAuthRedirect.current = null;
     }
   }, [authReady, currentRoute, hasAuthUser, isAuthRoute, loaded]);
 
   useEffect(() => {
-    if (!loaded || !authReady || isAuthRoute) return;
+    if (!loaded || !authReady || isRegisterRoute) return;
     const uid = currentUid;
     if (!uid) {
       onboardingUidRef.current = null;
@@ -135,18 +143,20 @@ export default function RootLayout() {
     }
     void api.getMe().then((profile) => {
       if (!active) return;
-      const next = isOnboardingComplete(profile) ? "complete" : "incomplete";
+      const destination = getPostAuthDestination(profile);
+      const next: OnboardingGateState = destination === "/(tabs)" ? "complete" : "incomplete";
       setOnboardingState(next);
-      const target = resolveOnboardingDestination(next);
-      if (target === "/onboarding" && shouldRunRouteRedirect(currentRoute, "onboarding", lastOnboardingRedirect.current)) {
-        lastOnboardingRedirect.current = "onboarding";
-        router.replace("/onboarding");
+      const targetRoute = destination.slice(1);
+      const shouldNavigate = isLoginRoute || destination === "/onboarding";
+      if (shouldNavigate && shouldRunRouteRedirect(currentRoute, targetRoute, lastOnboardingRedirect.current)) {
+        lastOnboardingRedirect.current = targetRoute;
+        router.replace(destination);
       }
     }).catch(() => {
       if (active) setOnboardingState("error");
     });
     return () => { active = false; };
-  }, [authReady, currentRoute, currentUid, isAuthRoute, isOnboardingRoute, loaded, onboardingRetry]);
+  }, [authReady, currentRoute, currentUid, isLoginRoute, isRegisterRoute, isOnboardingRoute, loaded, onboardingRetry]);
 
   if (!loaded) {
     return null;
