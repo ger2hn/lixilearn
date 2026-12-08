@@ -101,7 +101,7 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
 
-- (08/12/2026) Parts L and M completed on `feat/integration`: placement now uses the seeded static question bank, returns UID-scoped history, and keeps answers private; onboarding/auth redirects are idempotent. Server validation/typecheck pass, Firebase Emulator 27 suites/113 tests/0 skipped; mobile tsc and Jest 18 suites/54 tests pass. Physical-device flows and Firebase-real seed were not run. Commit for M: `5800958`; L commit pending.
+- (08/12/2026) Parts L and M completed on `feat/integration`: placement now uses the seeded static question bank, returns UID-scoped history, and keeps answers private; onboarding/auth redirects are idempotent. Server validation/typecheck pass, Firebase Emulator 27 suites/113 tests/0 skipped; mobile tsc and Jest 18 suites/54 tests pass. Physical-device flows and Firebase-real seed were not run. Commits: M `5800958`, `47d7908`; L server `3341e45`, `84d5b2d`; L mobile `9a8a7b0`, `de98165`.
 
 - (07/12/2026) Part K completed pending owner review. Server typecheck; Emulator 27 suites/114 tests, 0 skipped; mobile tsc and Jest 17 suites/45 tests. Web/device and live service checks remain outstanding.
 
