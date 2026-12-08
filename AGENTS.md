@@ -98,7 +98,8 @@ Agent vừa hoàn thành một giai đoạn được cập nhật HANDOFF.md ở
   questions (snapshot tối đa 20 câu gồm item ID ổn định, đề, lựa chọn, đáp án, giải thích,
   câu trả lời người học và đúng/sai). Flashcard không tạo session; attempts vẫn được giữ khi xóa session.
 - users/{uid}/placements/{placementId}: status, câu hỏi placement và đáp án chuẩn do server giữ,
-  kết quả theo cấp và currentLevel; bài test không tạo attempts hoặc cập nhật progress/SRS.
+  kết quả theo cấp và currentLevel, purpose/targetLevel và source; bài test không tạo attempts hoặc cập nhật progress/SRS.
+- placementBank/{questionId}: ngân hàng JSON tĩnh theo cấp A1–C1, chỉ server đọc/ghi; Firestore Rules chặn client.
 - users/{uid}/roadmaps/{roadmapId}: title, goal, currentLevel, source, status, createdAt, updatedAt,
   steps (tối đa 40; tick/untick do server cập nhật). Client chỉ đọc dữ liệu của chính mình, mọi ghi đi qua API.
 - topics, lessons, questions: nội dung ngữ pháp, server quản lý, nạp bằng script seed.
@@ -141,9 +142,10 @@ Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
 - GET  /sessions/:id                  -> chi tiết session kèm snapshot.
 - PUT  /sessions/:id/result {answers} -> ghi đè câu trả lời/kết quả mới nhất khi làm lại đúng bộ cũ.
 - DELETE /sessions/:id                -> xóa session; không xóa attempts dùng cho ML/SRS.
-- POST /placement/start               -> tạo 20 câu placement, không trả đáp án; giới hạn 3 lượt/giờ/uid.
+- POST /placement/start               -> chọn 20 câu từ placementBank (4/cấp, reading lấy theo cặp passage), không trả đáp án; ưu tiên tag purpose và tránh câu đã gặp nếu còn đủ câu mới; giới hạn 3 lượt/giờ/uid.
 - POST /placement/:id/submit {answers} -> server chấm theo cấp, lưu currentLevel vào onboarding,
                                            trả điểm từng cấp và lời giải; không ghi attempts/SRS.
+- GET  /placement?limit=&cursor=      -> danh sách placement của uid; GET /placement/:id trả snapshot và kết quả đã chấm.
 - POST /roadmap/generate {source, currentLevel?, targetLevel, purpose, vocabTopics, userNote?}
                                          -> trả draft AI hoặc template; chỉ dùng ref topic mobile gửi lên
                                             hoặc lesson grammar có thật, không lưu draft.

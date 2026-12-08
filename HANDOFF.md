@@ -4,7 +4,7 @@ Chỉ chủ dự án hoặc agent "Tích hợp" được sửa file này. Ba age
 chỉ ghi vào PROGRESS.md của thư mục mình. Ngoại lệ: AI sắp bị thay giữa chừng được phép cập nhật
 file này trước khi dừng.
 
-Cập nhật lần cuối: 07/12/2026
+Cập nhật lần cuối: 08/12/2026
 
 ## 1. Trạng thái hiện tại
 
@@ -17,6 +17,8 @@ Cập nhật lần cuối: 07/12/2026
 | ml-service FastAPI /predict | Copilot | feat/ml | [x] xong | Dùng `rf_tuned_app`; xem ml-service/PROGRESS.md. |
 | Tích hợp local | Codex | feat/integration | [~] Phần I–J xong, dừng chờ chủ dự án | I sửa placement (server Emulator 27 suites/112 tests); J sửa route roadmap, refresh khi focus, chat cache theo UID (mobile Jest 17 suites/45 tests). Mobile tsc pass; chưa thử thiết bị. |
 | K: shared user data | Codex | feat/integration | [x] implementation complete, owner review pending | UID-scoped Firestore APIs, mobile sync/cache and Emulator verification: 27 suites, 114 tests, 0 skipped. Device/browser and real Firebase/Gemini not tested. |
+| L: placement question bank | Codex | feat/integration | [x] implementation complete, owner review pending | Static bank: 160 questions/40 passages, validation pass; Emulator 27 suites/113 tests, 0 skipped. No real Firebase seed or device review. See `server/content/review-placement.md`. |
+| M: onboarding redirect loop | Codex | feat/integration | [x] code fixed, device verification pending | Redirect effects now use stable primitive dependencies and route-target guards; mobile tsc and Jest 18 suites/54 tests pass. Skip/completed flows were tested at helper level, not on a physical device. |
 | Thu dữ liệu người dùng thử | bạn | - | [ ] chưa làm | Mục tiêu 20 đến 50 người |
 | Chạy E1 chính thức trên snapshot | - | - | [ ] chưa làm | |
 
@@ -67,6 +69,8 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 
 ## 5. Vấn đề mở và rủi ro
 
+- (08/12/2026) Placement no longer depends on Gemini. The 160 authored bank questions are intentionally not marked reviewed; owner should inspect `server/content/review-placement.md` and the JSON bank before any Firebase-real seed. Emulator seed and APIs pass. The profile history view and onboarding skip/completion routes still need device verification.
+
 - (07/12/2026) Live Gemini placement: 4 cấp sinh đủ; hai lượt B1 trong batch song song trả HTTP 503 upstream. Gọi riêng B1 sau đó sinh được 4 câu. Cần theo dõi độ ổn định Gemini khi chạy đồng thời; app hiện báo mã AI unavailable thay vì lỗi server chung.
 - (07/12/2026) Expo Router khai báo `/roadmaps` là URL cho `app/roadmaps/index.tsx`; các link `/roadmaps/index` bị ép `as Href`, nên không được compiler bắt. Chat history hiện có cache cục bộ theo UID; Phần K cần chuyển lịch sử thành nguồn Firebase dùng chung web/điện thoại.
 
@@ -96,6 +100,8 @@ Worktree hiện ở `feat/integration`; `main` dừng tại `290454f`. Các comm
 - (07/12/2026) Part K moves user chat, grammar bookmarks, reports, reminder settings, grammar completion flags and generated practice snapshots under users/{uid}. Emulator verified UID isolation, validation, chat persistence/pagination/delete; global legacy reminder and vocabulary keys were not migrated because they do not identify an owner.
 
 ## 6. Nhật ký phiên (thêm dòng mới ở TRÊN CÙNG)
+
+- (08/12/2026) Parts L and M completed on `feat/integration`: placement now uses the seeded static question bank, returns UID-scoped history, and keeps answers private; onboarding/auth redirects are idempotent. Server validation/typecheck pass, Firebase Emulator 27 suites/113 tests/0 skipped; mobile tsc and Jest 18 suites/54 tests pass. Physical-device flows and Firebase-real seed were not run. Commit for M: `5800958`; L commit pending.
 
 - (07/12/2026) Part K completed pending owner review. Server typecheck; Emulator 27 suites/114 tests, 0 skipped; mobile tsc and Jest 17 suites/45 tests. Web/device and live service checks remain outstanding.
 
