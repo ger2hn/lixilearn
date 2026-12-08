@@ -193,6 +193,10 @@ Là hàm thuần (server/src/services/srs.ts), có unit test.
 - server/scripts/seed.ts đọc file JSON ngữ pháp nạp vào topics/lessons/questions, idempotent (chạy lại
   không nhân đôi), không gọi AI. server/scripts/validate-content.ts kiểm tra schema, mỗi câu có đúng
   1 đáp án đúng, không trùng đáp án, không thiếu explanation, không câu trùng lặp.
+- Placement bank được agent tự viết theo yêu cầu đã duyệt, lưu tại `server/content/placement/{a1,a2,b1,b2,c1}.json`;
+  mỗi cấp có tối thiểu 30 câu và 8 đoạn đọc, ID `pb_<level>_<sequence>` ổn định. Duyệt bằng
+  `server/content/review-placement.md`; không tự đánh dấu đã duyệt. `npm run validate:placement`
+  kiểm tra nội dung, `npm run seed` nạp idempotent vào `placementBank`; client không đọc/ghi collection này.
 - Số lượng nạp vào Firestore giữ ở mức vài trăm đến khoảng 1000 câu (giới hạn ghi của gói miễn phí).
 - KHÔNG scrape website, KHÔNG tự bịa nội dung ngoài các nguồn trên. Nguồn ngoài (nếu dùng) phải
   kiểm tra giấy phép và ghi nguồn trong server/content/SOURCES.md.
