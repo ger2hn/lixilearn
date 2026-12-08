@@ -1,6 +1,7 @@
 import { signOut } from "firebase/auth";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
+import { getPlacementStartErrorMessage } from "@/services/onboarding";
 
 export type Skill = "vocabulary" | "grammar";
 export type GameType =
@@ -43,9 +44,11 @@ export interface OnboardingInput {
 export interface PlacementQuestion {
   questionId: string;
   level: LearningLevel;
-  skill: "grammar" | "vocabulary" | "reading";
+  skill: "grammar" | "vocab" | "reading";
+  tags: string[];
   prompt: string;
   options: string[];
+  passageId?: string;
   passage?: string;
 }
 export interface PlacementReviewItem {
@@ -63,6 +66,17 @@ export interface PlacementResult {
 export interface PlacementStartResponse {
   placementId: string;
   questions: PlacementQuestion[];
+}
+export interface PlacementHistoryItem {
+  id: string;
+  createdAt: string | null;
+  currentLevel: LearningLevel | null;
+  scores: PlacementResult["scores"] | null;
+  status: "in_progress" | "done";
+}
+export interface PlacementDetail extends PlacementHistoryItem {
+  completedAt: string | null;
+  questions: Array<PlacementQuestion & { userAnswer?: string; correctAnswer?: string; correct?: boolean; explanationVi?: string }>;
 }
 
 export interface VocabularyTopicRef {
@@ -346,6 +360,7 @@ const mockProfile: UserProfile = {
 };
 
 let mockPlacement: { id: string; questions: Array<PlacementQuestion & { answer: string; explanationVi: string }> } | null = null;
+const mockPlacementHistory: Array<{ id: string; questions: Array<PlacementQuestion & { answer: string; explanationVi: string }>; result?: PlacementResult; answers?: Map<string, string>; createdAt: string }> = [];
 const mockRoadmaps: Roadmap[] = [];
 const mockGrammarBookmarks = new Set<string>();
 const mockReports = new Set<string>();
@@ -362,21 +377,29 @@ const copyRoadmap = (roadmap: Roadmap): Roadmap => ({
 });
 
 const mockPlacementQuestions = (): Array<PlacementQuestion & { answer: string; explanationVi: string }> => {
-  const passage = "Mai works at a small design studio in Da Nang. Every morning, she checks messages from clients and plans her tasks with the team. Last month, the studio began working with a company abroad, so Mai has started attending online meetings in English. She writes down new expressions after each meeting and reviews them on the bus. Although she sometimes needs colleagues to repeat a point, she can now explain her ideas more clearly. Next year, Mai hopes to lead a project and speak confidently with international partners.";
-  return Array.from({ length: 20 }, (_, index) => {
-    const level = (["a1", "a2", "b1", "b2", "c1"] as LearningLevel[])[Math.floor(index / 4)];
-    const skill = index === 10 || index === 11 ? "reading" : index % 2 === 0 ? "grammar" : "vocabulary";
-    const answer = `Option ${index + 1}`;
-    return {
-      questionId: `placement_${index + 1}`,
-      level,
-      skill,
-      prompt: skill === "reading" ? "Why does Mai review new expressions on the bus?" : `Mock ${level.toUpperCase()} ${skill} question ${index + 1}`,
-      options: [answer, "Option B", "Option C", "Option D"],
-      ...(skill === "reading" ? { passage } : {}),
-      answer,
-      explanationVi: "Đây là câu minh họa trong chế độ mô phỏng.",
-    };
+  const levels: LearningLevel[] = ["a1", "a2", "b1", "b2", "c1"];
+  const examples: Record<LearningLevel, { grammar: string; vocab: string; passage: string; action: string; purpose: string }> = {
+    a1: { grammar: "She ___ a student.", vocab: "A place to borrow books is a ___.", passage: "Mia visits the library after school. She borrows a book about animals and takes it home to read with her brother. They return it the next week.", action: "borrows an animal book", purpose: "read with her brother" },
+    a2: { grammar: "We ___ the bus yesterday.", vocab: "A receipt shows what you ___.", passage: "On Saturday, Omar compared prices before buying a backpack. He kept the receipt in case he needed to return it. The shop was busy, so he paid quickly.", action: "compared prices", purpose: "choose a good value" },
+    b1: { grammar: "If I ___ more time, I would join.", vocab: "A deadline is the latest time to ___.", passage: "Ravi tested two study schedules before his exam. He discovered that short, focused sessions helped him remember difficult ideas. He shared his notes with a classmate.", action: "tested two study schedules", purpose: "find a useful study routine" },
+    b2: { grammar: "Had we checked, we ___ the error.", vocab: "A trade-off is a compromise between ___.", passage: "The project team compared several data sources rather than relying on one incomplete report. They discussed the likely costs and benefits before recommending a change to the delivery schedule.", action: "compared several data sources", purpose: "make a better-supported recommendation" },
+    c1: { grammar: "Rarely ___ such a careful analysis.", vocab: "A caveat is a qualification that ___ a claim.", passage: "The panel published its findings alongside a note about the limits of the available evidence. Although its conclusion was persuasive, the authors acknowledged that alternative explanations remained possible and invited further scrutiny.", action: "published a note about evidence limits", purpose: "show that other explanations remain possible" },
+  };
+  return levels.flatMap((level) => {
+    const item = examples[level];
+    const passageId = `passage_${level}_01`;
+    const make = (index: number, skill: PlacementQuestion["skill"], prompt: string, answer: string, passage = false) => ({
+      questionId: `pb_${level}_${String(index).padStart(2, "0")}`, level, skill, tags: ["general"], prompt,
+      options: [answer, "cancel the activity", "choose a different place", "wait for another person"], answer,
+      explanationVi: `Đoạn văn cho biết nội dung này để ${item.purpose}.`,
+      ...(passage ? { passageId, passage: item.passage } : {}),
+    });
+    return [
+      make(1, "grammar", item.grammar, level === "a1" ? "is" : level === "a2" ? "took" : level === "b1" ? "had" : level === "b2" ? "would have detected" : "do we see"),
+      make(2, "vocab", item.vocab, level === "a1" ? "library" : level === "a2" ? "paid" : level === "b1" ? "finish something" : level === "b2" ? "priorities" : "limits"),
+      make(3, "reading", `According to the passage, what did the person do?`, item.action, true),
+      make(4, "reading", "Why was this choice useful?", item.purpose, true),
+    ];
   });
 };
 
@@ -756,9 +779,8 @@ const getErrorMessage = (body: unknown, status: number): string => {
     return SESSION_EXPIRED_MESSAGE;
   }
   const code = typeof body === "object" && body !== null && "code" in body && typeof body.code === "string" ? body.code : undefined;
-  if (code === "PLACEMENT_GENERATION_UNAVAILABLE") return strings.onboarding.placementUnavailable;
-  if (code === "PLACEMENT_RATE_LIMITED") return strings.onboarding.placementRateLimited;
-  if (code === "PLACEMENT_STORAGE_FAILED") return strings.onboarding.placementStorageFailed;
+  const placementError = getPlacementStartErrorMessage(code);
+  if (placementError) return placementError;
   switch (status) {
     case 400:
     case 422:
@@ -922,6 +944,7 @@ export const api = {
     if (isMockMode) {
       const questions = mockPlacementQuestions();
       mockPlacement = { id: `mock-placement-${Date.now()}`, questions };
+      mockPlacementHistory.unshift({ id: mockPlacement.id, questions, createdAt: new Date().toISOString() });
       return {
         placementId: mockPlacement.id,
         questions: questions.map(({ answer: _answer, explanationVi: _explanationVi, ...question }) => question),
@@ -957,6 +980,8 @@ export const api = {
         const choice = answerById.get(question.questionId) ?? "";
         return { questionId: question.questionId, choice, correctAnswer: question.answer, correct: choice === question.answer, explanationVi: question.explanationVi };
       });
+      const history = mockPlacementHistory.find((item) => item.id === placementId);
+      if (history) { history.result = { scores, currentLevel, review }; history.answers = answerById; }
       if (mockProfile.onboarding) {
         mockProfile.onboarding = { ...mockProfile.onboarding, completed: true, placementStatus: "done", currentLevel, completedAt: new Date().toISOString() };
       }
@@ -967,6 +992,33 @@ export const api = {
       method: "POST",
       body: { answers },
     });
+  },
+
+  getPlacementHistory: async (limit = 20, cursor?: string): Promise<{ items: PlacementHistoryItem[]; nextCursor: string | null }> => {
+    if (isMockMode) {
+      const start = cursor ? Math.max(0, mockPlacementHistory.findIndex((item) => item.id === cursor) + 1) : 0;
+      const page = mockPlacementHistory.slice(start, start + limit + 1);
+      return { items: page.slice(0, limit).map((item) => ({ id: item.id, createdAt: item.createdAt, currentLevel: item.result?.currentLevel ?? null, scores: item.result?.scores ?? null, status: item.result ? "done" : "in_progress" })), nextCursor: page.length > limit ? page[limit - 1].id : null };
+    }
+    const query = new URLSearchParams({ limit: String(limit), ...(cursor ? { cursor } : {}) });
+    return request(`/placement?${query.toString()}`);
+  },
+
+  getPlacement: async (placementId: string): Promise<PlacementDetail> => {
+    if (isMockMode) {
+      const item = mockPlacementHistory.find((candidate) => candidate.id === placementId);
+      if (!item) throw new Error(strings.errors.apiNotFound);
+      return {
+        id: item.id, createdAt: item.createdAt, completedAt: item.result ? item.createdAt : null,
+        currentLevel: item.result?.currentLevel ?? null, scores: item.result?.scores ?? null, status: item.result ? "done" : "in_progress",
+        questions: item.questions.map((question) => {
+          const answer = item.result?.review.find((entry) => entry.questionId === question.questionId);
+          const { answer: _answer, explanationVi: _explanationVi, ...publicQuestion } = question;
+          return { ...publicQuestion, ...(answer ? { userAnswer: answer.choice, correctAnswer: answer.correctAnswer, correct: answer.correct, explanationVi: answer.explanationVi } : {}) };
+        }),
+      };
+    }
+    return request(`/placement/${encodeURIComponent(placementId)}`);
   },
 
   generateRoadmap: async (input: RoadmapGenerateInput): Promise<RoadmapDraftResponse> => {

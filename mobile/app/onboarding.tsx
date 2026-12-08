@@ -10,7 +10,7 @@ import PlacementResultsView from "@/components/onboarding/PlacementResultsView";
 import RoadmapDraftPreview from "@/components/onboarding/RoadmapDraftPreview";
 import { onboardingStyles as styles } from "@/components/onboarding/onboarding.styles";
 import { api, type LearningLevel, type OnboardingInput, type OnboardingProfile, type PlacementQuestion, type PlacementResult, type RoadmapDraftResponse } from "@/services/api";
-import { buildVocabularyTopics, summarizePlacementResult } from "@/services/onboarding";
+import { buildVocabularyTopics, isPlacementQuestionCountValid, summarizePlacementResult } from "@/services/onboarding";
 import { getAllVocabularyData } from "@/data/vocabulary";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
@@ -107,7 +107,7 @@ export default function OnboardingScreen() {
     try {
       await api.updateOnboarding(buildInput(false, "none"));
       const response = await api.startPlacement();
-      if (response.questions.length < 15 || response.questions.length > 20) throw new Error(strings.onboarding.placementUnavailable);
+      if (!isPlacementQuestionCountValid(response.questions.length)) throw new Error(strings.onboarding.placementUnavailable);
       setQuestions(response.questions); setPlacementId(response.placementId); setAnswers({}); setIndex(0); setStage("quiz");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : strings.onboarding.placementUnavailable);

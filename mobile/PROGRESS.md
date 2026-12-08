@@ -234,3 +234,9 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Added tests for idempotent redirect decisions, the skip/completed route transition, exact placement question count and Vietnamese bank/rate-limit/storage errors.
 - [x] Verified `npx tsc --noEmit` and Jest: 18 suites, 54 tests pass.
 - [ ] Phone runtime logs for skip and completed-placement flows remain unverified; no physical device is attached to this session.
+
+## Part L: placement bank client flow (2026-12-08)
+- [x] Mock placement now returns a small five-level sample with paired reading passages and stable question IDs; onboarding accepts exactly 20 items and no longer displays an AI-generation error.
+- [x] Added UID-scoped placement history/detail API clients and a latest-test review section in Profile with passage, options, learner answer, correct answer and Vietnamese explanation.
+- [x] Verified `npx tsc --noEmit` and Jest: 18 suites, 54 tests pass.
+- [ ] Profile history and placement completion remain unverified on a physical device.
