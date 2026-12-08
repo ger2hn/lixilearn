@@ -4,42 +4,42 @@
     {
       "id": "passage_c1_01",
       "level": "c1",
-      "text": "The review panel distinguished correlation from causation at research assessment. The choice was made because it could prevent a tempting but unsupported inference. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+      "text": "The review panel distinguished correlation from causation while reviewing a research study. This enables the review panel to prevent a tempting but unsupported inference. The account acknowledges that the available evidence is partial and that alternative explanations remain conceivable. Its significance lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny. The people involved identified questions that future evidence could resolve."
     },
     {
       "id": "passage_c1_02",
       "level": "c1",
-      "text": "A translator preserved an ambiguity at literary edition. The choice was made because it could avoid imposing one interpretation. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+      "text": "A translator preserved an ambiguity in a literary edition. This enables a translator to avoid imposing one interpretation. The account acknowledges that the available evidence is partial and that alternative explanations remain conceivable. Its significance lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny. The people involved identified questions that future evidence could resolve."
     },
     {
       "id": "passage_c1_03",
       "level": "c1",
-      "text": "The archive catalogued gaps as well as records at historical collection. The choice was made because it could make the limits of evidence visible. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+      "text": "The archive catalogued gaps as well as records while cataloguing historical records. This enables the archive to make the limits of evidence visible. The account acknowledges that the available evidence is partial and that alternative explanations remain conceivable. Its significance lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny. The people involved identified questions that future evidence could resolve."
     },
     {
       "id": "passage_c1_04",
       "level": "c1",
-      "text": "A regulator published dissenting views at consultation report. The choice was made because it could show where expert consensus ended. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+      "text": "A regulator published dissenting views during a public consultation. This enables a regulator to show where expert consensus ended. The account acknowledges that the available evidence is partial and that alternative explanations remain conceivable. Its significance lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny. The people involved identified questions that future evidence could resolve."
     },
     {
       "id": "passage_c1_05",
       "level": "c1",
-      "text": "The analyst tested the model on another population at impact study. The choice was made because it could check whether its assumptions travelled. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+      "text": "The analyst tested the model on another population during an impact study. This enables the analyst to check whether its assumptions travelled. The account acknowledges that the available evidence is partial and that alternative explanations remain conceivable. Its significance lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny. The people involved identified questions that future evidence could resolve."
     },
     {
       "id": "passage_c1_06",
       "level": "c1",
-      "text": "A journal required authors to disclose conflicts at editorial policy. The choice was made because it could let readers assess possible influences. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+      "text": "A journal required authors to disclose conflicts under its editorial policy. This enables a journal to let readers assess possible influences. The account acknowledges that the available evidence is partial and that alternative explanations remain conceivable. Its significance lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny. The people involved identified questions that future evidence could resolve."
     },
     {
       "id": "passage_c1_07",
       "level": "c1",
-      "text": "The mediator reframed the dispute around shared needs at negotiation. The choice was made because it could move beyond opposing public positions. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+      "text": "The mediator reframed the dispute around shared needs during negotiations. This enables the mediator to move beyond opposing public positions. The account acknowledges that the available evidence is partial and that alternative explanations remain conceivable. Its significance lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny. The people involved identified questions that future evidence could resolve."
     },
     {
       "id": "passage_c1_08",
       "level": "c1",
-      "text": "The scholar revised an influential theory at new correspondence. The choice was made because it could account for evidence earlier interpretations missed. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+      "text": "The scholar revised an influential theory after finding new correspondence. This enables the scholar to account for evidence earlier interpretations missed. The account acknowledges that the available evidence is partial and that alternative explanations remain conceivable. Its significance lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny. The people involved identified questions that future evidence could resolve."
     }
   ],
   "questions": [
@@ -58,7 +58,7 @@
         "heard we"
       ],
       "answer": "do we hear",
-      "explanationVi": "??p ?n ?do we hear? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “do we hear” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_c1_02",
@@ -75,7 +75,7 @@
         "to replicate"
       ],
       "answer": "replicated",
-      "explanationVi": "??p ?n ?replicated? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “replicated” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_c1_03",
@@ -92,7 +92,7 @@
         "did they making"
       ],
       "answer": "had they made",
-      "explanationVi": "??p ?n ?had they made? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “had they made” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_c1_04",
@@ -109,7 +109,7 @@
         "being"
       ],
       "answer": "be",
-      "explanationVi": "??p ?n ?be? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “be” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_c1_05",
@@ -126,7 +126,7 @@
         "does"
       ],
       "answer": "did",
-      "explanationVi": "??p ?n ?did? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “did” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_c1_06",
@@ -143,7 +143,7 @@
         "unless"
       ],
       "answer": "whereas",
-      "explanationVi": "??p ?n ?whereas? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “whereas” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_c1_07",
@@ -160,7 +160,7 @@
         "provided"
       ],
       "answer": "notwithstanding",
-      "explanationVi": "??p ?n ?notwithstanding? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “notwithstanding” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_c1_08",
@@ -177,7 +177,7 @@
         "would know"
       ],
       "answer": "had known",
-      "explanationVi": "??p ?n ?had known? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “had known” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_c1_09",
@@ -186,7 +186,7 @@
       "tags": [
         "general"
       ],
-      "prompt": "?Ambivalent? describes someone with ___ feelings.",
+      "prompt": "\"Ambivalent\" describes someone with ___ feelings.",
       "options": [
         "conflicting",
         "unusually strong",
@@ -194,7 +194,7 @@
         "carefully measured"
       ],
       "answer": "conflicting",
-      "explanationVi": "??p ?n ?conflicting? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“conflicting” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_c1_10",
@@ -203,7 +203,7 @@
       "tags": [
         "daily"
       ],
-      "prompt": "A ?caveat? is a qualification that ___ a claim.",
+      "prompt": "A \"caveat\" is a qualification that ___ a claim.",
       "options": [
         "limits",
         "repeats",
@@ -211,7 +211,7 @@
         "translates"
       ],
       "answer": "limits",
-      "explanationVi": "??p ?n ?limits? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“limits” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_c1_11",
@@ -220,7 +220,7 @@
       "tags": [
         "workplace"
       ],
-      "prompt": "A ?plausible? explanation seems ___.",
+      "prompt": "A \"plausible\" explanation seems ___.",
       "options": [
         "reasonable",
         "certainly proven",
@@ -228,7 +228,7 @@
         "deliberately vague"
       ],
       "answer": "reasonable",
-      "explanationVi": "??p ?n ?reasonable? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“reasonable” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_c1_12",
@@ -237,7 +237,7 @@
       "tags": [
         "study"
       ],
-      "prompt": "To ?undermine? an argument is to ___ its strength.",
+      "prompt": "To \"undermine\" an argument is to ___ its strength.",
       "options": [
         "weaken",
         "summarise",
@@ -245,7 +245,7 @@
         "formalise"
       ],
       "answer": "weaken",
-      "explanationVi": "??p ?n ?weaken? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“weaken” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_c1_13",
@@ -254,7 +254,7 @@
       "tags": [
         "travel"
       ],
-      "prompt": "A ?subtle? distinction is ___.",
+      "prompt": "A \"subtle\" distinction is ___.",
       "options": [
         "not immediately obvious",
         "widely disputed",
@@ -262,7 +262,7 @@
         "easy to quantify"
       ],
       "answer": "not immediately obvious",
-      "explanationVi": "??p ?n ?not immediately obvious? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“not immediately obvious” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_c1_14",
@@ -271,7 +271,7 @@
       "tags": [
         "exam"
       ],
-      "prompt": "A ?coherent? account is logically ___.",
+      "prompt": "A \"coherent\" account is logically ___.",
       "options": [
         "connected",
         "emotional",
@@ -279,7 +279,7 @@
         "unusual"
       ],
       "answer": "connected",
-      "explanationVi": "??p ?n ?connected? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“connected” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_c1_15",
@@ -288,7 +288,7 @@
       "tags": [
         "general"
       ],
-      "prompt": "If a measure is ?proportionate?, its scale is ___ to the situation.",
+      "prompt": "If a measure is \"proportionate\", its scale is ___ to the situation.",
       "options": [
         "appropriate",
         "unrelated",
@@ -296,7 +296,7 @@
         "unknown"
       ],
       "answer": "appropriate",
-      "explanationVi": "??p ?n ?appropriate? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“appropriate” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_c1_16",
@@ -305,7 +305,7 @@
       "tags": [
         "general"
       ],
-      "prompt": "A ?contentious? issue is likely to cause ___.",
+      "prompt": "A \"contentious\" issue is likely to cause ___.",
       "options": [
         "disagreement",
         "relief",
@@ -313,7 +313,7 @@
         "gratitude"
       ],
       "answer": "disagreement",
-      "explanationVi": "??p ?n ?disagreement? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“disagreement” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_c1_17",
@@ -322,15 +322,15 @@
       "tags": [
         "daily"
       ],
-      "prompt": "What action did The review take according to the passage?",
+      "prompt": "What did the review panel do?",
       "options": [
-        "prevent a tempting but unsupported inference",
         "distinguished correlation from causation",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To prevent a tempting but unsupported inference",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "distinguished correlation from causation",
-      "explanationVi": "?o?n v?n n?u r? The review panel l?m vi?c n?y ?? prevent a tempting but unsupported inference.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “distinguished correlation from causation.”",
       "passageId": "passage_c1_01"
     },
     {
@@ -340,15 +340,15 @@
       "tags": [
         "workplace"
       ],
-      "prompt": "Why did The review make this choice?",
+      "prompt": "Why did the review panel do this?",
       "options": [
-        "prevent a tempting but unsupported inference",
+        "To prevent a tempting but unsupported inference",
         "distinguished correlation from causation",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "prevent a tempting but unsupported inference",
-      "explanationVi": "?o?n v?n n?u r? The review panel l?m vi?c n?y ?? prevent a tempting but unsupported inference.",
+      "answer": "To prevent a tempting but unsupported inference",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To prevent a tempting but unsupported inference.”",
       "passageId": "passage_c1_01"
     },
     {
@@ -358,15 +358,15 @@
       "tags": [
         "workplace"
       ],
-      "prompt": "What action did A translator take according to the passage?",
+      "prompt": "What did a translator do?",
       "options": [
         "preserved an ambiguity",
-        "avoid imposing one interpretation",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To avoid imposing one interpretation",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "preserved an ambiguity",
-      "explanationVi": "?o?n v?n n?u r? A translator l?m vi?c n?y ?? avoid imposing one interpretation.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “preserved an ambiguity.”",
       "passageId": "passage_c1_02"
     },
     {
@@ -376,15 +376,15 @@
       "tags": [
         "study"
       ],
-      "prompt": "Why did A translator make this choice?",
+      "prompt": "Why did a translator do this?",
       "options": [
+        "To avoid imposing one interpretation",
         "preserved an ambiguity",
-        "avoid imposing one interpretation",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "avoid imposing one interpretation",
-      "explanationVi": "?o?n v?n n?u r? A translator l?m vi?c n?y ?? avoid imposing one interpretation.",
+      "answer": "To avoid imposing one interpretation",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To avoid imposing one interpretation.”",
       "passageId": "passage_c1_02"
     },
     {
@@ -394,15 +394,15 @@
       "tags": [
         "study"
       ],
-      "prompt": "What action did The archive take according to the passage?",
+      "prompt": "What did the archive do?",
       "options": [
-        "make the limits of evidence visible",
         "catalogued gaps as well as records",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To make the limits of evidence visible",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "catalogued gaps as well as records",
-      "explanationVi": "?o?n v?n n?u r? The archive l?m vi?c n?y ?? make the limits of evidence visible.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “catalogued gaps as well as records.”",
       "passageId": "passage_c1_03"
     },
     {
@@ -412,15 +412,15 @@
       "tags": [
         "travel"
       ],
-      "prompt": "Why did The archive make this choice?",
+      "prompt": "Why did the archive do this?",
       "options": [
-        "make the limits of evidence visible",
+        "To make the limits of evidence visible",
         "catalogued gaps as well as records",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "make the limits of evidence visible",
-      "explanationVi": "?o?n v?n n?u r? The archive l?m vi?c n?y ?? make the limits of evidence visible.",
+      "answer": "To make the limits of evidence visible",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To make the limits of evidence visible.”",
       "passageId": "passage_c1_03"
     },
     {
@@ -430,15 +430,15 @@
       "tags": [
         "travel"
       ],
-      "prompt": "What action did A regulator take according to the passage?",
+      "prompt": "What did a regulator do?",
       "options": [
         "published dissenting views",
-        "show where expert consensus ended",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To show where expert consensus ended",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "published dissenting views",
-      "explanationVi": "?o?n v?n n?u r? A regulator l?m vi?c n?y ?? show where expert consensus ended.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “published dissenting views.”",
       "passageId": "passage_c1_04"
     },
     {
@@ -448,15 +448,15 @@
       "tags": [
         "exam"
       ],
-      "prompt": "Why did A regulator make this choice?",
+      "prompt": "Why did a regulator do this?",
       "options": [
+        "To show where expert consensus ended",
         "published dissenting views",
-        "show where expert consensus ended",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "show where expert consensus ended",
-      "explanationVi": "?o?n v?n n?u r? A regulator l?m vi?c n?y ?? show where expert consensus ended.",
+      "answer": "To show where expert consensus ended",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To show where expert consensus ended.”",
       "passageId": "passage_c1_04"
     },
     {
@@ -466,15 +466,15 @@
       "tags": [
         "exam"
       ],
-      "prompt": "What action did The analyst take according to the passage?",
+      "prompt": "What did the analyst do?",
       "options": [
-        "check whether its assumptions travelled",
         "tested the model on another population",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To check whether its assumptions travelled",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "tested the model on another population",
-      "explanationVi": "?o?n v?n n?u r? The analyst l?m vi?c n?y ?? check whether its assumptions travelled.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “tested the model on another population.”",
       "passageId": "passage_c1_05"
     },
     {
@@ -484,15 +484,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "Why did The analyst make this choice?",
+      "prompt": "Why did the analyst do this?",
       "options": [
-        "check whether its assumptions travelled",
+        "To check whether its assumptions travelled",
         "tested the model on another population",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "check whether its assumptions travelled",
-      "explanationVi": "?o?n v?n n?u r? The analyst l?m vi?c n?y ?? check whether its assumptions travelled.",
+      "answer": "To check whether its assumptions travelled",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To check whether its assumptions travelled.”",
       "passageId": "passage_c1_05"
     },
     {
@@ -502,15 +502,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "What action did A journal take according to the passage?",
+      "prompt": "What did a journal do?",
       "options": [
         "required authors to disclose conflicts",
-        "let readers assess possible influences",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To disclose conflicts under its editorial policy",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "required authors to disclose conflicts",
-      "explanationVi": "?o?n v?n n?u r? A journal l?m vi?c n?y ?? let readers assess possible influences.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “required authors to disclose conflicts.”",
       "passageId": "passage_c1_06"
     },
     {
@@ -520,15 +520,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "Why did A journal make this choice?",
+      "prompt": "Why did a journal do this?",
       "options": [
+        "To let readers assess possible influences",
         "required authors to disclose conflicts",
-        "let readers assess possible influences",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "let readers assess possible influences",
-      "explanationVi": "?o?n v?n n?u r? A journal l?m vi?c n?y ?? let readers assess possible influences.",
+      "answer": "To let readers assess possible influences",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To let readers assess possible influences.”",
       "passageId": "passage_c1_06"
     },
     {
@@ -538,15 +538,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "What action did The mediator take according to the passage?",
+      "prompt": "What did the mediator do?",
       "options": [
-        "move beyond opposing public positions",
         "reframed the dispute around shared needs",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To move beyond opposing public positions",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "reframed the dispute around shared needs",
-      "explanationVi": "?o?n v?n n?u r? The mediator l?m vi?c n?y ?? move beyond opposing public positions.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “reframed the dispute around shared needs.”",
       "passageId": "passage_c1_07"
     },
     {
@@ -556,15 +556,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "Why did The mediator make this choice?",
+      "prompt": "Why did the mediator do this?",
       "options": [
-        "move beyond opposing public positions",
+        "To move beyond opposing public positions",
         "reframed the dispute around shared needs",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "move beyond opposing public positions",
-      "explanationVi": "?o?n v?n n?u r? The mediator l?m vi?c n?y ?? move beyond opposing public positions.",
+      "answer": "To move beyond opposing public positions",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To move beyond opposing public positions.”",
       "passageId": "passage_c1_07"
     },
     {
@@ -574,15 +574,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "What action did The scholar take according to the passage?",
+      "prompt": "What did the scholar do?",
       "options": [
         "revised an influential theory",
-        "account for evidence earlier interpretations missed",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To account for evidence earlier interpretations missed",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "revised an influential theory",
-      "explanationVi": "?o?n v?n n?u r? The scholar l?m vi?c n?y ?? account for evidence earlier interpretations missed.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “revised an influential theory.”",
       "passageId": "passage_c1_08"
     },
     {
@@ -592,15 +592,15 @@
       "tags": [
         "daily"
       ],
-      "prompt": "Why did The scholar make this choice?",
+      "prompt": "Why did the scholar do this?",
       "options": [
+        "To account for evidence earlier interpretations missed",
         "revised an influential theory",
-        "account for evidence earlier interpretations missed",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "account for evidence earlier interpretations missed",
-      "explanationVi": "?o?n v?n n?u r? The scholar l?m vi?c n?y ?? account for evidence earlier interpretations missed.",
+      "answer": "To account for evidence earlier interpretations missed",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To account for evidence earlier interpretations missed.”",
       "passageId": "passage_c1_08"
     }
   ]

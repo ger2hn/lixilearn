@@ -4,42 +4,42 @@
     {
       "id": "passage_a1_01",
       "level": "a1",
-      "text": "Mia waters the plants at balcony. The choice was made because it could keep them healthy. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+      "text": "Mia waters the plants on her balcony. The goal is to keep them healthy. The task is simple. People nearby understand why it matters."
     },
     {
       "id": "passage_a1_02",
       "level": "a1",
-      "text": "Nam buys bread at bakery. The choice was made because it could make sandwiches. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+      "text": "Nam buys bread at the bakery. The goal is to make sandwiches. The task is simple. People nearby understand why it matters."
     },
     {
       "id": "passage_a1_03",
       "level": "a1",
-      "text": "Linh takes the bus at school. The choice was made because it could arrive before class. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+      "text": "Linh takes the bus on her way to school. The goal is to arrive before class. The task is simple. People nearby understand why it matters."
     },
     {
       "id": "passage_a1_04",
       "level": "a1",
-      "text": "Tom feeds his cat at kitchen. The choice was made because it could give it dinner. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+      "text": "Tom feeds his cat in the kitchen. The goal is to give it dinner. The task is simple. People nearby understand why it matters."
     },
     {
       "id": "passage_a1_05",
       "level": "a1",
-      "text": "An borrows a book at library. The choice was made because it could read at home. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+      "text": "An borrows a book at the library. The goal is to read at home. The task is simple. People nearby understand why it matters."
     },
     {
       "id": "passage_a1_06",
       "level": "a1",
-      "text": "Ben plays football at park. The choice was made because it could meet his friends. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+      "text": "Ben plays football in the park. The goal is to meet his friends. The task is simple. People nearby understand why it matters."
     },
     {
       "id": "passage_a1_07",
       "level": "a1",
-      "text": "Hoa writes a list at shop. The choice was made because it could remember the food. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+      "text": "Hoa writes a list before going shopping. The goal is to remember the food. The task is simple. People nearby understand why it matters."
     },
     {
       "id": "passage_a1_08",
       "level": "a1",
-      "text": "Mai calls her grandmother at Sunday. The choice was made because it could ask how she feels. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+      "text": "Mai calls her grandmother on Sunday. The goal is to ask how she feels. The task is simple. People nearby understand why it matters."
     }
   ],
   "questions": [
@@ -58,7 +58,7 @@
         "be"
       ],
       "answer": "is",
-      "explanationVi": "??p ?n ?is? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “is” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a1_02",
@@ -75,7 +75,7 @@
         "played"
       ],
       "answer": "play",
-      "explanationVi": "??p ?n ?play? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “play” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a1_03",
@@ -92,7 +92,7 @@
         "be"
       ],
       "answer": "are",
-      "explanationVi": "??p ?n ?are? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “are” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a1_04",
@@ -109,7 +109,7 @@
         "having"
       ],
       "answer": "had",
-      "explanationVi": "??p ?n ?had? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “had” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a1_05",
@@ -118,7 +118,7 @@
       "tags": [
         "travel"
       ],
-      "prompt": "The library is ___ the bank and the caf?.",
+      "prompt": "The library is ___ the bank and the cafe.",
       "options": [
         "between",
         "under",
@@ -126,7 +126,7 @@
         "during"
       ],
       "answer": "between",
-      "explanationVi": "??p ?n ?between? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “between” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a1_06",
@@ -143,7 +143,7 @@
         "running"
       ],
       "answer": "run",
-      "explanationVi": "??p ?n ?run? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “run” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a1_07",
@@ -160,7 +160,7 @@
         "be"
       ],
       "answer": "are",
-      "explanationVi": "??p ?n ?are? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “are” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a1_08",
@@ -177,7 +177,7 @@
         "Is"
       ],
       "answer": "Do",
-      "explanationVi": "??p ?n ?Do? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “Do” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a1_09",
@@ -194,7 +194,7 @@
         "garden"
       ],
       "answer": "library",
-      "explanationVi": "??p ?n ?library? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“library” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a1_10",
@@ -211,7 +211,7 @@
         "cook"
       ],
       "answer": "teacher",
-      "explanationVi": "??p ?n ?teacher? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“teacher” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a1_11",
@@ -228,7 +228,7 @@
         "scarf"
       ],
       "answer": "shoes",
-      "explanationVi": "??p ?n ?shoes? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“shoes” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a1_12",
@@ -237,7 +237,7 @@
       "tags": [
         "study"
       ],
-      "prompt": "What is the opposite of ?hot??",
+      "prompt": "What is the opposite of \"hot\"?",
       "options": [
         "warm",
         "cold",
@@ -245,7 +245,7 @@
         "bright"
       ],
       "answer": "cold",
-      "explanationVi": "??p ?n ?cold? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“cold” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a1_13",
@@ -262,7 +262,7 @@
         "ticket"
       ],
       "answer": "key",
-      "explanationVi": "??p ?n ?key? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“key” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a1_14",
@@ -279,7 +279,7 @@
         "snack"
       ],
       "answer": "breakfast",
-      "explanationVi": "??p ?n ?breakfast? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“breakfast” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a1_15",
@@ -296,7 +296,7 @@
         "bridge"
       ],
       "answer": "station",
-      "explanationVi": "??p ?n ?station? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“station” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a1_16",
@@ -313,7 +313,7 @@
         "high"
       ],
       "answer": "small",
-      "explanationVi": "??p ?n ?small? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“small” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a1_17",
@@ -322,15 +322,15 @@
       "tags": [
         "daily"
       ],
-      "prompt": "What action did Mia waters take according to the passage?",
+      "prompt": "What did Mia do?",
       "options": [
-        "keep them healthy",
         "waters the plants",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To keep them healthy",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "waters the plants",
-      "explanationVi": "?o?n v?n n?u r? Mia l?m vi?c n?y ?? keep them healthy.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “waters the plants.”",
       "passageId": "passage_a1_01"
     },
     {
@@ -340,15 +340,15 @@
       "tags": [
         "workplace"
       ],
-      "prompt": "Why did Mia waters make this choice?",
+      "prompt": "Why did Mia do this?",
       "options": [
-        "keep them healthy",
+        "To keep them healthy",
         "waters the plants",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "keep them healthy",
-      "explanationVi": "?o?n v?n n?u r? Mia l?m vi?c n?y ?? keep them healthy.",
+      "answer": "To keep them healthy",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To keep them healthy.”",
       "passageId": "passage_a1_01"
     },
     {
@@ -358,15 +358,15 @@
       "tags": [
         "workplace"
       ],
-      "prompt": "What action did Nam buys take according to the passage?",
+      "prompt": "What did Nam do?",
       "options": [
         "buys bread",
-        "make sandwiches",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To make sandwiches",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "buys bread",
-      "explanationVi": "?o?n v?n n?u r? Nam l?m vi?c n?y ?? make sandwiches.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “buys bread.”",
       "passageId": "passage_a1_02"
     },
     {
@@ -376,15 +376,15 @@
       "tags": [
         "study"
       ],
-      "prompt": "Why did Nam buys make this choice?",
+      "prompt": "Why did Nam do this?",
       "options": [
+        "To make sandwiches",
         "buys bread",
-        "make sandwiches",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "make sandwiches",
-      "explanationVi": "?o?n v?n n?u r? Nam l?m vi?c n?y ?? make sandwiches.",
+      "answer": "To make sandwiches",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To make sandwiches.”",
       "passageId": "passage_a1_02"
     },
     {
@@ -394,15 +394,15 @@
       "tags": [
         "study"
       ],
-      "prompt": "What action did Linh takes take according to the passage?",
+      "prompt": "What did Linh do?",
       "options": [
-        "arrive before class",
         "takes the bus",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To school",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "takes the bus",
-      "explanationVi": "?o?n v?n n?u r? Linh l?m vi?c n?y ?? arrive before class.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “takes the bus.”",
       "passageId": "passage_a1_03"
     },
     {
@@ -412,15 +412,15 @@
       "tags": [
         "travel"
       ],
-      "prompt": "Why did Linh takes make this choice?",
+      "prompt": "Why did Linh do this?",
       "options": [
-        "arrive before class",
+        "To arrive before class",
         "takes the bus",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "arrive before class",
-      "explanationVi": "?o?n v?n n?u r? Linh l?m vi?c n?y ?? arrive before class.",
+      "answer": "To arrive before class",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To arrive before class.”",
       "passageId": "passage_a1_03"
     },
     {
@@ -430,15 +430,15 @@
       "tags": [
         "travel"
       ],
-      "prompt": "What action did Tom feeds take according to the passage?",
+      "prompt": "What did Tom do?",
       "options": [
         "feeds his cat",
-        "give it dinner",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To give it dinner",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "feeds his cat",
-      "explanationVi": "?o?n v?n n?u r? Tom l?m vi?c n?y ?? give it dinner.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “feeds his cat.”",
       "passageId": "passage_a1_04"
     },
     {
@@ -448,15 +448,15 @@
       "tags": [
         "exam"
       ],
-      "prompt": "Why did Tom feeds make this choice?",
+      "prompt": "Why did Tom do this?",
       "options": [
+        "To give it dinner",
         "feeds his cat",
-        "give it dinner",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "give it dinner",
-      "explanationVi": "?o?n v?n n?u r? Tom l?m vi?c n?y ?? give it dinner.",
+      "answer": "To give it dinner",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To give it dinner.”",
       "passageId": "passage_a1_04"
     },
     {
@@ -466,15 +466,15 @@
       "tags": [
         "exam"
       ],
-      "prompt": "What action did An borrows take according to the passage?",
+      "prompt": "What did An do?",
       "options": [
-        "read at home",
         "borrows a book",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To read at home",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "borrows a book",
-      "explanationVi": "?o?n v?n n?u r? An l?m vi?c n?y ?? read at home.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “borrows a book.”",
       "passageId": "passage_a1_05"
     },
     {
@@ -484,15 +484,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "Why did An borrows make this choice?",
+      "prompt": "Why did An do this?",
       "options": [
-        "read at home",
+        "To read at home",
         "borrows a book",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "read at home",
-      "explanationVi": "?o?n v?n n?u r? An l?m vi?c n?y ?? read at home.",
+      "answer": "To read at home",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To read at home.”",
       "passageId": "passage_a1_05"
     },
     {
@@ -502,15 +502,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "What action did Ben plays take according to the passage?",
+      "prompt": "What did Ben do?",
       "options": [
         "plays football",
-        "meet his friends",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To meet his friends",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "plays football",
-      "explanationVi": "?o?n v?n n?u r? Ben l?m vi?c n?y ?? meet his friends.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “plays football.”",
       "passageId": "passage_a1_06"
     },
     {
@@ -520,15 +520,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "Why did Ben plays make this choice?",
+      "prompt": "Why did Ben do this?",
       "options": [
+        "To meet his friends",
         "plays football",
-        "meet his friends",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "meet his friends",
-      "explanationVi": "?o?n v?n n?u r? Ben l?m vi?c n?y ?? meet his friends.",
+      "answer": "To meet his friends",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To meet his friends.”",
       "passageId": "passage_a1_06"
     },
     {
@@ -538,15 +538,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "What action did Hoa writes take according to the passage?",
+      "prompt": "What did Hoa do?",
       "options": [
-        "remember the food",
         "writes a list",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To remember the food",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "writes a list",
-      "explanationVi": "?o?n v?n n?u r? Hoa l?m vi?c n?y ?? remember the food.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “writes a list.”",
       "passageId": "passage_a1_07"
     },
     {
@@ -556,15 +556,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "Why did Hoa writes make this choice?",
+      "prompt": "Why did Hoa do this?",
       "options": [
-        "remember the food",
+        "To remember the food",
         "writes a list",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "remember the food",
-      "explanationVi": "?o?n v?n n?u r? Hoa l?m vi?c n?y ?? remember the food.",
+      "answer": "To remember the food",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To remember the food.”",
       "passageId": "passage_a1_07"
     },
     {
@@ -574,15 +574,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "What action did Mai calls take according to the passage?",
+      "prompt": "What did Mai do?",
       "options": [
         "calls her grandmother",
-        "ask how she feels",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To ask how she feels",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "calls her grandmother",
-      "explanationVi": "?o?n v?n n?u r? Mai l?m vi?c n?y ?? ask how she feels.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “calls her grandmother.”",
       "passageId": "passage_a1_08"
     },
     {
@@ -592,15 +592,15 @@
       "tags": [
         "daily"
       ],
-      "prompt": "Why did Mai calls make this choice?",
+      "prompt": "Why did Mai do this?",
       "options": [
+        "To ask how she feels",
         "calls her grandmother",
-        "ask how she feels",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "ask how she feels",
-      "explanationVi": "?o?n v?n n?u r? Mai l?m vi?c n?y ?? ask how she feels.",
+      "answer": "To ask how she feels",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To ask how she feels.”",
       "passageId": "passage_a1_08"
     }
   ]

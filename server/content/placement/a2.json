@@ -4,42 +4,42 @@
     {
       "id": "passage_a2_01",
       "level": "a2",
-      "text": "Sara missed her usual bus at rainy morning. The choice was made because it could arrived later than planned. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+      "text": "Sara missed her usual bus on a rainy morning. This allows sara to avoid arriving later than planned. Before starting, sara checked the details. Later, sara told a friend what worked and what might change next time."
     },
     {
       "id": "passage_a2_02",
       "level": "a2",
-      "text": "Omar compares prices online at new backpack. The choice was made because it could choose a good value. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+      "text": "Omar compares prices online before buying a new backpack. This allows omar to choose a good value. Before starting, omar checked the details. Later, omar told a friend what worked and what might change next time."
     },
     {
       "id": "passage_a2_03",
       "level": "a2",
-      "text": "Nhi practises piano daily at music exam. The choice was made because it could remember difficult pieces. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+      "text": "Nhi practises piano daily before her music exam. This allows nhi to remember difficult pieces. Before starting, nhi checked the details. Later, nhi told a friend what worked and what might change next time."
     },
     {
       "id": "passage_a2_04",
       "level": "a2",
-      "text": "Jack packs fruit and water at long walk. The choice was made because it could stay energetic. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+      "text": "Jack packs fruit and water before a long walk. This allows jack to stay energetic. Before starting, jack checked the details. Later, jack told a friend what worked and what might change next time."
     },
     {
       "id": "passage_a2_05",
       "level": "a2",
-      "text": "Lan asks the librarian at history project. The choice was made because it could find useful books. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+      "text": "Lan asks the librarian for a history project. This allows lan to find useful books. Before starting, lan checked the details. Later, lan told a friend what worked and what might change next time."
     },
     {
       "id": "passage_a2_06",
       "level": "a2",
-      "text": "Eli checks the map at unfamiliar town. The choice was made because it could avoid getting lost. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+      "text": "Eli checks the map in an unfamiliar town. This allows eli to avoid getting lost. Before starting, eli checked the details. Later, eli told a friend what worked and what might change next time."
     },
     {
       "id": "passage_a2_07",
       "level": "a2",
-      "text": "Vy saves a little money at monthly allowance. The choice was made because it could buy a camera. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+      "text": "Vy saves a little money from her monthly allowance. This allows vy to buy a camera. Before starting, vy checked the details. Later, vy told a friend what worked and what might change next time."
     },
     {
       "id": "passage_a2_08",
       "level": "a2",
-      "text": "Alex learns a few phrases at trip abroad. The choice was made because it could speak politely. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+      "text": "Alex learns a few phrases before a trip abroad. This allows alex to speak politely. Before starting, alex checked the details. Later, alex told a friend what worked and what might change next time."
     }
   ],
   "questions": [
@@ -58,7 +58,7 @@
         "are going"
       ],
       "answer": "went",
-      "explanationVi": "??p ?n ?went? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “went” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a2_02",
@@ -75,7 +75,7 @@
         "has cooked"
       ],
       "answer": "was cooking",
-      "explanationVi": "??p ?n ?was cooking? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “was cooking” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a2_03",
@@ -92,7 +92,7 @@
         "from"
       ],
       "answer": "since",
-      "explanationVi": "??p ?n ?since? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “since” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a2_04",
@@ -101,7 +101,7 @@
       "tags": [
         "study"
       ],
-      "prompt": "There isn?t ___ milk left.",
+      "prompt": "There isn't ___ milk left.",
       "options": [
         "many",
         "a few",
@@ -109,7 +109,7 @@
         "several"
       ],
       "answer": "much",
-      "explanationVi": "??p ?n ?much? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “much” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a2_05",
@@ -126,7 +126,7 @@
         "would stay"
       ],
       "answer": "will stay",
-      "explanationVi": "??p ?n ?will stay? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “will stay” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a2_06",
@@ -143,7 +143,7 @@
         "more heavy"
       ],
       "answer": "heavier",
-      "explanationVi": "??p ?n ?heavier? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “heavier” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a2_07",
@@ -156,11 +156,11 @@
       "options": [
         "should",
         "might not",
-        "couldn?t",
+        "couldn't",
         "would"
       ],
       "answer": "should",
-      "explanationVi": "??p ?n ?should? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “should” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a2_08",
@@ -177,7 +177,7 @@
         "by"
       ],
       "answer": "at",
-      "explanationVi": "??p ?n ?at? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "Đáp án “at” phù hợp với cấu trúc và ngữ cảnh của câu."
     },
     {
       "id": "pb_a2_09",
@@ -186,7 +186,7 @@
       "tags": [
         "general"
       ],
-      "prompt": "A ?receipt? shows ___.",
+      "prompt": "A \"receipt\" shows ___.",
       "options": [
         "what you paid for",
         "the weather",
@@ -194,7 +194,7 @@
         "a recipe"
       ],
       "answer": "what you paid for",
-      "explanationVi": "??p ?n ?what you paid for? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“what you paid for” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a2_10",
@@ -203,7 +203,7 @@
       "tags": [
         "daily"
       ],
-      "prompt": "If a shop is ?crowded?, it has ___.",
+      "prompt": "If a shop is \"crowded\", it has ___.",
       "options": [
         "many people",
         "low prices",
@@ -211,7 +211,7 @@
         "little light"
       ],
       "answer": "many people",
-      "explanationVi": "??p ?n ?many people? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“many people” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a2_11",
@@ -220,7 +220,7 @@
       "tags": [
         "workplace"
       ],
-      "prompt": "A ?borrowed? book should be ___.",
+      "prompt": "A \"borrowed\" book should be ___.",
       "options": [
         "returned",
         "painted",
@@ -228,7 +228,7 @@
         "broken"
       ],
       "answer": "returned",
-      "explanationVi": "??p ?n ?returned? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“returned” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a2_12",
@@ -237,7 +237,7 @@
       "tags": [
         "study"
       ],
-      "prompt": "A ?journey? is a trip from one ___ to another.",
+      "prompt": "A \"journey\" is a trip from one ___ to another.",
       "options": [
         "place",
         "meal",
@@ -245,7 +245,7 @@
         "season"
       ],
       "answer": "place",
-      "explanationVi": "??p ?n ?place? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“place” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a2_13",
@@ -254,7 +254,7 @@
       "tags": [
         "travel"
       ],
-      "prompt": "If you ?repair? a bike, you ___.",
+      "prompt": "If you \"repair\" a bike, you ___.",
       "options": [
         "fix it",
         "rent it",
@@ -262,7 +262,7 @@
         "clean the road"
       ],
       "answer": "fix it",
-      "explanationVi": "??p ?n ?fix it? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“fix it” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a2_14",
@@ -271,7 +271,7 @@
       "tags": [
         "exam"
       ],
-      "prompt": "A ?schedule? tells you ___.",
+      "prompt": "A \"schedule\" tells you ___.",
       "options": [
         "when things happen",
         "how tall things are",
@@ -279,7 +279,7 @@
         "what food tastes like"
       ],
       "answer": "when things happen",
-      "explanationVi": "??p ?n ?when things happen? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“when things happen” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a2_15",
@@ -288,7 +288,7 @@
       "tags": [
         "general"
       ],
-      "prompt": "A ?quiet? room makes little ___.",
+      "prompt": "A \"quiet\" room makes little ___.",
       "options": [
         "noise",
         "space",
@@ -296,7 +296,7 @@
         "heat"
       ],
       "answer": "noise",
-      "explanationVi": "??p ?n ?noise? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“noise” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a2_16",
@@ -305,7 +305,7 @@
       "tags": [
         "general"
       ],
-      "prompt": "To ?invite? someone is to ask them to ___.",
+      "prompt": "To \"invite\" someone is to ask them to ___.",
       "options": [
         "come",
         "leave forever",
@@ -313,7 +313,7 @@
         "give directions"
       ],
       "answer": "come",
-      "explanationVi": "??p ?n ?come? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u."
+      "explanationVi": "“come” là lựa chọn đúng theo nghĩa được hỏi trong câu."
     },
     {
       "id": "pb_a2_17",
@@ -322,15 +322,15 @@
       "tags": [
         "daily"
       ],
-      "prompt": "What action did Sara missed take according to the passage?",
+      "prompt": "What did Sara do?",
       "options": [
-        "arrived later than planned",
         "missed her usual bus",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To avoid arriving later than planned",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "missed her usual bus",
-      "explanationVi": "?o?n v?n n?u r? Sara l?m vi?c n?y ?? arrived later than planned.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “missed her usual bus.”",
       "passageId": "passage_a2_01"
     },
     {
@@ -340,15 +340,15 @@
       "tags": [
         "workplace"
       ],
-      "prompt": "Why did Sara missed make this choice?",
+      "prompt": "Why did Sara do this?",
       "options": [
-        "arrived later than planned",
+        "To avoid arriving later than planned",
         "missed her usual bus",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "arrived later than planned",
-      "explanationVi": "?o?n v?n n?u r? Sara l?m vi?c n?y ?? arrived later than planned.",
+      "answer": "To avoid arriving later than planned",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To avoid arriving later than planned.”",
       "passageId": "passage_a2_01"
     },
     {
@@ -358,15 +358,15 @@
       "tags": [
         "workplace"
       ],
-      "prompt": "What action did Omar compares take according to the passage?",
+      "prompt": "What did Omar do?",
       "options": [
         "compares prices online",
-        "choose a good value",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To choose a good value",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "compares prices online",
-      "explanationVi": "?o?n v?n n?u r? Omar l?m vi?c n?y ?? choose a good value.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “compares prices online.”",
       "passageId": "passage_a2_02"
     },
     {
@@ -376,15 +376,15 @@
       "tags": [
         "study"
       ],
-      "prompt": "Why did Omar compares make this choice?",
+      "prompt": "Why did Omar do this?",
       "options": [
+        "To choose a good value",
         "compares prices online",
-        "choose a good value",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "choose a good value",
-      "explanationVi": "?o?n v?n n?u r? Omar l?m vi?c n?y ?? choose a good value.",
+      "answer": "To choose a good value",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To choose a good value.”",
       "passageId": "passage_a2_02"
     },
     {
@@ -394,15 +394,15 @@
       "tags": [
         "study"
       ],
-      "prompt": "What action did Nhi practises take according to the passage?",
+      "prompt": "What did Nhi do?",
       "options": [
-        "remember difficult pieces",
         "practises piano daily",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To remember difficult pieces",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "practises piano daily",
-      "explanationVi": "?o?n v?n n?u r? Nhi l?m vi?c n?y ?? remember difficult pieces.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “practises piano daily.”",
       "passageId": "passage_a2_03"
     },
     {
@@ -412,15 +412,15 @@
       "tags": [
         "travel"
       ],
-      "prompt": "Why did Nhi practises make this choice?",
+      "prompt": "Why did Nhi do this?",
       "options": [
-        "remember difficult pieces",
+        "To remember difficult pieces",
         "practises piano daily",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "remember difficult pieces",
-      "explanationVi": "?o?n v?n n?u r? Nhi l?m vi?c n?y ?? remember difficult pieces.",
+      "answer": "To remember difficult pieces",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To remember difficult pieces.”",
       "passageId": "passage_a2_03"
     },
     {
@@ -430,15 +430,15 @@
       "tags": [
         "travel"
       ],
-      "prompt": "What action did Jack packs take according to the passage?",
+      "prompt": "What did Jack do?",
       "options": [
         "packs fruit and water",
-        "stay energetic",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To stay energetic",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "packs fruit and water",
-      "explanationVi": "?o?n v?n n?u r? Jack l?m vi?c n?y ?? stay energetic.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “packs fruit and water.”",
       "passageId": "passage_a2_04"
     },
     {
@@ -448,15 +448,15 @@
       "tags": [
         "exam"
       ],
-      "prompt": "Why did Jack packs make this choice?",
+      "prompt": "Why did Jack do this?",
       "options": [
+        "To stay energetic",
         "packs fruit and water",
-        "stay energetic",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "stay energetic",
-      "explanationVi": "?o?n v?n n?u r? Jack l?m vi?c n?y ?? stay energetic.",
+      "answer": "To stay energetic",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To stay energetic.”",
       "passageId": "passage_a2_04"
     },
     {
@@ -466,15 +466,15 @@
       "tags": [
         "exam"
       ],
-      "prompt": "What action did Lan asks take according to the passage?",
+      "prompt": "What did Lan do?",
       "options": [
-        "find useful books",
         "asks the librarian",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To find useful books",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "asks the librarian",
-      "explanationVi": "?o?n v?n n?u r? Lan l?m vi?c n?y ?? find useful books.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “asks the librarian.”",
       "passageId": "passage_a2_05"
     },
     {
@@ -484,15 +484,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "Why did Lan asks make this choice?",
+      "prompt": "Why did Lan do this?",
       "options": [
-        "find useful books",
+        "To find useful books",
         "asks the librarian",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "find useful books",
-      "explanationVi": "?o?n v?n n?u r? Lan l?m vi?c n?y ?? find useful books.",
+      "answer": "To find useful books",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To find useful books.”",
       "passageId": "passage_a2_05"
     },
     {
@@ -502,15 +502,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "What action did Eli checks take according to the passage?",
+      "prompt": "What did Eli do?",
       "options": [
         "checks the map",
-        "avoid getting lost",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To avoid getting lost",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "checks the map",
-      "explanationVi": "?o?n v?n n?u r? Eli l?m vi?c n?y ?? avoid getting lost.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “checks the map.”",
       "passageId": "passage_a2_06"
     },
     {
@@ -520,15 +520,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "Why did Eli checks make this choice?",
+      "prompt": "Why did Eli do this?",
       "options": [
+        "To avoid getting lost",
         "checks the map",
-        "avoid getting lost",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "avoid getting lost",
-      "explanationVi": "?o?n v?n n?u r? Eli l?m vi?c n?y ?? avoid getting lost.",
+      "answer": "To avoid getting lost",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To avoid getting lost.”",
       "passageId": "passage_a2_06"
     },
     {
@@ -538,15 +538,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "What action did Vy saves take according to the passage?",
+      "prompt": "What did Vy do?",
       "options": [
-        "buy a camera",
         "saves a little money",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To buy a camera",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "saves a little money",
-      "explanationVi": "?o?n v?n n?u r? Vy l?m vi?c n?y ?? buy a camera.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “saves a little money.”",
       "passageId": "passage_a2_07"
     },
     {
@@ -556,15 +556,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "Why did Vy saves make this choice?",
+      "prompt": "Why did Vy do this?",
       "options": [
-        "buy a camera",
+        "To buy a camera",
         "saves a little money",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "buy a camera",
-      "explanationVi": "?o?n v?n n?u r? Vy l?m vi?c n?y ?? buy a camera.",
+      "answer": "To buy a camera",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To buy a camera.”",
       "passageId": "passage_a2_07"
     },
     {
@@ -574,15 +574,15 @@
       "tags": [
         "general"
       ],
-      "prompt": "What action did Alex learns take according to the passage?",
+      "prompt": "What did Alex do?",
       "options": [
         "learns a few phrases",
-        "speak politely",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To speak politely",
+        "They changed the plan",
+        "They stopped the activity"
       ],
       "answer": "learns a few phrases",
-      "explanationVi": "?o?n v?n n?u r? Alex l?m vi?c n?y ?? speak politely.",
+      "explanationVi": "Thông tin này có trong đoạn văn: “learns a few phrases.”",
       "passageId": "passage_a2_08"
     },
     {
@@ -592,15 +592,15 @@
       "tags": [
         "daily"
       ],
-      "prompt": "Why did Alex learns make this choice?",
+      "prompt": "Why did Alex do this?",
       "options": [
+        "To speak politely",
         "learns a few phrases",
-        "speak politely",
-        "avoid making any changes",
-        "save time for an unrelated task"
+        "To use a more expensive method",
+        "To follow an unrelated suggestion"
       ],
-      "answer": "speak politely",
-      "explanationVi": "?o?n v?n n?u r? Alex l?m vi?c n?y ?? speak politely.",
+      "answer": "To speak politely",
+      "explanationVi": "Thông tin này có trong đoạn văn: “To speak politely.”",
       "passageId": "passage_a2_08"
     }
   ]
