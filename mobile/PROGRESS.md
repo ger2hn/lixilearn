@@ -227,3 +227,8 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Roadmap, chat and session deletes update the visible state immediately or return directly to the refreshed list; success/failure feedback is shown in Vietnamese, with rollback for roadmap/chat failures.
 - [x] Added confirmation action tests. Verified TypeScript and Jest after this step.
 - [ ] Manual web and native dialog/deletion verification remains pending.
+
+## Part M: stop onboarding route redirect loops (2026-12-08)
+- [x] Added route-redirect decision helper and refs so auth/onboarding effects only request a redirect once until the route changes; added helper tests.
+- [ ] Verify skip-placement and completed-placement navigation on a device/log; run mobile TypeScript and Jest.
+- [ ] Investigate/update any additional effect-driven navigation risk found during audit.

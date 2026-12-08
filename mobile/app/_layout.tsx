@@ -7,7 +7,7 @@ import { router, Stack, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as Notifications from "expo-notifications";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   LogBox,
@@ -19,7 +19,7 @@ import {
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { theme } from "@/constants/theme";
 import { api, isMockMode } from "@/services/api";
-import { isOnboardingComplete, resolveOnboardingDestination, type OnboardingGateState } from "@/services/onboarding";
+import { isOnboardingComplete, resolveOnboardingDestination, shouldRunRouteRedirect, type OnboardingGateState } from "@/services/onboarding";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
 import { getAuthRequestErrorMessage } from "@/services/auth-request";
@@ -54,6 +54,14 @@ export default function RootLayout() {
   const [onboardingState, setOnboardingState] = useState<OnboardingGateState>("loading");
   const [onboardingUid, setOnboardingUid] = useState<string | null>(null);
   const [onboardingRetry, setOnboardingRetry] = useState(0);
+  const lastAuthRedirect = useRef<string | null>(null);
+  const lastOnboardingRedirect = useRef<string | null>(null);
+  const currentRoute = segments.join("/");
+
+  useEffect(() => {
+    if (currentRoute === lastAuthRedirect.current) lastAuthRedirect.current = null;
+    if (currentRoute === "onboarding") lastOnboardingRedirect.current = null;
+  }, [currentRoute]);
 
   useEffect(() => {
     if (loaded) {
@@ -94,11 +102,19 @@ export default function RootLayout() {
     }
 
     if (isMockMode && isAuthRoute) {
-      router.replace("/(tabs)");
+      if (shouldRunRouteRedirect(currentRoute, "(tabs)", lastAuthRedirect.current)) {
+        lastAuthRedirect.current = "(tabs)";
+        router.replace("/(tabs)");
+      }
     } else if (!isMockMode && !authUser && !isAuthRoute) {
-      router.replace("/(auth)/login");
+      if (shouldRunRouteRedirect(currentRoute, "(auth)/login", lastAuthRedirect.current)) {
+        lastAuthRedirect.current = "(auth)/login";
+        router.replace("/(auth)/login");
+      }
+    } else {
+      lastAuthRedirect.current = null;
     }
-  }, [authReady, authUser, isAuthRoute, loaded]);
+  }, [authReady, authUser, currentRoute, isAuthRoute, loaded]);
 
   useEffect(() => {
     if (!loaded || !authReady || isAuthRoute || isOnboardingRoute) return;
@@ -114,12 +130,16 @@ export default function RootLayout() {
       if (!active) return;
       const next = isOnboardingComplete(profile) ? "complete" : "incomplete";
       setOnboardingState(next);
-      if (resolveOnboardingDestination(next) === "/onboarding") router.replace("/onboarding");
+      const target = resolveOnboardingDestination(next);
+      if (target === "/onboarding" && shouldRunRouteRedirect(currentRoute, "onboarding", lastOnboardingRedirect.current)) {
+        lastOnboardingRedirect.current = "onboarding";
+        router.replace("/onboarding");
+      }
     }).catch(() => {
       if (active) setOnboardingState("error");
     });
     return () => { active = false; };
-  }, [authReady, authUser, isAuthRoute, isOnboardingRoute, loaded, onboardingRetry]);
+  }, [authReady, authUser, currentRoute, isAuthRoute, isOnboardingRoute, loaded, onboardingRetry]);
 
   if (!loaded) {
     return null;

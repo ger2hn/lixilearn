@@ -8,6 +8,14 @@ export const isOnboardingComplete = (profile: UserProfile | null | undefined): b
 export type OnboardingGateState = "registered" | "loading" | "error" | "complete" | "incomplete";
 export type OnboardingDestination = "loading" | "retry" | "/onboarding" | "/(tabs)";
 
+export function shouldRunRouteRedirect(
+  currentRoute: string,
+  targetRoute: string,
+  lastRedirect: string | null,
+): boolean {
+  return currentRoute !== targetRoute && lastRedirect !== targetRoute;
+}
+
 export function resolveOnboardingDestination(state: OnboardingGateState): OnboardingDestination {
   if (state === "loading") return "loading";
   if (state === "error") return "retry";

@@ -1,6 +1,6 @@
 import type { PlacementQuestion, PlacementResult, UserProfile } from "@/services/api";
 import type { VocabularyWord } from "@/types/vocabulary";
-import { buildVocabularyTopics, isOnboardingComplete, resolveOnboardingDestination, summarizePlacementResult } from "@/services/onboarding";
+import { buildVocabularyTopics, isOnboardingComplete, resolveOnboardingDestination, shouldRunRouteRedirect, summarizePlacementResult } from "@/services/onboarding";
 
 describe("onboarding helpers", () => {
   it.each([
@@ -17,6 +17,13 @@ describe("onboarding helpers", () => {
     expect(isOnboardingComplete({} as UserProfile)).toBe(false);
     expect(isOnboardingComplete({ onboarding: { completed: false } } as UserProfile)).toBe(false);
     expect(isOnboardingComplete({ onboarding: { completed: true } } as UserProfile)).toBe(true);
+  });
+
+  it("only redirects when the destination changes and the current route has not reached it", () => {
+    expect(shouldRunRouteRedirect("(tabs)", "onboarding", null)).toBe(true);
+    expect(shouldRunRouteRedirect("(tabs)", "onboarding", "onboarding")).toBe(false);
+    expect(shouldRunRouteRedirect("onboarding", "onboarding", null)).toBe(false);
+    expect(shouldRunRouteRedirect("onboarding", "(tabs)", "onboarding")).toBe(true);
   });
 
   it("builds bounded vocabulary topic refs grouped by letter and assigned level", () => {
