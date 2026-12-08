@@ -242,7 +242,6 @@ export default function TimerScreen() {
           weeklyProgress={weeklyProgress}
           onCompleteLesson={simulateCompletedLesson}
         />
-        {Platform.OS === "web" ? <Text style={styles.sectionTitle}>{strings.timer.webNote}</Text> : null}
         {remindersLoaded && !remindersSynced ? <Text style={styles.sectionTitle}>{strings.timer.remindersUnsynced}</Text> : null}
         {operationNotice ? <Text style={styles.sectionTitle}>{operationNotice}</Text> : null}
 

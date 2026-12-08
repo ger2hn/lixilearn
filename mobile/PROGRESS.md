@@ -253,3 +253,7 @@ Cập nhật lần cuối: 2026-12-08 bởi Codex   Nhánh: feat/integration
 - [x] Login không tự điều hướng sau sign-in. Root chờ `/me` và chọn một đích; Register giữ chuyển thẳng onboarding nhưng dùng cùng `getPostAuthDestination`. Redirect guard và trạng thái/ref theo dõi được reset khi UID thay đổi, gồm đăng xuất.
 - [x] Test mô phỏng đăng xuất, tài khoản mới, tài khoản cũ hoàn tất onboarding và tài khoản chưa hoàn tất; mỗi luồng có đúng một quyết định điều hướng. `npx.cmd tsc --noEmit` pass; test onboarding 22/22 pass.
 - [ ] Chưa chạy trên điện thoại thật; crash nội bộ React Navigation chưa tái hiện trực tiếp trong Jest.
+
+## Part P: bỏ ghi chú nhắc nhở trên web (2026-12-08)
+- [x] Gỡ dòng nhắc “chỉ hoạt động trên điện thoại” khỏi màn Timer web và xóa chuỗi đã không còn dùng; web vẫn không lên lịch notification.
+- [ ] Kiểm tra web cuối phiên.
