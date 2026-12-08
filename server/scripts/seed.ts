@@ -40,13 +40,15 @@ async function main(): Promise<void> {
     "../src/services/seed.service.js"
   );
   await seedContentPackages(packages);
+  const { seedPlacementBank } = await import("../src/services/placement-bank.js");
+  const placementCount = await seedPlacementBank();
 
   const questionCount = packages.reduce(
     (total, contentPackage) => total + contentPackage.questions.length,
     0,
   );
   console.log(
-    `Seeded ${packages.length} lessons and ${questionCount} questions idempotently.`,
+    `Seeded ${packages.length} lessons, ${questionCount} grammar questions, and ${placementCount} placement questions idempotently.`,
   );
 }
 

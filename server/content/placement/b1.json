@@ -1,0 +1,623 @@
+{
+  "level": "b1",
+  "passages": [
+    {
+      "id": "passage_b1_01",
+      "level": "b1",
+      "text": "Asha kept a reading journal at language course. The choice was made because it could notice new expressions. Before deciding, she considered several options and asked people with relevant experience for advice. The experience taught her that small, consistent actions can lead to useful long-term changes."
+    },
+    {
+      "id": "passage_b1_02",
+      "level": "b1",
+      "text": "The town council added a protected cycle lane at busy road. The choice was made because it could make cycling safer. Before deciding, she considered several options and asked people with relevant experience for advice. The experience taught her that small, consistent actions can lead to useful long-term changes."
+    },
+    {
+      "id": "passage_b1_03",
+      "level": "b1",
+      "text": "Ravi tested two study schedules at exam month. The choice was made because it could use short focused sessions. Before deciding, she considered several options and asked people with relevant experience for advice. The experience taught her that small, consistent actions can lead to useful long-term changes."
+    },
+    {
+      "id": "passage_b1_04",
+      "level": "b1",
+      "text": "A bakery donates unsold bread at nearby shelter. The choice was made because it could reduce food waste. Before deciding, she considered several options and asked people with relevant experience for advice. The experience taught her that small, consistent actions can lead to useful long-term changes."
+    },
+    {
+      "id": "passage_b1_05",
+      "level": "b1",
+      "text": "Marta interviewed older residents at local project. The choice was made because it could record community memories. Before deciding, she considered several options and asked people with relevant experience for advice. The experience taught her that small, consistent actions can lead to useful long-term changes."
+    },
+    {
+      "id": "passage_b1_06",
+      "level": "b1",
+      "text": "A small team shares weekly progress at remote office. The choice was made because it could spot delays early. Before deciding, she considered several options and asked people with relevant experience for advice. The experience taught her that small, consistent actions can lead to useful long-term changes."
+    },
+    {
+      "id": "passage_b1_07",
+      "level": "b1",
+      "text": "Jon reused rainwater at vegetable garden. The choice was made because it could save water in dry weeks. Before deciding, she considered several options and asked people with relevant experience for advice. The experience taught her that small, consistent actions can lead to useful long-term changes."
+    },
+    {
+      "id": "passage_b1_08",
+      "level": "b1",
+      "text": "A museum offers evening tours at summer season. The choice was made because it could welcome people after work. Before deciding, she considered several options and asked people with relevant experience for advice. The experience taught her that small, consistent actions can lead to useful long-term changes."
+    }
+  ],
+  "questions": [
+    {
+      "id": "pb_b1_01",
+      "level": "b1",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "By the time we arrived, the film ___.",
+      "options": [
+        "starts",
+        "has started",
+        "had started",
+        "was starting"
+      ],
+      "answer": "had started",
+      "explanationVi": "??p ?n ?had started? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_02",
+      "level": "b1",
+      "skill": "grammar",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "If I ___ more time, I would join the course.",
+      "options": [
+        "have",
+        "had",
+        "will have",
+        "am having"
+      ],
+      "answer": "had",
+      "explanationVi": "??p ?n ?had? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_03",
+      "level": "b1",
+      "skill": "grammar",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "The old bridge ___ last year.",
+      "options": [
+        "repaired",
+        "was repaired",
+        "has repairing",
+        "is repair"
+      ],
+      "answer": "was repaired",
+      "explanationVi": "??p ?n ?was repaired? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_04",
+      "level": "b1",
+      "skill": "grammar",
+      "tags": [
+        "study"
+      ],
+      "prompt": "She has worked here ___ five years.",
+      "options": [
+        "since",
+        "for",
+        "during",
+        "from"
+      ],
+      "answer": "for",
+      "explanationVi": "??p ?n ?for? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_05",
+      "level": "b1",
+      "skill": "grammar",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "I enjoy ___ new recipes at weekends.",
+      "options": [
+        "try",
+        "to trying",
+        "trying",
+        "tried"
+      ],
+      "answer": "trying",
+      "explanationVi": "??p ?n ?trying? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_06",
+      "level": "b1",
+      "skill": "grammar",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "The man ___ lives next door is a doctor.",
+      "options": [
+        "which",
+        "whose",
+        "who",
+        "where"
+      ],
+      "answer": "who",
+      "explanationVi": "??p ?n ?who? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_07",
+      "level": "b1",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "You ___ tell anyone; it is confidential.",
+      "options": [
+        "mustn?t",
+        "don?t have",
+        "could",
+        "would"
+      ],
+      "answer": "mustn?t",
+      "explanationVi": "??p ?n ?mustn?t? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_08",
+      "level": "b1",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Although ___ tired, he finished the report.",
+      "options": [
+        "feel",
+        "feeling",
+        "felt",
+        "to feel"
+      ],
+      "answer": "feeling",
+      "explanationVi": "??p ?n ?feeling? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_09",
+      "level": "b1",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "A ?deadline? is the latest time to ___.",
+      "options": [
+        "finish something",
+        "start a holiday",
+        "buy a ticket",
+        "meet a stranger"
+      ],
+      "answer": "finish something",
+      "explanationVi": "??p ?n ?finish something? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_10",
+      "level": "b1",
+      "skill": "vocab",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "If evidence is ?reliable?, it can be ___.",
+      "options": [
+        "trusted",
+        "ignored",
+        "borrowed",
+        "repaired"
+      ],
+      "answer": "trusted",
+      "explanationVi": "??p ?n ?trusted? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_11",
+      "level": "b1",
+      "skill": "vocab",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "To ?postpone? a meeting is to ___ it.",
+      "options": [
+        "delay",
+        "cancel forever",
+        "advertise",
+        "attend"
+      ],
+      "answer": "delay",
+      "explanationVi": "??p ?n ?delay? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_12",
+      "level": "b1",
+      "skill": "vocab",
+      "tags": [
+        "study"
+      ],
+      "prompt": "A ?neighbourhood? is an area where people ___.",
+      "options": [
+        "live",
+        "compete",
+        "travel abroad",
+        "study biology"
+      ],
+      "answer": "live",
+      "explanationVi": "??p ?n ?live? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_13",
+      "level": "b1",
+      "skill": "vocab",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "If a task is ?challenging?, it is ___.",
+      "options": [
+        "difficult but possible",
+        "already finished",
+        "very ordinary",
+        "unnecessary"
+      ],
+      "answer": "difficult but possible",
+      "explanationVi": "??p ?n ?difficult but possible? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_14",
+      "level": "b1",
+      "skill": "vocab",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "A ?benefit? is an ___.",
+      "options": [
+        "advantage",
+        "argument",
+        "appointment",
+        "accident"
+      ],
+      "answer": "advantage",
+      "explanationVi": "??p ?n ?advantage? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_15",
+      "level": "b1",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "To ?recommend? a book is to say it is ___.",
+      "options": [
+        "worth reading",
+        "hard to find",
+        "already sold",
+        "too expensive"
+      ],
+      "answer": "worth reading",
+      "explanationVi": "??p ?n ?worth reading? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_16",
+      "level": "b1",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "A ?solution? is an answer to a ___.",
+      "options": [
+        "problem",
+        "celebration",
+        "journey",
+        "habit"
+      ],
+      "answer": "problem",
+      "explanationVi": "??p ?n ?problem? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b1_17",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "What action did Asha kept take according to the passage?",
+      "options": [
+        "notice new expressions",
+        "kept a reading journal",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "kept a reading journal",
+      "explanationVi": "?o?n v?n n?u r? Asha l?m vi?c n?y ?? notice new expressions.",
+      "passageId": "passage_b1_01"
+    },
+    {
+      "id": "pb_b1_18",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "Why did Asha kept make this choice?",
+      "options": [
+        "notice new expressions",
+        "kept a reading journal",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "notice new expressions",
+      "explanationVi": "?o?n v?n n?u r? Asha l?m vi?c n?y ?? notice new expressions.",
+      "passageId": "passage_b1_01"
+    },
+    {
+      "id": "pb_b1_19",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "What action did The town take according to the passage?",
+      "options": [
+        "added a protected cycle lane",
+        "make cycling safer",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "added a protected cycle lane",
+      "explanationVi": "?o?n v?n n?u r? The town council l?m vi?c n?y ?? make cycling safer.",
+      "passageId": "passage_b1_02"
+    },
+    {
+      "id": "pb_b1_20",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "study"
+      ],
+      "prompt": "Why did The town make this choice?",
+      "options": [
+        "added a protected cycle lane",
+        "make cycling safer",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "make cycling safer",
+      "explanationVi": "?o?n v?n n?u r? The town council l?m vi?c n?y ?? make cycling safer.",
+      "passageId": "passage_b1_02"
+    },
+    {
+      "id": "pb_b1_21",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "study"
+      ],
+      "prompt": "What action did Ravi tested take according to the passage?",
+      "options": [
+        "use short focused sessions",
+        "tested two study schedules",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "tested two study schedules",
+      "explanationVi": "?o?n v?n n?u r? Ravi l?m vi?c n?y ?? use short focused sessions.",
+      "passageId": "passage_b1_03"
+    },
+    {
+      "id": "pb_b1_22",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "Why did Ravi tested make this choice?",
+      "options": [
+        "use short focused sessions",
+        "tested two study schedules",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "use short focused sessions",
+      "explanationVi": "?o?n v?n n?u r? Ravi l?m vi?c n?y ?? use short focused sessions.",
+      "passageId": "passage_b1_03"
+    },
+    {
+      "id": "pb_b1_23",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "What action did A bakery take according to the passage?",
+      "options": [
+        "donates unsold bread",
+        "reduce food waste",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "donates unsold bread",
+      "explanationVi": "?o?n v?n n?u r? A bakery l?m vi?c n?y ?? reduce food waste.",
+      "passageId": "passage_b1_04"
+    },
+    {
+      "id": "pb_b1_24",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "Why did A bakery make this choice?",
+      "options": [
+        "donates unsold bread",
+        "reduce food waste",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "reduce food waste",
+      "explanationVi": "?o?n v?n n?u r? A bakery l?m vi?c n?y ?? reduce food waste.",
+      "passageId": "passage_b1_04"
+    },
+    {
+      "id": "pb_b1_25",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "What action did Marta interviewed take according to the passage?",
+      "options": [
+        "record community memories",
+        "interviewed older residents",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "interviewed older residents",
+      "explanationVi": "?o?n v?n n?u r? Marta l?m vi?c n?y ?? record community memories.",
+      "passageId": "passage_b1_05"
+    },
+    {
+      "id": "pb_b1_26",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did Marta interviewed make this choice?",
+      "options": [
+        "record community memories",
+        "interviewed older residents",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "record community memories",
+      "explanationVi": "?o?n v?n n?u r? Marta l?m vi?c n?y ?? record community memories.",
+      "passageId": "passage_b1_05"
+    },
+    {
+      "id": "pb_b1_27",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did A small take according to the passage?",
+      "options": [
+        "shares weekly progress",
+        "spot delays early",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "shares weekly progress",
+      "explanationVi": "?o?n v?n n?u r? A small team l?m vi?c n?y ?? spot delays early.",
+      "passageId": "passage_b1_06"
+    },
+    {
+      "id": "pb_b1_28",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did A small make this choice?",
+      "options": [
+        "shares weekly progress",
+        "spot delays early",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "spot delays early",
+      "explanationVi": "?o?n v?n n?u r? A small team l?m vi?c n?y ?? spot delays early.",
+      "passageId": "passage_b1_06"
+    },
+    {
+      "id": "pb_b1_29",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did Jon reused take according to the passage?",
+      "options": [
+        "save water in dry weeks",
+        "reused rainwater",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "reused rainwater",
+      "explanationVi": "?o?n v?n n?u r? Jon l?m vi?c n?y ?? save water in dry weeks.",
+      "passageId": "passage_b1_07"
+    },
+    {
+      "id": "pb_b1_30",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did Jon reused make this choice?",
+      "options": [
+        "save water in dry weeks",
+        "reused rainwater",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "save water in dry weeks",
+      "explanationVi": "?o?n v?n n?u r? Jon l?m vi?c n?y ?? save water in dry weeks.",
+      "passageId": "passage_b1_07"
+    },
+    {
+      "id": "pb_b1_31",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did A museum take according to the passage?",
+      "options": [
+        "offers evening tours",
+        "welcome people after work",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "offers evening tours",
+      "explanationVi": "?o?n v?n n?u r? A museum l?m vi?c n?y ?? welcome people after work.",
+      "passageId": "passage_b1_08"
+    },
+    {
+      "id": "pb_b1_32",
+      "level": "b1",
+      "skill": "reading",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "Why did A museum make this choice?",
+      "options": [
+        "offers evening tours",
+        "welcome people after work",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "welcome people after work",
+      "explanationVi": "?o?n v?n n?u r? A museum l?m vi?c n?y ?? welcome people after work.",
+      "passageId": "passage_b1_08"
+    }
+  ]
+}

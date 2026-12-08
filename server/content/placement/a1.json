@@ -1,0 +1,623 @@
+{
+  "level": "a1",
+  "passages": [
+    {
+      "id": "passage_a1_01",
+      "level": "a1",
+      "text": "Mia waters the plants at balcony. The choice was made because it could keep them healthy. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+    },
+    {
+      "id": "passage_a1_02",
+      "level": "a1",
+      "text": "Nam buys bread at bakery. The choice was made because it could make sandwiches. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+    },
+    {
+      "id": "passage_a1_03",
+      "level": "a1",
+      "text": "Linh takes the bus at school. The choice was made because it could arrive before class. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+    },
+    {
+      "id": "passage_a1_04",
+      "level": "a1",
+      "text": "Tom feeds his cat at kitchen. The choice was made because it could give it dinner. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+    },
+    {
+      "id": "passage_a1_05",
+      "level": "a1",
+      "text": "An borrows a book at library. The choice was made because it could read at home. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+    },
+    {
+      "id": "passage_a1_06",
+      "level": "a1",
+      "text": "Ben plays football at park. The choice was made because it could meet his friends. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+    },
+    {
+      "id": "passage_a1_07",
+      "level": "a1",
+      "text": "Hoa writes a list at shop. The choice was made because it could remember the food. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+    },
+    {
+      "id": "passage_a1_08",
+      "level": "a1",
+      "text": "Mai calls her grandmother at Sunday. The choice was made because it could ask how she feels. Most days, she does this before breakfast. Her family often helps, and they enjoy spending time together."
+    }
+  ],
+  "questions": [
+    {
+      "id": "pb_a1_01",
+      "level": "a1",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "She ___ a nurse.",
+      "options": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ],
+      "answer": "is",
+      "explanationVi": "??p ?n ?is? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_02",
+      "level": "a1",
+      "skill": "grammar",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "They ___ football on Sundays.",
+      "options": [
+        "plays",
+        "play",
+        "playing",
+        "played"
+      ],
+      "answer": "play",
+      "explanationVi": "??p ?n ?play? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_03",
+      "level": "a1",
+      "skill": "grammar",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "There ___ two cups on the table.",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "answer": "are",
+      "explanationVi": "??p ?n ?are? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_04",
+      "level": "a1",
+      "skill": "grammar",
+      "tags": [
+        "study"
+      ],
+      "prompt": "I ___ breakfast at seven yesterday.",
+      "options": [
+        "have",
+        "has",
+        "had",
+        "having"
+      ],
+      "answer": "had",
+      "explanationVi": "??p ?n ?had? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_05",
+      "level": "a1",
+      "skill": "grammar",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "The library is ___ the bank and the caf?.",
+      "options": [
+        "between",
+        "under",
+        "into",
+        "during"
+      ],
+      "answer": "between",
+      "explanationVi": "??p ?n ?between? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_06",
+      "level": "a1",
+      "skill": "grammar",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "My brother can ___ very fast.",
+      "options": [
+        "runs",
+        "ran",
+        "run",
+        "running"
+      ],
+      "answer": "run",
+      "explanationVi": "??p ?n ?run? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_07",
+      "level": "a1",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "We ___ at home now.",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ],
+      "answer": "are",
+      "explanationVi": "??p ?n ?are? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_08",
+      "level": "a1",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "___ you like this song?",
+      "options": [
+        "Do",
+        "Does",
+        "Are",
+        "Is"
+      ],
+      "answer": "Do",
+      "explanationVi": "??p ?n ?Do? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_09",
+      "level": "a1",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Which word means a place where people borrow books?",
+      "options": [
+        "library",
+        "kitchen",
+        "station",
+        "garden"
+      ],
+      "answer": "library",
+      "explanationVi": "??p ?n ?library? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_10",
+      "level": "a1",
+      "skill": "vocab",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "A person who teaches students is a ___.",
+      "options": [
+        "driver",
+        "teacher",
+        "farmer",
+        "cook"
+      ],
+      "answer": "teacher",
+      "explanationVi": "??p ?n ?teacher? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_11",
+      "level": "a1",
+      "skill": "vocab",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "Which item do you wear on your feet?",
+      "options": [
+        "gloves",
+        "shoes",
+        "hat",
+        "scarf"
+      ],
+      "answer": "shoes",
+      "explanationVi": "??p ?n ?shoes? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_12",
+      "level": "a1",
+      "skill": "vocab",
+      "tags": [
+        "study"
+      ],
+      "prompt": "What is the opposite of ?hot??",
+      "options": [
+        "warm",
+        "cold",
+        "dry",
+        "bright"
+      ],
+      "answer": "cold",
+      "explanationVi": "??p ?n ?cold? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_13",
+      "level": "a1",
+      "skill": "vocab",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "You use a ___ to open a locked door.",
+      "options": [
+        "key",
+        "plate",
+        "brush",
+        "ticket"
+      ],
+      "answer": "key",
+      "explanationVi": "??p ?n ?key? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_14",
+      "level": "a1",
+      "skill": "vocab",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "Which word names a meal in the morning?",
+      "options": [
+        "dinner",
+        "lunch",
+        "breakfast",
+        "snack"
+      ],
+      "answer": "breakfast",
+      "explanationVi": "??p ?n ?breakfast? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_15",
+      "level": "a1",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "A place where trains stop is a ___.",
+      "options": [
+        "market",
+        "station",
+        "museum",
+        "bridge"
+      ],
+      "answer": "station",
+      "explanationVi": "??p ?n ?station? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_16",
+      "level": "a1",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Which word means ?not big??",
+      "options": [
+        "small",
+        "long",
+        "wide",
+        "high"
+      ],
+      "answer": "small",
+      "explanationVi": "??p ?n ?small? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a1_17",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "What action did Mia waters take according to the passage?",
+      "options": [
+        "keep them healthy",
+        "waters the plants",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "waters the plants",
+      "explanationVi": "?o?n v?n n?u r? Mia l?m vi?c n?y ?? keep them healthy.",
+      "passageId": "passage_a1_01"
+    },
+    {
+      "id": "pb_a1_18",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "Why did Mia waters make this choice?",
+      "options": [
+        "keep them healthy",
+        "waters the plants",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "keep them healthy",
+      "explanationVi": "?o?n v?n n?u r? Mia l?m vi?c n?y ?? keep them healthy.",
+      "passageId": "passage_a1_01"
+    },
+    {
+      "id": "pb_a1_19",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "What action did Nam buys take according to the passage?",
+      "options": [
+        "buys bread",
+        "make sandwiches",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "buys bread",
+      "explanationVi": "?o?n v?n n?u r? Nam l?m vi?c n?y ?? make sandwiches.",
+      "passageId": "passage_a1_02"
+    },
+    {
+      "id": "pb_a1_20",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "study"
+      ],
+      "prompt": "Why did Nam buys make this choice?",
+      "options": [
+        "buys bread",
+        "make sandwiches",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "make sandwiches",
+      "explanationVi": "?o?n v?n n?u r? Nam l?m vi?c n?y ?? make sandwiches.",
+      "passageId": "passage_a1_02"
+    },
+    {
+      "id": "pb_a1_21",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "study"
+      ],
+      "prompt": "What action did Linh takes take according to the passage?",
+      "options": [
+        "arrive before class",
+        "takes the bus",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "takes the bus",
+      "explanationVi": "?o?n v?n n?u r? Linh l?m vi?c n?y ?? arrive before class.",
+      "passageId": "passage_a1_03"
+    },
+    {
+      "id": "pb_a1_22",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "Why did Linh takes make this choice?",
+      "options": [
+        "arrive before class",
+        "takes the bus",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "arrive before class",
+      "explanationVi": "?o?n v?n n?u r? Linh l?m vi?c n?y ?? arrive before class.",
+      "passageId": "passage_a1_03"
+    },
+    {
+      "id": "pb_a1_23",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "What action did Tom feeds take according to the passage?",
+      "options": [
+        "feeds his cat",
+        "give it dinner",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "feeds his cat",
+      "explanationVi": "?o?n v?n n?u r? Tom l?m vi?c n?y ?? give it dinner.",
+      "passageId": "passage_a1_04"
+    },
+    {
+      "id": "pb_a1_24",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "Why did Tom feeds make this choice?",
+      "options": [
+        "feeds his cat",
+        "give it dinner",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "give it dinner",
+      "explanationVi": "?o?n v?n n?u r? Tom l?m vi?c n?y ?? give it dinner.",
+      "passageId": "passage_a1_04"
+    },
+    {
+      "id": "pb_a1_25",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "What action did An borrows take according to the passage?",
+      "options": [
+        "read at home",
+        "borrows a book",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "borrows a book",
+      "explanationVi": "?o?n v?n n?u r? An l?m vi?c n?y ?? read at home.",
+      "passageId": "passage_a1_05"
+    },
+    {
+      "id": "pb_a1_26",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did An borrows make this choice?",
+      "options": [
+        "read at home",
+        "borrows a book",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "read at home",
+      "explanationVi": "?o?n v?n n?u r? An l?m vi?c n?y ?? read at home.",
+      "passageId": "passage_a1_05"
+    },
+    {
+      "id": "pb_a1_27",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did Ben plays take according to the passage?",
+      "options": [
+        "plays football",
+        "meet his friends",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "plays football",
+      "explanationVi": "?o?n v?n n?u r? Ben l?m vi?c n?y ?? meet his friends.",
+      "passageId": "passage_a1_06"
+    },
+    {
+      "id": "pb_a1_28",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did Ben plays make this choice?",
+      "options": [
+        "plays football",
+        "meet his friends",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "meet his friends",
+      "explanationVi": "?o?n v?n n?u r? Ben l?m vi?c n?y ?? meet his friends.",
+      "passageId": "passage_a1_06"
+    },
+    {
+      "id": "pb_a1_29",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did Hoa writes take according to the passage?",
+      "options": [
+        "remember the food",
+        "writes a list",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "writes a list",
+      "explanationVi": "?o?n v?n n?u r? Hoa l?m vi?c n?y ?? remember the food.",
+      "passageId": "passage_a1_07"
+    },
+    {
+      "id": "pb_a1_30",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did Hoa writes make this choice?",
+      "options": [
+        "remember the food",
+        "writes a list",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "remember the food",
+      "explanationVi": "?o?n v?n n?u r? Hoa l?m vi?c n?y ?? remember the food.",
+      "passageId": "passage_a1_07"
+    },
+    {
+      "id": "pb_a1_31",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did Mai calls take according to the passage?",
+      "options": [
+        "calls her grandmother",
+        "ask how she feels",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "calls her grandmother",
+      "explanationVi": "?o?n v?n n?u r? Mai l?m vi?c n?y ?? ask how she feels.",
+      "passageId": "passage_a1_08"
+    },
+    {
+      "id": "pb_a1_32",
+      "level": "a1",
+      "skill": "reading",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "Why did Mai calls make this choice?",
+      "options": [
+        "calls her grandmother",
+        "ask how she feels",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "ask how she feels",
+      "explanationVi": "?o?n v?n n?u r? Mai l?m vi?c n?y ?? ask how she feels.",
+      "passageId": "passage_a1_08"
+    }
+  ]
+}

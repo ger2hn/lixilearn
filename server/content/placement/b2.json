@@ -1,0 +1,623 @@
+{
+  "level": "b2",
+  "passages": [
+    {
+      "id": "passage_b2_01",
+      "level": "b2",
+      "text": "A research group published its methods at peer review. The choice was made because it could allow others to reproduce results. Rather than relying on a single explanation, the people involved compared evidence and discussed possible consequences. Their measured approach made it easier to identify both the immediate benefit and the limitations of the decision."
+    },
+    {
+      "id": "passage_b2_02",
+      "level": "b2",
+      "text": "The city introduced staggered delivery hours at historic centre. The choice was made because it could reduce congestion without banning trade. Rather than relying on a single explanation, the people involved compared evidence and discussed possible consequences. Their measured approach made it easier to identify both the immediate benefit and the limitations of the decision."
+    },
+    {
+      "id": "passage_b2_03",
+      "level": "b2",
+      "text": "Mina compared several data sources at policy brief. The choice was made because it could avoid relying on one incomplete account. Rather than relying on a single explanation, the people involved compared evidence and discussed possible consequences. Their measured approach made it easier to identify both the immediate benefit and the limitations of the decision."
+    },
+    {
+      "id": "passage_b2_04",
+      "level": "b2",
+      "text": "A theatre added captions to performances at access programme. The choice was made because it could include audience members with hearing loss. Rather than relying on a single explanation, the people involved compared evidence and discussed possible consequences. Their measured approach made it easier to identify both the immediate benefit and the limitations of the decision."
+    },
+    {
+      "id": "passage_b2_05",
+      "level": "b2",
+      "text": "The company set aside training time at new software rollout. The choice was made because it could help staff adapt without slowing service. Rather than relying on a single explanation, the people involved compared evidence and discussed possible consequences. Their measured approach made it easier to identify both the immediate benefit and the limitations of the decision."
+    },
+    {
+      "id": "passage_b2_06",
+      "level": "b2",
+      "text": "A coastal village restored wetlands at storm seasons. The choice was made because it could absorb floodwater naturally. Rather than relying on a single explanation, the people involved compared evidence and discussed possible consequences. Their measured approach made it easier to identify both the immediate benefit and the limitations of the decision."
+    },
+    {
+      "id": "passage_b2_07",
+      "level": "b2",
+      "text": "The editor asked writers to define specialist terms at general readership. The choice was made because it could make technical ideas accessible. Rather than relying on a single explanation, the people involved compared evidence and discussed possible consequences. Their measured approach made it easier to identify both the immediate benefit and the limitations of the decision."
+    },
+    {
+      "id": "passage_b2_08",
+      "level": "b2",
+      "text": "A university offered flexible deadlines at student carers. The choice was made because it could let them balance study and responsibilities. Rather than relying on a single explanation, the people involved compared evidence and discussed possible consequences. Their measured approach made it easier to identify both the immediate benefit and the limitations of the decision."
+    }
+  ],
+  "questions": [
+    {
+      "id": "pb_b2_01",
+      "level": "b2",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Had the team checked the figures, it ___ the error earlier.",
+      "options": [
+        "would detect",
+        "would have detected",
+        "will detect",
+        "detected"
+      ],
+      "answer": "would have detected",
+      "explanationVi": "??p ?n ?would have detected? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_02",
+      "level": "b2",
+      "skill": "grammar",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "The proposal, ___ by three departments, is ready for review.",
+      "options": [
+        "revising",
+        "revised",
+        "was revised",
+        "which revise"
+      ],
+      "answer": "revised",
+      "explanationVi": "??p ?n ?revised? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_03",
+      "level": "b2",
+      "skill": "grammar",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "The more carefully you plan, ___ the project becomes.",
+      "options": [
+        "the manageable",
+        "more manageable",
+        "the more manageable",
+        "most manageable"
+      ],
+      "answer": "the more manageable",
+      "explanationVi": "??p ?n ?the more manageable? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_04",
+      "level": "b2",
+      "skill": "grammar",
+      "tags": [
+        "study"
+      ],
+      "prompt": "She denied ___ the confidential file.",
+      "options": [
+        "to share",
+        "share",
+        "sharing",
+        "shared"
+      ],
+      "answer": "sharing",
+      "explanationVi": "??p ?n ?sharing? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_05",
+      "level": "b2",
+      "skill": "grammar",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "I would rather you ___ the client before noon.",
+      "options": [
+        "contact",
+        "contacted",
+        "will contact",
+        "have contacted"
+      ],
+      "answer": "contacted",
+      "explanationVi": "??p ?n ?contacted? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_06",
+      "level": "b2",
+      "skill": "grammar",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "Only after the meeting ___ why the deadline had changed.",
+      "options": [
+        "we understood",
+        "did we understand",
+        "we did understand",
+        "understood we"
+      ],
+      "answer": "did we understand",
+      "explanationVi": "??p ?n ?did we understand? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_07",
+      "level": "b2",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "The report needs ___ before publication.",
+      "options": [
+        "to proofread",
+        "proofreading",
+        "proofread",
+        "proofreads"
+      ],
+      "answer": "proofreading",
+      "explanationVi": "??p ?n ?proofreading? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_08",
+      "level": "b2",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Despite ___ several warnings, he repeated the mistake.",
+      "options": [
+        "receive",
+        "received",
+        "receiving",
+        "to receive"
+      ],
+      "answer": "receiving",
+      "explanationVi": "??p ?n ?receiving? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_09",
+      "level": "b2",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "A ?trade-off? is a compromise between competing ___.",
+      "options": [
+        "priorities",
+        "passengers",
+        "ingredients",
+        "landmarks"
+      ],
+      "answer": "priorities",
+      "explanationVi": "??p ?n ?priorities? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_10",
+      "level": "b2",
+      "skill": "vocab",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "If a claim is ?misleading?, it gives a ___ impression.",
+      "options": [
+        "false or inaccurate",
+        "complete and neutral",
+        "brief but useful",
+        "personal and private"
+      ],
+      "answer": "false or inaccurate",
+      "explanationVi": "??p ?n ?false or inaccurate? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_11",
+      "level": "b2",
+      "skill": "vocab",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "To ?allocate? resources is to ___ them for particular uses.",
+      "options": [
+        "assign",
+        "remove",
+        "borrow",
+        "measure"
+      ],
+      "answer": "assign",
+      "explanationVi": "??p ?n ?assign? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_12",
+      "level": "b2",
+      "skill": "vocab",
+      "tags": [
+        "study"
+      ],
+      "prompt": "A ?constraint? is a limit that restricts what is ___.",
+      "options": [
+        "possible",
+        "memorable",
+        "polite",
+        "visible"
+      ],
+      "answer": "possible",
+      "explanationVi": "??p ?n ?possible? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_13",
+      "level": "b2",
+      "skill": "vocab",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "A ?substantial? improvement is ___.",
+      "options": [
+        "considerable",
+        "temporary",
+        "uncertain",
+        "unrelated"
+      ],
+      "answer": "considerable",
+      "explanationVi": "??p ?n ?considerable? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_14",
+      "level": "b2",
+      "skill": "vocab",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "If two accounts ?contradict? each other, they ___.",
+      "options": [
+        "cannot both be true",
+        "describe the same event",
+        "are equally detailed",
+        "avoid making claims"
+      ],
+      "answer": "cannot both be true",
+      "explanationVi": "??p ?n ?cannot both be true? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_15",
+      "level": "b2",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "To ?retain? information is to ___.",
+      "options": [
+        "keep it",
+        "publish it",
+        "question it",
+        "replace it"
+      ],
+      "answer": "keep it",
+      "explanationVi": "??p ?n ?keep it? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_16",
+      "level": "b2",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "A ?feasible? plan is one that is ___.",
+      "options": [
+        "practical to carry out",
+        "unlikely to matter",
+        "already forgotten",
+        "legally disputed"
+      ],
+      "answer": "practical to carry out",
+      "explanationVi": "??p ?n ?practical to carry out? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_b2_17",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "What action did A research take according to the passage?",
+      "options": [
+        "allow others to reproduce results",
+        "published its methods",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "published its methods",
+      "explanationVi": "?o?n v?n n?u r? A research group l?m vi?c n?y ?? allow others to reproduce results.",
+      "passageId": "passage_b2_01"
+    },
+    {
+      "id": "pb_b2_18",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "Why did A research make this choice?",
+      "options": [
+        "allow others to reproduce results",
+        "published its methods",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "allow others to reproduce results",
+      "explanationVi": "?o?n v?n n?u r? A research group l?m vi?c n?y ?? allow others to reproduce results.",
+      "passageId": "passage_b2_01"
+    },
+    {
+      "id": "pb_b2_19",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "What action did The city take according to the passage?",
+      "options": [
+        "introduced staggered delivery hours",
+        "reduce congestion without banning trade",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "introduced staggered delivery hours",
+      "explanationVi": "?o?n v?n n?u r? The city l?m vi?c n?y ?? reduce congestion without banning trade.",
+      "passageId": "passage_b2_02"
+    },
+    {
+      "id": "pb_b2_20",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "study"
+      ],
+      "prompt": "Why did The city make this choice?",
+      "options": [
+        "introduced staggered delivery hours",
+        "reduce congestion without banning trade",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "reduce congestion without banning trade",
+      "explanationVi": "?o?n v?n n?u r? The city l?m vi?c n?y ?? reduce congestion without banning trade.",
+      "passageId": "passage_b2_02"
+    },
+    {
+      "id": "pb_b2_21",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "study"
+      ],
+      "prompt": "What action did Mina compared take according to the passage?",
+      "options": [
+        "avoid relying on one incomplete account",
+        "compared several data sources",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "compared several data sources",
+      "explanationVi": "?o?n v?n n?u r? Mina l?m vi?c n?y ?? avoid relying on one incomplete account.",
+      "passageId": "passage_b2_03"
+    },
+    {
+      "id": "pb_b2_22",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "Why did Mina compared make this choice?",
+      "options": [
+        "avoid relying on one incomplete account",
+        "compared several data sources",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "avoid relying on one incomplete account",
+      "explanationVi": "?o?n v?n n?u r? Mina l?m vi?c n?y ?? avoid relying on one incomplete account.",
+      "passageId": "passage_b2_03"
+    },
+    {
+      "id": "pb_b2_23",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "What action did A theatre take according to the passage?",
+      "options": [
+        "added captions to performances",
+        "include audience members with hearing loss",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "added captions to performances",
+      "explanationVi": "?o?n v?n n?u r? A theatre l?m vi?c n?y ?? include audience members with hearing loss.",
+      "passageId": "passage_b2_04"
+    },
+    {
+      "id": "pb_b2_24",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "Why did A theatre make this choice?",
+      "options": [
+        "added captions to performances",
+        "include audience members with hearing loss",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "include audience members with hearing loss",
+      "explanationVi": "?o?n v?n n?u r? A theatre l?m vi?c n?y ?? include audience members with hearing loss.",
+      "passageId": "passage_b2_04"
+    },
+    {
+      "id": "pb_b2_25",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "What action did The company take according to the passage?",
+      "options": [
+        "help staff adapt without slowing service",
+        "set aside training time",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "set aside training time",
+      "explanationVi": "?o?n v?n n?u r? The company l?m vi?c n?y ?? help staff adapt without slowing service.",
+      "passageId": "passage_b2_05"
+    },
+    {
+      "id": "pb_b2_26",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did The company make this choice?",
+      "options": [
+        "help staff adapt without slowing service",
+        "set aside training time",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "help staff adapt without slowing service",
+      "explanationVi": "?o?n v?n n?u r? The company l?m vi?c n?y ?? help staff adapt without slowing service.",
+      "passageId": "passage_b2_05"
+    },
+    {
+      "id": "pb_b2_27",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did A coastal take according to the passage?",
+      "options": [
+        "restored wetlands",
+        "absorb floodwater naturally",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "restored wetlands",
+      "explanationVi": "?o?n v?n n?u r? A coastal village l?m vi?c n?y ?? absorb floodwater naturally.",
+      "passageId": "passage_b2_06"
+    },
+    {
+      "id": "pb_b2_28",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did A coastal make this choice?",
+      "options": [
+        "restored wetlands",
+        "absorb floodwater naturally",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "absorb floodwater naturally",
+      "explanationVi": "?o?n v?n n?u r? A coastal village l?m vi?c n?y ?? absorb floodwater naturally.",
+      "passageId": "passage_b2_06"
+    },
+    {
+      "id": "pb_b2_29",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did The editor take according to the passage?",
+      "options": [
+        "make technical ideas accessible",
+        "asked writers to define specialist terms",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "asked writers to define specialist terms",
+      "explanationVi": "?o?n v?n n?u r? The editor l?m vi?c n?y ?? make technical ideas accessible.",
+      "passageId": "passage_b2_07"
+    },
+    {
+      "id": "pb_b2_30",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did The editor make this choice?",
+      "options": [
+        "make technical ideas accessible",
+        "asked writers to define specialist terms",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "make technical ideas accessible",
+      "explanationVi": "?o?n v?n n?u r? The editor l?m vi?c n?y ?? make technical ideas accessible.",
+      "passageId": "passage_b2_07"
+    },
+    {
+      "id": "pb_b2_31",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did A university take according to the passage?",
+      "options": [
+        "offered flexible deadlines",
+        "let them balance study and responsibilities",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "offered flexible deadlines",
+      "explanationVi": "?o?n v?n n?u r? A university l?m vi?c n?y ?? let them balance study and responsibilities.",
+      "passageId": "passage_b2_08"
+    },
+    {
+      "id": "pb_b2_32",
+      "level": "b2",
+      "skill": "reading",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "Why did A university make this choice?",
+      "options": [
+        "offered flexible deadlines",
+        "let them balance study and responsibilities",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "let them balance study and responsibilities",
+      "explanationVi": "?o?n v?n n?u r? A university l?m vi?c n?y ?? let them balance study and responsibilities.",
+      "passageId": "passage_b2_08"
+    }
+  ]
+}

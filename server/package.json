@@ -10,6 +10,7 @@
     "test": "vitest run",
     "generate:questions": "tsx scripts/generate-questions.ts",
     "validate:content": "tsx scripts/validate-content.ts",
+    "validate:placement": "node scripts/validate-placement.mjs",
     "integration:check": "tsx scripts/integration-check.ts",
     "seed": "tsx scripts/seed.ts",
     "emulator": "firebase emulators:start --only auth,firestore --project demo-lixilearn"

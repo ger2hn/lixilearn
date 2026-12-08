@@ -122,3 +122,11 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - [x] Added UID-scoped APIs and Firestore storage for grammar bookmarks, question reports, chat turns/history import/pagination/delete, reminders, grammar completion flags and AI practice set snapshots. Added Zod validation, configurable development CORS via WEB_ORIGINS, schema docs, README and scrubbed example API key values.
 - [x] Added Emulator coverage for create/read/delete, validation, UID isolation, chat persistence/pagination and practice set ownership. Verified typecheck and full Emulator suite: 27 suites, 114 tests, 0 skipped.
 - [ ] Real Firebase, live Gemini and client device/browser verification remain outstanding.
+
+## Part L: static placement question bank (2026-12-08)
+- [x] Replaced Gemini placement generation with a static JSON bank: 32 questions and 8 linked reading passages per level (A1–C1); each level has at least 8 grammar, 8 vocabulary and 16 reading questions, with increasing passage lengths and stable `pb_<level>_<sequence>` IDs.
+- [x] Added `npm run validate:placement`, the 15-question manual review sample, idempotent `placementBank` seeding, and explicit Firestore Rules denial for direct client access.
+- [x] `POST /placement/start` reads only seeded Firestore bank entries, selects four per level with a grammar/vocab question and a same-passage reading pair, prioritizes the onboarding purpose tag, avoids previously seen items where possible, shuffles choices, and stores answer keys privately. Placement still writes no attempts or SRS.
+- [x] Kept 3/hour rate limit and grading thresholds; added UID-scoped GET list/detail with cursor pagination and answer review after submission. Mock mobile uses a small local sample bank and Profile exposes the latest review.
+- [x] `npm run validate:placement` passes (160 questions/40 passages); `npm run typecheck` passes; full Firebase Emulator suite passes: 27 suites, 113 tests, 0 skipped, including missing-bank 503, seed idempotency, same-passage pairing, privacy, repeat avoidance, scoring, history pagination/UID isolation, and no attempts/SRS.
+- [ ] Real-device profile review and Firebase-real seed remain unverified; seed was run only against Emulator.

@@ -1,0 +1,623 @@
+{
+  "level": "a2",
+  "passages": [
+    {
+      "id": "passage_a2_01",
+      "level": "a2",
+      "text": "Sara missed her usual bus at rainy morning. The choice was made because it could arrived later than planned. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+    },
+    {
+      "id": "passage_a2_02",
+      "level": "a2",
+      "text": "Omar compares prices online at new backpack. The choice was made because it could choose a good value. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+    },
+    {
+      "id": "passage_a2_03",
+      "level": "a2",
+      "text": "Nhi practises piano daily at music exam. The choice was made because it could remember difficult pieces. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+    },
+    {
+      "id": "passage_a2_04",
+      "level": "a2",
+      "text": "Jack packs fruit and water at long walk. The choice was made because it could stay energetic. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+    },
+    {
+      "id": "passage_a2_05",
+      "level": "a2",
+      "text": "Lan asks the librarian at history project. The choice was made because it could find useful books. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+    },
+    {
+      "id": "passage_a2_06",
+      "level": "a2",
+      "text": "Eli checks the map at unfamiliar town. The choice was made because it could avoid getting lost. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+    },
+    {
+      "id": "passage_a2_07",
+      "level": "a2",
+      "text": "Vy saves a little money at monthly allowance. The choice was made because it could buy a camera. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+    },
+    {
+      "id": "passage_a2_08",
+      "level": "a2",
+      "text": "Alex learns a few phrases at trip abroad. The choice was made because it could speak politely. She planned the activity carefully and checked the details in advance. Later, she told a friend what had worked and what she might change next time."
+    }
+  ],
+  "questions": [
+    {
+      "id": "pb_a2_01",
+      "level": "a2",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "We ___ to the museum last Saturday.",
+      "options": [
+        "go",
+        "went",
+        "have gone",
+        "are going"
+      ],
+      "answer": "went",
+      "explanationVi": "??p ?n ?went? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_02",
+      "level": "a2",
+      "skill": "grammar",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "She ___ dinner when I called.",
+      "options": [
+        "cooks",
+        "cooked",
+        "was cooking",
+        "has cooked"
+      ],
+      "answer": "was cooking",
+      "explanationVi": "??p ?n ?was cooking? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_03",
+      "level": "a2",
+      "skill": "grammar",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "I have lived here ___ 2022.",
+      "options": [
+        "for",
+        "since",
+        "during",
+        "from"
+      ],
+      "answer": "since",
+      "explanationVi": "??p ?n ?since? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_04",
+      "level": "a2",
+      "skill": "grammar",
+      "tags": [
+        "study"
+      ],
+      "prompt": "There isn?t ___ milk left.",
+      "options": [
+        "many",
+        "a few",
+        "much",
+        "several"
+      ],
+      "answer": "much",
+      "explanationVi": "??p ?n ?much? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_05",
+      "level": "a2",
+      "skill": "grammar",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "If it rains, we ___ at home.",
+      "options": [
+        "stay",
+        "will stay",
+        "stayed",
+        "would stay"
+      ],
+      "answer": "will stay",
+      "explanationVi": "??p ?n ?will stay? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_06",
+      "level": "a2",
+      "skill": "grammar",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "This bag is ___ than mine.",
+      "options": [
+        "heavy",
+        "heavier",
+        "heaviest",
+        "more heavy"
+      ],
+      "answer": "heavier",
+      "explanationVi": "??p ?n ?heavier? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_07",
+      "level": "a2",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "You ___ wear a seat belt in a car.",
+      "options": [
+        "should",
+        "might not",
+        "couldn?t",
+        "would"
+      ],
+      "answer": "should",
+      "explanationVi": "??p ?n ?should? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_08",
+      "level": "a2",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "The meeting starts ___ 9:30.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "by"
+      ],
+      "answer": "at",
+      "explanationVi": "??p ?n ?at? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_09",
+      "level": "a2",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "A ?receipt? shows ___.",
+      "options": [
+        "what you paid for",
+        "the weather",
+        "a train route",
+        "a recipe"
+      ],
+      "answer": "what you paid for",
+      "explanationVi": "??p ?n ?what you paid for? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_10",
+      "level": "a2",
+      "skill": "vocab",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "If a shop is ?crowded?, it has ___.",
+      "options": [
+        "many people",
+        "low prices",
+        "no doors",
+        "little light"
+      ],
+      "answer": "many people",
+      "explanationVi": "??p ?n ?many people? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_11",
+      "level": "a2",
+      "skill": "vocab",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "A ?borrowed? book should be ___.",
+      "options": [
+        "returned",
+        "painted",
+        "sold",
+        "broken"
+      ],
+      "answer": "returned",
+      "explanationVi": "??p ?n ?returned? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_12",
+      "level": "a2",
+      "skill": "vocab",
+      "tags": [
+        "study"
+      ],
+      "prompt": "A ?journey? is a trip from one ___ to another.",
+      "options": [
+        "place",
+        "meal",
+        "language",
+        "season"
+      ],
+      "answer": "place",
+      "explanationVi": "??p ?n ?place? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_13",
+      "level": "a2",
+      "skill": "vocab",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "If you ?repair? a bike, you ___.",
+      "options": [
+        "fix it",
+        "rent it",
+        "hide it",
+        "clean the road"
+      ],
+      "answer": "fix it",
+      "explanationVi": "??p ?n ?fix it? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_14",
+      "level": "a2",
+      "skill": "vocab",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "A ?schedule? tells you ___.",
+      "options": [
+        "when things happen",
+        "how tall things are",
+        "who owns a house",
+        "what food tastes like"
+      ],
+      "answer": "when things happen",
+      "explanationVi": "??p ?n ?when things happen? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_15",
+      "level": "a2",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "A ?quiet? room makes little ___.",
+      "options": [
+        "noise",
+        "space",
+        "water",
+        "heat"
+      ],
+      "answer": "noise",
+      "explanationVi": "??p ?n ?noise? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_16",
+      "level": "a2",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "To ?invite? someone is to ask them to ___.",
+      "options": [
+        "come",
+        "leave forever",
+        "pay a bill",
+        "give directions"
+      ],
+      "answer": "come",
+      "explanationVi": "??p ?n ?come? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_a2_17",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "What action did Sara missed take according to the passage?",
+      "options": [
+        "arrived later than planned",
+        "missed her usual bus",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "missed her usual bus",
+      "explanationVi": "?o?n v?n n?u r? Sara l?m vi?c n?y ?? arrived later than planned.",
+      "passageId": "passage_a2_01"
+    },
+    {
+      "id": "pb_a2_18",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "Why did Sara missed make this choice?",
+      "options": [
+        "arrived later than planned",
+        "missed her usual bus",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "arrived later than planned",
+      "explanationVi": "?o?n v?n n?u r? Sara l?m vi?c n?y ?? arrived later than planned.",
+      "passageId": "passage_a2_01"
+    },
+    {
+      "id": "pb_a2_19",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "What action did Omar compares take according to the passage?",
+      "options": [
+        "compares prices online",
+        "choose a good value",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "compares prices online",
+      "explanationVi": "?o?n v?n n?u r? Omar l?m vi?c n?y ?? choose a good value.",
+      "passageId": "passage_a2_02"
+    },
+    {
+      "id": "pb_a2_20",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "study"
+      ],
+      "prompt": "Why did Omar compares make this choice?",
+      "options": [
+        "compares prices online",
+        "choose a good value",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "choose a good value",
+      "explanationVi": "?o?n v?n n?u r? Omar l?m vi?c n?y ?? choose a good value.",
+      "passageId": "passage_a2_02"
+    },
+    {
+      "id": "pb_a2_21",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "study"
+      ],
+      "prompt": "What action did Nhi practises take according to the passage?",
+      "options": [
+        "remember difficult pieces",
+        "practises piano daily",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "practises piano daily",
+      "explanationVi": "?o?n v?n n?u r? Nhi l?m vi?c n?y ?? remember difficult pieces.",
+      "passageId": "passage_a2_03"
+    },
+    {
+      "id": "pb_a2_22",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "Why did Nhi practises make this choice?",
+      "options": [
+        "remember difficult pieces",
+        "practises piano daily",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "remember difficult pieces",
+      "explanationVi": "?o?n v?n n?u r? Nhi l?m vi?c n?y ?? remember difficult pieces.",
+      "passageId": "passage_a2_03"
+    },
+    {
+      "id": "pb_a2_23",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "What action did Jack packs take according to the passage?",
+      "options": [
+        "packs fruit and water",
+        "stay energetic",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "packs fruit and water",
+      "explanationVi": "?o?n v?n n?u r? Jack l?m vi?c n?y ?? stay energetic.",
+      "passageId": "passage_a2_04"
+    },
+    {
+      "id": "pb_a2_24",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "Why did Jack packs make this choice?",
+      "options": [
+        "packs fruit and water",
+        "stay energetic",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "stay energetic",
+      "explanationVi": "?o?n v?n n?u r? Jack l?m vi?c n?y ?? stay energetic.",
+      "passageId": "passage_a2_04"
+    },
+    {
+      "id": "pb_a2_25",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "What action did Lan asks take according to the passage?",
+      "options": [
+        "find useful books",
+        "asks the librarian",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "asks the librarian",
+      "explanationVi": "?o?n v?n n?u r? Lan l?m vi?c n?y ?? find useful books.",
+      "passageId": "passage_a2_05"
+    },
+    {
+      "id": "pb_a2_26",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did Lan asks make this choice?",
+      "options": [
+        "find useful books",
+        "asks the librarian",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "find useful books",
+      "explanationVi": "?o?n v?n n?u r? Lan l?m vi?c n?y ?? find useful books.",
+      "passageId": "passage_a2_05"
+    },
+    {
+      "id": "pb_a2_27",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did Eli checks take according to the passage?",
+      "options": [
+        "checks the map",
+        "avoid getting lost",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "checks the map",
+      "explanationVi": "?o?n v?n n?u r? Eli l?m vi?c n?y ?? avoid getting lost.",
+      "passageId": "passage_a2_06"
+    },
+    {
+      "id": "pb_a2_28",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did Eli checks make this choice?",
+      "options": [
+        "checks the map",
+        "avoid getting lost",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "avoid getting lost",
+      "explanationVi": "?o?n v?n n?u r? Eli l?m vi?c n?y ?? avoid getting lost.",
+      "passageId": "passage_a2_06"
+    },
+    {
+      "id": "pb_a2_29",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did Vy saves take according to the passage?",
+      "options": [
+        "buy a camera",
+        "saves a little money",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "saves a little money",
+      "explanationVi": "?o?n v?n n?u r? Vy l?m vi?c n?y ?? buy a camera.",
+      "passageId": "passage_a2_07"
+    },
+    {
+      "id": "pb_a2_30",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did Vy saves make this choice?",
+      "options": [
+        "buy a camera",
+        "saves a little money",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "buy a camera",
+      "explanationVi": "?o?n v?n n?u r? Vy l?m vi?c n?y ?? buy a camera.",
+      "passageId": "passage_a2_07"
+    },
+    {
+      "id": "pb_a2_31",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did Alex learns take according to the passage?",
+      "options": [
+        "learns a few phrases",
+        "speak politely",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "learns a few phrases",
+      "explanationVi": "?o?n v?n n?u r? Alex l?m vi?c n?y ?? speak politely.",
+      "passageId": "passage_a2_08"
+    },
+    {
+      "id": "pb_a2_32",
+      "level": "a2",
+      "skill": "reading",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "Why did Alex learns make this choice?",
+      "options": [
+        "learns a few phrases",
+        "speak politely",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "speak politely",
+      "explanationVi": "?o?n v?n n?u r? Alex l?m vi?c n?y ?? speak politely.",
+      "passageId": "passage_a2_08"
+    }
+  ]
+}

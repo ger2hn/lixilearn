@@ -1,0 +1,623 @@
+{
+  "level": "c1",
+  "passages": [
+    {
+      "id": "passage_c1_01",
+      "level": "c1",
+      "text": "The review panel distinguished correlation from causation at research assessment. The choice was made because it could prevent a tempting but unsupported inference. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+    },
+    {
+      "id": "passage_c1_02",
+      "level": "c1",
+      "text": "A translator preserved an ambiguity at literary edition. The choice was made because it could avoid imposing one interpretation. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+    },
+    {
+      "id": "passage_c1_03",
+      "level": "c1",
+      "text": "The archive catalogued gaps as well as records at historical collection. The choice was made because it could make the limits of evidence visible. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+    },
+    {
+      "id": "passage_c1_04",
+      "level": "c1",
+      "text": "A regulator published dissenting views at consultation report. The choice was made because it could show where expert consensus ended. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+    },
+    {
+      "id": "passage_c1_05",
+      "level": "c1",
+      "text": "The analyst tested the model on another population at impact study. The choice was made because it could check whether its assumptions travelled. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+    },
+    {
+      "id": "passage_c1_06",
+      "level": "c1",
+      "text": "A journal required authors to disclose conflicts at editorial policy. The choice was made because it could let readers assess possible influences. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+    },
+    {
+      "id": "passage_c1_07",
+      "level": "c1",
+      "text": "The mediator reframed the dispute around shared needs at negotiation. The choice was made because it could move beyond opposing public positions. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+    },
+    {
+      "id": "passage_c1_08",
+      "level": "c1",
+      "text": "The scholar revised an influential theory at new correspondence. The choice was made because it could account for evidence earlier interpretations missed. The account also acknowledges that the available evidence is partial, and that alternative explanations remain conceivable. Its significance therefore lies less in offering a final verdict than in clarifying which assumptions deserve further scrutiny."
+    }
+  ],
+  "questions": [
+    {
+      "id": "pb_c1_01",
+      "level": "c1",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Rarely ___ such a persuasive case from so little evidence.",
+      "options": [
+        "we hear",
+        "do we hear",
+        "we have heard",
+        "heard we"
+      ],
+      "answer": "do we hear",
+      "explanationVi": "??p ?n ?do we hear? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_02",
+      "level": "c1",
+      "skill": "grammar",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "Were the findings ___ independently, the conclusion would be stronger.",
+      "options": [
+        "replicate",
+        "replicated",
+        "replicating",
+        "to replicate"
+      ],
+      "answer": "replicated",
+      "explanationVi": "??p ?n ?replicated? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_03",
+      "level": "c1",
+      "skill": "grammar",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "No sooner ___ the announcement than questions arose.",
+      "options": [
+        "they made",
+        "had they made",
+        "they had made",
+        "did they making"
+      ],
+      "answer": "had they made",
+      "explanationVi": "??p ?n ?had they made? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_04",
+      "level": "c1",
+      "skill": "grammar",
+      "tags": [
+        "study"
+      ],
+      "prompt": "The committee recommended that the clause ___ removed.",
+      "options": [
+        "is",
+        "was",
+        "be",
+        "being"
+      ],
+      "answer": "be",
+      "explanationVi": "??p ?n ?be? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_05",
+      "level": "c1",
+      "skill": "grammar",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "Not until the data were reanalysed ___ the bias become apparent.",
+      "options": [
+        "did",
+        "had",
+        "was",
+        "does"
+      ],
+      "answer": "did",
+      "explanationVi": "??p ?n ?did? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_06",
+      "level": "c1",
+      "skill": "grammar",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "Her account was nuanced, ___ neither claim should be treated as definitive.",
+      "options": [
+        "in that",
+        "whereas",
+        "lest",
+        "unless"
+      ],
+      "answer": "whereas",
+      "explanationVi": "??p ?n ?whereas? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_07",
+      "level": "c1",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "The policy has had unintended consequences, ___ its careful design.",
+      "options": [
+        "notwithstanding",
+        "because",
+        "therefore",
+        "provided"
+      ],
+      "answer": "notwithstanding",
+      "explanationVi": "??p ?n ?notwithstanding? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_08",
+      "level": "c1",
+      "skill": "grammar",
+      "tags": [
+        "general"
+      ],
+      "prompt": "He spoke as though he ___ the outcome all along.",
+      "options": [
+        "knows",
+        "has known",
+        "had known",
+        "would know"
+      ],
+      "answer": "had known",
+      "explanationVi": "??p ?n ?had known? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_09",
+      "level": "c1",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "?Ambivalent? describes someone with ___ feelings.",
+      "options": [
+        "conflicting",
+        "unusually strong",
+        "entirely absent",
+        "carefully measured"
+      ],
+      "answer": "conflicting",
+      "explanationVi": "??p ?n ?conflicting? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_10",
+      "level": "c1",
+      "skill": "vocab",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "A ?caveat? is a qualification that ___ a claim.",
+      "options": [
+        "limits",
+        "repeats",
+        "celebrates",
+        "translates"
+      ],
+      "answer": "limits",
+      "explanationVi": "??p ?n ?limits? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_11",
+      "level": "c1",
+      "skill": "vocab",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "A ?plausible? explanation seems ___.",
+      "options": [
+        "reasonable",
+        "certainly proven",
+        "irrelevant",
+        "deliberately vague"
+      ],
+      "answer": "reasonable",
+      "explanationVi": "??p ?n ?reasonable? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_12",
+      "level": "c1",
+      "skill": "vocab",
+      "tags": [
+        "study"
+      ],
+      "prompt": "To ?undermine? an argument is to ___ its strength.",
+      "options": [
+        "weaken",
+        "summarise",
+        "illustrate",
+        "formalise"
+      ],
+      "answer": "weaken",
+      "explanationVi": "??p ?n ?weaken? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_13",
+      "level": "c1",
+      "skill": "vocab",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "A ?subtle? distinction is ___.",
+      "options": [
+        "not immediately obvious",
+        "widely disputed",
+        "completely false",
+        "easy to quantify"
+      ],
+      "answer": "not immediately obvious",
+      "explanationVi": "??p ?n ?not immediately obvious? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_14",
+      "level": "c1",
+      "skill": "vocab",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "A ?coherent? account is logically ___.",
+      "options": [
+        "connected",
+        "emotional",
+        "brief",
+        "unusual"
+      ],
+      "answer": "connected",
+      "explanationVi": "??p ?n ?connected? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_15",
+      "level": "c1",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "If a measure is ?proportionate?, its scale is ___ to the situation.",
+      "options": [
+        "appropriate",
+        "unrelated",
+        "identical",
+        "unknown"
+      ],
+      "answer": "appropriate",
+      "explanationVi": "??p ?n ?appropriate? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_16",
+      "level": "c1",
+      "skill": "vocab",
+      "tags": [
+        "general"
+      ],
+      "prompt": "A ?contentious? issue is likely to cause ___.",
+      "options": [
+        "disagreement",
+        "relief",
+        "silence",
+        "gratitude"
+      ],
+      "answer": "disagreement",
+      "explanationVi": "??p ?n ?disagreement? ph? h?p v?i ng? ph?p/t? v?ng v? ng? c?nh c?a c?u.",
+      "passageId": null
+    },
+    {
+      "id": "pb_c1_17",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "What action did The review take according to the passage?",
+      "options": [
+        "prevent a tempting but unsupported inference",
+        "distinguished correlation from causation",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "distinguished correlation from causation",
+      "explanationVi": "?o?n v?n n?u r? The review panel l?m vi?c n?y ?? prevent a tempting but unsupported inference.",
+      "passageId": "passage_c1_01"
+    },
+    {
+      "id": "pb_c1_18",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "Why did The review make this choice?",
+      "options": [
+        "prevent a tempting but unsupported inference",
+        "distinguished correlation from causation",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "prevent a tempting but unsupported inference",
+      "explanationVi": "?o?n v?n n?u r? The review panel l?m vi?c n?y ?? prevent a tempting but unsupported inference.",
+      "passageId": "passage_c1_01"
+    },
+    {
+      "id": "pb_c1_19",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "workplace"
+      ],
+      "prompt": "What action did A translator take according to the passage?",
+      "options": [
+        "preserved an ambiguity",
+        "avoid imposing one interpretation",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "preserved an ambiguity",
+      "explanationVi": "?o?n v?n n?u r? A translator l?m vi?c n?y ?? avoid imposing one interpretation.",
+      "passageId": "passage_c1_02"
+    },
+    {
+      "id": "pb_c1_20",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "study"
+      ],
+      "prompt": "Why did A translator make this choice?",
+      "options": [
+        "preserved an ambiguity",
+        "avoid imposing one interpretation",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "avoid imposing one interpretation",
+      "explanationVi": "?o?n v?n n?u r? A translator l?m vi?c n?y ?? avoid imposing one interpretation.",
+      "passageId": "passage_c1_02"
+    },
+    {
+      "id": "pb_c1_21",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "study"
+      ],
+      "prompt": "What action did The archive take according to the passage?",
+      "options": [
+        "make the limits of evidence visible",
+        "catalogued gaps as well as records",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "catalogued gaps as well as records",
+      "explanationVi": "?o?n v?n n?u r? The archive l?m vi?c n?y ?? make the limits of evidence visible.",
+      "passageId": "passage_c1_03"
+    },
+    {
+      "id": "pb_c1_22",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "Why did The archive make this choice?",
+      "options": [
+        "make the limits of evidence visible",
+        "catalogued gaps as well as records",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "make the limits of evidence visible",
+      "explanationVi": "?o?n v?n n?u r? The archive l?m vi?c n?y ?? make the limits of evidence visible.",
+      "passageId": "passage_c1_03"
+    },
+    {
+      "id": "pb_c1_23",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "travel"
+      ],
+      "prompt": "What action did A regulator take according to the passage?",
+      "options": [
+        "published dissenting views",
+        "show where expert consensus ended",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "published dissenting views",
+      "explanationVi": "?o?n v?n n?u r? A regulator l?m vi?c n?y ?? show where expert consensus ended.",
+      "passageId": "passage_c1_04"
+    },
+    {
+      "id": "pb_c1_24",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "Why did A regulator make this choice?",
+      "options": [
+        "published dissenting views",
+        "show where expert consensus ended",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "show where expert consensus ended",
+      "explanationVi": "?o?n v?n n?u r? A regulator l?m vi?c n?y ?? show where expert consensus ended.",
+      "passageId": "passage_c1_04"
+    },
+    {
+      "id": "pb_c1_25",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "exam"
+      ],
+      "prompt": "What action did The analyst take according to the passage?",
+      "options": [
+        "check whether its assumptions travelled",
+        "tested the model on another population",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "tested the model on another population",
+      "explanationVi": "?o?n v?n n?u r? The analyst l?m vi?c n?y ?? check whether its assumptions travelled.",
+      "passageId": "passage_c1_05"
+    },
+    {
+      "id": "pb_c1_26",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did The analyst make this choice?",
+      "options": [
+        "check whether its assumptions travelled",
+        "tested the model on another population",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "check whether its assumptions travelled",
+      "explanationVi": "?o?n v?n n?u r? The analyst l?m vi?c n?y ?? check whether its assumptions travelled.",
+      "passageId": "passage_c1_05"
+    },
+    {
+      "id": "pb_c1_27",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did A journal take according to the passage?",
+      "options": [
+        "required authors to disclose conflicts",
+        "let readers assess possible influences",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "required authors to disclose conflicts",
+      "explanationVi": "?o?n v?n n?u r? A journal l?m vi?c n?y ?? let readers assess possible influences.",
+      "passageId": "passage_c1_06"
+    },
+    {
+      "id": "pb_c1_28",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did A journal make this choice?",
+      "options": [
+        "required authors to disclose conflicts",
+        "let readers assess possible influences",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "let readers assess possible influences",
+      "explanationVi": "?o?n v?n n?u r? A journal l?m vi?c n?y ?? let readers assess possible influences.",
+      "passageId": "passage_c1_06"
+    },
+    {
+      "id": "pb_c1_29",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did The mediator take according to the passage?",
+      "options": [
+        "move beyond opposing public positions",
+        "reframed the dispute around shared needs",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "reframed the dispute around shared needs",
+      "explanationVi": "?o?n v?n n?u r? The mediator l?m vi?c n?y ?? move beyond opposing public positions.",
+      "passageId": "passage_c1_07"
+    },
+    {
+      "id": "pb_c1_30",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "Why did The mediator make this choice?",
+      "options": [
+        "move beyond opposing public positions",
+        "reframed the dispute around shared needs",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "move beyond opposing public positions",
+      "explanationVi": "?o?n v?n n?u r? The mediator l?m vi?c n?y ?? move beyond opposing public positions.",
+      "passageId": "passage_c1_07"
+    },
+    {
+      "id": "pb_c1_31",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "general"
+      ],
+      "prompt": "What action did The scholar take according to the passage?",
+      "options": [
+        "revised an influential theory",
+        "account for evidence earlier interpretations missed",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "revised an influential theory",
+      "explanationVi": "?o?n v?n n?u r? The scholar l?m vi?c n?y ?? account for evidence earlier interpretations missed.",
+      "passageId": "passage_c1_08"
+    },
+    {
+      "id": "pb_c1_32",
+      "level": "c1",
+      "skill": "reading",
+      "tags": [
+        "daily"
+      ],
+      "prompt": "Why did The scholar make this choice?",
+      "options": [
+        "revised an influential theory",
+        "account for evidence earlier interpretations missed",
+        "avoid making any changes",
+        "save time for an unrelated task"
+      ],
+      "answer": "account for evidence earlier interpretations missed",
+      "explanationVi": "?o?n v?n n?u r? The scholar l?m vi?c n?y ?? account for evidence earlier interpretations missed.",
+      "passageId": "passage_c1_08"
+    }
+  ]
+}
