@@ -257,3 +257,10 @@ Cập nhật lần cuối: 2026-12-08 bởi Codex   Nhánh: feat/integration
 ## Part P: bỏ ghi chú nhắc nhở trên web (2026-12-08)
 - [x] Gỡ dòng nhắc “chỉ hoạt động trên điện thoại” khỏi màn Timer web và xóa chuỗi đã không còn dùng; web vẫn không lên lịch notification.
 - [ ] Kiểm tra web cuối phiên.
+
+## Part Q: đưa lịch sử placement vào Lịch sử làm bài (2026-12-08)
+- [x] Gỡ bài test năng lực gần nhất khỏi Profile; thêm hai tab Bộ câu hỏi/Bài test năng lực trong `/sessions`.
+- [x] Tab placement đọc `GET /placement` theo cursor, có tải/lỗi/rỗng/tải thêm; mở chi tiết qua `GET /placement/:id` với passage, lựa chọn, câu trả lời, đáp án và giải thích, có nút quay lại.
+- [x] Dùng mock placement hiện có, bổ sung thời điểm hoàn tất và test cho trạng thái đang làm, hoàn tất, phân trang, đáp án và giải thích.
+- [x] Xác minh `npx.cmd tsc --noEmit`; test tập trung 23/23 pass.
+- [ ] Kiểm tra web cuối phiên; chưa thử trên điện thoại thật.

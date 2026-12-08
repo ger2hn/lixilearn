@@ -360,7 +360,7 @@ const mockProfile: UserProfile = {
 };
 
 let mockPlacement: { id: string; questions: Array<PlacementQuestion & { answer: string; explanationVi: string }> } | null = null;
-const mockPlacementHistory: Array<{ id: string; questions: Array<PlacementQuestion & { answer: string; explanationVi: string }>; result?: PlacementResult; answers?: Map<string, string>; createdAt: string }> = [];
+const mockPlacementHistory: Array<{ id: string; questions: Array<PlacementQuestion & { answer: string; explanationVi: string }>; result?: PlacementResult; answers?: Map<string, string>; createdAt: string; completedAt?: string }> = [];
 const mockRoadmaps: Roadmap[] = [];
 const mockGrammarBookmarks = new Set<string>();
 const mockReports = new Set<string>();
@@ -981,7 +981,7 @@ export const api = {
         return { questionId: question.questionId, choice, correctAnswer: question.answer, correct: choice === question.answer, explanationVi: question.explanationVi };
       });
       const history = mockPlacementHistory.find((item) => item.id === placementId);
-      if (history) { history.result = { scores, currentLevel, review }; history.answers = answerById; }
+      if (history) { history.result = { scores, currentLevel, review }; history.answers = answerById; history.completedAt = new Date().toISOString(); }
       if (mockProfile.onboarding) {
         mockProfile.onboarding = { ...mockProfile.onboarding, completed: true, placementStatus: "done", currentLevel, completedAt: new Date().toISOString() };
       }
@@ -1009,7 +1009,7 @@ export const api = {
       const item = mockPlacementHistory.find((candidate) => candidate.id === placementId);
       if (!item) throw new Error(strings.errors.apiNotFound);
       return {
-        id: item.id, createdAt: item.createdAt, completedAt: item.result ? item.createdAt : null,
+        id: item.id, createdAt: item.createdAt, completedAt: item.completedAt ?? null,
         currentLevel: item.result?.currentLevel ?? null, scores: item.result?.scores ?? null, status: item.result ? "done" : "in_progress",
         questions: item.questions.map((question) => {
           const answer = item.result?.review.find((entry) => entry.questionId === question.questionId);

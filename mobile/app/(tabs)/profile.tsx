@@ -16,7 +16,7 @@ import Header from "@/components/ui/Header";
 import PasswordSection from "@/components/profile/PasswordSection";
 import { theme } from "@/constants/theme";
 import { authStyles } from "@/components/auth/authStyles";
-import { api, isMockMode, type PlacementDetail, type UserProfile } from "@/services/api";
+import { api, isMockMode, type UserProfile } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
@@ -31,8 +31,6 @@ export default function ProfileScreen() {
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [recentPlacement, setRecentPlacement] = useState<PlacementDetail | null>(null);
-  const [placementHistoryError, setPlacementHistoryError] = useState(false);
 
   const loadProfile = useCallback(async () => {
     setIsLoading(true);
@@ -41,14 +39,6 @@ export default function ProfileScreen() {
       const currentProfile = await api.getMe();
       setProfile(currentProfile);
       setDisplayName(currentProfile.displayName);
-      try {
-        const history = await api.getPlacementHistory(1);
-        setRecentPlacement(history.items[0] ? await api.getPlacement(history.items[0].id) : null);
-        setPlacementHistoryError(false);
-      } catch {
-        setRecentPlacement(null);
-        setPlacementHistoryError(true);
-      }
     } catch (error) {
       setErrorMessage(getAuthRequestErrorMessage(error));
     } finally {
@@ -158,22 +148,6 @@ export default function ProfileScreen() {
           >
             <Text style={authStyles.secondaryButtonText}>{strings.onboarding.updateGoals}</Text>
           </TouchableOpacity>
-          <Text style={authStyles.sectionTitle}>{strings.profile.recentPlacement}</Text>
-          {recentPlacement ? (
-            <View style={{ marginBottom: theme.spacing.large, padding: theme.spacing.large, borderWidth: 1, borderColor: theme.colors.border, borderRadius: theme.radius.medium }}>
-              <Text style={authStyles.helpText}>{recentPlacement.currentLevel ? strings.onboarding.levelResult(recentPlacement.currentLevel.toUpperCase()) : strings.onboarding.placementUnavailable}</Text>
-              {recentPlacement.questions.map((question) => (
-                <View key={question.questionId} style={{ marginTop: theme.spacing.medium }}>
-                  {question.passage ? <Text style={authStyles.helpText}>{question.passage}</Text> : null}
-                  <Text style={authStyles.label}>{question.prompt}</Text>
-                  <Text style={authStyles.helpText}>{question.options.join(" · ")}</Text>
-                  {question.userAnswer ? <Text style={authStyles.helpText}>{strings.profile.yourAnswer}: {question.userAnswer}</Text> : null}
-                  {question.correctAnswer ? <Text style={authStyles.helpText}>{strings.profile.correctAnswer}: {question.correctAnswer}</Text> : null}
-                  {question.explanationVi ? <Text style={authStyles.helpText}>{question.explanationVi}</Text> : null}
-                </View>
-              ))}
-            </View>
-          ) : <Text style={placementHistoryError ? authStyles.error : authStyles.helpText}>{placementHistoryError ? strings.profile.placementHistoryLoadFailed : strings.profile.noPlacementHistory}</Text>}
           <TouchableOpacity
             accessibilityRole="button"
             style={[authStyles.primaryButton, isSaving && authStyles.disabled]}

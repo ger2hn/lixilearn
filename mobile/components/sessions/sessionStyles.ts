@@ -3,6 +3,11 @@ import { theme } from "@/constants/theme";
 
 export const sessionStyles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
+  tabs: { flexDirection: "row", marginHorizontal: theme.spacing.large, marginVertical: theme.spacing.medium, borderRadius: theme.radius.medium, backgroundColor: theme.colors.surface },
+  tab: { flex: 1, minHeight: theme.sizes.touchTarget, justifyContent: "center", alignItems: "center", paddingHorizontal: theme.spacing.small, borderRadius: theme.radius.medium },
+  activeTab: { backgroundColor: theme.colors.primary },
+  tabText: { color: theme.colors.textMuted, fontSize: theme.typography.small, fontWeight: "600", textAlign: "center" },
+  activeTabText: { color: theme.colors.white },
   listContent: { flexGrow: 1, padding: theme.spacing.large },
   sectionHeading: {
     marginTop: theme.spacing.medium,
