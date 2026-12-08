@@ -19,7 +19,7 @@ import {
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { theme } from "@/constants/theme";
 import { api, isMockMode } from "@/services/api";
-import { isOnboardingComplete, resolveOnboardingDestination, shouldRunRouteRedirect, type OnboardingGateState } from "@/services/onboarding";
+import { isOnboardingComplete, resolveOnboardingDestination, shouldBlockProtectedNavigator, shouldRunRouteRedirect, shouldStartOnboardingCheck, type OnboardingGateState } from "@/services/onboarding";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
 import { getAuthRequestErrorMessage } from "@/services/auth-request";
@@ -58,6 +58,7 @@ export default function RootLayout() {
   const currentUid = isMockMode ? "mock-user" : authUser?.uid ?? null;
   const lastAuthRedirect = useRef<string | null>(null);
   const lastOnboardingRedirect = useRef<string | null>(null);
+  const onboardingUidRef = useRef<string | null>(null);
   const currentRoute = segments.join("/");
 
   useEffect(() => {
@@ -119,15 +120,19 @@ export default function RootLayout() {
   }, [authReady, currentRoute, hasAuthUser, isAuthRoute, loaded]);
 
   useEffect(() => {
-    if (!loaded || !authReady || isAuthRoute || isOnboardingRoute) return;
+    if (!loaded || !authReady || isAuthRoute) return;
     const uid = currentUid;
     if (!uid) {
+      onboardingUidRef.current = null;
       setOnboardingUid(null);
       return;
     }
     let active = true;
-    setOnboardingUid(uid);
-    setOnboardingState("loading");
+    if (shouldStartOnboardingCheck(uid, onboardingUidRef.current)) {
+      onboardingUidRef.current = uid;
+      setOnboardingUid(uid);
+      setOnboardingState("loading");
+    }
     void api.getMe().then((profile) => {
       if (!active) return;
       const next = isOnboardingComplete(profile) ? "complete" : "incomplete";
@@ -184,13 +189,13 @@ export default function RootLayout() {
   }
 
   const destination = resolveOnboardingDestination(onboardingUid !== currentUid ? "loading" : onboardingState);
-  if (!isAuthRoute && !isOnboardingRoute && currentUid && destination !== "/(tabs)") {
+  if (!isAuthRoute && !isOnboardingRoute && currentUid && shouldBlockProtectedNavigator(destination)) {
     if (destination === "retry") {
       return (
         <View style={styles.statusScreen}>
           <Text style={styles.errorTitle}>{strings.common.authCheckFailed}</Text>
           <Text style={styles.statusText}>{strings.onboarding.loadFailed}</Text>
-          <TouchableOpacity accessibilityRole="button" style={styles.retryButton} onPress={() => setOnboardingRetry((value) => value + 1)}>
+          <TouchableOpacity accessibilityRole="button" style={styles.retryButton} onPress={() => { setOnboardingState("loading"); setOnboardingRetry((value) => value + 1); }}>
             <Text style={styles.retryText}>{strings.common.retry}</Text>
           </TouchableOpacity>
         </View>

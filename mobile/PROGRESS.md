@@ -1,9 +1,9 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
+Cập nhật lần cuối: 2026-12-08 bởi Codex   Nhánh: feat/integration
 
 ## Trạng thái
-`npx tsc --noEmit` pass; `npx jest --runInBand` pass (**10 suites, 26/26 tests, 0 skipped**). Phần A đã commit; Phần B đã sửa theo lỗi response shape thực tế của Gemini. Chưa chạy thử trực tiếp trên điện thoại.
+`npx tsc --noEmit` pass; `npx jest --runInBand` pass (**18 suites, 61/61 tests, 0 skipped**). Web bundle Expo SDK 54 chạy thành công ở offline mode. Chưa chạy thử trực tiếp trên điện thoại.
 
 ## Đã xong
 - [x] Giai đoạn 0 hoàn tất; ứng dụng hiện dùng Expo SDK 54.
@@ -240,3 +240,10 @@ Cập nhật lần cuối: 2026-12-07 bởi Codex   Nhánh: feat/integration
 - [x] Added UID-scoped placement history/detail API clients and a latest-test review section in Profile with passage, options, learner answer, correct answer and Vietnamese explanation.
 - [x] Verified `npx tsc --noEmit` and Jest: 18 suites, 54 tests pass.
 - [ ] Profile history and placement completion remain unverified on a physical device.
+
+## Part N: giữ navigator khi làm mới onboarding (2026-12-08)
+- [x] Nguyên nhân có bằng chứng trong `app/_layout.tsx`: mỗi lần route đổi, effect gọi `/me` và đặt `onboardingState` thành `loading`; nhánh render thay cả `Stack` bằng màn chờ. Khi onboarding chuyển sang tabs, cây navigation bị tháo rồi dựng lại trong lúc trạng thái/route đang hội tụ. Effect còn bỏ qua route onboarding nên lần đầu kiểm tra hồ sơ tài khoản mới thường chạy đúng lúc thoát onboarding.
+- [x] Sửa kiểm tra hồ sơ chạy cả trên route onboarding, chỉ đặt gate loading khi UID mới, và chỉ chặn navigator cho trạng thái loading ban đầu/lỗi. Refresh hồ sơ sau skip hoặc hoàn tất placement giữ `Stack` đang mount; đổi UID vẫn khởi tạo gate mới.
+- [x] Thêm test cho quyết định block/redirect, tài khoản mới, onboarding hoàn tất, skip, placement hoàn tất, lỗi `/me`, đăng xuất và đổi UID.
+- [x] Xác minh `npx.cmd tsc --noEmit`; Jest 18 suites, 61 tests, 0 skipped. Expo web bundle hoàn thành 1.584 modules và HTTP 200 (`EXPO_OFFLINE=1`).
+- [ ] Không tái hiện chính xác lỗi Maximum update depth trên renderer Jest hoặc Expo Go trong phiên này; test xác nhận luồng gây tháo navigator đã được loại bỏ. Chưa thử trên điện thoại thật.

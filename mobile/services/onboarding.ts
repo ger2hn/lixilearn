@@ -34,6 +34,14 @@ export function resolveOnboardingDestination(state: OnboardingGateState): Onboar
   return "/(tabs)";
 }
 
+export function shouldBlockProtectedNavigator(destination: OnboardingDestination): boolean {
+  return destination === "loading" || destination === "retry";
+}
+
+export function shouldStartOnboardingCheck(uid: string, checkedUid: string | null): boolean {
+  return uid !== checkedUid;
+}
+
 export function buildVocabularyTopics(words: readonly VocabularyWord[]): VocabularyTopicRef[] {
   const groups = new Map<string, { letter: string; level: 1 | 2 | 3 | 4 }>();
   for (const word of words) {

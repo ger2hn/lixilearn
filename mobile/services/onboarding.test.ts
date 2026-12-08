@@ -1,6 +1,6 @@
 import type { PlacementQuestion, PlacementResult, UserProfile } from "@/services/api";
 import type { VocabularyWord } from "@/types/vocabulary";
-import { buildVocabularyTopics, getPlacementStartErrorMessage, isOnboardingComplete, isPlacementQuestionCountValid, resolveOnboardingDestination, shouldRunRouteRedirect, summarizePlacementResult } from "@/services/onboarding";
+import { buildVocabularyTopics, getPlacementStartErrorMessage, isOnboardingComplete, isPlacementQuestionCountValid, resolveOnboardingDestination, shouldBlockProtectedNavigator, shouldRunRouteRedirect, shouldStartOnboardingCheck, summarizePlacementResult } from "@/services/onboarding";
 
 describe("onboarding helpers", () => {
   it.each([
@@ -11,6 +11,15 @@ describe("onboarding helpers", () => {
     ["error", "retry"],
   ] as const)("resolves %s to %s", (state, destination) => {
     expect(resolveOnboardingDestination(state)).toBe(destination);
+  });
+  it.each([
+    ["registered", false],
+    ["complete", false],
+    ["incomplete", false],
+    ["loading", true],
+    ["error", true],
+  ] as const)("only blocks the navigator while %s profile data is unavailable", (state, blocked) => {
+    expect(shouldBlockProtectedNavigator(resolveOnboardingDestination(state))).toBe(blocked);
   });
   it("only skips onboarding when the saved profile is completed", () => {
     expect(isOnboardingComplete(null)).toBe(false);
@@ -24,6 +33,38 @@ describe("onboarding helpers", () => {
     expect(shouldRunRouteRedirect("(tabs)", "onboarding", "onboarding")).toBe(false);
     expect(shouldRunRouteRedirect("onboarding", "onboarding", null)).toBe(false);
     expect(shouldRunRouteRedirect("onboarding", "(tabs)", "onboarding")).toBe(true);
+  });
+  it("keeps the navigator mounted while /me refreshes after skip or placement completion", () => {
+    const flows = [
+      { name: "registered account", state: "registered", route: "(tabs)", refreshed: "incomplete" },
+      { name: "completed onboarding", state: "complete", route: "(tabs)", refreshed: "complete" },
+      { name: "skipped placement", state: "incomplete", route: "(tabs)", refreshed: "complete" },
+      { name: "completed placement", state: "incomplete", route: "(tabs)", refreshed: "complete" },
+      { name: "/me error", state: "error", route: "(tabs)", refreshed: "error" },
+      { name: "signed out", state: "complete", route: "(auth)/login", refreshed: "complete" },
+    ] as const;
+
+    for (const flow of flows) {
+      const signedOut = flow.route === "(auth)/login";
+      const blocked = !signedOut && shouldBlockProtectedNavigator(resolveOnboardingDestination(flow.state));
+      expect(blocked).toBe(flow.state === "error");
+      const redirectAfterProfileLoad =
+        resolveOnboardingDestination(flow.refreshed) === "/onboarding" &&
+        shouldRunRouteRedirect(flow.route, "onboarding", null);
+      expect(redirectAfterProfileLoad).toBe(flow.name === "registered account");
+      if (flow.name === "skipped placement" || flow.name === "completed placement") {
+        expect(shouldStartOnboardingCheck("same-user", "same-user")).toBe(false);
+      }
+      expect(shouldBlockProtectedNavigator(resolveOnboardingDestination(flow.refreshed))).toBe(
+        flow.refreshed === "error",
+      );
+    }
+  });
+  it("starts a fresh onboarding gate only when the authenticated UID changes", () => {
+    expect(shouldStartOnboardingCheck("new-user", null)).toBe(true);
+    expect(shouldStartOnboardingCheck("same-user", "same-user")).toBe(false);
+    expect(shouldStartOnboardingCheck("second-user", "same-user")).toBe(true);
+    expect(shouldStartOnboardingCheck("same-user", null)).toBe(true);
   });
   it("keeps skip and completed placement navigation one-way and accepts only the 20-question bank", () => {
     let pendingRedirect: string | null = null;
