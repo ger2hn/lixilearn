@@ -274,3 +274,9 @@ Cập nhật lần cuối: 2026-12-08 bởi Codex   Nhánh: feat/integration
 - [x] Jest kiểm tra nhánh điều hướng, lưu một lần/thành công, lưu lỗi/thử lại. `npx tsc --noEmit` pass; Jest 21 suites, 70 tests pass.
 - [x] Bổ sung test cho trạng thái nhãn/khóa nút theo lưu thành công và đang lưu. React Test Renderer hiện cài không tương thích phiên bản React nên không dùng để render component trong Jest.
 - [ ] Chưa thử trên thiết bị/web.
+
+## Part S: mở app sau khi lưu roadmap placement
+- [x] Nguyên nhân gốc: `services/roadmap-save-view.ts` đặt `disabled` thành `isSaving || isSaved`; trạng thái đã lưu khiến nút “Vào ứng dụng” bị khóa. `onPress` vốn đã chọn `onOpenApp` đúng; route `/(tabs)` tồn tại. Toast là Text trong ScrollView, không phải overlay chặn chạm.
+- [x] Chỉ khóa nút lúc đang lưu; sau lưu, nút gọi callback vào app, không gọi lại lưu. Thêm Jest kiểm tra nút enabled và callback replace route đúng một lần, không gọi save.
+- [x] Kiểm tra cuối: `npx tsc --noEmit` pass; Jest 22 suites, 73 tests pass.
+- [ ] Chưa thử trên điện thoại thật.

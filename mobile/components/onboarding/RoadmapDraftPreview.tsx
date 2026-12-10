@@ -1,10 +1,10 @@
-import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { RoadmapDraft } from "@/services/api";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
 import { onboardingStyles as styles } from "@/components/onboarding/onboarding.styles";
-import { getRoadmapSaveButton } from "@/services/roadmap-save-view";
+import { getRoadmapSaveAction, getRoadmapSaveButton } from "@/services/roadmap-save-view";
 
 export default function RoadmapDraftPreview({
   draft,
@@ -46,8 +46,8 @@ export default function RoadmapDraftPreview({
       ))}
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
       {notice ? <Text accessibilityLiveRegion="polite" style={styles.muted}>{notice}</Text> : null}
-      <TouchableOpacity accessibilityRole="button" disabled={saveButton.disabled} style={[styles.button, saveButton.disabled && styles.savingButton]} onPress={isSaved ? onOpenApp : onSave}>
-        {isSaving ? <Text style={styles.buttonText}>{saveButton.label}</Text> : <Text style={styles.buttonText}>{saveButton.label}</Text>}
+      <TouchableOpacity accessibilityRole="button" disabled={saveButton.disabled} style={[styles.button, saveButton.disabled && styles.savingButton]} onPress={getRoadmapSaveAction(isSaved, onSave, onOpenApp)}>
+        <Text style={styles.buttonText}>{saveButton.label}</Text>
       </TouchableOpacity>
       <TouchableOpacity accessibilityRole="button" disabled={isSaving} style={styles.secondaryButton} onPress={onLater}>
         <Text style={styles.secondaryText}>{strings.onboarding.saveRoadmapLater}</Text>
