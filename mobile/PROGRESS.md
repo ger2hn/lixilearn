@@ -266,3 +266,10 @@ Cập nhật lần cuối: 2026-12-08 bởi Codex   Nhánh: feat/integration
 - [x] Xác minh `npx.cmd tsc --noEmit`; test tập trung 23/23 pass.
 - [x] Xác minh cuối `npx.cmd tsc --noEmit`; Jest 19 suites, 66 tests, 0 skipped; Expo Web bundle thành công.
 - [ ] Chưa thử UI lịch sử placement hoặc đăng nhập trên điện thoại thật.
+
+## Part R: sửa luồng lưu lộ trình sau placement
+- [x] Xác minh lỗi `GO_BACK`: `Header.tsx` gọi `router.back()` vô điều kiện; onboarding thay route bằng `replace`, khiến `/roadmaps` không có màn phía sau. Root `_layout.tsx` không phát lệnh back trong luồng này.
+- [x] Header/onboarding dùng điều hướng quay lại an toàn; lộ trình từ trong app vẫn mở bằng `/roadmaps`, và Header quay về tab chính khi lộ trình là route gốc.
+- [x] Sau lưu placement không điều hướng tự động; hiển thị thông báo tự tắt sau 2,5 giây, nút đổi thành “Vào ứng dụng”, lưu được khóa một lần. Lỗi cho phép thử lại và giữ “Để sau”.
+- [x] Jest kiểm tra nhánh điều hướng, lưu một lần/thành công, lưu lỗi/thử lại. `npx tsc --noEmit` pass; Jest 21 suites, 70 tests pass.
+- [ ] Chưa thử trên thiết bị/web.

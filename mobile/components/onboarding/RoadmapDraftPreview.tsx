@@ -9,15 +9,21 @@ export default function RoadmapDraftPreview({
   draft,
   generatedBy,
   isSaving,
+  isSaved,
+  notice,
   error,
   onSave,
+  onOpenApp,
   onLater,
 }: {
   draft: RoadmapDraft;
   generatedBy: "ai" | "template";
   isSaving: boolean;
+  isSaved: boolean;
+  notice?: string | null;
   error?: string | null;
   onSave: () => void;
+  onOpenApp: () => void;
   onLater: () => void;
 }) {
   return (
@@ -37,8 +43,9 @@ export default function RoadmapDraftPreview({
         </View>
       ))}
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-      <TouchableOpacity accessibilityRole="button" disabled={isSaving} style={[styles.button, isSaving && styles.savingButton]} onPress={onSave}>
-        {isSaving ? <ActivityIndicator color={theme.colors.white} /> : <Text style={styles.buttonText}>{strings.onboarding.saveRoadmap}</Text>}
+      {notice ? <Text accessibilityLiveRegion="polite" style={styles.muted}>{notice}</Text> : null}
+      <TouchableOpacity accessibilityRole="button" disabled={isSaving || isSaved} style={[styles.button, (isSaving || isSaved) && styles.savingButton]} onPress={isSaved ? onOpenApp : onSave}>
+        {isSaving ? <Text style={styles.buttonText}>{strings.common.loading}</Text> : <Text style={styles.buttonText}>{isSaved ? strings.onboarding.openApp : strings.onboarding.saveRoadmap}</Text>}
       </TouchableOpacity>
       <TouchableOpacity accessibilityRole="button" disabled={isSaving} style={styles.secondaryButton} onPress={onLater}>
         <Text style={styles.secondaryText}>{strings.onboarding.saveRoadmapLater}</Text>

@@ -1,7 +1,7 @@
-import { router } from 'expo-router';
 import { Feather } from "@expo/vector-icons";
 import { StyleSheet, View, TouchableOpacity, Text } from 'react-native';
 import { strings } from "@/constants/strings";
+import { goBackOrReplace } from "@/services/navigation";
 
 type HeaderProps = {
   title?: string;
@@ -22,7 +22,7 @@ export default function Header({
 }: HeaderProps) {
   const handleBack = () => {
     if (onBack) return onBack();
-    router.back();
+    goBackOrReplace("/(tabs)");
   };
 
   return (

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BackHandler, SafeAreaView, ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import Header from "@/components/ui/Header";
@@ -15,6 +15,8 @@ import { getAllVocabularyData } from "@/data/vocabulary";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import { goBackOrReplace } from "@/services/navigation";
+import { saveRoadmapOnce, type RoadmapSaveState } from "@/services/roadmap-save";
 
 type Stage = "loading" | "intro" | "goals" | "choice" | "quiz" | "results" | "roadmap";
 const defaultGoal: GoalValues = {};
@@ -35,6 +37,9 @@ export default function OnboardingScreen() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [isGeneratingRoadmap, setIsGeneratingRoadmap] = useState(false);
+  const [roadmapSaved, setRoadmapSaved] = useState(false);
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
+  const saveState = useRef<RoadmapSaveState>({ inProgress: false, saved: false });
   const [dialog, setDialog] = useState<{ title: string; message: string; confirmLabel: string; cancelLabel?: string; hideCancel?: boolean; action: () => void } | null>(null);
   const vocabTopics = useMemo(() => buildVocabularyTopics(getAllVocabularyData().allWords), []);
 
@@ -65,7 +70,6 @@ export default function OnboardingScreen() {
   }), [goal]);
 
   const openApp = () => router.replace("/(tabs)");
-  const openRoadmaps = () => router.replace("/roadmaps");
 
   const validateGoal = (): boolean => {
     setError(null);
@@ -147,7 +151,7 @@ export default function OnboardingScreen() {
     if (stage === "loading" || (isEditing && stage !== "quiz")) return;
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
       if (stage === "quiz") confirmExitPlacement();
-      else if (isEditing) router.back();
+      else if (isEditing) goBackOrReplace("/(tabs)");
       else if (stage === "goals") setStage("intro");
       else if (stage === "choice") setStage("goals");
       else if (stage === "results" || stage === "roadmap") openApp();
@@ -157,21 +161,26 @@ export default function OnboardingScreen() {
   }, [confirmExitPlacement, isEditing, stage]);
 
   const saveRoadmap = async () => {
-    if (!roadmapResponse || busy) return;
+    if (!roadmapResponse || busy || roadmapSaved || saveState.current.inProgress) return;
     setBusy(true); setError(null);
-    try {
-      await api.createRoadmap(roadmapResponse.draft);
-      setDialog({ title: strings.onboarding.saveRoadmap, message: strings.onboarding.roadmapSaved, confirmLabel: strings.onboarding.openRoadmap, hideCancel: true, action: openRoadmaps });
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : strings.onboarding.roadmapUnavailable);
-    } finally { setBusy(false); }
+    await saveRoadmapOnce(
+      saveState.current,
+      () => api.createRoadmap(roadmapResponse.draft),
+      () => {
+      setRoadmapSaved(true);
+      setSaveNotice(strings.onboarding.roadmapSaved);
+      setTimeout(() => setSaveNotice(null), 2500);
+      },
+      (reason) => setError(reason instanceof Error ? reason.message : strings.onboarding.roadmapUnavailable),
+    );
+    setBusy(false);
   };
 
   const summary = result ? summarizePlacementResult(result, questions, { purpose: goal.purpose!, targetLevel: goal.targetLevel! }) : null;
   const currentQuestion = questions[index];
   const goBack = () => {
     if (stage === "quiz") { confirmExitPlacement(); return; }
-    if (isEditing) router.back();
+    if (isEditing) goBackOrReplace("/(tabs)");
     else if (stage === "goals") setStage("intro");
     else if (stage === "choice") setStage("goals");
     else if (stage === "results" || stage === "roadmap") openApp();
@@ -208,7 +217,7 @@ export default function OnboardingScreen() {
         />
       ) : null}
       {stage === "results" && summary ? <PlacementResultsView summary={summary} isGeneratingRoadmap={isGeneratingRoadmap} error={error} onCreateRoadmap={() => { void makeRoadmap(result!); }} onOpenApp={openApp} /> : null}
-      {stage === "roadmap" && roadmapResponse ? <RoadmapDraftPreview draft={roadmapResponse.draft} generatedBy={roadmapResponse.generatedBy} isSaving={busy} error={error} onSave={() => { void saveRoadmap(); }} onLater={openApp} /> : null}
+      {stage === "roadmap" && roadmapResponse ? <RoadmapDraftPreview draft={roadmapResponse.draft} generatedBy={roadmapResponse.generatedBy} isSaving={busy} isSaved={roadmapSaved} notice={saveNotice} error={error} onSave={() => { void saveRoadmap(); }} onOpenApp={openApp} onLater={openApp} /> : null}
       <ConfirmDialog visible={Boolean(dialog)} title={dialog?.title ?? ""} message={dialog?.message ?? ""} confirmLabel={dialog?.confirmLabel ?? strings.common.save} cancelLabel={dialog?.cancelLabel ?? strings.common.cancel} hideCancel={dialog?.hideCancel} onCancel={() => setDialog(null)} onConfirm={() => { const action = dialog?.action; setDialog(null); action?.(); }} />
     </SafeAreaView>
   );
