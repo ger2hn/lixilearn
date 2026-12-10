@@ -272,4 +272,5 @@ Cập nhật lần cuối: 2026-12-08 bởi Codex   Nhánh: feat/integration
 - [x] Header/onboarding dùng điều hướng quay lại an toàn; lộ trình từ trong app vẫn mở bằng `/roadmaps`, và Header quay về tab chính khi lộ trình là route gốc.
 - [x] Sau lưu placement không điều hướng tự động; hiển thị thông báo tự tắt sau 2,5 giây, nút đổi thành “Vào ứng dụng”, lưu được khóa một lần. Lỗi cho phép thử lại và giữ “Để sau”.
 - [x] Jest kiểm tra nhánh điều hướng, lưu một lần/thành công, lưu lỗi/thử lại. `npx tsc --noEmit` pass; Jest 21 suites, 70 tests pass.
+- [x] Bổ sung test cho trạng thái nhãn/khóa nút theo lưu thành công và đang lưu. React Test Renderer hiện cài không tương thích phiên bản React nên không dùng để render component trong Jest.
 - [ ] Chưa thử trên thiết bị/web.

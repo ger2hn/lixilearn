@@ -4,6 +4,7 @@ import type { RoadmapDraft } from "@/services/api";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
 import { onboardingStyles as styles } from "@/components/onboarding/onboarding.styles";
+import { getRoadmapSaveButton } from "@/services/roadmap-save-view";
 
 export default function RoadmapDraftPreview({
   draft,
@@ -26,6 +27,7 @@ export default function RoadmapDraftPreview({
   onOpenApp: () => void;
   onLater: () => void;
 }) {
+  const saveButton = getRoadmapSaveButton(isSaving, isSaved);
   return (
     <ScrollView contentContainerStyle={styles.scrollContent}>
       <Text style={styles.title}>{strings.onboarding.roadmapTitle}</Text>
@@ -44,8 +46,8 @@ export default function RoadmapDraftPreview({
       ))}
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
       {notice ? <Text accessibilityLiveRegion="polite" style={styles.muted}>{notice}</Text> : null}
-      <TouchableOpacity accessibilityRole="button" disabled={isSaving || isSaved} style={[styles.button, (isSaving || isSaved) && styles.savingButton]} onPress={isSaved ? onOpenApp : onSave}>
-        {isSaving ? <Text style={styles.buttonText}>{strings.common.loading}</Text> : <Text style={styles.buttonText}>{isSaved ? strings.onboarding.openApp : strings.onboarding.saveRoadmap}</Text>}
+      <TouchableOpacity accessibilityRole="button" disabled={saveButton.disabled} style={[styles.button, saveButton.disabled && styles.savingButton]} onPress={isSaved ? onOpenApp : onSave}>
+        {isSaving ? <Text style={styles.buttonText}>{saveButton.label}</Text> : <Text style={styles.buttonText}>{saveButton.label}</Text>}
       </TouchableOpacity>
       <TouchableOpacity accessibilityRole="button" disabled={isSaving} style={styles.secondaryButton} onPress={onLater}>
         <Text style={styles.secondaryText}>{strings.onboarding.saveRoadmapLater}</Text>
