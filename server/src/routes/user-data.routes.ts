@@ -41,6 +41,69 @@ userDataRouter.get("/reports/questions", async (req, res, next) => {
 });
 
 const reminderSchema = z.object({ reminders: z.array(z.object({ id: z.string().min(1).max(80), time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/), active: z.boolean(), days: z.object({ monday: z.boolean(), tuesday: z.boolean(), wednesday: z.boolean(), thursday: z.boolean(), friday: z.boolean(), saturday: z.boolean(), sunday: z.boolean() }).strict(), category: z.string().max(80) }).strict()).max(20) }).strict();
+const timezoneSchema = z.coerce.number().int().min(-840).max(840);
+const localDateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => {
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+});
+const studyStreakBodySchema = z.object({ localDate: localDateSchema, tzOffsetMinutes: timezoneSchema }).strict();
+const isoDate = (date: Date): string => date.toISOString().slice(0, 10);
+const localDateAt = (date: Date, tzOffsetMinutes: number): string => isoDate(new Date(date.getTime() - tzOffsetMinutes * 60_000));
+const dayBefore = (date: string): string => isoDate(new Date(Date.parse(`${date}T00:00:00.000Z`) - 86_400_000));
+const streakLength = (dates: Set<string>, start: string): number => {
+  let count = 0;
+  let date = start;
+  while (dates.has(date)) { count += 1; date = dayBefore(date); }
+  return count;
+};
+async function readStudyStreak(uid: string, tzOffsetMinutes: number, now = new Date()) {
+  const today = localDateAt(now, tzOffsetMinutes);
+  const ref = db.collection("users").doc(uid).collection("settings").doc("studyStreak");
+  const doc = await ref.get();
+  const completedDates = (doc.get("completedDates") ?? []) as string[];
+  const dates = new Set(completedDates);
+  const weekday = new Date(`${today}T00:00:00.000Z`).getUTCDay();
+  const weekStart = isoDate(new Date(Date.parse(`${today}T00:00:00.000Z`) - weekday * 86_400_000));
+  const labels = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+  const week = labels.map((label, index) => {
+    const date = isoDate(new Date(Date.parse(`${weekStart}T00:00:00.000Z`) + index * 86_400_000));
+    return { date, label, done: dates.has(date) };
+  });
+  const completedToday = dates.has(today);
+  return {
+    today,
+    completedToday,
+    currentStreak: streakLength(dates, completedToday ? today : dayBefore(today)),
+    longestStreak: Number(doc.get("longestStreak") ?? 0),
+    week,
+    completedDates: completedDates.slice(-60),
+  };
+}
+userDataRouter.get("/study-streak", async (req, res, next) => {
+  const parsed = timezoneSchema.safeParse(req.query.tzOffsetMinutes);
+  if (!parsed.success) { res.status(400).json({ error: "Invalid timezone offset" }); return; }
+  try { res.json(await readStudyStreak(req.authUser!.uid, parsed.data)); }
+  catch (error) { next(error); }
+});
+userDataRouter.post("/study-streak/complete", async (req, res, next) => {
+  const parsed = studyStreakBodySchema.safeParse(req.body);
+  if (!parsed.success) { res.status(400).json({ error: "Invalid study date" }); return; }
+  const now = new Date();
+  const today = localDateAt(now, parsed.data.tzOffsetMinutes);
+  const dateDelta = Math.round((Date.parse(`${parsed.data.localDate}T00:00:00.000Z`) - Date.parse(`${today}T00:00:00.000Z`)) / 86_400_000);
+  if (dateDelta !== 0) { res.status(400).json({ error: "Study date must be today" }); return; }
+  try {
+    const ref = db.collection("users").doc(req.authUser!.uid).collection("settings").doc("studyStreak");
+    await db.runTransaction(async (transaction) => {
+      const doc = await transaction.get(ref);
+      const dates = [...new Set([...(doc.get("completedDates") as string[] | undefined ?? []), today])].sort().slice(-60);
+      const dateSet = new Set(dates);
+      const longestStreak = Math.max(Number(doc.get("longestStreak") ?? 0), streakLength(dateSet, today));
+      transaction.set(ref, { completedDates: dates, longestStreak, updatedAt: FieldValue.serverTimestamp() });
+    });
+    res.json(await readStudyStreak(req.authUser!.uid, parsed.data.tzOffsetMinutes, now));
+  } catch (error) { next(error); }
+});
 userDataRouter.get("/settings/reminders", async (req, res, next) => {
   try { const doc = await db.collection("users").doc(req.authUser!.uid).collection("settings").doc("reminders").get(); res.json(doc.exists ? { reminders: doc.get("reminders") ?? [] } : { reminders: [] }); }
   catch (error) { next(error); }

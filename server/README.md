@@ -6,7 +6,9 @@ Trong development, `http://localhost:8081` được cho phép mặc định. Đ�
 
 ## Dữ liệu người dùng đồng bộ
 
-Bookmark ngữ pháp, báo câu sai, lịch sử chat, cấu hình nhắc nhở, tiến độ câu ngữ pháp và snapshot bộ luyện AI được lưu dưới `users/{uid}`. Client chỉ gọi API đã xác thực; Firestore Rules không cho client ghi trực tiếp. Khi migrate chat cũ, server chỉ nhận import nếu UID đó chưa có lịch sử. Cấu hình nhắc nhở đồng bộ giữa thiết bị; lịch notification ID được tạo riêng trên từng điện thoại.
+Bookmark ngữ pháp, báo câu sai, lịch sử chat, cấu hình nhắc nhở, tiến độ câu ngữ pháp, streak học và snapshot bộ luyện AI được lưu dưới `users/{uid}`. Client chỉ gọi API đã xác thực; Firestore Rules không cho client ghi trực tiếp. Khi migrate chat cũ, server chỉ nhận import nếu UID đó chưa có lịch sử. Cấu hình nhắc nhở đồng bộ giữa thiết bị; lịch notification ID được tạo riêng trên từng điện thoại.
+
+`GET /api/study-streak?tzOffsetMinutes=-420` trả trạng thái hôm nay, chuỗi hiện tại/dài nhất, bảy ngày tuần (bắt đầu Chủ nhật) và tối đa 60 ngày hoàn thành gần nhất. `POST /api/study-streak/complete` nhận `{localDate, tzOffsetMinutes}`; ngày phải trùng ngày hiện tại theo múi giờ đã gửi, thao tác lặp trong ngày là idempotent. Server cập nhật `users/{uid}/settings/studyStreak` trong transaction. Offset cùng quy ước `Date.getTimezoneOffset()`; không có attempts hoặc tiến độ SRS nào được ghi.
 
 ## Yêu cầu
 

@@ -136,3 +136,9 @@ Cập nhật lần cuối: 2026-12-06 bởi Antigravity   Nhánh: feat/integrati
 - [x] Loader now accepts the grammar directory and reads only direct `*.json` files. Seed and grammar validation pass `content/grammar`; practice already uses that directory. Parse/package validation errors include the grammar filename.
 - [x] Added tests proving placement JSON and nested JSON are excluded and malformed grammar package errors name their file.
 - [x] Verified typecheck; `validate:content` (13 packages/104 questions); `validate:placement` (160 questions/40 passages); Emulator test suite (28 suites/115 tests/0 skipped); `npm run seed` on Emulator (13 lessons, 104 grammar questions, 160 placement questions).
+
+## Part T: đồng bộ streak học theo UID
+- [x] Thêm GET/POST `/api/study-streak`, lưu `users/{uid}/settings/studyStreak` trong transaction, xác thực ngày địa phương theo `tzOffsetMinutes`, tính chuỗi hiện tại/dài nhất và tuần bắt đầu Chủ nhật; cắt ngày hoàn thành về 60 ngày, idempotent.
+- [x] Emulator kiểm tra ngày đầu, ngày liên tiếp, bỏ lỡ/reset, bấm lặp, ngày quá cũ/tương lai, UID độc lập, múi giờ gần ranh giới ngày và giới hạn 60 ngày. Không ghi attempts/SRS.
+- [x] `npm run typecheck` pass; Firebase Auth/Firestore Emulator: 28 suites, 116 tests, 0 skipped.
+- [ ] Chưa kiểm tra với Firebase thật.

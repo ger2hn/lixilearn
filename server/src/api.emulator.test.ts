@@ -535,4 +535,56 @@ describe.skipIf(!emulatorTest)("API and Firestore rules (Emulator)", () => {
       await auth.deleteUser(otherToken);
     }
   }, 20_000);
+
+  it("stores study streaks transactionally per UID using local calendar dates", async () => {
+    const authz = { Authorization: `Bearer ${user.idToken}` };
+    const second = await createEmulatorUser();
+    const secondUid = (await auth.verifyIdToken(second.idToken)).uid;
+    const offset = 420;
+    const localToday = new Date(Date.now() - offset * 60_000).toISOString().slice(0, 10);
+    const yesterday = new Date(Date.parse(`${localToday}T00:00:00.000Z`) - 86_400_000).toISOString().slice(0, 10);
+    const twoDaysAgo = new Date(Date.parse(`${localToday}T00:00:00.000Z`) - 2 * 86_400_000).toISOString().slice(0, 10);
+    try {
+      const get = await request(app).get(`/api/study-streak?tzOffsetMinutes=${offset}`).set(authz);
+      expect(get.status).toBe(200);
+      expect((await request(app).get("/api/study-streak").set(authz)).status).toBe(400);
+      expect(get.body.today).toBe(localToday);
+      expect(get.body.currentStreak).toBe(0);
+      expect(get.body.week).toHaveLength(7);
+      expect(get.body.week[0].label).toBe("CN");
+
+      const complete = () => request(app).post("/api/study-streak/complete").set(authz).send({ localDate: localToday, tzOffsetMinutes: offset });
+      const first = await complete();
+      expect(first.status).toBe(200);
+      expect(first.body.completedToday).toBe(true);
+      expect(first.body.currentStreak).toBe(1);
+      const repeat = await complete();
+      expect(repeat.body.completedDates).toEqual([localToday]);
+      expect(repeat.body.longestStreak).toBe(1);
+      expect((await request(app).post("/api/study-streak/complete").set(authz).send({ localDate: yesterday, tzOffsetMinutes: offset })).status).toBe(400);
+      expect((await request(app).post("/api/study-streak/complete").set(authz).send({ localDate: "2099-01-01", tzOffsetMinutes: offset })).status).toBe(400);
+      expect((await request(app).get(`/api/study-streak?tzOffsetMinutes=${offset}`).set({ Authorization: `Bearer ${second.idToken}` })).body.completedToday).toBe(false);
+
+      const ref = db.collection("users").doc(user.uid).collection("settings").doc("studyStreak");
+      await ref.set({ completedDates: [twoDaysAgo, yesterday], longestStreak: 4 });
+      expect((await request(app).get(`/api/study-streak?tzOffsetMinutes=${offset}`).set(authz)).body.currentStreak).toBe(2);
+      const restarted = await complete();
+      expect(restarted.body.currentStreak).toBe(3);
+      expect(restarted.body.longestStreak).toBe(4);
+      const recentDates = Array.from({ length: 60 }, (_, index) => new Date(Date.parse(`${localToday}T00:00:00.000Z`) - (60 - index) * 86_400_000).toISOString().slice(0, 10));
+      await ref.set({ completedDates: recentDates, longestStreak: 60 });
+      const capped = await complete();
+      expect(capped.body.completedDates).toHaveLength(60);
+      expect(new Set(capped.body.completedDates).size).toBe(60);
+      await ref.set({ completedDates: [twoDaysAgo], longestStreak: 4 });
+      expect((await request(app).get(`/api/study-streak?tzOffsetMinutes=${offset}`).set(authz)).body.currentStreak).toBe(0);
+
+      const boundaryOffset = -600;
+      const boundaryExpected = new Date(Date.now() - boundaryOffset * 60_000).toISOString().slice(0, 10);
+      expect((await request(app).get(`/api/study-streak?tzOffsetMinutes=${boundaryOffset}`).set(authz)).body.today).toBe(boundaryExpected);
+    } finally {
+      await db.recursiveDelete(db.collection("users").doc(secondUid));
+      await auth.deleteUser(secondUid);
+    }
+  }, 20_000);
 });

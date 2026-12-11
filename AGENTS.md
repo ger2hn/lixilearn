@@ -158,6 +158,7 @@ Nhãn ML = `correct`. Chỉ dùng đặc trưng biết TRƯỚC khi trả lời.
   - `users/{uid}/reports/{questionId}`: POST `/reports/question {questionId, source, reason?}`, GET `/reports/questions`.
   - `users/{uid}/chats/{chatId}/messages/{messageId}`: GET `/chat/history?limit<=50&cursor=`, POST `/chat` lưu cả user và assistant, POST `/chat/history/import` merge idempotent theo message ID, DELETE `/chat/history`.
   - `users/{uid}/settings/reminders`: GET/PUT `/settings/reminders`; chỉ đồng bộ giờ/ngày/trạng thái, notification ID vẫn theo thiết bị.
+  - `users/{uid}/settings/studyStreak`: `{completedDates: string[], longestStreak, updatedAt}`; completedDates là ngày địa phương `YYYY-MM-DD`, không trùng và tối đa 60 ngày gần nhất. GET `/study-streak?tzOffsetMinutes=` trả ngày hôm nay, trạng thái hoàn thành, chuỗi hiện tại/dài nhất và 7 ngày trong tuần từ Chủ nhật; POST `/study-streak/complete` nhận `{localDate, tzOffsetMinutes}`, chỉ hoàn thành ngày hiện tại theo múi giờ và idempotent. Server ghi theo UID trong transaction; client không ghi Firestore trực tiếp.
   - `users/{uid}/settings/grammarPractice`: GET/PUT `/practice/progress/questions` với `completedIds`.
   - `users/{uid}/practiceSets/{setId}`: POST `/practice/generate` tạo snapshot và trả `practiceSetId`; GET `/practice/sets/:setId` kiểm tra UID.
   - Request mới validate bằng Zod; Firestore Rules chặn client ghi trực tiếp. `WEB_ORIGINS` là origin phân tách bằng dấu phẩy; localhost:8081 được cho phép trong development.
