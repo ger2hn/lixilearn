@@ -284,6 +284,7 @@ Cập nhật lần cuối: 2026-12-08 bởi Codex   Nhánh: feat/integration
 ## Part T: Timer streak theo UID
 - [x] Timer lấy `completedToday`, chuỗi và tuần từ server; hoàn thành gọi POST với ngày địa phương/offset, khóa nút khi đang lưu hoặc đã xong, có tải/lỗi/thử lại và giữ dữ liệu đang hiển thị khi request lỗi. Đổi UID sẽ xóa state trong bộ nhớ; reminder cache/pending và notification ID ở local cache gắn UID.
 - [x] Xóa một lần các khóa legacy không UID (`englishReminders`, `streakCount`, `lastLearned`, `weeklyProgress`), không chuyển dữ liệu cũ sang tài khoản. Mock streak và reminder được tách theo UID.
+- [x] Đồng bộ mock với tính streak theo ngày hôm qua/hôm nay và reset sau ngày bỏ lỡ; có Jest kiểm tra qua ranh giới ngày.
 - [x] Rà khóa lưu trữ khác: Firebase Auth persistence do SDK quản lý; chat, grammar bookmark, grammar practice, AI report và reminder cache/pending đều có UID. Bookmark từ vựng cũ không UID bị xóa, không import; khóa báo câu cũ anonymous bị xóa, không import. Dữ liệu học chính đồng bộ server.
-- [x] Jest 23 suites/75 tests pass; `npx tsc --noEmit` pass; Expo Web export thành công, gồm `/timer`.
+- [x] Jest 23 suites/76 tests pass; `npx tsc --noEmit` pass; Expo Web export thành công, gồm `/timer`.
 - [ ] Chưa thử trên điện thoại thật. Web export có cảnh báo push token listener của `expo-notifications` chưa được hỗ trợ trên web, không làm bundle lỗi.

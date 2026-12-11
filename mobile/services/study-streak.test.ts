@@ -34,4 +34,17 @@ describe("study streak mock API", () => {
     expect((await api.getStudyStreak(offset)).completedToday).toBe(false);
     expect((await api.completeStudyDay(localDate, offset)).completedToday).toBe(true);
   });
+
+  it("keeps yesterday's streak for one day and resets it after a missed day", async () => {
+    jest.useFakeTimers().setSystemTime(new Date("2026-12-11T12:00:00.000Z"));
+    try {
+      mockAuth.currentUser = { uid: "uid-date-boundary" };
+      const first = await api.getStudyStreak(0);
+      await api.completeStudyDay(first.today, 0);
+      jest.setSystemTime(new Date("2026-12-12T12:00:00.000Z"));
+      expect((await api.getStudyStreak(0)).currentStreak).toBe(1);
+      jest.setSystemTime(new Date("2026-12-13T12:00:00.000Z"));
+      expect((await api.getStudyStreak(0)).currentStreak).toBe(0);
+    } finally { jest.useRealTimers(); }
+  });
 });

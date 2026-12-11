@@ -944,7 +944,13 @@ export const api = {
     const startDay = new Date(`${today}T00:00:00.000Z`);
     const sunday = new Date(startDay.getTime() - startDay.getUTCDay() * 86_400_000);
     const labels = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
-    return { today, completedToday: false, currentStreak: 0, longestStreak: existing?.longestStreak ?? 0, week: labels.map((label, index) => ({ date: new Date(sunday.getTime() + index * 86_400_000).toISOString().slice(0, 10), label, done: existing?.completedDates.includes(new Date(sunday.getTime() + index * 86_400_000).toISOString().slice(0, 10)) ?? false })), completedDates: existing?.completedDates ?? [] };
+    const completedDates = existing?.completedDates ?? [];
+    const completedToday = completedDates.includes(today);
+    const dates = new Set(completedDates);
+    let currentStreak = 0;
+    let date = completedToday ? today : new Date(startDay.getTime() - 86_400_000).toISOString().slice(0, 10);
+    while (dates.has(date)) { currentStreak += 1; date = new Date(Date.parse(`${date}T00:00:00.000Z`) - 86_400_000).toISOString().slice(0, 10); }
+    return { today, completedToday, currentStreak, longestStreak: existing?.longestStreak ?? 0, week: labels.map((label, index) => ({ date: new Date(sunday.getTime() + index * 86_400_000).toISOString().slice(0, 10), label, done: dates.has(new Date(sunday.getTime() + index * 86_400_000).toISOString().slice(0, 10)) })), completedDates };
   },
   completeStudyDay: async (localDate: string, tzOffsetMinutes: number): Promise<StudyStreak> => {
     if (!isMockMode) return request("/study-streak/complete", { method: "POST", body: { localDate, tzOffsetMinutes } });
