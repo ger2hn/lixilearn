@@ -7,6 +7,9 @@ interface TimerSummaryProps {
   streakCount: number;
   weeklyProgress: number[];
   onCompleteLesson: () => void;
+  completedToday: boolean;
+  streakLoading: boolean;
+  completionPending: boolean;
 }
 
 const weekDays = strings.timer.weekdays;
@@ -15,6 +18,9 @@ export default function TimerSummary({
   streakCount,
   weeklyProgress,
   onCompleteLesson,
+  completedToday,
+  streakLoading,
+  completionPending,
 }: TimerSummaryProps) {
   return (
     <>
@@ -38,9 +44,10 @@ export default function TimerSummary({
         <TouchableOpacity
           style={styles.completeButton}
           onPress={onCompleteLesson}
+          disabled={completedToday || streakLoading || completionPending}
         >
           <Text style={styles.completeButtonText}>
-            {strings.timer.completeLesson}
+            {completedToday ? strings.timer.completedToday : completionPending ? strings.timer.streakSaving : strings.timer.completeLesson}
           </Text>
         </TouchableOpacity>
       </View>

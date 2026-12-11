@@ -2,12 +2,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { isMockMode } from "@/services/api";
 import { getFirebaseAuth } from "@/services/firebase";
 import { api } from "@/services/api";
+import { strings } from "@/constants/strings";
 
 function getStorageKey(): string {
   const uid = isMockMode ? "mock" : getFirebaseAuth().currentUser?.uid;
-  if (!uid) {
-    return "@reported_ai_questions:anonymous";
-  }
+  if (!uid) throw new Error(strings.reports.sessionRequired);
   return `@reported_ai_questions:${uid}`;
 }
 
@@ -28,6 +27,7 @@ export function parseReportedQuestionIds(serialized: string | null): string[] {
 }
 
 export async function getReportedQuestionIds(): Promise<string[]> {
+  await AsyncStorage.removeItem("@reported_ai_questions:anonymous");
   const key = getStorageKey();
   const raw = await AsyncStorage.getItem(key);
   const legacy = parseReportedQuestionIds(raw);

@@ -321,6 +321,15 @@ export interface SubmitReviewInput {
   tzOffsetMinutes: number;
 }
 
+export interface StudyStreak {
+  today: string;
+  completedToday: boolean;
+  currentStreak: number;
+  longestStreak: number;
+  week: Array<{ date: string; label: string; done: boolean }>;
+  completedDates: string[];
+}
+
 export interface SubmitAttemptInput {
   skill: Skill;
   gameType: Exclude<GameType, "flashcard">;
@@ -365,7 +374,8 @@ const mockRoadmaps: Roadmap[] = [];
 const mockGrammarBookmarks = new Set<string>();
 const mockReports = new Set<string>();
 const mockGrammarCompleted = new Set<string>();
-let mockReminderSettings: Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }> = [];
+const mockReminderSettings = new Map<string, Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }>>();
+const mockStudyStreaks = new Map<string, StudyStreak>();
 const mockChatMessages: Array<{ id: string; role: "user" | "assistant"; text: string; createdAt: string; roadmapDraft?: RoadmapDraftResponse }> = [];
 const mockPracticeSets = new Map<string, GeneratePracticeResponse>();
 let mockRoadmapCounter = 0;
@@ -924,8 +934,32 @@ export const api = {
   reportQuestion: async (questionId: string, source: "ai" | "curated" = "ai", reason?: string): Promise<void> => { if (isMockMode) mockReports.add(questionId); else await request("/reports/question", { method: "POST", body: { questionId, source, ...(reason ? { reason } : {}) } }); },
   getGrammarCompletedQuestionIds: async (): Promise<string[]> => isMockMode ? [...mockGrammarCompleted] : (await request<{ completedIds: string[] }>("/practice/progress/questions")).completedIds,
   saveGrammarCompletedQuestionIds: async (completedIds: string[]): Promise<string[]> => { if (isMockMode) { completedIds.forEach((id) => mockGrammarCompleted.add(id)); return [...mockGrammarCompleted]; } return (await request<{ completedIds: string[] }>("/practice/progress/questions", { method: "PUT", body: { completedIds } })).completedIds; },
-  getReminderSettings: async (): Promise<{ reminders: Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }> }> => isMockMode ? { reminders: [...mockReminderSettings] } : request("/settings/reminders"),
-  saveReminderSettings: async (reminders: Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }>): Promise<void> => { if (isMockMode) mockReminderSettings = [...reminders]; else await request("/settings/reminders", { method: "PUT", body: { reminders } }); },
+  getReminderSettings: async (): Promise<{ reminders: Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }> }> => isMockMode ? { reminders: [...(mockReminderSettings.get(getFirebaseAuth().currentUser?.uid ?? "mock-user") ?? [])] } : request("/settings/reminders"),
+  saveReminderSettings: async (reminders: Array<{ id: string; time: string; active: boolean; days: Record<string, boolean>; category: string }>): Promise<void> => { if (isMockMode) mockReminderSettings.set(getFirebaseAuth().currentUser?.uid ?? "mock-user", [...reminders]); else await request("/settings/reminders", { method: "PUT", body: { reminders } }); },
+  getStudyStreak: async (tzOffsetMinutes: number): Promise<StudyStreak> => {
+    if (!isMockMode) return request(`/study-streak?tzOffsetMinutes=${tzOffsetMinutes}`);
+    const today = new Date(Date.now() - tzOffsetMinutes * 60_000).toISOString().slice(0, 10);
+    const existing = mockStudyStreaks.get(getFirebaseAuth().currentUser?.uid ?? "mock-user");
+    if (existing?.today === today) return existing;
+    const startDay = new Date(`${today}T00:00:00.000Z`);
+    const sunday = new Date(startDay.getTime() - startDay.getUTCDay() * 86_400_000);
+    const labels = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+    return { today, completedToday: false, currentStreak: 0, longestStreak: existing?.longestStreak ?? 0, week: labels.map((label, index) => ({ date: new Date(sunday.getTime() + index * 86_400_000).toISOString().slice(0, 10), label, done: existing?.completedDates.includes(new Date(sunday.getTime() + index * 86_400_000).toISOString().slice(0, 10)) ?? false })), completedDates: existing?.completedDates ?? [] };
+  },
+  completeStudyDay: async (localDate: string, tzOffsetMinutes: number): Promise<StudyStreak> => {
+    if (!isMockMode) return request("/study-streak/complete", { method: "POST", body: { localDate, tzOffsetMinutes } });
+    const uid = getFirebaseAuth().currentUser?.uid ?? "mock-user";
+    const previous = await api.getStudyStreak(tzOffsetMinutes);
+    if (previous.today !== localDate) throw new Error(strings.timer.streakFailed);
+    const completedDates = [...new Set([...previous.completedDates, localDate])].sort().slice(-60);
+    const dateSet = new Set(completedDates);
+    let currentStreak = 0;
+    let date = localDate;
+    while (dateSet.has(date)) { currentStreak += 1; date = new Date(Date.parse(`${date}T00:00:00.000Z`) - 86_400_000).toISOString().slice(0, 10); }
+    const result: StudyStreak = { ...previous, completedToday: true, currentStreak, longestStreak: Math.max(previous.longestStreak, currentStreak), completedDates, week: previous.week.map((day) => ({ ...day, done: day.date === localDate || day.done })) };
+    mockStudyStreaks.set(uid, result);
+    return result;
+  },
   getServerChatHistory: async (): Promise<Array<{ id: string; role: "user" | "assistant"; text: string; createdAt: string; roadmapDraft?: RoadmapDraftResponse }>> => isMockMode ? [...mockChatMessages] : (await request<{ messages: Array<{ id: string; role: "user" | "assistant"; text: string; createdAt: string; roadmapDraft?: RoadmapDraftResponse }> }>("/chat/history?limit=50")).messages,
   importChatHistory: async (messages: Array<{ id?: string; role: "user" | "assistant"; text: string; createdAt: string; roadmapDraft?: RoadmapDraftResponse }>): Promise<void> => { if (isMockMode) { messages.forEach((message) => mockChatMessages.push({ ...message, id: message.id ?? `mock-chat-${mockChatMessages.length + 1}` })); } else await request("/chat/history/import", { method: "POST", body: { messages } }); },
   deleteChatHistory: async (): Promise<void> => { if (isMockMode) mockChatMessages.splice(0); else await request("/chat/history", { method: "DELETE" }); },

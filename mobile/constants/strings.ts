@@ -376,6 +376,12 @@ export const strings = {
     remindersUnsynced: "Chưa đồng bộ nhắc nhở. Sẽ thử lại khi kết nối được.",
     title: "Lịch học tiếng Anh",
     completeLesson: "Hoàn thành bài học hôm nay",
+    completedToday: "Đã hoàn thành hôm nay",
+    streakSaving: "Đang lưu...",
+    streakLoading: "Đang tải chuỗi ngày học...",
+    streakLoadFailed: "Không tải được tiến độ học. Hãy kiểm tra kết nối và thử lại.",
+    streakFailed: "Không thể lưu tiến độ học. Hãy kiểm tra kết nối và thử lại.",
+    retryStreak: "Tải lại tiến độ",
     weeklyProgress: "Tiến độ tuần này",
     reminders: "Nhắc nhở của bạn",
     createReminder: "Tạo nhắc nhở học tập",
@@ -415,6 +421,9 @@ export const strings = {
     days: "ngày",
     categories: ["Từ vựng", "Ngữ pháp", "Đọc hiểu", "Nghe", "Nói"],
     weekdays: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
+  },
+  reports: {
+    sessionRequired: "Hãy đăng nhập để lưu câu đã báo.",
   },
   roadmaps: {
     title: "Lộ trình học",

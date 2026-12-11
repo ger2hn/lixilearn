@@ -32,7 +32,12 @@ export default function TimerScreen() {
     saveReminders,
     streakCount,
     weeklyProgress,
-    updateStreak,
+    completedToday,
+    streakLoading,
+    completionPending,
+    streakError,
+    retryStreak,
+    completeStudyDay,
   } = useTimerData();
   const [selectedTime, setSelectedTime] = useState(new Date());
   const [showTimePicker, setShowTimePicker] = useState(false);
@@ -230,8 +235,12 @@ export default function TimerScreen() {
   };
 
   const simulateCompletedLesson = async (): Promise<void> => {
-    await updateStreak();
-    setShowLessonComplete(true);
+    try {
+      await completeStudyDay();
+      setShowLessonComplete(true);
+    } catch {
+      setShowLessonComplete(false);
+    }
   };
 
   return (
@@ -240,8 +249,18 @@ export default function TimerScreen() {
         <TimerSummary
           streakCount={streakCount}
           weeklyProgress={weeklyProgress}
+          completedToday={completedToday}
+          streakLoading={streakLoading}
+          completionPending={completionPending}
           onCompleteLesson={simulateCompletedLesson}
         />
+        {streakLoading ? <Text style={styles.sectionTitle}>{strings.timer.streakLoading}</Text> : null}
+        {streakError ? (
+          <View>
+            <Text style={styles.sectionTitle}>{streakError === "complete" ? strings.timer.streakFailed : strings.timer.streakLoadFailed}</Text>
+            <TouchableOpacity onPress={() => void retryStreak()}><Text style={styles.sectionTitle}>{strings.timer.retryStreak}</Text></TouchableOpacity>
+          </View>
+        ) : null}
         {remindersLoaded && !remindersSynced ? <Text style={styles.sectionTitle}>{strings.timer.remindersUnsynced}</Text> : null}
         {operationNotice ? <Text style={styles.sectionTitle}>{operationNotice}</Text> : null}
 
