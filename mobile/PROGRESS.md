@@ -11,7 +11,9 @@
 - [x] D1 verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
 - [x] D2: Shared header titles are centered independent of side controls; back/menu targets are 48px and use the common page gutter.
 - [x] D2 verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
-- [ ] D3: Bottom-tab sizing and the screen-by-screen responsive audit are in progress.
+- [x] D3: Bottom tabs now use consistent 24px icons, shared 12px labels, equal navigator items, and the platform safe-area tab bar.
+- [x] D3 verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
+- [ ] E: The remaining screen-by-screen responsive audit is in progress.
 - [ ] Browser viewport, keyboard, rotation, and physical-device verification remain pending.
 
 Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
