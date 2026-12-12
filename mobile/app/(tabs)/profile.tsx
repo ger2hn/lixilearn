@@ -7,7 +7,6 @@ import {
   SafeAreaView,
   ScrollView,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -22,6 +21,8 @@ import { strings } from "@/constants/strings";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { getAuthRequestErrorMessage } from "@/services/auth-request";
 import { clearLocalChatHistory } from "@/services/chat-history";
+import StyledTextInput from "@/components/ui/StyledTextInput";
+import { commonStyles } from "@/components/ui/commonStyles";
 
 export default function ProfileScreen() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -116,7 +117,7 @@ export default function ProfileScreen() {
         </View>
       ) : profile ? (
         <ScrollView
-          contentContainerStyle={authStyles.profileScrollContent}
+          contentContainerStyle={[authStyles.profileScrollContent, commonStyles.formContent]}
           keyboardShouldPersistTaps="handled"
         >
           {isMockMode ? (
@@ -126,9 +127,11 @@ export default function ProfileScreen() {
           <Text style={authStyles.label}>{strings.profile.email}</Text>
           <Text style={authStyles.readOnly}>{email}</Text>
           <Text style={authStyles.label}>{strings.profile.displayName}</Text>
-          <TextInput
+          <StyledTextInput
+            frameStyle={authStyles.inputFrame}
             accessibilityLabel={strings.profile.displayName}
             style={authStyles.input}
+            placeholderTextColor={theme.colors.placeholder}
             value={displayName}
             onChangeText={setDisplayName}
             editable={!isSaving}

@@ -5,7 +5,9 @@
 - [x] A verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
 - [x] B: Vocabulary, grammar, tense, and sentence search bars now share the rounded gray field, fixed minimum height, centered icon row, full flex input, and matching placeholder style. Added a style-only focused frame and removed the browser outline width.
 - [x] B verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
-- [ ] C-D: Form/button/chat/header/tab styling and the screen-by-screen layout audit are in progress.
+- [x] C: Auth, registration, profile/password, onboarding goals, roadmap rename, and fill-blank inputs now share a framed input with matching focus treatment. Form panels are capped at 720px; profile actions have consistent spacing and centered labels.
+- [x] C verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
+- [ ] D: Chat, header, bottom tabs, and the screen-by-screen layout audit are in progress.
 - [ ] Browser viewport, keyboard, rotation, and physical-device verification remain pending.
 
 Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign

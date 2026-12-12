@@ -1,12 +1,13 @@
 import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
+import { commonStyles } from "@/components/ui/commonStyles";
 
 export const onboardingStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: theme.colors.background },
   page: { flex: 1, padding: theme.spacing.large },
   centered: { flex: 1, justifyContent: "center", alignItems: "center", padding: theme.spacing.xlarge },
   choiceContent: { alignItems: "center", justifyContent: "center" },
-  scrollContent: { flexGrow: 1, padding: theme.spacing.large },
+  scrollContent: { ...commonStyles.formContent, flexGrow: 1, padding: theme.spacing.large },
   hero: { flex: 1, justifyContent: "center", alignItems: "center", padding: theme.spacing.xlarge },
   introTrack: { flexGrow: 1 },
   iconCircle: { width: 96, height: 96, borderRadius: theme.radius.round, backgroundColor: theme.colors.surfaceMuted, alignItems: "center", justifyContent: "center", marginBottom: theme.spacing.xlarge },
@@ -21,8 +22,10 @@ export const onboardingStyles = StyleSheet.create({
   dot: { width: theme.spacing.small, height: theme.spacing.small, borderRadius: theme.radius.round, backgroundColor: theme.colors.border },
   activeDot: { width: theme.spacing.large, backgroundColor: theme.colors.primary },
   label: { color: theme.colors.text, fontSize: theme.typography.body, fontWeight: "600", marginTop: theme.spacing.large, marginBottom: theme.spacing.small },
-  input: { minHeight: theme.sizes.touchTarget, borderWidth: 1, borderColor: theme.colors.border, borderRadius: theme.radius.medium, paddingHorizontal: theme.spacing.medium, color: theme.colors.text, fontSize: theme.typography.body },
-  noteInput: { minHeight: theme.sizes.touchTarget * 2, marginTop: theme.spacing.medium, textAlignVertical: "top", paddingVertical: theme.spacing.medium },
+  input: { color: theme.colors.text, fontSize: theme.typography.body },
+  inputFrame: {},
+  noteInputFrame: { marginTop: theme.spacing.medium },
+  noteInput: { minHeight: theme.sizes.touchTarget * 2, textAlignVertical: "top", paddingVertical: theme.spacing.medium },
   optionGrid: { flexDirection: "row", flexWrap: "wrap", gap: theme.spacing.small },
   option: { minHeight: theme.sizes.touchTarget, paddingHorizontal: theme.spacing.medium, borderRadius: theme.radius.medium, borderWidth: 1, borderColor: theme.colors.border, justifyContent: "center", backgroundColor: theme.colors.surface },
   optionSelected: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary },

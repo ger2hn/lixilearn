@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, RefreshControl, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, RefreshControl, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { Roadmap, RoadmapStep } from "@/services/api";
 import { strings } from "@/constants/strings";
-import { theme } from "@/constants/theme";
 import { roadmapStyles as styles } from "@/components/roadmaps/roadmapStyles";
 import RoadmapStepItem from "@/components/roadmaps/RoadmapStepItem";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import StyledTextInput from "@/components/ui/StyledTextInput";
+import { theme } from "@/constants/theme";
 
 export default function RoadmapOverview({
   roadmaps,
@@ -116,7 +117,7 @@ export default function RoadmapOverview({
         <KeyboardAvoidingView style={styles.modalShade} behavior={Platform.OS === "ios" ? "padding" : undefined}>
           <View style={styles.modalCard}>
             <Text style={styles.cardTitle}>{strings.roadmaps.renameTitle}</Text>
-            <TextInput accessibilityLabel={strings.roadmaps.titleLabel} style={[styles.input, { marginTop: theme.spacing.large }]} value={title} onChangeText={setTitle} maxLength={100} />
+            <StyledTextInput accessibilityLabel={strings.roadmaps.titleLabel} style={styles.input} frameStyle={styles.inputFrame} value={title} onChangeText={setTitle} maxLength={100} />
             <View style={styles.actionRow}>
               <TouchableOpacity accessibilityRole="button" style={styles.button} onPress={() => {
                 const normalized = title.trim();

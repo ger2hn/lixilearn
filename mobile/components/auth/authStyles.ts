@@ -8,8 +8,14 @@ export const authStyles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: "center",
     padding: theme.spacing.large,
+    width: "100%",
+    maxWidth: theme.layout.contentMaxWidth,
+    alignSelf: "center",
   },
   card: {
+    width: "100%",
+    maxWidth: theme.layout.contentMaxWidth,
+    alignSelf: "center",
     padding: theme.spacing.xlarge,
     borderRadius: theme.radius.large,
     backgroundColor: theme.colors.surface,
@@ -51,16 +57,8 @@ export const authStyles = StyleSheet.create({
     fontSize: theme.typography.body,
     fontWeight: "600",
   },
-  input: {
-    minHeight: theme.sizes.touchTarget,
-    marginBottom: theme.spacing.large,
-    paddingHorizontal: theme.spacing.medium,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    borderRadius: theme.radius.medium,
-    color: theme.colors.text,
-    fontSize: theme.typography.body,
-  },
+  input: {},
+  inputFrame: { marginBottom: theme.spacing.large },
   error: {
     marginBottom: theme.spacing.medium,
     color: theme.colors.error,
@@ -70,6 +68,7 @@ export const authStyles = StyleSheet.create({
     minHeight: theme.sizes.touchTarget,
     alignItems: "center",
     justifyContent: "center",
+    marginTop: theme.spacing.medium,
     borderRadius: theme.radius.medium,
     backgroundColor: theme.colors.primary,
   },
@@ -134,6 +133,9 @@ export const authStyles = StyleSheet.create({
   profileScrollContent: {
     flexGrow: 1,
     padding: theme.spacing.large,
+    width: "100%",
+    maxWidth: theme.layout.contentMaxWidth,
+    alignSelf: "center",
   },
   sectionTitle: {
     marginTop: theme.spacing.xlarge,
@@ -167,6 +169,7 @@ export const authStyles = StyleSheet.create({
   },
   secondaryButton: {
     minHeight: theme.sizes.touchTarget,
+    alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: theme.spacing.xlarge,
     marginTop: theme.spacing.large,
@@ -177,6 +180,7 @@ export const authStyles = StyleSheet.create({
     color: theme.colors.white,
     fontSize: theme.typography.body,
     fontWeight: "600",
+    textAlign: "center",
   },
   signOutButton: {
     minHeight: theme.sizes.touchTarget,

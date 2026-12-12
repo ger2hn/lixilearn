@@ -1,7 +1,9 @@
-import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { strings } from "@/constants/strings";
 import type { LearningLevel, LearningPurpose } from "@/services/api";
 import { onboardingStyles as styles } from "@/components/onboarding/onboarding.styles";
+import StyledTextInput from "@/components/ui/StyledTextInput";
+import { theme } from "@/constants/theme";
 
 type GoalValues = { purpose?: LearningPurpose; purposeNote?: string; targetLevel?: Exclude<LearningLevel, "a1">; dailyMinutes?: number };
 export type { GoalValues };
@@ -43,10 +45,12 @@ export default function OnboardingGoalsForm({
         })}
       </View>
       {value.purpose === "other" ? (
-        <TextInput
+        <StyledTextInput
+          frameStyle={styles.noteInputFrame}
           accessibilityLabel={strings.onboarding.purposeNote}
           style={[styles.input, styles.noteInput]}
           placeholder={strings.onboarding.purposeNote}
+          placeholderTextColor={theme.colors.placeholder}
           value={value.purposeNote ?? ""}
           onChangeText={(purposeNote) => onChange({ ...value, purposeNote })}
           maxLength={300}
@@ -71,10 +75,12 @@ export default function OnboardingGoalsForm({
         })}
       </View>
       <Text style={styles.label}>{strings.onboarding.dailyMinutes}</Text>
-      <TextInput
+      <StyledTextInput
+        frameStyle={styles.inputFrame}
         accessibilityLabel={strings.onboarding.dailyMinutes}
         style={styles.input}
         placeholder={strings.onboarding.minutesPlaceholder}
+        placeholderTextColor={theme.colors.placeholder}
         value={value.dailyMinutes ? String(value.dailyMinutes) : ""}
         onChangeText={(text) => {
           const digits = text.replace(/\D/g, "").slice(0, 3);

@@ -6,7 +6,6 @@ import {
   SafeAreaView,
   ScrollView,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -19,6 +18,7 @@ import { getFirebaseAuth } from "@/services/firebase";
 import { isMockMode } from "@/services/api";
 import { withAuthRequestTimeout } from "@/services/auth-request";
 import { strings } from "@/constants/strings";
+import StyledTextInput from "@/components/ui/StyledTextInput";
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
@@ -74,12 +74,14 @@ export default function LoginScreen() {
             </Text>
 
             <Text style={authStyles.label}>{strings.auth.email}</Text>
-            <TextInput
+            <StyledTextInput
+              frameStyle={authStyles.inputFrame}
               accessibilityLabel={strings.auth.email}
               style={authStyles.input}
               value={email}
               onChangeText={setEmail}
               placeholder={strings.auth.emailPlaceholder}
+              placeholderTextColor={theme.colors.placeholder}
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
@@ -88,12 +90,14 @@ export default function LoginScreen() {
             />
 
             <Text style={authStyles.label}>{strings.auth.password}</Text>
-            <TextInput
+            <StyledTextInput
+              frameStyle={authStyles.inputFrame}
               accessibilityLabel={strings.auth.password}
               style={authStyles.input}
               value={password}
               onChangeText={setPassword}
               placeholder={strings.auth.passwordPlaceholder}
+              placeholderTextColor={theme.colors.placeholder}
               secureTextEntry
               autoComplete="password"
               textContentType="password"
