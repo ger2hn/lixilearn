@@ -1,4 +1,4 @@
-import { Platform, StyleSheet, type ViewStyle } from "react-native";
+import { Platform, StyleSheet, type TextStyle, type ViewStyle } from "react-native";
 import { theme } from "@/constants/theme";
 
 export const commonStyles = StyleSheet.create({
@@ -22,7 +22,9 @@ export const commonStyles = StyleSheet.create({
     backgroundColor: "transparent",
     color: theme.colors.text,
     fontSize: theme.typography.body,
-    ...Platform.select({ web: { outlineWidth: 0 } }),
+    ...Platform.select({
+      web: { outlineStyle: "none", outlineWidth: 0 } as unknown as TextStyle,
+    }),
   },
   horizontalScrollViewport: {
     width: "100%",
@@ -34,5 +36,12 @@ export const commonStyles = StyleSheet.create({
         scrollbarColor: `${theme.colors.border} transparent`,
       } as ViewStyle,
     }),
+  },
+  focusedInputFrame: {
+    borderWidth: 1,
+    borderColor: "transparent",
+  },
+  focusedInputFrameActive: {
+    borderColor: theme.colors.primary,
   },
 });

@@ -327,9 +327,15 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - Selected the three sequential pages in `components/onboarding/OnboardingIntro.tsx`; they share one pager and the content in `constants/strings.ts`.
 - Kept page order, copy, skip/continue callbacks, and pager state; made each slide fill its current viewport and centered/capped its content on wide screens. Pager offset now reads the current viewport width so rotation uses the new page width.
 - Gave the intro page the app background and preserved vertical scrolling inside each slide for short screens.
-- Verification after commit: pending.
+- Verification after commit: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).
 
 ## Web horizontal filter scrolling (2026-12-12)
 - Audited every `horizontal`, `showsHorizontalScrollIndicator`, `FlatList`, and `overflow` match in `/mobile`. Horizontal selectable filter rows are vocabulary letters, vocabulary part-of-speech chips, and Timer reminder skill categories; the onboarding pager is an intentional page carousel, and other matches are card/progress clipping or vertical lists.
 - Enabled horizontal indicators on web only, kept native indicators hidden as before, added thin/light web scrollbar styling, and constrained the filter row and parent widths to allow overflow scrolling.
-- Verification after commit: pending.
+- Verification after commit: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).
+
+## Search and chat focus frames (2026-12-12)
+- Audited `TextInput` usages and active search fields. The four search screens are vocabulary, grammar, tense list, and sentence-type list; one additional multi-line input is Lixi AI chat. `SentenceItem.tsx` contains unused legacy search styles, not an input.
+- Added one focus frame for all five fields. The TextInput itself uses transparent background, zero border/padding where applicable, `flex: 1`, `minWidth: 0`, and web `outlineStyle: none`/`outlineWidth: 0`. Only the rounded outer frame changes to the primary border on focus; chat keeps a bounded multi-line field and an in-frame send control.
+- Kept text, accessibility labels, value state, handlers, and app behavior unchanged.
+- Verification after commit: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).

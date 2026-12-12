@@ -10,6 +10,7 @@ import { vocabularyStyles as styles } from "@/components/home/vocabularyStyles";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
 import { commonStyles } from "@/components/ui/commonStyles";
+import FocusedInputFrame from "@/components/ui/FocusedInputFrame";
 
 interface VocabularyFilterPanelProps {
   activeFilters: FilterState;
@@ -88,7 +89,8 @@ export default function VocabularyFilterPanel({
   return (
     <>
       {showSearch ? (
-        <View style={styles.searchContainer}>
+        <FocusedInputFrame style={styles.searchContainer}>
+          {({ onFocus, onBlur }) => <>
           <Ionicons
             name="search"
             size={20}
@@ -96,6 +98,8 @@ export default function VocabularyFilterPanel({
             style={styles.searchIcon}
           />
           <TextInput
+            onFocus={onFocus}
+            onBlur={onBlur}
             style={styles.searchInput}
             placeholder={strings.vocabulary.searchPlaceholder}
             placeholderTextColor={theme.colors.placeholder}
@@ -112,7 +116,8 @@ export default function VocabularyFilterPanel({
               <Ionicons name="close" size={20} color="#777" />
             </TouchableOpacity>
           )}
-        </View>
+          </>}
+        </FocusedInputFrame>
       ) : (
         <View style={styles.searchPromptContainer}>
           <TouchableOpacity

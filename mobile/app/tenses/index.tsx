@@ -16,6 +16,7 @@ import { Href, router } from "expo-router";
 import { grammarSearchNames, strings } from "@/constants/strings";
 import { filterBySearch } from "@/utils/search";
 import { commonStyles } from "@/components/ui/commonStyles";
+import FocusedInputFrame from "@/components/ui/FocusedInputFrame";
 import { theme } from "@/constants/theme";
 
 const tenseVietnameseNames = grammarSearchNames.tenses as Record<string, string>;
@@ -41,10 +42,13 @@ export default function Tenses() {
 
       {/* Search Bar */}
       <View style={styles.searchContainer}>
-        <View style={styles.searchBar}>
+        <FocusedInputFrame style={styles.searchBar}>
+          {({ onFocus, onBlur }) => <>
           <Ionicons name="search" size={20} color="#777" />
           <TextInput
             style={commonStyles.searchInput}
+            onFocus={onFocus}
+            onBlur={onBlur}
             accessibilityLabel={strings.search.tensesPlaceholder}
             placeholder={strings.search.tensesPlaceholder}
             placeholderTextColor={theme.colors.placeholder}
@@ -61,7 +65,8 @@ export default function Tenses() {
               <Ionicons name="close-circle" size={20} color="#777" />
             </TouchableOpacity>
           ) : null}
-        </View>
+          </>}
+        </FocusedInputFrame>
       </View>
 
 

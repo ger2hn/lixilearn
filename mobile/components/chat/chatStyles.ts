@@ -1,5 +1,6 @@
-import { Platform, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
+import { commonStyles } from "@/components/ui/commonStyles";
 
 export const chatStyles = StyleSheet.create({
   deleteHistoryButton: {
@@ -126,8 +127,10 @@ export const chatStyles = StyleSheet.create({
     paddingVertical: theme.spacing.xsmall,
   },
   input: {
+    ...commonStyles.searchInput,
     flex: 1,
     width: "auto",
+    minWidth: 0,
     fontSize: theme.typography.body,
     color: theme.colors.text,
     maxHeight: 120,
@@ -135,7 +138,6 @@ export const chatStyles = StyleSheet.create({
     paddingHorizontal: theme.spacing.small,
     paddingVertical: theme.spacing.small,
     textAlignVertical: "top",
-    ...Platform.select({ web: { outlineWidth: 0 } }),
   },
   sendButton: {
     backgroundColor: "#4B79E4",

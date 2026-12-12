@@ -16,6 +16,7 @@ import { SentenceItem } from '@/components/sentences/SentenceItem';
 import { strings } from '@/constants/strings';
 import { commonStyles } from "@/components/ui/commonStyles";
 import { theme } from "@/constants/theme";
+import FocusedInputFrame from "@/components/ui/FocusedInputFrame";
 
 export default function Sentences() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -46,9 +47,12 @@ export default function Sentences() {
 
       {/* Search Bar */}
       <View style={styles.searchContainer}>
-        <View style={styles.searchBar}>
+        <FocusedInputFrame style={styles.searchBar}>
+          {({ onFocus, onBlur }) => <>
           <Feather name="search" size={18} color="#8E8E93" />
           <TextInput
+            onFocus={onFocus}
+            onBlur={onBlur}
             style={styles.searchInput}
             placeholder={strings.search.sentenceTypesPlaceholder}
             placeholderTextColor={theme.colors.placeholder}
@@ -60,7 +64,8 @@ export default function Sentences() {
               <Feather name="x" size={18} color="#8E8E93" />
             </TouchableOpacity>
           )}
-        </View>
+          </>}
+        </FocusedInputFrame>
       </View>
 
       {/* Sentence Types List */}

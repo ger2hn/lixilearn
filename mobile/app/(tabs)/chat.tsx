@@ -27,6 +27,7 @@ import { getFirebaseAuth } from "@/services/firebase";
 import { clearChatHistory, createWelcomeMessage, getCachedChatHistory, isChatHistorySynced, loadChatHistory, saveChatHistory, setChatHistorySynced, type ChatHistoryMessage } from "@/services/chat-history";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { theme } from "@/constants/theme";
+import FocusedInputFrame from "@/components/ui/FocusedInputFrame";
 
 type MessageType = ChatHistoryMessage;
 
@@ -265,9 +266,12 @@ export default function ChatScreen() {
         {/* Input area */}
         <View style={styles.inputContainer}>
           <RoadmapChatTools profile={profile} vocabTopics={vocabTopics} isBusy={isLoading} onGenerate={(input) => { void sendToMentor(strings.chat.createRoadmapPrompt, input); }} />
-          <View style={styles.inputWrapper}>
+          <FocusedInputFrame style={styles.inputWrapper}>
+            {({ onFocus, onBlur }) => <>
             <TextInput
               style={styles.input}
+              onFocus={onFocus}
+              onBlur={onBlur}
               value={inputText}
               onChangeText={setInputText}
               editable={!isLoading}
@@ -291,7 +295,8 @@ export default function ChatScreen() {
                 color={inputText.trim() ? "#ffffff" : "#a1a1aa"}
               />
             </TouchableOpacity>
-          </View>
+            </>}
+          </FocusedInputFrame>
         </View>
       </KeyboardAvoidingView>
       <ConfirmDialog
