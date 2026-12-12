@@ -328,3 +328,8 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - Kept page order, copy, skip/continue callbacks, and pager state; made each slide fill its current viewport and centered/capped its content on wide screens. Pager offset now reads the current viewport width so rotation uses the new page width.
 - Gave the intro page the app background and preserved vertical scrolling inside each slide for short screens.
 - Verification after commit: pending.
+
+## Web horizontal filter scrolling (2026-12-12)
+- Audited every `horizontal`, `showsHorizontalScrollIndicator`, `FlatList`, and `overflow` match in `/mobile`. Horizontal selectable filter rows are vocabulary letters, vocabulary part-of-speech chips, and Timer reminder skill categories; the onboarding pager is an intentional page carousel, and other matches are card/progress clipping or vertical lists.
+- Enabled horizontal indicators on web only, kept native indicators hidden as before, added thin/light web scrollbar styling, and constrained the filter row and parent widths to allow overflow scrolling.
+- Verification after commit: pending.

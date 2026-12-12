@@ -62,6 +62,8 @@ export const vocabularyStyles = StyleSheet.create({
     fontSize: theme.typography.body,
   },
   filterSection: {
+    width: "100%",
+    minWidth: 0,
     marginBottom: 8,
     paddingVertical: 8,
     backgroundColor: "#FFFFFF",
@@ -72,6 +74,9 @@ export const vocabularyStyles = StyleSheet.create({
     elevation: 2,
   },
   filterRow: {
+    width: "100%",
+    minWidth: 0,
+    flexShrink: 1,
     marginBottom: 12,
     paddingHorizontal: 16,
   },
@@ -83,6 +88,8 @@ export const vocabularyStyles = StyleSheet.create({
   },
   scrollableRow: {
     flexDirection: "row",
+    minWidth: 0,
+    flexShrink: 1,
   },
   filterButton: {
     flexDirection: "row",
@@ -110,6 +117,8 @@ export const vocabularyStyles = StyleSheet.create({
   },
   letterGrid: {
     flexDirection: "row",
+    minWidth: 0,
+    flexShrink: 1,
   },
   letterButton: {
     width: 32,

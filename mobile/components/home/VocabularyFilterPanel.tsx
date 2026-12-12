@@ -1,4 +1,4 @@
-import { ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import {
   letterOptions,
@@ -9,6 +9,7 @@ import { getPosColor } from "@/data/vocabulary";
 import { vocabularyStyles as styles } from "@/components/home/vocabularyStyles";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
+import { commonStyles } from "@/components/ui/commonStyles";
 
 interface VocabularyFilterPanelProps {
   activeFilters: FilterState;
@@ -65,8 +66,8 @@ const FilterButton = ({
 const ScrollableFilterRow = ({ children }: { children: React.ReactNode }) => (
   <ScrollView
     horizontal
-    showsHorizontalScrollIndicator={false}
-    style={styles.scrollableRow}
+    showsHorizontalScrollIndicator={Platform.OS === "web"}
+    style={[styles.scrollableRow, commonStyles.horizontalScrollViewport]}
   >
     {children}
   </ScrollView>
@@ -146,8 +147,8 @@ export default function VocabularyFilterPanel({
               <Text style={styles.filterLabel}>{strings.vocabulary.letter}</Text>
               <ScrollView
                 horizontal
-                showsHorizontalScrollIndicator={false}
-                style={styles.letterGrid}
+                showsHorizontalScrollIndicator={Platform.OS === "web"}
+                style={[styles.letterGrid, commonStyles.horizontalScrollViewport]}
               >
                 {letterOptions.map((letter) => (
                   <TouchableOpacity

@@ -317,6 +317,8 @@ const styles = StyleSheet.create<StylesProps>({
     marginBottom: 20,
   },
   fieldContainer: {
+    width: "100%",
+    minWidth: 0,
     marginBottom: 24,
   },
   fieldLabel: {
@@ -371,6 +373,9 @@ const styles = StyleSheet.create<StylesProps>({
   },
   categoriesContainer: {
     flexDirection: "row",
+    width: "100%",
+    minWidth: 0,
+    flexShrink: 1,
     marginBottom: 10,
   },
   categoryBadge: {

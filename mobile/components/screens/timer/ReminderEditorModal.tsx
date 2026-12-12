@@ -11,6 +11,7 @@ import {
 import type { ReminderDays } from "./types";
 import styles from "./timerStyles";
 import { strings } from "@/constants/strings";
+import { commonStyles } from "@/components/ui/commonStyles";
 
 interface ReminderEditorModalProps {
   visible: boolean;
@@ -128,8 +129,8 @@ export default function ReminderEditorModal({
               <Text style={styles.fieldLabel}>{strings.timer.chooseSkill}</Text>
               <ScrollView
                 horizontal
-                showsHorizontalScrollIndicator={false}
-                style={styles.categoriesContainer}
+                showsHorizontalScrollIndicator={Platform.OS === "web"}
+                style={[styles.categoriesContainer, commonStyles.horizontalScrollViewport]}
               >
                 {categories.map((category) => (
                   <TouchableOpacity
