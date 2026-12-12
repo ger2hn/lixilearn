@@ -13,13 +13,17 @@
 - [x] D2 verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
 - [x] D3: Bottom tabs now use consistent 24px icons, shared 12px labels, equal navigator items, and the platform safe-area tab bar.
 - [x] D3 verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
-- [ ] E: The remaining screen-by-screen responsive audit is in progress.
+- [x] E: Responsive widths now cap forms/chat/detail pages at 720px and lists at 960px, with a 560px dialog cap; phone layouts stay fluid at 100% width. Onboarding intro page width follows `useWindowDimensions` and the content cap. Existing vertical ScrollViews/FlatLists remain intact.
+- [x] E screen audit: onboarding intro/goals/placement/result/roadmap preview; login/register; review/flashcards; session and placement history/detail; game/question/results; grammar, tense and sentence lists/details; vocabulary and saved lists; topic/level picker; roadmap list/detail/draft; chat; timer/reminder modal; profile/password/history; confirm dialog.
+- [x] E controls: profile buttons now have consistent gaps, centered labels, and a distinct outlined secondary style. Retry/action/confirmation labels are centered.
+- [x] E verification before commit: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
+- [ ] No browser viewport, keyboard, rotation, or physical-device interaction was available; those checks remain pending.
 - [ ] Browser viewport, keyboard, rotation, and physical-device verification remain pending.
 
 Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 
 ## Trạng thái
-`npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` pass (**19 suites, 66/66 tests, 0 skipped**). Expo Web bundle chạy thành công offline và trả HTTP 200. Commit auth: `f084d99`; Timer web: `cc0cedf`; placement history: `80fcdc9`. Chưa thử trên điện thoại.
+`npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` pass (**23 suites, 76/76 tests, 0 skipped**). Browser viewport and physical-device checks are pending. Progress records below include earlier Expo Web export verifications.
 
 ## Đã xong
 - [x] Giai đoạn 0 hoàn tất; ứng dụng hiện dùng Expo SDK 54.

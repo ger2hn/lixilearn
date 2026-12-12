@@ -74,5 +74,6 @@ export const theme = {
   layout: {
     contentMaxWidth: 720,
     listMaxWidth: 960,
+    dialogMaxWidth: 560,
   },
 } as const;

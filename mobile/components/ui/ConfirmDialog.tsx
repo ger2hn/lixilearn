@@ -46,14 +46,14 @@ export default function ConfirmDialog({
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: "center", padding: theme.spacing.large, backgroundColor: theme.colors.overlay },
-  dialog: { maxHeight: "80%", borderRadius: theme.radius.large, padding: theme.spacing.large, backgroundColor: theme.colors.surface },
+  dialog: { width: "100%", maxWidth: theme.layout.dialogMaxWidth, maxHeight: "80%", alignSelf: "center", borderRadius: theme.radius.large, padding: theme.spacing.large, backgroundColor: theme.colors.surface },
   title: { color: theme.colors.text, fontSize: theme.typography.subtitle, fontWeight: "700" },
   messageScroll: { flexGrow: 0, marginTop: theme.spacing.medium },
   messageContent: { paddingBottom: theme.spacing.xsmall },
   message: { color: theme.colors.textMuted, fontSize: theme.typography.body, lineHeight: theme.typography.lineHeight },
   actions: { flexDirection: "row", justifyContent: "flex-end", flexWrap: "wrap", gap: theme.spacing.small, marginTop: theme.spacing.large },
-  cancelButton: { minHeight: theme.sizes.touchTarget, justifyContent: "center", paddingHorizontal: theme.spacing.medium },
-  cancelText: { color: theme.colors.textMuted, fontSize: theme.typography.body, fontWeight: "600" },
-  confirmButton: { minHeight: theme.sizes.touchTarget, justifyContent: "center", paddingHorizontal: theme.spacing.large, borderRadius: theme.radius.medium, backgroundColor: theme.colors.primary },
-  confirmText: { color: theme.colors.white, fontSize: theme.typography.body, fontWeight: "700" },
+  cancelButton: { minHeight: theme.sizes.touchTarget, justifyContent: "center", alignItems: "center", paddingHorizontal: theme.spacing.medium },
+  cancelText: { color: theme.colors.textMuted, fontSize: theme.typography.body, fontWeight: "600", textAlign: "center" },
+  confirmButton: { minHeight: theme.sizes.touchTarget, justifyContent: "center", alignItems: "center", paddingHorizontal: theme.spacing.large, borderRadius: theme.radius.medium, backgroundColor: theme.colors.primary },
+  confirmText: { color: theme.colors.white, fontSize: theme.typography.body, fontWeight: "700", textAlign: "center" },
 });

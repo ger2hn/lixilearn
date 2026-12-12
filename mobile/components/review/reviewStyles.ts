@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
+import { commonStyles } from "@/components/ui/commonStyles";
 
 export const reviewStyles = StyleSheet.create({
   safeArea: {
@@ -7,6 +8,7 @@ export const reviewStyles = StyleSheet.create({
     backgroundColor: theme.colors.background,
   },
   content: {
+    ...commonStyles.formContent,
     flexGrow: 1,
     justifyContent: "center",
     padding: theme.spacing.large,
@@ -132,6 +134,7 @@ export const reviewStyles = StyleSheet.create({
   actionButton: {
     minHeight: theme.sizes.touchTarget,
     justifyContent: "center",
+    alignItems: "center",
     marginTop: theme.spacing.large,
     paddingHorizontal: theme.spacing.xlarge,
     borderRadius: theme.radius.medium,
@@ -141,11 +144,13 @@ export const reviewStyles = StyleSheet.create({
     color: theme.colors.white,
     fontSize: theme.typography.body,
     fontWeight: "600",
+    textAlign: "center",
   },
   hubScroll: {
     flex: 1,
   },
   hubContent: {
+    ...commonStyles.formContent,
     padding: theme.spacing.large,
     paddingBottom: theme.spacing.xxlarge,
   },

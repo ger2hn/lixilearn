@@ -1,5 +1,6 @@
 import { Platform, StyleSheet, type ImageStyle, type TextStyle, type ViewStyle } from "react-native";
 import { theme } from "@/constants/theme";
+import { commonStyles } from "@/components/ui/commonStyles";
 
 interface StylesProps {
   container: ViewStyle;
@@ -66,11 +67,14 @@ interface StylesProps {
 const styles = StyleSheet.create<StylesProps>({
   container: {
     flex: 1,
+    width: "100%",
+    maxWidth: theme.layout.listMaxWidth,
+    alignSelf: "center",
     backgroundColor: "#F9F9F9",
     paddingTop: Platform.OS === "ios" ? 60 : 30,
   },
   screenScroll: { flex: 1 },
-  screenScrollContent: { paddingBottom: theme.spacing.xxlarge },
+  screenScrollContent: { ...commonStyles.listContent, paddingBottom: theme.spacing.xxlarge },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -119,13 +123,16 @@ const styles = StyleSheet.create<StylesProps>({
   },
   completeButton: {
     backgroundColor: "#58CC02",
+    minHeight: theme.sizes.touchTarget,
+    alignItems: "center",
+    justifyContent: "center",
     paddingHorizontal: 16,
-    paddingVertical: 10,
     borderRadius: 8,
   },
   completeButtonText: {
     color: "#FFFFFF",
     fontWeight: "600",
+    textAlign: "center",
   },
   weeklyProgress: {
     backgroundColor: "#FFFFFF",
@@ -291,6 +298,9 @@ const styles = StyleSheet.create<StylesProps>({
     backgroundColor: "rgba(0,0,0,0.5)",
   },
   modalContent: {
+    width: "100%",
+    maxWidth: theme.layout.contentMaxWidth,
+    alignSelf: "center",
     backgroundColor: "#FFFFFF",
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
@@ -389,6 +399,7 @@ const styles = StyleSheet.create<StylesProps>({
     color: "#FFFFFF",
   },
   saveButton: {
+    minHeight: theme.sizes.touchTarget,
     backgroundColor: "#58CC02",
     borderRadius: 12,
     paddingVertical: 16,

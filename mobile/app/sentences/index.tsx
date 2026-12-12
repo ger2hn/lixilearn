@@ -120,6 +120,9 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   searchContainer: {
+    width: "100%",
+    maxWidth: theme.layout.listMaxWidth,
+    alignSelf: "center",
     paddingHorizontal: theme.spacing.large,
     paddingVertical: theme.spacing.small,
     borderBottomWidth: 1,
@@ -134,9 +137,13 @@ const styles = StyleSheet.create({
   },
   listContainer: {
     flex: 1,
+    width: "100%",
+    maxWidth: theme.layout.listMaxWidth,
+    alignSelf: "center",
     backgroundColor: '#FFFFFF',
   },
   scrollContent: {
+    ...commonStyles.listContent,
     paddingHorizontal: 20,
     paddingTop: 16,
     paddingBottom: 80,

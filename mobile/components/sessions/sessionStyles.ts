@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
+import { commonStyles } from "@/components/ui/commonStyles";
 
 export const sessionStyles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
@@ -8,7 +9,8 @@ export const sessionStyles = StyleSheet.create({
   activeTab: { backgroundColor: theme.colors.primary },
   tabText: { color: theme.colors.textMuted, fontSize: theme.typography.small, fontWeight: "600", textAlign: "center" },
   activeTabText: { color: theme.colors.white },
-  listContent: { flexGrow: 1, padding: theme.spacing.large },
+  listContent: { ...commonStyles.listContent, flexGrow: 1, padding: theme.spacing.large },
+  detailContent: { ...commonStyles.formContent, flexGrow: 1, padding: theme.spacing.large },
   sectionHeading: {
     marginTop: theme.spacing.medium,
     marginBottom: theme.spacing.small,
@@ -27,7 +29,7 @@ export const sessionStyles = StyleSheet.create({
   cardTitle: { color: theme.colors.text, fontSize: theme.typography.subtitle, fontWeight: "700" },
   meta: { marginTop: theme.spacing.xsmall, color: theme.colors.textMuted, fontSize: theme.typography.small },
   score: { marginTop: theme.spacing.medium, color: theme.colors.primary, fontSize: theme.typography.body, fontWeight: "700" },
-  state: { flex: 1, justifyContent: "center", alignItems: "center", padding: theme.spacing.xlarge },
+  state: { flex: 1, width: "100%", maxWidth: theme.layout.contentMaxWidth, alignSelf: "center", justifyContent: "center", alignItems: "center", padding: theme.spacing.xlarge },
   stateText: { marginTop: theme.spacing.medium, color: theme.colors.textMuted, fontSize: theme.typography.body, textAlign: "center" },
   error: { color: theme.colors.error, fontSize: theme.typography.body, textAlign: "center" },
   action: {
@@ -39,7 +41,7 @@ export const sessionStyles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: theme.colors.primary,
   },
-  actionText: { color: theme.colors.white, fontSize: theme.typography.body, fontWeight: "600" },
+  actionText: { color: theme.colors.white, fontSize: theme.typography.body, fontWeight: "600", textAlign: "center" },
   questionCard: {
     marginBottom: theme.spacing.medium,
     padding: theme.spacing.large,
@@ -63,5 +65,5 @@ export const sessionStyles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  secondaryActionText: { color: theme.colors.primary, fontSize: theme.typography.body, fontWeight: "600" },
+  secondaryActionText: { color: theme.colors.primary, fontSize: theme.typography.body, fontWeight: "600", textAlign: "center" },
 });

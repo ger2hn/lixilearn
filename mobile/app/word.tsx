@@ -16,6 +16,7 @@ import { playPronunciation } from "@/utils/playing-mp3";
 import { StatusBar } from "expo-status-bar";
 import { api } from "@/services/api";
 import { strings } from "@/constants/strings";
+import { theme } from "@/constants/theme";
 
 // Type definitions
 interface Example {
@@ -198,6 +199,9 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {
     flex: 1,
+    width: "100%",
+    maxWidth: theme.layout.contentMaxWidth,
+    alignSelf: "center",
     padding: 2,
   },
   wordSection: {

@@ -4,7 +4,7 @@ import { commonStyles } from "@/components/ui/commonStyles";
 
 export const onboardingStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: theme.colors.background },
-  page: { flex: 1, padding: theme.spacing.large },
+  page: { flex: 1, width: "100%", maxWidth: theme.layout.contentMaxWidth, alignSelf: "center", padding: theme.spacing.large },
   centered: { flex: 1, justifyContent: "center", alignItems: "center", padding: theme.spacing.xlarge },
   choiceContent: { alignItems: "center", justifyContent: "center" },
   scrollContent: { ...commonStyles.formContent, flexGrow: 1, padding: theme.spacing.large },
@@ -17,7 +17,7 @@ export const onboardingStyles = StyleSheet.create({
   button: { minHeight: theme.sizes.touchTarget, paddingHorizontal: theme.spacing.large, borderRadius: theme.radius.medium, justifyContent: "center", alignItems: "center", backgroundColor: theme.colors.primary },
   buttonText: { color: theme.colors.white, fontSize: theme.typography.body, fontWeight: "700", textAlign: "center" },
   secondaryButton: { minHeight: theme.sizes.touchTarget, justifyContent: "center", alignItems: "center", paddingHorizontal: theme.spacing.medium },
-  secondaryText: { color: theme.colors.primary, fontSize: theme.typography.body, fontWeight: "600" },
+  secondaryText: { color: theme.colors.primary, fontSize: theme.typography.body, fontWeight: "600", textAlign: "center" },
   dots: { flexDirection: "row", justifyContent: "center", gap: theme.spacing.small, paddingVertical: theme.spacing.large },
   dot: { width: theme.spacing.small, height: theme.spacing.small, borderRadius: theme.radius.round, backgroundColor: theme.colors.border },
   activeDot: { width: theme.spacing.large, backgroundColor: theme.colors.primary },
@@ -42,7 +42,7 @@ export const onboardingStyles = StyleSheet.create({
   questionTitle: { textAlign: "left", fontSize: theme.typography.title },
   questionOptions: { gap: theme.spacing.small, marginTop: theme.spacing.large },
   quizContent: { flexGrow: 1, gap: theme.spacing.small },
-  quizQuestionContent: { flexGrow: 1, padding: theme.spacing.large, paddingBottom: theme.spacing.xlarge, gap: theme.spacing.small },
+  quizQuestionContent: { ...commonStyles.formContent, flexGrow: 1, padding: theme.spacing.large, paddingBottom: theme.spacing.xlarge, gap: theme.spacing.small },
   quizScreen: { flex: 1 },
   quizScroll: { flex: 1 },
   quizFooter: { paddingHorizontal: theme.spacing.large, paddingTop: theme.spacing.small, paddingBottom: theme.spacing.large, backgroundColor: theme.colors.background, borderTopWidth: 1, borderTopColor: theme.colors.border },

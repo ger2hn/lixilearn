@@ -16,6 +16,7 @@ export default function TabLayout() {
         tabBarButton: HapticTab,
         tabBarLabelStyle: { fontSize: theme.typography.small, fontWeight: "500" },
         tabBarIconStyle: { width: theme.sizes.tabIcon, height: theme.sizes.tabIcon },
+        tabBarItemStyle: { flex: 1, minWidth: 0, paddingHorizontal: theme.spacing.xsmall },
         tabBarStyle: {
           minHeight: theme.sizes.touchTarget + theme.spacing.small,
           paddingTop: theme.spacing.xsmall,

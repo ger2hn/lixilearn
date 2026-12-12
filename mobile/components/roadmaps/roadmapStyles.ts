@@ -19,7 +19,7 @@ export const roadmapStyles = StyleSheet.create({
   disabled: { opacity: 0.6 },
   loading: { marginVertical: theme.spacing.large },
   secondaryButton: { minHeight: theme.sizes.touchTarget, justifyContent: "center", alignItems: "center", paddingHorizontal: theme.spacing.medium, borderRadius: theme.radius.medium, borderWidth: 1, borderColor: theme.colors.primary },
-  secondaryText: { color: theme.colors.primary, fontSize: theme.typography.body, fontWeight: "600" },
+  secondaryText: { color: theme.colors.primary, fontSize: theme.typography.body, fontWeight: "600", textAlign: "center" },
   error: { color: theme.colors.error, fontSize: theme.typography.body, marginVertical: theme.spacing.medium },
   progressTrack: { height: theme.spacing.small, backgroundColor: theme.colors.surfaceMuted, borderRadius: theme.radius.round, overflow: "hidden", marginTop: theme.spacing.small },
   progressFill: { height: "100%", backgroundColor: theme.colors.success },

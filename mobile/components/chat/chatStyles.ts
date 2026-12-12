@@ -207,6 +207,9 @@ export const chatStyles = StyleSheet.create({
     paddingVertical: theme.spacing.large,
   },
   roadmapFormCard: {
+    width: "100%",
+    maxWidth: theme.layout.contentMaxWidth,
+    alignSelf: "center",
     padding: theme.spacing.large,
     borderRadius: theme.radius.large,
     backgroundColor: theme.colors.surface,

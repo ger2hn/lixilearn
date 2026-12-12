@@ -1,15 +1,16 @@
 import { useRef, useState } from "react";
-import { Dimensions, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, Text, TouchableOpacity, View, useWindowDimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
 import { onboardingStyles as styles } from "@/components/onboarding/onboarding.styles";
 
 const pages = strings.onboarding.introPages;
-const pageWidth = Dimensions.get("window").width;
 const icons = ["book-outline", "school-outline", "sparkles-outline"] as const;
 
 export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) {
+  const { width: windowWidth } = useWindowDimensions();
+  const pageWidth = Math.min(windowWidth, theme.layout.contentMaxWidth);
   const scrollRef = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);
 

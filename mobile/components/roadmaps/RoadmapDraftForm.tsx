@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import type { LearningLevel, LearningPurpose, RoadmapDraft, RoadmapDraftResponse, VocabularyTopicRef } from "@/services/api";
 import { api } from "@/services/api";
 import { strings } from "@/constants/strings";
+import { commonStyles } from "@/components/ui/commonStyles";
 import { theme } from "@/constants/theme";
 import { buildLocalRoadmapTemplate } from "@/services/roadmap-interactions";
 import { roadmapStyles as styles } from "@/components/roadmaps/roadmapStyles";
@@ -71,7 +72,7 @@ export default function RoadmapDraftForm({
   );
 
   return (
-    <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+    <ScrollView contentContainerStyle={[styles.content, commonStyles.formContent]} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>{draftResponse ? strings.roadmaps.draftTitle : strings.roadmaps.create}</Text>
       {draftResponse ? (
         <>

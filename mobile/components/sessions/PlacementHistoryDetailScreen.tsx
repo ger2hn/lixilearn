@@ -41,7 +41,7 @@ export default function PlacementHistoryDetailScreen() {
       ) : error && !detail ? (
         <View style={styles.state}><Text accessibilityRole="alert" style={styles.error}>{error}</Text><TouchableOpacity style={styles.action} onPress={() => void load()}><Text style={styles.actionText}>{strings.common.retry}</Text></TouchableOpacity></View>
       ) : detail ? (
-        <ScrollView contentContainerStyle={styles.listContent}>
+        <ScrollView contentContainerStyle={styles.detailContent}>
           <Text style={styles.cardTitle}>{detail.currentLevel ? strings.onboarding.levelResult(detail.currentLevel.toUpperCase()) : strings.sessions.placementInProgress}</Text>
           {detail.createdAt ? <Text style={styles.meta}>{new Date(detail.createdAt).toLocaleString("vi-VN", { dateStyle: "medium", timeStyle: "short" })}</Text> : null}
           {detail.questions.map((question, index) => (

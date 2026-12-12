@@ -58,7 +58,7 @@ export const authStyles = StyleSheet.create({
     fontWeight: "600",
   },
   input: {},
-  inputFrame: { marginBottom: theme.spacing.large },
+  inputFrame: { marginBottom: theme.spacing.small },
   error: {
     marginBottom: theme.spacing.medium,
     color: theme.colors.error,
@@ -77,6 +77,7 @@ export const authStyles = StyleSheet.create({
     color: theme.colors.white,
     fontSize: theme.typography.body,
     fontWeight: "700",
+    textAlign: "center",
   },
   footer: {
     flexDirection: "row",
@@ -174,10 +175,12 @@ export const authStyles = StyleSheet.create({
     paddingHorizontal: theme.spacing.xlarge,
     marginTop: theme.spacing.large,
     borderRadius: theme.radius.medium,
-    backgroundColor: theme.colors.primary,
+    borderWidth: 1,
+    borderColor: theme.colors.primary,
+    backgroundColor: theme.colors.surface,
   },
   secondaryButtonText: {
-    color: theme.colors.white,
+    color: theme.colors.primary,
     fontSize: theme.typography.body,
     fontWeight: "600",
     textAlign: "center",
@@ -192,5 +195,6 @@ export const authStyles = StyleSheet.create({
     color: theme.colors.error,
     fontSize: theme.typography.body,
     fontWeight: "600",
+    textAlign: "center",
   },
 });
