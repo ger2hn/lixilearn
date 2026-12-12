@@ -13,7 +13,6 @@ import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { strings } from "@/constants/strings";
 import { grammarSearchNames } from "@/constants/strings";
-import { theme } from "@/constants/theme";
 import { getTense, getTenseVietnamese, tenses } from "@/data/tenses";
 import {
   createGrammarBookmarkId,
@@ -145,9 +144,6 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flexGrow: 1,
-    width: "100%",
-    maxWidth: theme.layout.contentMaxWidth,
-    alignSelf: "center",
     paddingHorizontal: 20,
     paddingVertical: 16,
   },

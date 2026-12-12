@@ -34,9 +34,6 @@ export const vocabularyStyles = StyleSheet.create({
   },
   searchContainer: {
     ...commonStyles.searchField,
-    width: "100%",
-    maxWidth: theme.layout.listMaxWidth,
-    alignSelf: "center",
     marginHorizontal: theme.spacing.large,
     marginVertical: theme.spacing.small,
   },
@@ -44,9 +41,6 @@ export const vocabularyStyles = StyleSheet.create({
   searchInput: commonStyles.searchInput,
   searchInputFrame: commonStyles.searchInputFrame,
   searchPromptContainer: {
-    width: "100%",
-    maxWidth: theme.layout.listMaxWidth,
-    alignSelf: "center",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -69,9 +63,6 @@ export const vocabularyStyles = StyleSheet.create({
     fontSize: theme.typography.body,
   },
   filterSection: {
-    width: "100%",
-    maxWidth: theme.layout.listMaxWidth,
-    alignSelf: "center",
     marginBottom: 8,
     paddingVertical: 8,
     backgroundColor: "#FFFFFF",
@@ -174,7 +165,6 @@ export const vocabularyStyles = StyleSheet.create({
     backgroundColor: "#F5F5F7",
   },
   listContent: {
-    ...commonStyles.listContent,
     paddingHorizontal: 16,
     paddingBottom: 16,
   },

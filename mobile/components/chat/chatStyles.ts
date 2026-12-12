@@ -1,6 +1,5 @@
 import { Platform, StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
-import { commonStyles } from "@/components/ui/commonStyles";
 
 export const chatStyles = StyleSheet.create({
   deleteHistoryButton: {
@@ -20,23 +19,6 @@ export const chatStyles = StyleSheet.create({
     fontSize: theme.typography.small,
     textAlign: "center",
   },
-  headerActions: {
-    position: "relative",
-    width: "100%",
-    maxWidth: theme.layout.listMaxWidth,
-    minHeight: theme.sizes.touchTarget,
-    alignSelf: "center",
-    alignItems: "flex-end",
-    justifyContent: "center",
-    paddingHorizontal: theme.spacing.large,
-  },
-  syncButton: {
-    position: "absolute",
-    left: theme.spacing.large,
-    minHeight: theme.sizes.touchTarget,
-    justifyContent: "center",
-    paddingHorizontal: theme.spacing.small,
-  },
   safeArea: {
     flex: 1,
     backgroundColor: "#f9fafb",
@@ -46,7 +28,6 @@ export const chatStyles = StyleSheet.create({
     backgroundColor: "#f9fafb",
   },
   messagesList: {
-    ...commonStyles.listContent,
     padding: 16,
     paddingBottom: 24,
   },
@@ -128,13 +109,10 @@ export const chatStyles = StyleSheet.create({
   inputContainer: {
     borderTopWidth: 1,
     borderTopColor: theme.colors.border,
-    width: "100%",
-    maxWidth: theme.layout.contentMaxWidth,
-    alignSelf: "center",
     paddingHorizontal: theme.spacing.large,
     paddingTop: theme.spacing.medium,
     paddingBottom: theme.spacing.small,
-    marginBottom: Platform.select({ ios: theme.sizes.touchTarget + theme.spacing.xlarge, default: 0 }),
+    marginBottom: 80,
     backgroundColor: theme.colors.surface,
   },
   inputWrapper: {
@@ -207,9 +185,6 @@ export const chatStyles = StyleSheet.create({
     paddingVertical: theme.spacing.large,
   },
   roadmapFormCard: {
-    width: "100%",
-    maxWidth: theme.layout.contentMaxWidth,
-    alignSelf: "center",
     padding: theme.spacing.large,
     borderRadius: theme.radius.large,
     backgroundColor: theme.colors.surface,

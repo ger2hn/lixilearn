@@ -38,9 +38,6 @@ export const styles = StyleSheet.create({
     alignItems: "center",
   },
   searchContainer: {
-    width: "100%",
-    maxWidth: theme.layout.listMaxWidth,
-    alignSelf: "center",
     paddingHorizontal: theme.spacing.large,
     paddingVertical: theme.spacing.small,
   },
@@ -104,12 +101,8 @@ export const styles = StyleSheet.create({
   },
   grammarBox: {
     flex: 1,
-    width: "100%",
-    maxWidth: theme.layout.listMaxWidth,
-    alignSelf: "center",
   },
   scrollContent: {
-    ...commonStyles.listContent,
     paddingHorizontal: 20,
     paddingTop: 10,
     paddingBottom: 30,

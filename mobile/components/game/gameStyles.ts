@@ -1,6 +1,5 @@
 import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
-import { commonStyles } from "@/components/ui/commonStyles";
 
 export const gameStyles = StyleSheet.create({
   engine: { flex: 1 },
@@ -9,7 +8,6 @@ export const gameStyles = StyleSheet.create({
     backgroundColor: theme.colors.background,
   },
   content: {
-    ...commonStyles.formContent,
     flexGrow: 1,
     padding: theme.spacing.large,
   },
@@ -160,7 +158,6 @@ export const gameStyles = StyleSheet.create({
     fontSize: theme.typography.body,
   },
   result: {
-    ...commonStyles.formContent,
     flex: 1,
     alignItems: "center",
     justifyContent: "center",

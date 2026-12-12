@@ -8,14 +8,8 @@ export const authStyles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: "center",
     padding: theme.spacing.large,
-    width: "100%",
-    maxWidth: theme.layout.contentMaxWidth,
-    alignSelf: "center",
   },
   card: {
-    width: "100%",
-    maxWidth: theme.layout.contentMaxWidth,
-    alignSelf: "center",
     padding: theme.spacing.xlarge,
     borderRadius: theme.radius.large,
     backgroundColor: theme.colors.surface,
@@ -134,6 +128,11 @@ export const authStyles = StyleSheet.create({
   profileScrollContent: {
     flexGrow: 1,
     padding: theme.spacing.large,
+    width: "100%",
+    maxWidth: theme.layout.contentMaxWidth,
+    alignSelf: "center",
+  },
+  profileFormContent: {
     width: "100%",
     maxWidth: theme.layout.contentMaxWidth,
     alignSelf: "center",

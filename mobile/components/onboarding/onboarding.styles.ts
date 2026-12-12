@@ -1,13 +1,12 @@
 import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
-import { commonStyles } from "@/components/ui/commonStyles";
 
 export const onboardingStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: theme.colors.background },
-  page: { flex: 1, width: "100%", maxWidth: theme.layout.contentMaxWidth, alignSelf: "center", padding: theme.spacing.large },
+  page: { flex: 1, padding: theme.spacing.large },
   centered: { flex: 1, justifyContent: "center", alignItems: "center", padding: theme.spacing.xlarge },
   choiceContent: { alignItems: "center", justifyContent: "center" },
-  scrollContent: { ...commonStyles.formContent, flexGrow: 1, padding: theme.spacing.large },
+  scrollContent: { flexGrow: 1, padding: theme.spacing.large },
   hero: { flex: 1, justifyContent: "center", alignItems: "center", padding: theme.spacing.xlarge },
   introTrack: { flexGrow: 1 },
   iconCircle: { width: 96, height: 96, borderRadius: theme.radius.round, backgroundColor: theme.colors.surfaceMuted, alignItems: "center", justifyContent: "center", marginBottom: theme.spacing.xlarge },
@@ -42,7 +41,7 @@ export const onboardingStyles = StyleSheet.create({
   questionTitle: { textAlign: "left", fontSize: theme.typography.title },
   questionOptions: { gap: theme.spacing.small, marginTop: theme.spacing.large },
   quizContent: { flexGrow: 1, gap: theme.spacing.small },
-  quizQuestionContent: { ...commonStyles.formContent, flexGrow: 1, padding: theme.spacing.large, paddingBottom: theme.spacing.xlarge, gap: theme.spacing.small },
+  quizQuestionContent: { flexGrow: 1, padding: theme.spacing.large, paddingBottom: theme.spacing.xlarge, gap: theme.spacing.small },
   quizScreen: { flex: 1 },
   quizScroll: { flex: 1 },
   quizFooter: { paddingHorizontal: theme.spacing.large, paddingTop: theme.spacing.small, paddingBottom: theme.spacing.large, backgroundColor: theme.colors.background, borderTopWidth: 1, borderTopColor: theme.colors.border },

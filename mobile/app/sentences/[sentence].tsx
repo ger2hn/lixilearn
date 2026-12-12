@@ -12,7 +12,6 @@ import Markdown from "react-native-markdown-display";
 import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { grammarSearchNames, strings } from "@/constants/strings";
-import { theme } from "@/constants/theme";
 import { getSentence, getSentenceVietnamese, sentences } from "@/data/sentences";
 import {
   createGrammarBookmarkId,
@@ -144,9 +143,6 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flexGrow: 1,
-    width: "100%",
-    maxWidth: theme.layout.contentMaxWidth,
-    alignSelf: "center",
     paddingHorizontal: 20,
     paddingVertical: 16,
   },

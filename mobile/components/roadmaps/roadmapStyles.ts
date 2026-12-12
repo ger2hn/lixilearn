@@ -1,10 +1,9 @@
 import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
-import { commonStyles } from "@/components/ui/commonStyles";
 
 export const roadmapStyles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
-  content: { ...commonStyles.listContent, padding: theme.spacing.large, paddingBottom: theme.spacing.xxlarge },
+  content: { padding: theme.spacing.large, paddingBottom: theme.spacing.xxlarge },
   centered: { flex: 1, justifyContent: "center", alignItems: "center", padding: theme.spacing.xlarge },
   title: { color: theme.colors.text, fontSize: theme.typography.heading, lineHeight: theme.typography.heading + theme.spacing.small, fontWeight: "700" },
   section: { color: theme.colors.text, fontSize: theme.typography.subtitle, fontWeight: "700", marginTop: theme.spacing.xlarge, marginBottom: theme.spacing.medium },
@@ -37,7 +36,7 @@ export const roadmapStyles = StyleSheet.create({
   optionText: { color: theme.colors.text, fontSize: theme.typography.body },
   optionTextSelected: { color: theme.colors.white, fontWeight: "700" },
   modalShade: { flex: 1, justifyContent: "center", padding: theme.spacing.large, backgroundColor: theme.colors.overlay },
-  modalCard: { width: "100%", maxWidth: theme.layout.contentMaxWidth, alignSelf: "center", padding: theme.spacing.large, borderRadius: theme.radius.large, backgroundColor: theme.colors.surface },
+  modalCard: { padding: theme.spacing.large, borderRadius: theme.radius.large, backgroundColor: theme.colors.surface },
   templateTag: { alignSelf: "flex-start", color: theme.colors.warning, fontSize: theme.typography.small, fontWeight: "700", marginVertical: theme.spacing.small },
   checkedStep: { color: theme.colors.textMuted },
 });

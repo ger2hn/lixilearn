@@ -1,10 +1,9 @@
 import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
-import { commonStyles } from "@/components/ui/commonStyles";
 
 export const practiceTopicStyles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
-  content: { ...commonStyles.listContent, padding: theme.spacing.large, paddingBottom: theme.spacing.xxlarge },
+  content: { padding: theme.spacing.large, paddingBottom: theme.spacing.xxlarge },
   description: { color: theme.colors.textMuted, fontSize: theme.typography.body, lineHeight: theme.typography.lineHeight, marginBottom: theme.spacing.large },
   sectionTitle: { color: theme.colors.text, fontSize: theme.typography.subtitle, fontWeight: "700", marginVertical: theme.spacing.medium },
   topicCard: { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderWidth: 1, borderRadius: theme.radius.medium, marginBottom: theme.spacing.medium, padding: theme.spacing.large },

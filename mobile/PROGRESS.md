@@ -1,6 +1,15 @@
 # PROGRESS - mobile
 
-## UI redesign (2026-12-12)
+## Scoped UI correction (2026-12-12)
+- [x] Compared `before-ui-redesign..HEAD`. Root `app/_layout.tsx` has no changes, and the diff adds no root `overflow: hidden`, fixed viewport height, or removed ScrollView. Regression sources found: `d1240ec` added repeated maxWidth/alignSelf content wrappers; `9fb8ef0` made the header title absolute; `b5b3539` imposed custom tab-bar minHeight/padding.
+- [x] Restored original widths/ScrollView content styles for login/register, onboarding/placement, chat, review, vocabulary/saved words, grammar/tense/sentence lists/details, game/results, topic/level picker, roadmap, sessions/placement history, Timer, and word detail. Profile remains capped as requested.
+- [x] Returned the tab bar to its original platform defaults, made the header title participate in flex layout with a 48px back target, restored the onboarding intro's original page measurement, and returned the chat status actions to their original row structure.
+- [x] R1 verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
+- [ ] Keep and simplify the shared search/chat input styling without input hooks or app-wide layout wrappers.
+- [ ] Finish centered, spaced buttons while preserving Profile's current content width.
+- [ ] Verify web viewports/screens; browser interaction availability is being checked.
+
+## Previous UI redesign (superseded by scoped correction)
 - [x] A: Reused the existing brand theme and added shared layout/control sizing plus common search, form, and responsive content styles. Browser default input outlines are disabled through web-only styles.
 - [x] A verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
 - [x] B: Vocabulary, grammar, tense, and sentence search bars now share the rounded gray field, fixed minimum height, centered icon row, full flex input, and matching placeholder style. Added a style-only focused frame and removed the browser outline width.

@@ -22,7 +22,6 @@ import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { getAuthRequestErrorMessage } from "@/services/auth-request";
 import { clearLocalChatHistory } from "@/services/chat-history";
 import StyledTextInput from "@/components/ui/StyledTextInput";
-import { commonStyles } from "@/components/ui/commonStyles";
 
 export default function ProfileScreen() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -117,7 +116,7 @@ export default function ProfileScreen() {
         </View>
       ) : profile ? (
         <ScrollView
-          contentContainerStyle={[authStyles.profileScrollContent, commonStyles.formContent]}
+          contentContainerStyle={authStyles.profileScrollContent}
           keyboardShouldPersistTaps="handled"
         >
           {isMockMode ? (

@@ -230,12 +230,10 @@ export default function ChatScreen() {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
       <Header title={strings.tabs.chat} />
-      <View style={styles.headerActions}>
-        {!chatSynced ? <TouchableOpacity accessibilityRole="button" onPress={() => void retryChatSync()} style={styles.syncButton}><Text style={styles.chatSyncStatus}>Chưa đồng bộ · Thử lại</Text></TouchableOpacity> : null}
-        <TouchableOpacity accessibilityRole="button" onPress={confirmDeleteHistory} style={styles.deleteHistoryButton}>
-          <Text style={styles.deleteHistoryText}>Xóa lịch sử</Text>
-        </TouchableOpacity>
-      </View>
+      {!chatSynced ? <TouchableOpacity accessibilityRole="button" onPress={() => void retryChatSync()} style={styles.deleteHistoryButton}><Text style={styles.chatSyncStatus}>Chưa đồng bộ · Thử lại</Text></TouchableOpacity> : null}
+      <TouchableOpacity accessibilityRole="button" onPress={confirmDeleteHistory} style={styles.deleteHistoryButton}>
+        <Text style={styles.deleteHistoryText}>Xóa lịch sử</Text>
+      </TouchableOpacity>
 
       {historyNotice ? <Text style={styles.chatSyncStatus}>{historyNotice}</Text> : null}
       <KeyboardAvoidingView

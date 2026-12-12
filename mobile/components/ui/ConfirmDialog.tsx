@@ -46,7 +46,7 @@ export default function ConfirmDialog({
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: "center", padding: theme.spacing.large, backgroundColor: theme.colors.overlay },
-  dialog: { width: "100%", maxWidth: theme.layout.dialogMaxWidth, maxHeight: "80%", alignSelf: "center", borderRadius: theme.radius.large, padding: theme.spacing.large, backgroundColor: theme.colors.surface },
+  dialog: { maxHeight: "80%", borderRadius: theme.radius.large, padding: theme.spacing.large, backgroundColor: theme.colors.surface },
   title: { color: theme.colors.text, fontSize: theme.typography.subtitle, fontWeight: "700" },
   messageScroll: { flexGrow: 0, marginTop: theme.spacing.medium },
   messageContent: { paddingBottom: theme.spacing.xsmall },

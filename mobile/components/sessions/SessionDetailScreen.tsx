@@ -79,7 +79,7 @@ export default function SessionDetailScreen() {
         </View>
       ) : session ? (
         <>
-          <ScrollView contentContainerStyle={styles.detailContent}>
+          <ScrollView contentContainerStyle={styles.listContent}>
             <Text style={styles.cardTitle}>{session.title}</Text>
             <Text style={styles.meta}>
               {new Date(session.createdAt).toLocaleString("vi-VN", {

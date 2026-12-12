@@ -15,7 +15,6 @@ import { authStyles } from "@/components/auth/authStyles";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
 import StyledTextInput from "@/components/ui/StyledTextInput";
-import { commonStyles } from "@/components/ui/commonStyles";
 
 function getPasswordErrorMessage(error: unknown): string {
   const code =
@@ -79,7 +78,7 @@ export default function PasswordSection() {
   };
 
   return (
-    <View style={commonStyles.formContent}>
+    <View style={authStyles.profileFormContent}>
       <Text style={authStyles.sectionTitle}>{strings.profile.securityTitle}</Text>
       <Text style={authStyles.label}>{strings.profile.currentPassword}</Text>
       <StyledTextInput

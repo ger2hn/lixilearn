@@ -5,7 +5,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { HapticTab } from "@/components/HapticTab";
 import { Colors } from "@/constants/Colors";
 import { strings } from "@/constants/strings";
-import { theme } from "@/constants/theme";
 
 export default function TabLayout() {
   return (
@@ -14,23 +13,20 @@ export default function TabLayout() {
         tabBarActiveTintColor: Colors["light"].tint,
         headerShown: false,
         tabBarButton: HapticTab,
-        tabBarLabelStyle: { fontSize: theme.typography.small, fontWeight: "500" },
-        tabBarIconStyle: { width: theme.sizes.tabIcon, height: theme.sizes.tabIcon },
-        tabBarItemStyle: { flex: 1, minWidth: 0, paddingHorizontal: theme.spacing.xsmall },
-        tabBarStyle: {
-          minHeight: theme.sizes.touchTarget + theme.spacing.small,
-          paddingTop: theme.spacing.xsmall,
-          backgroundColor: theme.colors.surface,
-          borderTopColor: theme.colors.border,
-          ...Platform.select({ ios: { position: "absolute" as const } }),
-        },
+        tabBarStyle: Platform.select({
+          ios: {
+            // Use a transparent background on iOS to show the blur effect
+            position: "absolute",
+          },
+          default: {},
+        }),
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
           title: strings.tabs.vocabulary,
-          tabBarIcon: () => <Image source={require('@/assets/images/tabbar/vocab.png')} style={{ width: theme.sizes.tabIcon, height: theme.sizes.tabIcon }} />,
+          tabBarIcon: () => <Image source={require('@/assets/images/tabbar/vocab.png')} style={{ width: 28, height: 28 }} />,
         }}
       />
       <Tabs.Screen
@@ -38,7 +34,7 @@ export default function TabLayout() {
         options={{
           title: strings.tabs.review,
           tabBarIcon: ({ color }) => (
-            <Ionicons name="albums-outline" size={theme.sizes.tabIcon} color={color} />
+            <Ionicons name="albums-outline" size={28} color={color} />
           ),
         }}
       />
@@ -46,14 +42,14 @@ export default function TabLayout() {
         name="grammar"
         options={{
           title: strings.tabs.grammar,
-          tabBarIcon: () => <Image source={require('@/assets/images/tabbar/grammar.png')} style={{ width: theme.sizes.tabIcon, height: theme.sizes.tabIcon }} />,
+          tabBarIcon: () => <Image source={require('@/assets/images/tabbar/grammar.png')} style={{ width: 28, height: 28 }} />,
         }}
       />
       <Tabs.Screen
         name="timer"
         options={{
           title: strings.tabs.timer,
-          tabBarIcon: () => <Image source={require('@/assets/images/tabbar/streak.png')} style={{ width: theme.sizes.tabIcon, height: theme.sizes.tabIcon }} />,
+          tabBarIcon: () => <Image source={require('@/assets/images/tabbar/streak.png')} style={{ width: 28, height: 28 }} />,
         }}
       />
 
@@ -61,7 +57,7 @@ export default function TabLayout() {
         name="chat"
         options={{
           title: strings.tabs.chat,
-          tabBarIcon: () => <Image source={require('@/assets/images/tabbar/bot.png')} style={{ width: theme.sizes.tabIcon, height: theme.sizes.tabIcon }} />,
+          tabBarIcon: () => <Image source={require('@/assets/images/tabbar/bot.png')} style={{ width: 28, height: 28 }} />,
         }}
       />
 
@@ -70,7 +66,7 @@ export default function TabLayout() {
         options={{
           title: strings.profile.title,
           tabBarIcon: ({ color }) => (
-            <Ionicons name="person-circle-outline" size={theme.sizes.tabIcon} color={color} />
+            <Ionicons name="person-circle-outline" size={28} color={color} />
           ),
         }}
       />
