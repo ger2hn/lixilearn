@@ -6,7 +6,6 @@ import { theme } from "@/constants/theme";
 import { onboardingStyles as styles } from "@/components/onboarding/onboarding.styles";
 
 const pages = strings.onboarding.introPages;
-const pageWidth = Dimensions.get("window").width;
 const icons = ["book-outline", "school-outline", "sparkles-outline"] as const;
 
 export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) {
@@ -20,6 +19,7 @@ export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) 
     }
     const next = page + 1;
     setPage(next);
+    const pageWidth = Dimensions.get("window").width - theme.spacing.large * 2;
     scrollRef.current?.scrollTo({ x: pageWidth * next, animated: true });
   };
 
@@ -32,15 +32,20 @@ export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) 
         contentContainerStyle={styles.introTrack}
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        onMomentumScrollEnd={(event) => setPage(Math.round(event.nativeEvent.contentOffset.x / pageWidth))}
+        onMomentumScrollEnd={(event) => {
+          const pageWidth = Dimensions.get("window").width - theme.spacing.large * 2;
+          setPage(Math.round(event.nativeEvent.contentOffset.x / pageWidth));
+        }}
       >
         {pages.map((item, index) => (
-          <ScrollView key={item.title} style={{ width: pageWidth - theme.spacing.large * 2 }} contentContainerStyle={styles.hero} keyboardShouldPersistTaps="handled">
-            <View style={styles.iconCircle}>
-              <Ionicons name={icons[index]} size={48} color={theme.colors.primary} />
+          <ScrollView key={item.title} style={styles.introSlide} contentContainerStyle={styles.hero} keyboardShouldPersistTaps="handled">
+            <View style={styles.introContent}>
+              <View style={styles.iconCircle}>
+                <Ionicons name={icons[index]} size={48} color={theme.colors.primary} />
+              </View>
+              <Text style={styles.title}>{item.title}</Text>
+              <Text style={styles.subtitle}>{item.body}</Text>
             </View>
-            <Text style={styles.title}>{item.title}</Text>
-            <Text style={styles.subtitle}>{item.body}</Text>
           </ScrollView>
         ))}
       </ScrollView>

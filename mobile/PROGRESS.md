@@ -322,3 +322,9 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - Removed the shared StyledTextInput wrapper and its focus state so the UI correction introduces no input hooks or state changes.
 - Verification: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).
 - Browser viewport checks remain pending unless an available local browser runner can be used.
+
+## Responsive onboarding intro pages (2026-12-12)
+- Selected the three sequential pages in `components/onboarding/OnboardingIntro.tsx`; they share one pager and the content in `constants/strings.ts`.
+- Kept page order, copy, skip/continue callbacks, and pager state; made each slide fill its current viewport and centered/capped its content on wide screens. Pager offset now reads the current viewport width so rotation uses the new page width.
+- Gave the intro page the app background and preserved vertical scrolling inside each slide for short screens.
+- Verification after commit: pending.

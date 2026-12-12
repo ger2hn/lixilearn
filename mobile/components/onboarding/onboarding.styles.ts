@@ -3,12 +3,14 @@ import { theme } from "@/constants/theme";
 
 export const onboardingStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: theme.colors.background },
-  page: { flex: 1, padding: theme.spacing.large },
+  page: { flex: 1, padding: theme.spacing.large, backgroundColor: theme.colors.background },
   centered: { flex: 1, justifyContent: "center", alignItems: "center", padding: theme.spacing.xlarge },
   choiceContent: { alignItems: "center", justifyContent: "center" },
   scrollContent: { flexGrow: 1, padding: theme.spacing.large },
-  hero: { flex: 1, justifyContent: "center", alignItems: "center", padding: theme.spacing.xlarge },
+  hero: { flexGrow: 1, justifyContent: "center", alignItems: "center", padding: theme.spacing.large },
   introTrack: { flexGrow: 1 },
+  introSlide: { width: "100%", flexGrow: 1, minWidth: 0 },
+  introContent: { width: "100%", maxWidth: theme.layout.contentMaxWidth, alignSelf: "center", alignItems: "center", padding: theme.spacing.medium },
   iconCircle: { width: 96, height: 96, borderRadius: theme.radius.round, backgroundColor: theme.colors.surfaceMuted, alignItems: "center", justifyContent: "center", marginBottom: theme.spacing.xlarge },
   title: { color: theme.colors.text, fontSize: theme.typography.heading, lineHeight: theme.typography.heading + theme.spacing.small, fontWeight: "700", textAlign: "center" },
   subtitle: { color: theme.colors.textMuted, fontSize: theme.typography.body, lineHeight: theme.typography.lineHeight, textAlign: "center", marginTop: theme.spacing.medium },
