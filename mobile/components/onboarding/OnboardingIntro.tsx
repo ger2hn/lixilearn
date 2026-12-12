@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Dimensions, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, Text, TouchableOpacity, View, useWindowDimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { strings } from "@/constants/strings";
 import { theme } from "@/constants/theme";
@@ -11,6 +11,8 @@ const icons = ["book-outline", "school-outline", "sparkles-outline"] as const;
 export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) {
   const scrollRef = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);
+  const { width: windowWidth } = useWindowDimensions();
+  const pageWidth = windowWidth - theme.spacing.large * 2;
 
   const advance = () => {
     if (page === pages.length - 1) {
@@ -19,7 +21,6 @@ export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) 
     }
     const next = page + 1;
     setPage(next);
-    const pageWidth = Dimensions.get("window").width - theme.spacing.large * 2;
     scrollRef.current?.scrollTo({ x: pageWidth * next, animated: true });
   };
 
@@ -33,12 +34,11 @@ export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) 
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         onMomentumScrollEnd={(event) => {
-          const pageWidth = Dimensions.get("window").width - theme.spacing.large * 2;
           setPage(Math.round(event.nativeEvent.contentOffset.x / pageWidth));
         }}
       >
         {pages.map((item, index) => (
-          <ScrollView key={item.title} style={styles.introSlide} contentContainerStyle={styles.hero} keyboardShouldPersistTaps="handled">
+          <ScrollView key={item.title} style={[styles.introSlide, { width: pageWidth }]} contentContainerStyle={styles.hero} keyboardShouldPersistTaps="handled">
             <View style={styles.introContent}>
               <View style={styles.iconCircle}>
                 <Ionicons name={icons[index]} size={48} color={theme.colors.primary} />
