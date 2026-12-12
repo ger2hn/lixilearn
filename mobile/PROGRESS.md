@@ -9,7 +9,9 @@
 - [x] C verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
 - [x] D1: Chat now has a padded, capped content/input area, a fixed send target, a matching focused input frame, and aligned status/delete actions. The iOS input offset follows the existing overlay tab bar.
 - [x] D1 verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
-- [ ] D2-D3: Centered headers, tab sizing, and the screen-by-screen responsive audit are in progress.
+- [x] D2: Shared header titles are centered independent of side controls; back/menu targets are 48px and use the common page gutter.
+- [x] D2 verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
+- [ ] D3: Bottom-tab sizing and the screen-by-screen responsive audit are in progress.
 - [ ] Browser viewport, keyboard, rotation, and physical-device verification remain pending.
 
 Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
