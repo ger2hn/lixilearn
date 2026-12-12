@@ -3,7 +3,6 @@ import { router } from "expo-router";
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
   FlatList,
   KeyboardAvoidingView,
@@ -26,6 +25,8 @@ import { strings } from "@/constants/strings";
 import { getFirebaseAuth } from "@/services/firebase";
 import { clearChatHistory, createWelcomeMessage, getCachedChatHistory, isChatHistorySynced, loadChatHistory, saveChatHistory, setChatHistorySynced, type ChatHistoryMessage } from "@/services/chat-history";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import StyledTextInput from "@/components/ui/StyledTextInput";
+import { theme } from "@/constants/theme";
 
 type MessageType = ChatHistoryMessage;
 
@@ -229,10 +230,12 @@ export default function ChatScreen() {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
       <Header title={strings.tabs.chat} />
-      {!chatSynced ? <TouchableOpacity accessibilityRole="button" onPress={() => void retryChatSync()} style={styles.deleteHistoryButton}><Text style={styles.chatSyncStatus}>Chưa đồng bộ · Thử lại</Text></TouchableOpacity> : null}
-      <TouchableOpacity accessibilityRole="button" onPress={confirmDeleteHistory} style={styles.deleteHistoryButton}>
-        <Text style={styles.deleteHistoryText}>Xóa lịch sử</Text>
-      </TouchableOpacity>
+      <View style={styles.headerActions}>
+        {!chatSynced ? <TouchableOpacity accessibilityRole="button" onPress={() => void retryChatSync()} style={styles.syncButton}><Text style={styles.chatSyncStatus}>Chưa đồng bộ · Thử lại</Text></TouchableOpacity> : null}
+        <TouchableOpacity accessibilityRole="button" onPress={confirmDeleteHistory} style={styles.deleteHistoryButton}>
+          <Text style={styles.deleteHistoryText}>Xóa lịch sử</Text>
+        </TouchableOpacity>
+      </View>
 
       {historyNotice ? <Text style={styles.chatSyncStatus}>{historyNotice}</Text> : null}
       <KeyboardAvoidingView
@@ -265,13 +268,14 @@ export default function ChatScreen() {
         <View style={styles.inputContainer}>
           <RoadmapChatTools profile={profile} vocabTopics={vocabTopics} isBusy={isLoading} onGenerate={(input) => { void sendToMentor(strings.chat.createRoadmapPrompt, input); }} />
           <View style={styles.inputWrapper}>
-            <TextInput
+            <StyledTextInput
+              frameStyle={styles.inputFrame}
               style={styles.input}
               value={inputText}
               onChangeText={setInputText}
               editable={!isLoading}
               placeholder={strings.chat.placeholder}
-              placeholderTextColor="#9ca3af"
+              placeholderTextColor={theme.colors.placeholder}
               multiline
               maxLength={500}
             />

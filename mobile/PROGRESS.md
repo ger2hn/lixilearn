@@ -7,7 +7,9 @@
 - [x] B verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
 - [x] C: Auth, registration, profile/password, onboarding goals, roadmap rename, and fill-blank inputs now share a framed input with matching focus treatment. Form panels are capped at 720px; profile actions have consistent spacing and centered labels.
 - [x] C verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
-- [ ] D: Chat, header, bottom tabs, and the screen-by-screen layout audit are in progress.
+- [x] D1: Chat now has a padded, capped content/input area, a fixed send target, a matching focused input frame, and aligned status/delete actions. The iOS input offset follows the existing overlay tab bar.
+- [x] D1 verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
+- [ ] D2-D3: Centered headers, tab sizing, and the screen-by-screen responsive audit are in progress.
 - [ ] Browser viewport, keyboard, rotation, and physical-device verification remain pending.
 
 Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
