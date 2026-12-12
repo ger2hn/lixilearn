@@ -348,3 +348,10 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - Browser viewport testing showed the first slide's content needed a smaller illustration and top alignment when viewport height is below 480px. It remains in the slide's vertical ScrollView while the navigation controls stay visible.
 - Verified by Edge with CDP: exact viewport emulation is required on this machine because Edge's `--window-size` alone reports a different CSS viewport.
 - Follow-up verification: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests). On 568x320 and 844x390, all three pages have vertical overflow inside their slide scroll areas while both buttons remain within the viewport.
+
+## Lixi AI chat composer spacing (2026-12-12)
+- Removed the 80px bottom margin from the white input area, which created a large blank strip above the tab bar. The tab navigator already handles its own bottom area.
+- Reduced the composer to compact spacing and a 48px one-line frame; the input grows to at most 96px, uses balanced vertical padding and centered text, and the send button remains centered in the frame.
+- Audited other gray framed inputs with an adjacent send/action icon: the four search fields have no adjacent action button; Lixi AI is the only matching composer.
+- Root cause in `components/chat/chatStyles.ts`: `inputContainer.marginBottom: 80` caused the excess gap; `inputWrapper.minHeight: touchTarget + medium` forced 60px before border-box effects; `input.textAlignVertical: "top"` placed the placeholder at the top while the wrapper centered the send button.
+- Browser verification and physical keyboard/rotation checks: pending.
