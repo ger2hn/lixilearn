@@ -6,7 +6,6 @@ import {
   StatusBar,
   TouchableOpacity,
   ScrollView,
-  TextInput,
   Animated,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
@@ -14,6 +13,9 @@ import Header from "@/components/ui/Header";
 import { sentences } from '@/data/sentences';
 import { SentenceItem } from '@/components/sentences/SentenceItem';
 import { strings } from '@/constants/strings';
+import StyledTextInput from "@/components/ui/StyledTextInput";
+import { commonStyles } from "@/components/ui/commonStyles";
+import { theme } from "@/constants/theme";
 
 export default function Sentences() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -45,11 +47,12 @@ export default function Sentences() {
       {/* Search Bar */}
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
-          <Feather name="search" size={18} color="#8E8E93" style={styles.searchIcon} />
-          <TextInput
+          <Feather name="search" size={18} color="#8E8E93" />
+          <StyledTextInput
+            frameStyle={commonStyles.searchInputFrame}
             style={styles.searchInput}
             placeholder={strings.search.sentenceTypesPlaceholder}
-            placeholderTextColor="#8E8E93"
+            placeholderTextColor={theme.colors.placeholder}
             value={searchQuery}
             onChangeText={setSearchQuery}
           />
@@ -117,27 +120,17 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   searchContainer: {
-    paddingHorizontal: 20,
-    paddingVertical: 16,
+    paddingHorizontal: theme.spacing.large,
+    paddingVertical: theme.spacing.small,
     borderBottomWidth: 1,
     borderBottomColor: '#F0F0F5',
     backgroundColor: '#FFFFFF',
   },
   searchBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#F5F7FA',
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
-  searchIcon: {
-    marginRight: 10,
+    ...commonStyles.searchField,
   },
   searchInput: {
-    flex: 1,
-    fontSize: 16,
-    color: '#2D3748',
+    ...commonStyles.searchInput,
   },
   listContainer: {
     flex: 1,

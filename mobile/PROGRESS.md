@@ -3,7 +3,9 @@
 ## UI redesign (2026-12-12)
 - [x] A: Reused the existing brand theme and added shared layout/control sizing plus common search, form, and responsive content styles. Browser default input outlines are disabled through web-only styles.
 - [x] A verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
-- [ ] B-D: Search/forms/buttons/chat/header/tab styling and the screen-by-screen layout audit are in progress.
+- [x] B: Vocabulary, grammar, tense, and sentence search bars now share the rounded gray field, fixed minimum height, centered icon row, full flex input, and matching placeholder style. Added a style-only focused frame and removed the browser outline width.
+- [x] B verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
+- [ ] C-D: Form/button/chat/header/tab styling and the screen-by-screen layout audit are in progress.
 - [ ] Browser viewport, keyboard, rotation, and physical-device verification remain pending.
 
 Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign

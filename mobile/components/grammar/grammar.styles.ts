@@ -1,4 +1,6 @@
 import { StyleSheet } from 'react-native';
+import { theme } from "@/constants/theme";
+import { commonStyles } from "@/components/ui/commonStyles";
 
 export const styles = StyleSheet.create({
   safeArea: {
@@ -53,22 +55,14 @@ export const styles = StyleSheet.create({
     alignItems: "center",
   },
   searchContainer: {
-    paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingHorizontal: theme.spacing.large,
+    paddingVertical: theme.spacing.small,
   },
   searchBar: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: "#F5F5F7",
-    borderRadius: 12,
+    ...commonStyles.searchField,
   },
-  searchPlaceholder: {
-    color: "#999",
-    marginLeft: 10,
-    fontSize: 14,
-  },
+  searchPlaceholder: commonStyles.searchInput,
+  searchInputFrame: commonStyles.searchInputFrame,
   savedSection: {
     marginBottom: 8,
   },

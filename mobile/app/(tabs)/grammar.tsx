@@ -1,7 +1,6 @@
 import {
   SafeAreaView,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
   ScrollView,
@@ -24,6 +23,8 @@ import {
 import { filterBySearch } from "@/utils/search";
 import GrammarSearchResult from "@/components/grammar/GrammarSearchResult";
 import type { GrammarSearchItem } from "@/components/grammar/GrammarSearchResult";
+import StyledTextInput from "@/components/ui/StyledTextInput";
+import { theme } from "@/constants/theme";
 
 const tenseVietnameseNames = grammarSearchNames.tenses as Record<string, string>;
 const sentenceVietnameseNames = grammarSearchNames.sentences as Record<
@@ -102,10 +103,12 @@ export default function Grammar(): React.ReactElement {
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
           <Ionicons name="search" size={20} color="#777" />
-          <TextInput
+          <StyledTextInput
+            frameStyle={styles.searchInputFrame}
             accessibilityLabel={strings.search.grammarPlaceholder}
             style={styles.searchPlaceholder}
             placeholder={strings.search.grammarPlaceholder}
+            placeholderTextColor={theme.colors.placeholder}
             value={searchQuery}
             onChangeText={setSearchQuery}
             returnKeyType="search"

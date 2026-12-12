@@ -1,7 +1,6 @@
 import {
   SafeAreaView,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
   ScrollView,
@@ -15,6 +14,8 @@ import { tenses } from "@/data/tenses";
 import { Href, router } from "expo-router";
 import { grammarSearchNames, strings } from "@/constants/strings";
 import { filterBySearch } from "@/utils/search";
+import StyledTextInput from "@/components/ui/StyledTextInput";
+import { theme } from "@/constants/theme";
 
 const tenseVietnameseNames = grammarSearchNames.tenses as Record<string, string>;
 
@@ -41,10 +42,12 @@ export default function Tenses() {
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
           <Ionicons name="search" size={20} color="#777" />
-          <TextInput
+          <StyledTextInput
+            frameStyle={styles.searchInputFrame}
             accessibilityLabel={strings.search.tensesPlaceholder}
             style={styles.searchPlaceholder}
             placeholder={strings.search.tensesPlaceholder}
+            placeholderTextColor={theme.colors.placeholder}
             value={searchQuery}
             onChangeText={setSearchQuery}
             returnKeyType="search"

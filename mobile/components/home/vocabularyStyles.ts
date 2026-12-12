@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
+import { commonStyles } from "@/components/ui/commonStyles";
 
 export const vocabularyStyles = StyleSheet.create({
   safeArea: {
@@ -32,28 +33,13 @@ export const vocabularyStyles = StyleSheet.create({
     fontWeight: "bold",
   },
   searchContainer: {
-    height: 44,
-    flexDirection: "row",
-    alignItems: "center",
-    marginHorizontal: 16,
-    marginVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    backgroundColor: "#FFFFFF",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
+    ...commonStyles.searchField,
+    marginHorizontal: theme.spacing.large,
+    marginVertical: theme.spacing.small,
   },
-  searchIcon: {
-    marginRight: 8,
-  },
-  searchInput: {
-    flex: 1,
-    height: 44,
-    fontSize: 16,
-  },
+  searchIcon: {},
+  searchInput: commonStyles.searchInput,
+  searchInputFrame: commonStyles.searchInputFrame,
   searchPromptContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -62,24 +48,19 @@ export const vocabularyStyles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   searchPrompt: {
-    height: 44,
+    minHeight: theme.sizes.controlHeight,
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 12,
     paddingVertical: 8,
-    borderRadius: 8,
-    backgroundColor: "#FFFFFF",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
+    borderRadius: theme.radius.round,
+    backgroundColor: theme.colors.surfaceMuted,
   },
   searchPromptText: {
     marginLeft: 8,
     color: "#777",
-    fontSize: 16,
+    fontSize: theme.typography.body,
   },
   filterSection: {
     marginBottom: 8,
