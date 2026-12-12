@@ -11,8 +11,9 @@ const icons = ["book-outline", "school-outline", "sparkles-outline"] as const;
 export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) {
   const scrollRef = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);
-  const { width: windowWidth } = useWindowDimensions();
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const pageWidth = windowWidth - theme.spacing.large * 2;
+  const compactHeight = windowHeight < 480;
 
   const advance = () => {
     if (page === pages.length - 1) {
@@ -38,10 +39,10 @@ export default function OnboardingIntro({ onFinish }: { onFinish: () => void }) 
         }}
       >
         {pages.map((item, index) => (
-          <ScrollView key={item.title} style={[styles.introSlide, { width: pageWidth }]} contentContainerStyle={styles.hero} keyboardShouldPersistTaps="handled">
+          <ScrollView key={item.title} style={[styles.introSlide, { width: pageWidth }]} contentContainerStyle={[styles.hero, compactHeight && styles.heroCompact]} keyboardShouldPersistTaps="handled">
             <View style={styles.introContent}>
-              <View style={styles.iconCircle}>
-                <Ionicons name={icons[index]} size={48} color={theme.colors.primary} />
+              <View style={[styles.iconCircle, compactHeight && styles.iconCircleCompact]}>
+                <Ionicons name={icons[index]} size={compactHeight ? 32 : 48} color={theme.colors.primary} />
               </View>
               <Text style={styles.title}>{item.title}</Text>
               <Text style={styles.subtitle}>{item.body}</Text>

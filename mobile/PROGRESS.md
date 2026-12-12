@@ -5,9 +5,9 @@
 - [x] Restored original widths/ScrollView content styles for login/register, onboarding/placement, chat, review, vocabulary/saved words, grammar/tense/sentence lists/details, game/results, topic/level picker, roadmap, sessions/placement history, Timer, and word detail. Profile remains capped as requested.
 - [x] Returned the tab bar to its original platform defaults, made the header title participate in flex layout with a 48px back target, restored the onboarding intro's original page measurement, and returned the chat status actions to their original row structure.
 - [x] R1 verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
-- [ ] Keep and simplify the shared search/chat input styling without input hooks or app-wide layout wrappers.
-- [ ] Finish centered, spaced buttons while preserving Profile's current content width.
-- [ ] Verify web viewports/screens; browser interaction availability is being checked.
+- [x] Keep and simplify the shared search/chat input styling without changing application behavior.
+- [x] Finish centered, spaced buttons while preserving Profile's current content width.
+- [x] Verify web viewports/screens for this correction in Edge using CDP viewport emulation.
 
 ## Previous UI redesign (superseded by scoped correction)
 - [x] A: Reused the existing brand theme and added shared layout/control sizing plus common search, form, and responsive content styles. Browser default input outlines are disabled through web-only styles.
@@ -327,15 +327,24 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - Selected the three sequential pages in `components/onboarding/OnboardingIntro.tsx`; they share one pager and the content in `constants/strings.ts`.
 - Kept page order, copy, skip/continue callbacks, and pager state; made each slide fill its current viewport and centered/capped its content on wide screens. Pager offset now reads the current viewport width so rotation uses the new page width.
 - Gave the intro page the app background and preserved vertical scrolling inside each slide for short screens.
+- Browser matrix: all three slide titles/descriptions and both controls checked at 320x568, 360x800, 390x844, 430x932, 568x320, 844x390, 768x1024, 1024x768, 1440x900, and 1920x1080. Document width matched the viewport; controls stayed inside the viewport. At short landscape sizes, slide content scrolls while controls remain visible.
+- Capped the wide-screen action group at 720px and aligned it centrally.
 - Verification after commit: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).
 
 ## Web horizontal filter scrolling (2026-12-12)
 - Audited every `horizontal`, `showsHorizontalScrollIndicator`, `FlatList`, and `overflow` match in `/mobile`. Horizontal selectable filter rows are vocabulary letters, vocabulary part-of-speech chips, and Timer reminder skill categories; the onboarding pager is an intentional page carousel, and other matches are card/progress clipping or vertical lists.
 - Enabled horizontal indicators on web only, kept native indicators hidden as before, added thin/light web scrollbar styling, and constrained the filter row and parent widths to allow overflow scrolling.
+- Edge matrix at 320, 390, 768, 1024, 1440, and 1920px: document width matched the viewport. At 320px, category and letter viewports were 288px while their content widths were 540px and 1040px; scrollbar width computed as `thin`. At 390px, 358px viewports remained constrained. Wider sizes fit the rows when possible.
 - Verification after commit: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).
 
 ## Search and chat focus frames (2026-12-12)
 - Audited `TextInput` usages and active search fields. The four search screens are vocabulary, grammar, tense list, and sentence-type list; one additional multi-line input is Lixi AI chat. `SentenceItem.tsx` contains unused legacy search styles, not an input.
 - Added one focus frame for all five fields. The TextInput itself uses transparent background, zero border/padding where applicable, `flex: 1`, `minWidth: 0`, and web `outlineStyle: none`/`outlineWidth: 0`. Only the rounded outer frame changes to the primary border on focus; chat keeps a bounded multi-line field and an in-frame send control.
 - Kept text, accessibility labels, value state, handlers, and app behavior unchanged.
+- Focus-tested the four search fields and chat input at 320, 390, 768, 1024, 1440, and 1920px. Each input reported `outline: none`, zero border, and transparent background; each frame reported a 1px primary border on focus. Document width matched the viewport. At 320px, the chat send button stayed inside the rounded frame.
 - Verification after commit: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).
+
+## Intro landscape follow-up (2026-12-12)
+- Browser viewport testing showed the first slide's content needed a smaller illustration and top alignment when viewport height is below 480px. It remains in the slide's vertical ScrollView while the navigation controls stay visible.
+- Verified by Edge with CDP: exact viewport emulation is required on this machine because Edge's `--window-size` alone reports a different CSS viewport.
+- Follow-up verification: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests). On 568x320 and 844x390, all three pages have vertical overflow inside their slide scroll areas while both buttons remain within the viewport.
