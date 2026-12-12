@@ -11,6 +11,7 @@ import {
   Image,
   SafeAreaView,
   StatusBar,
+  TextInput,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";
@@ -25,7 +26,6 @@ import { strings } from "@/constants/strings";
 import { getFirebaseAuth } from "@/services/firebase";
 import { clearChatHistory, createWelcomeMessage, getCachedChatHistory, isChatHistorySynced, loadChatHistory, saveChatHistory, setChatHistorySynced, type ChatHistoryMessage } from "@/services/chat-history";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
-import StyledTextInput from "@/components/ui/StyledTextInput";
 import { theme } from "@/constants/theme";
 
 type MessageType = ChatHistoryMessage;
@@ -266,8 +266,7 @@ export default function ChatScreen() {
         <View style={styles.inputContainer}>
           <RoadmapChatTools profile={profile} vocabTopics={vocabTopics} isBusy={isLoading} onGenerate={(input) => { void sendToMentor(strings.chat.createRoadmapPrompt, input); }} />
           <View style={styles.inputWrapper}>
-            <StyledTextInput
-              frameStyle={styles.inputFrame}
+            <TextInput
               style={styles.input}
               value={inputText}
               onChangeText={setInputText}

@@ -59,11 +59,14 @@ export const gameStyles = StyleSheet.create({
   },
   input: {
     minHeight: theme.sizes.touchTarget,
+    marginTop: theme.spacing.large,
     paddingHorizontal: theme.spacing.medium,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.medium,
     color: theme.colors.text,
     fontSize: theme.typography.body,
   },
-  inputFrame: { marginTop: theme.spacing.large },
   answerLengthHint: {
     marginTop: theme.spacing.large,
     color: theme.colors.primary,

@@ -7,6 +7,7 @@ import {
   SafeAreaView,
   ScrollView,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -21,7 +22,6 @@ import { strings } from "@/constants/strings";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { getAuthRequestErrorMessage } from "@/services/auth-request";
 import { clearLocalChatHistory } from "@/services/chat-history";
-import StyledTextInput from "@/components/ui/StyledTextInput";
 
 export default function ProfileScreen() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -126,11 +126,9 @@ export default function ProfileScreen() {
           <Text style={authStyles.label}>{strings.profile.email}</Text>
           <Text style={authStyles.readOnly}>{email}</Text>
           <Text style={authStyles.label}>{strings.profile.displayName}</Text>
-          <StyledTextInput
-            frameStyle={authStyles.inputFrame}
+          <TextInput
             accessibilityLabel={strings.profile.displayName}
             style={authStyles.input}
-            placeholderTextColor={theme.colors.placeholder}
             value={displayName}
             onChangeText={setDisplayName}
             editable={!isSaving}

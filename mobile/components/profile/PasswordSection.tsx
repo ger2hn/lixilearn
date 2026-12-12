@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   ActivityIndicator,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -14,7 +15,6 @@ import { theme } from "@/constants/theme";
 import { authStyles } from "@/components/auth/authStyles";
 import { getFirebaseAuth } from "@/services/firebase";
 import { strings } from "@/constants/strings";
-import StyledTextInput from "@/components/ui/StyledTextInput";
 
 function getPasswordErrorMessage(error: unknown): string {
   const code =
@@ -81,28 +81,24 @@ export default function PasswordSection() {
     <View style={authStyles.profileFormContent}>
       <Text style={authStyles.sectionTitle}>{strings.profile.securityTitle}</Text>
       <Text style={authStyles.label}>{strings.profile.currentPassword}</Text>
-      <StyledTextInput
-        frameStyle={authStyles.inputFrame}
+      <TextInput
         accessibilityLabel={strings.profile.currentPassword}
         style={authStyles.input}
         value={currentPassword}
         onChangeText={setCurrentPassword}
         placeholder={strings.profile.passwordPlaceholder}
-        placeholderTextColor={theme.colors.placeholder}
         secureTextEntry
         autoComplete="current-password"
         textContentType="password"
         editable={!isUpdating}
       />
       <Text style={authStyles.label}>{strings.profile.newPassword}</Text>
-      <StyledTextInput
-        frameStyle={authStyles.inputFrame}
+      <TextInput
         accessibilityLabel={strings.profile.newPassword}
         style={authStyles.input}
         value={newPassword}
         onChangeText={setNewPassword}
         placeholder={strings.profile.passwordPlaceholder}
-        placeholderTextColor={theme.colors.placeholder}
         secureTextEntry
         autoComplete="new-password"
         textContentType="newPassword"

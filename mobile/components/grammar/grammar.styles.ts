@@ -62,7 +62,6 @@ export const styles = StyleSheet.create({
     ...commonStyles.searchField,
   },
   searchPlaceholder: commonStyles.searchInput,
-  searchInputFrame: commonStyles.searchInputFrame,
   savedSection: {
     marginBottom: 8,
   },

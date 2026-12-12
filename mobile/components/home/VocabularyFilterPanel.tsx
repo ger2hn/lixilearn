@@ -1,4 +1,4 @@
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import {
   letterOptions,
@@ -8,7 +8,6 @@ import {
 import { getPosColor } from "@/data/vocabulary";
 import { vocabularyStyles as styles } from "@/components/home/vocabularyStyles";
 import { strings } from "@/constants/strings";
-import StyledTextInput from "@/components/ui/StyledTextInput";
 import { theme } from "@/constants/theme";
 
 interface VocabularyFilterPanelProps {
@@ -95,8 +94,7 @@ export default function VocabularyFilterPanel({
             color="#777"
             style={styles.searchIcon}
           />
-          <StyledTextInput
-            frameStyle={styles.searchInputFrame}
+          <TextInput
             style={styles.searchInput}
             placeholder={strings.vocabulary.searchPlaceholder}
             placeholderTextColor={theme.colors.placeholder}

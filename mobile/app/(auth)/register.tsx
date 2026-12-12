@@ -6,6 +6,7 @@ import {
   SafeAreaView,
   ScrollView,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -22,7 +23,6 @@ import { getFirebaseAuth } from "@/services/firebase";
 import { withAuthRequestTimeout } from "@/services/auth-request";
 import { strings } from "@/constants/strings";
 import { getPostAuthDestination } from "@/services/onboarding";
-import StyledTextInput from "@/components/ui/StyledTextInput";
 
 export default function RegisterScreen() {
   const [displayName, setDisplayName] = useState("");
@@ -105,28 +105,24 @@ export default function RegisterScreen() {
             </Text>
 
             <Text style={authStyles.label}>{strings.auth.displayName}</Text>
-            <StyledTextInput
-              frameStyle={authStyles.inputFrame}
+            <TextInput
               accessibilityLabel={strings.auth.displayName}
               style={authStyles.input}
               value={displayName}
               onChangeText={setDisplayName}
               placeholder={strings.auth.namePlaceholder}
-              placeholderTextColor={theme.colors.placeholder}
               autoComplete="name"
               textContentType="name"
               editable={!isSubmitting}
             />
 
             <Text style={authStyles.label}>{strings.auth.email}</Text>
-            <StyledTextInput
-              frameStyle={authStyles.inputFrame}
+            <TextInput
               accessibilityLabel={strings.auth.email}
               style={authStyles.input}
               value={email}
               onChangeText={setEmail}
               placeholder={strings.auth.emailPlaceholder}
-              placeholderTextColor={theme.colors.placeholder}
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
@@ -135,14 +131,12 @@ export default function RegisterScreen() {
             />
 
             <Text style={authStyles.label}>{strings.auth.password}</Text>
-            <StyledTextInput
-              frameStyle={authStyles.inputFrame}
+            <TextInput
               accessibilityLabel={strings.auth.password}
               style={authStyles.input}
               value={password}
               onChangeText={setPassword}
               placeholder={strings.auth.passwordPlaceholder}
-              placeholderTextColor={theme.colors.placeholder}
               secureTextEntry
               autoComplete="new-password"
               textContentType="newPassword"

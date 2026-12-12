@@ -43,7 +43,6 @@ export const styles = StyleSheet.create({
   },
   searchBar: { ...commonStyles.searchField, flex: 1 },
   searchPlaceholder: commonStyles.searchInput,
-  searchInputFrame: commonStyles.searchInputFrame,
   emptySearch: {
     alignItems: "center",
     paddingVertical: 24,

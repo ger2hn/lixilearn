@@ -39,7 +39,6 @@ export const vocabularyStyles = StyleSheet.create({
   },
   searchIcon: {},
   searchInput: commonStyles.searchInput,
-  searchInputFrame: commonStyles.searchInputFrame,
   searchPromptContainer: {
     flexDirection: "row",
     alignItems: "center",

@@ -316,3 +316,9 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - [x] Rà khóa lưu trữ khác: Firebase Auth persistence do SDK quản lý; chat, grammar bookmark, grammar practice, AI report và reminder cache/pending đều có UID. Bookmark từ vựng cũ không UID bị xóa, không import; khóa báo câu cũ anonymous bị xóa, không import. Dữ liệu học chính đồng bộ server.
 - [x] Jest 23 suites/76 tests pass; `npx tsc --noEmit` pass; Expo Web export thành công, gồm `/timer`.
 - [ ] Chưa thử trên điện thoại thật. Web export có cảnh báo push token listener của `expo-notifications` chưa được hỗ trợ trên web, không làm bundle lỗi.
+
+## UI correction R2 (2026-12-12)
+- Restored checkpoint TextInput behavior/styles across authentication, onboarding, game answers, and roadmap rename; retained themed search fields and chat input only.
+- Removed the shared StyledTextInput wrapper and its focus state so the UI correction introduces no input hooks or state changes.
+- Verification: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).
+- Browser viewport checks remain pending unless an available local browser runner can be used.

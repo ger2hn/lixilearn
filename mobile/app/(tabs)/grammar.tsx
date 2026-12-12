@@ -6,6 +6,7 @@ import {
   ScrollView,
   Image,
   StatusBar,
+  TextInput,
 } from "react-native";
 import React, { useEffect, useMemo, useState } from "react";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
@@ -23,7 +24,7 @@ import {
 import { filterBySearch } from "@/utils/search";
 import GrammarSearchResult from "@/components/grammar/GrammarSearchResult";
 import type { GrammarSearchItem } from "@/components/grammar/GrammarSearchResult";
-import StyledTextInput from "@/components/ui/StyledTextInput";
+import { commonStyles } from "@/components/ui/commonStyles";
 import { theme } from "@/constants/theme";
 
 const tenseVietnameseNames = grammarSearchNames.tenses as Record<string, string>;
@@ -103,10 +104,9 @@ export default function Grammar(): React.ReactElement {
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
           <Ionicons name="search" size={20} color="#777" />
-          <StyledTextInput
-            frameStyle={styles.searchInputFrame}
+          <TextInput
+            style={commonStyles.searchInput}
             accessibilityLabel={strings.search.grammarPlaceholder}
-            style={styles.searchPlaceholder}
             placeholder={strings.search.grammarPlaceholder}
             placeholderTextColor={theme.colors.placeholder}
             value={searchQuery}

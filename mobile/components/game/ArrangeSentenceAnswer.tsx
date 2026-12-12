@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { gameStyles as styles } from "@/components/game/gameStyles";
 import { strings } from "@/constants/strings";
 import type { PlayableQuestion } from "@/services/api";
 import { getFillBlankHint } from "@/utils/arrange-sentence";
-import StyledTextInput from "@/components/ui/StyledTextInput";
-import { theme } from "@/constants/theme";
 
 interface ArrangeSentenceAnswerProps {
   question: PlayableQuestion;
@@ -79,15 +77,13 @@ export default function ArrangeSentenceAnswer({
         >
           <Text style={styles.hintButtonText}>{strings.game.showFirstLetter}</Text>
         </TouchableOpacity>
-        <StyledTextInput
+        <TextInput
           accessibilityLabel={strings.game.answer}
-          frameStyle={styles.inputFrame}
           style={styles.input}
           value={answer}
           onChangeText={onChange}
           editable={!disabled}
           placeholder={strings.game.answerPlaceholder}
-          placeholderTextColor={theme.colors.placeholder}
           autoCapitalize="none"
           returnKeyType="done"
           onSubmitEditing={onSubmit}

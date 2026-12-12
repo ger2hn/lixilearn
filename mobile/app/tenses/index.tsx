@@ -5,6 +5,7 @@ import {
   View,
   ScrollView,
   StatusBar,
+  TextInput,
 } from "react-native";
 import { useMemo, useState } from "react";
 import { Ionicons, MaterialIcons, Feather } from "@expo/vector-icons";
@@ -14,7 +15,7 @@ import { tenses } from "@/data/tenses";
 import { Href, router } from "expo-router";
 import { grammarSearchNames, strings } from "@/constants/strings";
 import { filterBySearch } from "@/utils/search";
-import StyledTextInput from "@/components/ui/StyledTextInput";
+import { commonStyles } from "@/components/ui/commonStyles";
 import { theme } from "@/constants/theme";
 
 const tenseVietnameseNames = grammarSearchNames.tenses as Record<string, string>;
@@ -42,10 +43,9 @@ export default function Tenses() {
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
           <Ionicons name="search" size={20} color="#777" />
-          <StyledTextInput
-            frameStyle={styles.searchInputFrame}
+          <TextInput
+            style={commonStyles.searchInput}
             accessibilityLabel={strings.search.tensesPlaceholder}
-            style={styles.searchPlaceholder}
             placeholder={strings.search.tensesPlaceholder}
             placeholderTextColor={theme.colors.placeholder}
             value={searchQuery}

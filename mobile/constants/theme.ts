@@ -69,11 +69,8 @@ export const theme = {
     touchTarget: 48,
     controlHeight: 48,
     icon: 24,
-    tabIcon: 24,
   },
   layout: {
     contentMaxWidth: 720,
-    listMaxWidth: 960,
-    dialogMaxWidth: 560,
   },
 } as const;

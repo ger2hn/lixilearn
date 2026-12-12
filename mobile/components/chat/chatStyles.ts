@@ -137,15 +137,6 @@ export const chatStyles = StyleSheet.create({
     textAlignVertical: "top",
     ...Platform.select({ web: { outlineWidth: 0 } }),
   },
-  inputFrame: {
-    flex: 1,
-    width: "auto",
-    minWidth: 0,
-    minHeight: theme.sizes.touchTarget - theme.spacing.small,
-    backgroundColor: "transparent",
-    borderWidth: 0,
-    borderRadius: theme.radius.medium,
-  },
   sendButton: {
     backgroundColor: "#4B79E4",
     borderRadius: theme.radius.round,

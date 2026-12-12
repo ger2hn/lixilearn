@@ -7,13 +7,13 @@ import {
   TouchableOpacity,
   ScrollView,
   Animated,
+  TextInput,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import Header from "@/components/ui/Header";
 import { sentences } from '@/data/sentences';
 import { SentenceItem } from '@/components/sentences/SentenceItem';
 import { strings } from '@/constants/strings';
-import StyledTextInput from "@/components/ui/StyledTextInput";
 import { commonStyles } from "@/components/ui/commonStyles";
 import { theme } from "@/constants/theme";
 
@@ -48,8 +48,7 @@ export default function Sentences() {
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
           <Feather name="search" size={18} color="#8E8E93" />
-          <StyledTextInput
-            frameStyle={commonStyles.searchInputFrame}
+          <TextInput
             style={styles.searchInput}
             placeholder={strings.search.sentenceTypesPlaceholder}
             placeholderTextColor={theme.colors.placeholder}

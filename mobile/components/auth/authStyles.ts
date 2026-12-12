@@ -51,8 +51,16 @@ export const authStyles = StyleSheet.create({
     fontSize: theme.typography.body,
     fontWeight: "600",
   },
-  input: {},
-  inputFrame: { marginBottom: theme.spacing.small },
+  input: {
+    minHeight: theme.sizes.touchTarget,
+    marginBottom: theme.spacing.large,
+    paddingHorizontal: theme.spacing.medium,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    borderRadius: theme.radius.medium,
+    color: theme.colors.text,
+    fontSize: theme.typography.body,
+  },
   error: {
     marginBottom: theme.spacing.medium,
     color: theme.colors.error,
