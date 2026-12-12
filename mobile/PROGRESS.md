@@ -18,7 +18,6 @@
 - [x] E controls: profile buttons now have consistent gaps, centered labels, and a distinct outlined secondary style. Retry/action/confirmation labels are centered.
 - [x] E verification before commit: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
 - [ ] No browser viewport, keyboard, rotation, or physical-device interaction was available; those checks remain pending.
-- [ ] Browser viewport, keyboard, rotation, and physical-device verification remain pending.
 
 Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 
