@@ -26,6 +26,7 @@ export const theme = {
     surface: "#FFFFFF",
     surfaceMuted: "#F3F4F6",
     textMuted: "#777777",
+    placeholder: "#9CA3AF",
     border: "#E5E7EB",
     success: "#34A853",
     error: "#D64545",
@@ -66,6 +67,12 @@ export const theme = {
   },
   sizes: {
     touchTarget: 48,
+    controlHeight: 48,
     icon: 24,
+    tabIcon: 24,
+  },
+  layout: {
+    contentMaxWidth: 720,
+    listMaxWidth: 960,
   },
 } as const;

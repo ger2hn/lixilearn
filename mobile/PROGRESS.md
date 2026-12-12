@@ -1,6 +1,12 @@
 # PROGRESS - mobile
 
-Cập nhật lần cuối: 2026-12-08 bởi Codex   Nhánh: feat/integration
+## UI redesign (2026-12-12)
+- [x] A: Reused the existing brand theme and added shared layout/control sizing plus common search, form, and responsive content styles. Browser default input outlines are disabled through web-only styles.
+- [x] A verification: `npx.cmd tsc --noEmit` and `npx.cmd jest --runInBand` pass (23 suites, 76 tests).
+- [ ] B-D: Search/forms/buttons/chat/header/tab styling and the screen-by-screen layout audit are in progress.
+- [ ] Browser viewport, keyboard, rotation, and physical-device verification remain pending.
+
+Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 
 ## Trạng thái
 `npx.cmd tsc --noEmit` pass; `npx.cmd jest --runInBand` pass (**19 suites, 66/66 tests, 0 skipped**). Expo Web bundle chạy thành công offline và trả HTTP 200. Commit auth: `f084d99`; Timer web: `cc0cedf`; placement history: `80fcdc9`. Chưa thử trên điện thoại.
