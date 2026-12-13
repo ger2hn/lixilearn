@@ -239,7 +239,7 @@ export default function ChatScreen() {
       {historyNotice ? <Text style={styles.chatSyncStatus}>{historyNotice}</Text> : null}
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={100}
+        keyboardVerticalOffset={Platform.OS === "android" ? 0 : 100}
         style={styles.container}
       >
         <FlatList
