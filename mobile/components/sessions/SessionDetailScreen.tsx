@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams, type Href } from "expo-router";
 import Header from "@/components/ui/Header";
 import { api, type QuestionSession } from "@/services/api";
@@ -63,7 +64,7 @@ export default function SessionDetailScreen() {
   };
 
   return (
-    <View style={styles.screen}>
+    <SafeAreaView style={styles.screen}>
       <Header title={strings.sessions.detailTitle} />
       {isLoading ? (
         <View style={styles.state}>
@@ -148,6 +149,6 @@ export default function SessionDetailScreen() {
         onCancel={() => setConfirmingDelete(false)}
         onConfirm={() => { setConfirmingDelete(false); void deleteSession(); }}
       />
-    </View>
+    </SafeAreaView>
   );
 }

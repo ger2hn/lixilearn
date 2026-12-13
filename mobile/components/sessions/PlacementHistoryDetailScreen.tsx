@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams } from "expo-router";
 import Header from "@/components/ui/Header";
 import { api, type PlacementDetail } from "@/services/api";
@@ -34,7 +35,7 @@ export default function PlacementHistoryDetailScreen() {
   useEffect(() => { void load(); }, [load]);
 
   return (
-    <View style={styles.screen}>
+    <SafeAreaView style={styles.screen}>
       <Header title={strings.sessions.placementDetailTitle} />
       {isLoading ? (
         <View style={styles.state}><ActivityIndicator color={theme.colors.primary} /><Text style={styles.stateText}>{strings.common.loading}</Text></View>
@@ -62,6 +63,6 @@ export default function PlacementHistoryDetailScreen() {
       ) : (
         <View style={styles.state}><Text style={styles.stateText}>{strings.sessions.notFound}</Text></View>
       )}
-    </View>
+    </SafeAreaView>
   );
 }

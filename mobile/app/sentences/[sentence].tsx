@@ -4,9 +4,9 @@ import {
   ScrollView,
   Text,
   StyleSheet,
-  SafeAreaView,
   Alert,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import Header from "@/components/ui/Header";
 import Markdown from "react-native-markdown-display";
 import { useEffect, useState } from "react";

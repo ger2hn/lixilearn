@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BackHandler, SafeAreaView, ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { BackHandler, ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import Header from "@/components/ui/Header";
 import OnboardingIntro from "@/components/onboarding/OnboardingIntro";

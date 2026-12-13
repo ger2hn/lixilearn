@@ -4,13 +4,13 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-  SafeAreaView,
   ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { signOut, updateProfile } from "firebase/auth";
 import Header from "@/components/ui/Header";
 import PasswordSection from "@/components/profile/PasswordSection";
@@ -93,7 +93,7 @@ export default function ProfileScreen() {
     : getFirebaseAuth().currentUser?.email ?? "—";
 
   return (
-    <SafeAreaView style={authStyles.safeArea}>
+    <SafeAreaView edges={["top", "left", "right"]} style={authStyles.safeArea}>
       <Header title={strings.profile.title} showBackButton={false} />
       <KeyboardAvoidingView style={authStyles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       {isLoading ? (

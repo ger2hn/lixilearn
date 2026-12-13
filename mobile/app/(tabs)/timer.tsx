@@ -1,12 +1,13 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import TimerScreen from '@/components/screens/TimerScreen';
 
 export default function TimerPage() {
   return (
-    <View style={styles.container}>
+    <SafeAreaView edges={["top", "left", "right"]} style={styles.container}>
       <TimerScreen />
-    </View>
+    </SafeAreaView>
   );
 }
 

@@ -9,10 +9,10 @@ import {
   Platform,
   ActivityIndicator,
   Image,
-  SafeAreaView,
   StatusBar,
   TextInput,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";
 import { chatStyles as styles } from "@/components/chat/chatStyles";
@@ -228,7 +228,7 @@ export default function ChatScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView edges={["top", "left", "right"]} style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
       <Header title={strings.tabs.chat} />
       {!chatSynced ? <TouchableOpacity accessibilityRole="button" onPress={() => void retryChatSync()} style={styles.deleteHistoryButton}><Text style={styles.chatSyncStatus}>Chưa đồng bộ · Thử lại</Text></TouchableOpacity> : null}

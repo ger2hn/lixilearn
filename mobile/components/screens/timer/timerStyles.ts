@@ -1,4 +1,4 @@
-import { Platform, StyleSheet, type ImageStyle, type TextStyle, type ViewStyle } from "react-native";
+import { StyleSheet, type ImageStyle, type TextStyle, type ViewStyle } from "react-native";
 import { theme } from "@/constants/theme";
 
 interface StylesProps {
@@ -67,7 +67,6 @@ const styles = StyleSheet.create<StylesProps>({
   container: {
     flex: 1,
     backgroundColor: "#F9F9F9",
-    paddingTop: Platform.OS === "ios" ? 60 : 30,
   },
   screenScroll: { flex: 1 },
   screenScrollContent: { paddingBottom: theme.spacing.xxlarge },

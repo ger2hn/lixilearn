@@ -4,12 +4,12 @@ import {
   ActivityIndicator,
   Modal,
   Pressable,
-  SafeAreaView,
   ScrollView,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";
 import FlashcardCard from "@/components/review/FlashcardCard";
@@ -87,7 +87,7 @@ export default function ReviewScreen() {
   }, [currentItem?.word.id]);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView edges={["top", "left", "right"]} style={styles.safeArea}>
       <Header
         title={strings.tabs.review}
         showBackButton={false}

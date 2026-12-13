@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { SafeAreaView, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -102,7 +103,7 @@ export default function VocabularyScreen() {
   ).length;
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView edges={["top", "left", "right"]} style={styles.safeArea}>
       <StatusBar style="dark" />
       <Header
         title={showingBookmarks ? strings.vocabulary.savedTitle : strings.vocabulary.title}

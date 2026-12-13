@@ -1,5 +1,4 @@
 import {
-  SafeAreaView,
   Text,
   TouchableOpacity,
   View,
@@ -7,6 +6,7 @@ import {
   StatusBar,
   TextInput,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useMemo, useState } from "react";
 import { Ionicons, MaterialIcons, Feather } from "@expo/vector-icons";
 import Header from "@/components/ui/Header";

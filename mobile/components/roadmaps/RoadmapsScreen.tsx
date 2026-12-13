@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, RefreshControl, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router, type Href } from "expo-router";
 import { useFocusEffect } from "expo-router";
 import Header from "@/components/ui/Header";
@@ -114,7 +115,7 @@ export default function RoadmapsScreen() {
   const refreshControl = <RefreshControl refreshing={isRefreshing} onRefresh={() => void load()} tintColor={theme.colors.primary} colors={[theme.colors.primary]} />;
 
   return (
-    <View style={styles.screen}>
+    <SafeAreaView style={styles.screen}>
       <Header title={strings.roadmaps.title} />
       {isLoading ? (
         <View style={styles.centered}><ActivityIndicator size="large" color={theme.colors.primary} /><Text style={styles.body}>{strings.common.loading}</Text></View>
@@ -147,6 +148,6 @@ export default function RoadmapsScreen() {
           />
         </>
       )}
-    </View>
+    </SafeAreaView>
   );
 }

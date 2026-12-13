@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import Header from "@/components/ui/Header";
 import { useQuestionSessions } from "@/hooks/useQuestionSessions";
@@ -53,7 +54,7 @@ export default function SessionsListScreen() {
   }, [sessions.items]);
 
   return (
-    <View style={styles.screen}>
+    <SafeAreaView style={styles.screen}>
       <Header title={strings.sessions.title} />
       <View style={styles.tabs}>
         <TouchableOpacity accessibilityRole="tab" accessibilityState={{ selected: activeTab === "sessions" }} style={[styles.tab, activeTab === "sessions" && styles.activeTab]} onPress={() => setActiveTab("sessions")}>
@@ -101,6 +102,6 @@ export default function SessionsListScreen() {
           )}
         </>
       )}
-    </View>
+    </SafeAreaView>
   );
 }

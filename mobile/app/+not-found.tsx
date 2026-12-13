@@ -1,5 +1,6 @@
 import { Link, Stack } from 'expo-router';
 import { StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { strings } from "@/constants/strings";
 
 import { ThemedText } from '@/components/ThemedText';
@@ -9,17 +10,22 @@ export default function NotFoundScreen() {
   return (
     <>
       <Stack.Screen options={{ title: strings.common.notFoundTitle }} />
-      <ThemedView style={styles.container}>
-        <ThemedText type="title">{strings.common.notFoundMessage}</ThemedText>
-        <Link href="/" style={styles.link}>
-          <ThemedText type="link">{strings.common.goHome}</ThemedText>
-        </Link>
-      </ThemedView>
+      <SafeAreaView style={styles.safeArea}>
+        <ThemedView style={styles.container}>
+          <ThemedText type="title">{strings.common.notFoundMessage}</ThemedText>
+          <Link href="/" style={styles.link}>
+            <ThemedText type="link">{strings.common.goHome}</ThemedText>
+          </Link>
+        </ThemedView>
+      </SafeAreaView>
     </>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     alignItems: 'center',

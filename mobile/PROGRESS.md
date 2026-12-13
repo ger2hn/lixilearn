@@ -361,3 +361,11 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - Kept the tense search field outside the scrolling list and moved the group heading out of the `ScrollView`, so it remains directly beneath the search field. The heading has an opaque page background and balanced spacing before the first card.
 - Code audit found no `SectionList`, `stickyHeaderIndices`, negative margin, or positioned heading on this screen. The overlap could not be reproduced from the checked code structure; the Android screenshot still needs owner verification.
 - Verification after layout change: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).
+
+## Android UI correction: safe area audit (2026-12-14)
+- Replaced all 14 app `SafeAreaView` imports from `react-native` with `react-native-safe-area-context`. The Expo Router root provider is present in the installed `ExpoRoot`; no provider or dependency change was needed.
+- Added top safe area to custom-header routes that previously had none: Timer, practice topics, roadmaps, sessions list/detail, and placement detail. Added safe area to the not-found screen.
+- Tab screens apply top and horizontal insets only; tab navigation owns the bottom inset. Standalone screens use all edges. The Timer's fixed platform padding (iOS 60px/Android 30px) is removed and its route applies the actual top inset. The reminder bottom sheet applies the bottom inset once.
+- Audited login/register, onboarding, vocabulary, review, grammar, tense list/detail, sentence-type list/detail, word detail, game/result, sessions/placement history, roadmap, chat, Timer, profile, and not-found routes. Reviewed the centered confirmation/roadmap dialogs and chat tools modal; the Timer reminder sheet was the only bottom-anchored modal needing a safe-area edge.
+- Status bar audit: Expo `StatusBar` is used by root, vocabulary, and word detail; React Native `StatusBar` is used by tense/sentence lists, grammar, and chat. No `translucent`, `StatusBar.currentHeight`, or Android-specific fixed top inset remains. `app.json` was read only; it has no explicit edge-to-edge setting and was not changed.
+- Verification after safe-area changes: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests). Physical Android/iOS verification remains pending.

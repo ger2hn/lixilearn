@@ -1,5 +1,4 @@
 import {
-  SafeAreaView,
   Text,
   TouchableOpacity,
   View,
@@ -8,6 +7,7 @@ import {
   StatusBar,
   TextInput,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import React, { useEffect, useMemo, useState } from "react";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useIsFocused } from "@react-navigation/native";
@@ -95,7 +95,7 @@ export default function Grammar(): React.ReactElement {
   }, [isFocused]);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView edges={["top", "left", "right"]} style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
       <Header
         title={strings.grammar.title}

@@ -9,6 +9,7 @@ import {
   View,
 } from "react-native";
 import type { ReminderDays } from "./types";
+import { SafeAreaView } from "react-native-safe-area-context";
 import styles from "./timerStyles";
 import { strings } from "@/constants/strings";
 import { commonStyles } from "@/components/ui/commonStyles";
@@ -62,7 +63,7 @@ export default function ReminderEditorModal({
       onRequestClose={onClose}
     >
       <View style={styles.modalContainer}>
-        <View style={styles.modalContent}>
+        <SafeAreaView edges={["bottom"]} style={styles.modalContent}>
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>{strings.timer.createReminder}</Text>
             <TouchableOpacity accessibilityRole="button" accessibilityLabel={strings.common.cancel} onPress={onClose}>
@@ -162,7 +163,7 @@ export default function ReminderEditorModal({
           <TouchableOpacity style={styles.saveButton} onPress={onSave}>
             <Text style={styles.saveButtonText}>{strings.timer.createReminder}</Text>
           </TouchableOpacity>
-        </View>
+        </SafeAreaView>
       </View>
     </Modal>
   );

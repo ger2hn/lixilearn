@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import Header from "@/components/ui/Header";
 import { strings } from "@/constants/strings";
@@ -87,7 +88,7 @@ export default function PracticeTopicsScreen() {
   };
 
   return (
-    <View style={styles.screen}>
+    <SafeAreaView style={styles.screen}>
       <Header title={strings.practiceLevels.title} />
       {isLoading ? (
         <View style={styles.state}>
@@ -120,6 +121,6 @@ export default function PracticeTopicsScreen() {
           ) : null}
         </ScrollView>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
