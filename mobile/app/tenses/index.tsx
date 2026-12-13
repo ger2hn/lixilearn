@@ -70,12 +70,12 @@ export default function Tenses() {
       </View>
 
 
-      <ScrollView
-        style={styles.grammarBox}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {searchQuery.trim() && filteredTenses.length === 0 ? (
+      {searchQuery.trim() && filteredTenses.length === 0 ? (
+        <ScrollView
+          style={styles.grammarBox}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
           <View style={styles.emptySearch}>
             <Text style={styles.sectionTitle}>{strings.search.noResults}</Text>
             <TouchableOpacity
@@ -85,12 +85,18 @@ export default function Tenses() {
               <Text style={styles.clearSearchText}>{strings.search.clear}</Text>
             </TouchableOpacity>
           </View>
-        ) : (
-          <>
+        </ScrollView>
+      ) : (
+        <>
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>{strings.tenses.sectionBasic}</Text>
         </View>
 
+        <ScrollView
+          style={styles.grammarBox}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
         {filteredTenses.map((tense) => {
           const index = tenses.indexOf(tense);
           return (
@@ -125,10 +131,9 @@ export default function Tenses() {
           </TouchableOpacity>
           );
         })}
-
+        </ScrollView>
           </>
-        )}
-      </ScrollView>
+      )}
     </SafeAreaView>
   );
 }

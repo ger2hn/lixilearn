@@ -356,3 +356,8 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - Root cause in `components/chat/chatStyles.ts`: `inputContainer.marginBottom: 80` caused the excess gap; `inputWrapper.minHeight: touchTarget + medium` forced 60px before border-box effects; `input.textAlignVertical: "top"` placed the placeholder at the top while the wrapper centered the send button.
 - Browser verification and physical keyboard/rotation checks: pending.
 - Follow-up: React Native Web renders multiline `TextInput` as `<textarea>` and maps `textAlignVertical: "center"` to CSS `vertical-align: middle`, which does not center text inside a textarea. The inner input now has a 48px minimum and balanced 12px vertical padding; the surrounding frame no longer adds vertical padding. This centers a single-line placeholder/text within the field on web while keeping equal inner top/bottom padding on native.
+
+## Android UI correction: tense list header placement (2026-12-14)
+- Kept the tense search field outside the scrolling list and moved the group heading out of the `ScrollView`, so it remains directly beneath the search field. The heading has an opaque page background and balanced spacing before the first card.
+- Code audit found no `SectionList`, `stickyHeaderIndices`, negative margin, or positioned heading on this screen. The overlap could not be reproduced from the checked code structure; the Android screenshot still needs owner verification.
+- Verification after layout change: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).

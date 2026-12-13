@@ -91,6 +91,9 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    backgroundColor: theme.colors.background,
+    paddingHorizontal: theme.spacing.large,
+    paddingTop: theme.spacing.small,
     marginBottom: 16,
   },
   sectionTitle: {
@@ -103,7 +106,6 @@ export const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingTop: 10,
     paddingBottom: 30,
   },
   boxItem: {
