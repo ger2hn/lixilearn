@@ -369,3 +369,8 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - Audited login/register, onboarding, vocabulary, review, grammar, tense list/detail, sentence-type list/detail, word detail, game/result, sessions/placement history, roadmap, chat, Timer, profile, and not-found routes. Reviewed the centered confirmation/roadmap dialogs and chat tools modal; the Timer reminder sheet was the only bottom-anchored modal needing a safe-area edge.
 - Status bar audit: Expo `StatusBar` is used by root, vocabulary, and word detail; React Native `StatusBar` is used by tense/sentence lists, grammar, and chat. No `translucent`, `StatusBar.currentHeight`, or Android-specific fixed top inset remains. `app.json` was read only; it has no explicit edge-to-edge setting and was not changed.
 - Verification after safe-area changes: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests). Physical Android/iOS verification remains pending.
+
+## Android UI correction: popular badge fit (2026-12-14)
+- Kept the “Phổ biến” badge in the tense card title row. The title now has `flexShrink: 1` and `minWidth: 0`; the badge does not shrink, leaving the trailing arrow in its own column.
+- Root cause: the title and badge shared a horizontal flex row without a shrink constraint on the title. No negative right offset or overflow clipping was present.
+- Verification after style change: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests). Physical Android check remains pending.

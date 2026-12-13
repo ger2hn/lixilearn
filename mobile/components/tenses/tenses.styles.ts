@@ -139,15 +139,19 @@ export const styles = StyleSheet.create({
   titleRow: {
     flexDirection: "row",
     alignItems: "center",
+    minWidth: 0,
     marginBottom: 4,
   },
   boxTitle: {
+    flexShrink: 1,
+    minWidth: 0,
     fontSize: 16,
     fontWeight: "700",
     color: "#333",
   },
   popularBadge: {
     backgroundColor: "#FFF0C8",
+    flexShrink: 0,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 10,
