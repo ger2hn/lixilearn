@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { theme } from "@/constants/theme";
 import { commonStyles } from "@/components/ui/commonStyles";
 
@@ -114,6 +114,9 @@ export const chatStyles = StyleSheet.create({
     paddingTop: theme.spacing.small,
     paddingBottom: theme.spacing.small,
     backgroundColor: theme.colors.surface,
+    ...Platform.select({
+      android: { marginBottom: theme.spacing.small },
+    }),
   },
   inputWrapper: {
     flexDirection: "row",
