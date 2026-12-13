@@ -236,6 +236,8 @@ export default function RootLayout() {
         />
         <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="roadmaps/index" options={{ headerShown: false }} />
+        <Stack.Screen name="practice/topics" options={{ headerShown: false }} />
+        <Stack.Screen name="sessions" options={{ headerShown: false }} />
         <Stack.Screen name="+not-found" />
         <Stack.Screen
           name="word"

@@ -379,3 +379,9 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - Removed the “Các thì cơ bản” row from the tense list without deleting its string key. The search remains outside the scrolling list; list/search spacing and padding now match the sentence-type list.
 - Audit found no `SectionList` or sticky header here; the extra row was a normal view and is now removed. No filtering, item order, tap route, or displayed copy was changed.
 - Verification: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).
+
+## Android UI follow-up: remove duplicate Stack headers (2026-12-14)
+- Added `headerShown: false` at the root Stack for `practice/topics` and the `sessions` parent route. Their screens keep the existing custom `Header`; the nested sessions Stack already hides its own headers.
+- Route audit: custom headers already paired with hidden defaults: `(tabs)`, `(auth)`, `game`, `onboarding`, `roadmaps/index`, `word`, `tenses/index`, `tenses/[tense]`, `sentences/index`, and `sentences/[sentence]`. Newly fixed: `practice/topics`, `sessions` (covers list, session detail, and placement detail). `+not-found` keeps the default header because its screen has no custom Header.
+- The default header at root was the duplicate: root Stack had no global `headerShown: false`, and those two routes had no root screen override. Custom back handlers/buttons and `Header` touch target remain unchanged.
+- Verification: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).
