@@ -1,5 +1,4 @@
 import { StyleSheet } from 'react-native';
-import { theme } from "@/constants/theme";
 import { commonStyles } from "@/components/ui/commonStyles";
 
 export const styles = StyleSheet.create({
@@ -38,10 +37,15 @@ export const styles = StyleSheet.create({
     alignItems: "center",
   },
   searchContainer: {
-    paddingHorizontal: theme.spacing.large,
-    paddingVertical: theme.spacing.small,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: "#F0F0F5",
+    backgroundColor: "#FFFFFF",
   },
-  searchBar: { ...commonStyles.searchField, flex: 1 },
+  searchBar: {
+    ...commonStyles.searchField,
+  },
   searchPlaceholder: commonStyles.searchInput,
   emptySearch: {
     alignItems: "center",
@@ -87,15 +91,6 @@ export const styles = StyleSheet.create({
     height: 30,
     backgroundColor: "#E0E0E0",
   },
-  sectionHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    backgroundColor: theme.colors.background,
-    paddingHorizontal: theme.spacing.large,
-    paddingTop: theme.spacing.small,
-    marginBottom: 16,
-  },
   sectionTitle: {
     fontSize: 18,
     fontWeight: "700",
@@ -103,10 +98,12 @@ export const styles = StyleSheet.create({
   },
   grammarBox: {
     flex: 1,
+    backgroundColor: "#FFFFFF",
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingBottom: 30,
+    paddingTop: 16,
+    paddingBottom: 80,
   },
   boxItem: {
     width: "100%",

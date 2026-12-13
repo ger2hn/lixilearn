@@ -374,3 +374,8 @@ Cập nhật lần cuối: 2026-12-12 bởi Codex   Nhánh: feat/ui-redesign
 - Kept the “Phổ biến” badge in the tense card title row. The title now has `flexShrink: 1` and `minWidth: 0`; the badge does not shrink, leaving the trailing arrow in its own column.
 - Root cause: the title and badge shared a horizontal flex row without a shrink constraint on the title. No negative right offset or overflow clipping was present.
 - Verification after style change: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests). Physical Android check remains pending.
+
+## Android UI follow-up: tense list matches sentence list (2026-12-14)
+- Removed the “Các thì cơ bản” row from the tense list without deleting its string key. The search remains outside the scrolling list; list/search spacing and padding now match the sentence-type list.
+- Audit found no `SectionList` or sticky header here; the extra row was a normal view and is now removed. No filtering, item order, tap route, or displayed copy was changed.
+- Verification: `npx.cmd tsc --noEmit` passed; `npx.cmd jest --runInBand` passed (23 suites, 76 tests).

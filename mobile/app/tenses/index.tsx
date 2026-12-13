@@ -70,12 +70,12 @@ export default function Tenses() {
       </View>
 
 
-      {searchQuery.trim() && filteredTenses.length === 0 ? (
-        <ScrollView
-          style={styles.grammarBox}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.scrollContent}
-        >
+      <ScrollView
+        style={styles.grammarBox}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
+        {searchQuery.trim() && filteredTenses.length === 0 ? (
           <View style={styles.emptySearch}>
             <Text style={styles.sectionTitle}>{strings.search.noResults}</Text>
             <TouchableOpacity
@@ -85,55 +85,41 @@ export default function Tenses() {
               <Text style={styles.clearSearchText}>{strings.search.clear}</Text>
             </TouchableOpacity>
           </View>
-        </ScrollView>
-      ) : (
-        <>
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>{strings.tenses.sectionBasic}</Text>
-        </View>
+        ) : (
+          filteredTenses.map((tense) => {
+            const index = tenses.indexOf(tense);
+            return (
+              <TouchableOpacity
+                onPress={() => router.push(tense.link as Href)}
+                key={tense.link}
+                style={styles.boxItem}
+              >
+                <View style={[styles.iconContainer, { backgroundColor: tense.bgColor }]}>
+                  <Feather name={tense.icon as React.ComponentProps<typeof Feather>["name"]} size={22} color={tense.iconColor} />
+                </View>
 
-        <ScrollView
-          style={styles.grammarBox}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.scrollContent}
-        >
-        {filteredTenses.map((tense) => {
-          const index = tenses.indexOf(tense);
-          return (
-          <TouchableOpacity
-            onPress={() => router.push(tense.link as Href)}
-            key={tense.link}
-            style={styles.boxItem}
-          >
-             <View style={[styles.iconContainer, { backgroundColor: tense.bgColor }]}>
-             <Feather name={tense.icon as React.ComponentProps<typeof Feather>["name"]} size={22} color={tense.iconColor} />
-
-             </View>
-
-            <View style={styles.textContainer}>
-              <View style={styles.titleRow}>
-                <Text style={styles.boxTitle}>
-                  {tenseVietnameseNames[tense.link.split("/").pop() ?? ""] ?? tense.title} ({tense.title})
-                </Text>
-                {index < 3 && (
-                  <View style={styles.popularBadge}>
-                    <Text style={styles.popularText}>{strings.tenses.popular}</Text>
+                <View style={styles.textContainer}>
+                  <View style={styles.titleRow}>
+                    <Text style={styles.boxTitle}>
+                      {tenseVietnameseNames[tense.link.split("/").pop() ?? ""] ?? tense.title} ({tense.title})
+                    </Text>
+                    {index < 3 && (
+                      <View style={styles.popularBadge}>
+                        <Text style={styles.popularText}>{strings.tenses.popular}</Text>
+                      </View>
+                    )}
                   </View>
-                )}
-              </View>
-              <Text style={styles.boxSubTitle} numberOfLines={2}>
-                {tense.use}
-              </Text>
+                  <Text style={styles.boxSubTitle} numberOfLines={2}>
+                    {tense.use}
+                  </Text>
+                </View>
 
-            </View>
-
-            <MaterialIcons name="keyboard-arrow-right" size={24} color="#aaa" />
-          </TouchableOpacity>
-          );
-        })}
-        </ScrollView>
-          </>
-      )}
+                <MaterialIcons name="keyboard-arrow-right" size={24} color="#aaa" />
+              </TouchableOpacity>
+            );
+          })
+        )}
+      </ScrollView>
     </SafeAreaView>
   );
 }
